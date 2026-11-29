@@ -303,3 +303,210 @@ def test_e2e_admin_dashboard_pos_and_mobile_viewport(e2e_server, chrome_page):
     assert mob_errors == []
     assert csp_violations == []
     assert page_errors == []
+
+
+def test_e2e_customer_and_admin_dashboards_full_flow(e2e_server, chrome_page):
+    base_url, _, _ = e2e_server
+    context, page, page_errors, csp_violations = chrome_page
+
+    # 1. Super Admin logs into Operations Control Center (/admin.html)
+    page.goto(f"{base_url}/admin.html", wait_until="domcontentloaded")
+    page.wait_for_load_state("load")
+    page.fill("#ad-passcode-input", "urbain2026")
+    page.click('#ad-login-form button[type="submit"]')
+    page.wait_for_selector("#ad-main-panel", state="visible", timeout=5000)
+    page.wait_for_selector("#ad-tab-staff-btn", state="visible", timeout=5000)
+    assert "SUPER_ADMIN" in page.locator("#ad-role-badge").text_content()
+
+    # 2. Admin creates coupon EID10 (10% off, min Tk 1000)
+    page.click('.ad-tab-btn[data-ad-tab="coupons"]')
+    page.fill("#cp-code", "EID10")
+    page.select_option("#cp-type", "PERCENT")
+    page.fill("#cp-value", "10")
+    page.fill("#cp-min", "1000")
+    page.fill("#cp-global", "50")
+    page.fill("#cp-user", "2")
+    page.fill("#cp-days", "15")
+    page.click('#ad-coupon-form button[type="submit"]')
+    page.wait_for_timeout(250)
+    assert "Saved promo code EID10" in page.locator("#ad-coupon-feedback").text_content()
+    assert "EID10" in page.locator("#ad-coupons-tbody").text_content()
+
+    # 3. Admin updates catalog stock in Inventory tab
+    page.click('.ad-tab-btn[data-ad-tab="inventory"]')
+    page.wait_for_selector("#ad-inventory-tbody tr", state="visible", timeout=5000)
+    first_inv_row = page.locator("#ad-inventory-tbody tr").first
+    first_inv_row.locator('input[type="number"]').fill("15")
+    first_inv_row.locator("button").click()
+    page.wait_for_timeout(200)
+    assert "Updated stock for" in page.locator("#ad-inv-feedback").text_content()
+
+    # 4. Admin creates OPS_MANAGER staff account & tests role-scoped login + Logout
+    page.click("#ad-tab-staff-btn")
+    page.fill("#st-id", "ops.e2e@urbain")
+    page.fill("#st-name", "Arif Ops")
+    page.select_option("#st-role", "OPS_MANAGER")
+    page.fill("#st-pass", "OpsManager#2026")
+    page.click('#ad-staff-form button[type="submit"]')
+    page.wait_for_timeout(250)
+    assert "ops.e2e@urbain saved" in page.locator("#ad-staff-feedback").text_content()
+    assert "ops.e2e@urbain" in page.locator("#ad-staff-tbody").text_content()
+
+    page.click("#ad-logout-btn")
+    page.wait_for_selector("#ad-login-gate", state="visible", timeout=5000)
+
+    page.fill("#ad-staff-input", "ops.e2e@urbain")
+    page.fill("#ad-passcode-input", "OpsManager#2026")
+    page.click('#ad-login-form button[type="submit"]')
+    page.wait_for_selector("#ad-main-panel", state="visible", timeout=5000)
+    page.wait_for_timeout(250)
+    assert "OPS_MANAGER" in page.locator("#ad-role-badge").text_content()
+    assert page.locator("#ad-tab-staff-btn").is_hidden()
+
+    # 5. Customer adds Backpack, verifies OTP in checkout, applies EID10 promo, places discounted order
+    page.goto(f"{base_url}/product.html?handle=backpack", wait_until="domcontentloaded")
+    page.wait_for_load_state("load")
+    page.wait_for_selector("#pdp-add-to-cart-btn")
+    page.click("#pdp-add-to-cart-btn")
+    page.wait_for_timeout(150)
+
+    page.goto(f"{base_url}/checkout.html", wait_until="domcontentloaded")
+    page.wait_for_load_state("load")
+    page.fill("#co-contact-email-input", "zara.vip@example.com")
+    page.click("#co-send-otp-btn")
+    page.wait_for_selector(".ua-mail-toast-digits", timeout=5000)
+    otp_code = page.locator(".ua-mail-toast-digits").text_content().strip()
+    otp_boxes = page.locator(".co-otp-box")
+    for idx, ch in enumerate(otp_code):
+        otp_boxes.nth(idx).fill(ch)
+    page.wait_for_selector(".co-verified-tag", timeout=8000)
+
+    # Apply Promo Code EID10 (10% of 3,490 = 349 -> 3,490 - 349 + 100 = 3,241)
+    page.fill("#co-promo-code", "EID10")
+    page.click("#co-apply-promo-btn")
+    page.wait_for_selector("#co-discount-row", state="visible", timeout=5000)
+    assert "Applied EID10" in page.locator("#co-promo-feedback").text_content()
+
+    page.fill("#co-fname", "Zara")
+    page.fill("#co-lname", "Karim")
+    page.fill("#co-address", "House 12, Road 9, Gulshan 1")
+    page.select_option("#co-city", "Dhaka")
+    page.fill("#co-phone", "01711002233")
+    page.click('#co-order-form button[type="submit"]')
+    page.wait_for_selector("#co-success-wrap", state="visible", timeout=8000)
+
+    order_no = page.locator("#co-confirmed-order-no").text_content().strip()
+    summary = page.locator("#co-confirmed-summary").text_content()
+    assert re.match(r"^URB-\d{6}$", order_no)
+    assert "3,241" in summary
+
+    # 6. Customer Portal (/account.html): readonly Verified email, 4-stage timeline, Server Invoice, Addresses, Sessions, Support
+    page.goto(f"{base_url}/account.html", wait_until="domcontentloaded")
+    page.wait_for_load_state("load")
+    page.wait_for_selector('.acc-nav-btn[data-acc-tab="settings"]', state="visible")
+
+    page.click('.acc-nav-btn[data-acc-tab="settings"]')
+    assert page.get_attribute("#acc-in-email", "readonly") is not None
+    assert "Verified" in page.locator(".acc-verified-pill").first.text_content()
+
+    # Purchase History -> Order Details modal -> 4-stage Timeline & Print / Download Invoice
+    page.click('.acc-nav-btn[data-acc-tab="history"]')
+    page.wait_for_selector("#acc-orders-tbody .acc-view-order-btn", state="visible", timeout=5000)
+    page.locator("#acc-orders-tbody .acc-view-order-btn").first.click()
+    page.wait_for_selector("#acc-order-modal.open", state="visible", timeout=5000)
+    modal_txt = page.locator("#acc-modal-body").text_content()
+    for step_lbl in ("1. Confirmed", "2. Quality Check", "3. Dispatched", "4. Delivered"):
+        assert step_lbl in modal_txt
+
+    with context.expect_page() as inv_page_info:
+        page.locator('#acc-modal-body a:has-text("Print / Download Invoice")').click()
+    inv_page = inv_page_info.value
+    inv_page.wait_for_load_state("domcontentloaded")
+    assert order_no in inv_page.content()
+    assert "URBAIN" in inv_page.content()
+    inv_page.close()
+
+    page.click("#acc-modal-close")
+
+    # Saved Addresses tab -> save default Home address -> confirm auto-fill on checkout.html
+    page.click('.acc-nav-btn[data-acc-tab="addresses"]')
+    page.select_option("#addr-label", "Home")
+    page.fill("#addr-name", "Zara Karim")
+    page.fill("#addr-phone", "01711002233")
+    page.select_option("#addr-district", "Dhaka")
+    page.fill("#addr-area", "Gulshan 2")
+    page.fill("#addr-postal", "1212")
+    page.fill("#addr-street", "House 40, Road 71, Gulshan 2")
+    page.check("#addr-default")
+    page.click('#acc-address-form button[type="submit"]')
+    page.wait_for_timeout(250)
+    assert "Address saved!" in page.locator("#acc-addr-feedback").text_content()
+    assert "Gulshan 2" in page.locator("#acc-addresses-list").text_content()
+
+    # Add product to bag & verify checkout.html auto-fills from Saved Address Book
+    page.goto(f"{base_url}/product.html?handle=backpack", wait_until="domcontentloaded")
+    page.wait_for_load_state("load")
+    page.wait_for_selector("#pdp-add-to-cart-btn")
+    page.click("#pdp-add-to-cart-btn")
+    page.wait_for_timeout(150)
+
+    page.goto(f"{base_url}/checkout.html", wait_until="domcontentloaded")
+    page.wait_for_load_state("load")
+    page.wait_for_selector("#co-saved-addr-wrap", state="visible", timeout=5000)
+    assert "House 40, Road 71, Gulshan 2" in page.input_value("#co-address")
+
+    # Security & Sessions tab -> Log Out All Other Devices
+    page.goto(f"{base_url}/account.html?tab=sessions", wait_until="domcontentloaded")
+    page.wait_for_load_state("load")
+    page.wait_for_selector("#acc-sessions-list .acc-sub-card", state="visible", timeout=5000)
+    assert "Current Device" in page.locator("#acc-sessions-list").text_content()
+    page.click("#acc-revoke-others-btn")
+    page.wait_for_timeout(200)
+    assert "Signed out" in page.locator("#acc-sessions-feedback").text_content()
+
+    # Returns & Support tab -> Submit ticket linked to verified order
+    page.click('.acc-nav-btn[data-acc-tab="support"]')
+    page.select_option("#acc-tkt-order", order_no)
+    page.select_option("#acc-tkt-category", "Delivery Inquiry")
+    page.fill("#acc-tkt-subject", "Need cotton dustbag")
+    page.fill("#acc-tkt-message", "Please include extra cotton dustbag with dispatch.")
+    page.click('#acc-ticket-form button[type="submit"]')
+    page.wait_for_timeout(250)
+    assert "Support ticket TKT-" in page.locator("#acc-ticket-feedback").text_content()
+    assert "Need cotton dustbag" in page.locator("#acc-tickets-list").text_content()
+
+    # 7. OPS_MANAGER replies to ticket, inspects Audit Logs, exports CSV in Admin Portal
+    page.goto(f"{base_url}/admin.html", wait_until="domcontentloaded")
+    page.wait_for_load_state("load")
+    page.wait_for_selector("#ad-main-panel", state="visible", timeout=5000)
+
+    page.click('.ad-tab-btn[data-ad-tab="tickets"]')
+    page.wait_for_selector("#ad-tickets-list .ad-order-card", state="visible", timeout=5000)
+    t_card = page.locator("#ad-tickets-list .ad-order-card").first
+    t_card.locator("select").select_option("Resolved")
+    t_card.locator("input[type='text']").fill("Included extra cotton dustbag.")
+    t_card.locator("button").click()
+    page.wait_for_timeout(250)
+
+    page.click('.ad-tab-btn[data-ad-tab="audit"]')
+    page.wait_for_selector("#ad-audit-tbody tr", state="visible", timeout=5000)
+    assert "admin_ticket_updated" in page.locator("#ad-audit-tbody").text_content()
+
+    with page.expect_download() as dl_info:
+        page.click("#ad-export-csv-btn")
+    dl = dl_info.value
+    csv_path = dl.path()
+    assert csv_path is not None
+    with open(csv_path, "r", encoding="utf-8") as cf:
+        assert order_no in cf.read()
+
+    # Customer sees Admin reply & Resolved status on Account Support tab
+    page.goto(f"{base_url}/account.html?tab=support", wait_until="domcontentloaded")
+    page.wait_for_load_state("load")
+    page.wait_for_selector("#acc-tickets-list .acc-sub-card", state="visible", timeout=5000)
+    sup_txt = page.locator("#acc-tickets-list").text_content()
+    assert "Resolved" in sup_txt and "Included extra cotton dustbag." in sup_txt
+
+    assert csp_violations == []
+    assert page_errors == []
+

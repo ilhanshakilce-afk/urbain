@@ -6,6 +6,7 @@ URBAIN — Managed PostgreSQL (ConnectionPool + RLS) & Dev SQLite Store
 - Hashes all session tokens (SHA-256) and OTP codes (HMAC-SHA256 with server pepper).
 - Records immutable security & admin audit logs.
 """
+import base64
 import hashlib
 import hmac
 import json
@@ -13,10 +14,47 @@ import os
 import secrets
 import shutil
 import sqlite3
+import struct
 import threading
 import time
 from contextlib import contextmanager
 from typing import Any, Dict, List, Optional
+
+
+class DomainError(Exception):
+    """Raised on DB transaction integrity violations (stock, coupon, ownership)."""
+
+    def __init__(self, message: str, status_code: int = 400):
+        super().__init__(message)
+        self.message = message
+        self.status_code = status_code
+
+
+def verify_totp_code(secret_b32: str, code: str, window: int = 1) -> bool:
+    """RFC 6238 pure-Python TOTP verifier using constant-time HMAC comparison."""
+    clean_secret = re_sub_b32(secret_b32)
+    clean_code = "".join(c for c in str(code or "") if c.isdigit())
+    if not clean_secret or len(clean_code) != 6:
+        return False
+    try:
+        pad = (-len(clean_secret)) % 8
+        key = base64.b32decode(clean_secret + ("=" * pad), casefold=True)
+    except Exception:
+        return False
+    counter = int(time.time() // 30)
+    for offset in range(-window, window + 1):
+        cnt_bytes = struct.pack(">Q", max(0, counter + offset))
+        digest = hmac.new(key, cnt_bytes, hashlib.sha1).digest()
+        pos = digest[-1] & 0x0F
+        trunc = ((digest[pos] & 0x7F) << 24) | ((digest[pos + 1] & 0xFF) << 16) | ((digest[pos + 2] & 0xFF) << 8) | (digest[pos + 3] & 0xFF)
+        cand = f"{trunc % 1_000_000:06d}"
+        if hmac.compare_digest(cand, clean_code):
+            return True
+    return False
+
+
+def re_sub_b32(val: str) -> str:
+    return "".join(c for c in str(val or "").strip().upper() if c in "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567")
 
 try:
     import psycopg
@@ -223,10 +261,45 @@ class UrbainDB:
                         token_hash TEXT PRIMARY KEY,
                         email TEXT NOT NULL,
                         is_admin INTEGER NOT NULL DEFAULT 0,
+                        admin_role TEXT NOT NULL DEFAULT '',
+                        actor_name TEXT NOT NULL DEFAULT '',
                         ip_addr TEXT NOT NULL DEFAULT '',
                         user_agent TEXT NOT NULL DEFAULT '',
                         created_at REAL NOT NULL,
                         expires_at REAL NOT NULL
+                    );
+
+                    CREATE TABLE IF NOT EXISTS admin_users (
+                        staff_id TEXT PRIMARY KEY,
+                        display_name TEXT NOT NULL,
+                        role TEXT NOT NULL,
+                        passcode_hash TEXT NOT NULL,
+                        totp_secret TEXT NOT NULL DEFAULT '',
+                        active INTEGER NOT NULL DEFAULT 1,
+                        created_at REAL NOT NULL
+                    );
+
+                    CREATE TABLE IF NOT EXISTS product_inventory (
+                        handle TEXT PRIMARY KEY,
+                        title TEXT NOT NULL,
+                        price_num INTEGER NOT NULL,
+                        stock_qty INTEGER NOT NULL DEFAULT 25 CHECK (stock_qty >= 0),
+                        low_stock_threshold INTEGER NOT NULL DEFAULT 5,
+                        is_active INTEGER NOT NULL DEFAULT 1,
+                        updated_at REAL NOT NULL
+                    );
+
+                    CREATE TABLE IF NOT EXISTS coupons (
+                        code TEXT PRIMARY KEY,
+                        discount_type TEXT NOT NULL,
+                        discount_value INTEGER NOT NULL,
+                        min_spend INTEGER NOT NULL DEFAULT 0,
+                        max_global_uses INTEGER NOT NULL DEFAULT 100,
+                        max_per_user INTEGER NOT NULL DEFAULT 1,
+                        used_count INTEGER NOT NULL DEFAULT 0,
+                        expires_at REAL NOT NULL DEFAULT 0,
+                        active INTEGER NOT NULL DEFAULT 1,
+                        created_at REAL NOT NULL
                     );
 
                     CREATE TABLE IF NOT EXISTS orders (
@@ -241,6 +314,8 @@ class UrbainDB:
                         shipping_zone TEXT NOT NULL DEFAULT 'Inside Dhaka',
                         shipping_fee INTEGER NOT NULL DEFAULT 100,
                         subtotal_num INTEGER NOT NULL DEFAULT 0,
+                        coupon_code TEXT NOT NULL DEFAULT '',
+                        discount_num INTEGER NOT NULL DEFAULT 0,
                         total_num INTEGER NOT NULL DEFAULT 0,
                         eta_text TEXT NOT NULL DEFAULT '2 to 3 business days',
                         customer_name TEXT NOT NULL DEFAULT '',
@@ -265,6 +340,45 @@ class UrbainDB:
                         FOREIGN KEY(order_no) REFERENCES orders(order_no) ON DELETE CASCADE
                     );
 
+                    CREATE TABLE IF NOT EXISTS coupon_redemptions (
+                        id INTEGER PRIMARY KEY AUTOINCREMENT,
+                        coupon_code TEXT NOT NULL,
+                        email TEXT NOT NULL,
+                        order_no TEXT NOT NULL,
+                        discount_num INTEGER NOT NULL,
+                        created_at REAL NOT NULL,
+                        UNIQUE (coupon_code, order_no),
+                        FOREIGN KEY(coupon_code) REFERENCES coupons(code) ON DELETE CASCADE,
+                        FOREIGN KEY(order_no) REFERENCES orders(order_no) ON DELETE CASCADE
+                    );
+
+                    CREATE TABLE IF NOT EXISTS user_addresses (
+                        id INTEGER PRIMARY KEY AUTOINCREMENT,
+                        email TEXT NOT NULL,
+                        label TEXT NOT NULL DEFAULT 'Home',
+                        recipient_name TEXT NOT NULL DEFAULT '',
+                        phone10 TEXT NOT NULL DEFAULT '',
+                        district TEXT NOT NULL,
+                        area TEXT NOT NULL DEFAULT '',
+                        street_address TEXT NOT NULL,
+                        postal_code TEXT NOT NULL DEFAULT '',
+                        is_default INTEGER NOT NULL DEFAULT 0,
+                        created_at REAL NOT NULL
+                    );
+
+                    CREATE TABLE IF NOT EXISTS support_tickets (
+                        ticket_no TEXT PRIMARY KEY,
+                        order_no TEXT NOT NULL,
+                        email TEXT NOT NULL,
+                        category TEXT NOT NULL,
+                        subject TEXT NOT NULL,
+                        message TEXT NOT NULL,
+                        status TEXT NOT NULL DEFAULT 'Open',
+                        admin_reply TEXT NOT NULL DEFAULT '',
+                        created_at REAL NOT NULL,
+                        updated_at REAL NOT NULL
+                    );
+
                     CREATE TABLE IF NOT EXISTS audit_logs (
                         id INTEGER PRIMARY KEY AUTOINCREMENT,
                         actor TEXT NOT NULL,
@@ -280,6 +394,10 @@ class UrbainDB:
                     CREATE INDEX IF NOT EXISTS idx_orders_ts ON orders(timestamp DESC);
                     CREATE INDEX IF NOT EXISTS idx_order_items_no ON order_items(order_no);
                     CREATE INDEX IF NOT EXISTS idx_sessions_email ON sessions(email);
+                    CREATE INDEX IF NOT EXISTS idx_addresses_email ON user_addresses(email);
+                    CREATE INDEX IF NOT EXISTS idx_tickets_email ON support_tickets(email);
+                    CREATE INDEX IF NOT EXISTS idx_tickets_order ON support_tickets(order_no);
+                    CREATE INDEX IF NOT EXISTS idx_redemptions_code_email ON coupon_redemptions(coupon_code, email);
                     CREATE INDEX IF NOT EXISTS idx_audit_ts ON audit_logs(created_at DESC);
                     """
                 )
@@ -287,6 +405,10 @@ class UrbainDB:
                 cols_orders = {r["name"] for r in conn.execute("PRAGMA table_info(orders)").fetchall()}
                 if "payment_status" not in cols_orders:
                     conn.execute("ALTER TABLE orders ADD COLUMN payment_status TEXT NOT NULL DEFAULT 'COD_PENDING'")
+                if "coupon_code" not in cols_orders:
+                    conn.execute("ALTER TABLE orders ADD COLUMN coupon_code TEXT NOT NULL DEFAULT ''")
+                if "discount_num" not in cols_orders:
+                    conn.execute("ALTER TABLE orders ADD COLUMN discount_num INTEGER NOT NULL DEFAULT 0")
                 cols_sess = {r["name"] for r in conn.execute("PRAGMA table_info(sessions)").fetchall()}
                 if "token_hash" not in cols_sess and "token" in cols_sess:
                     conn.execute("DROP TABLE sessions")
@@ -296,6 +418,8 @@ class UrbainDB:
                             token_hash TEXT PRIMARY KEY,
                             email TEXT NOT NULL,
                             is_admin INTEGER NOT NULL DEFAULT 0,
+                            admin_role TEXT NOT NULL DEFAULT '',
+                            actor_name TEXT NOT NULL DEFAULT '',
                             ip_addr TEXT NOT NULL DEFAULT '',
                             user_agent TEXT NOT NULL DEFAULT '',
                             created_at REAL NOT NULL,
@@ -303,6 +427,11 @@ class UrbainDB:
                         )
                         """
                     )
+                else:
+                    if "admin_role" not in cols_sess:
+                        conn.execute("ALTER TABLE sessions ADD COLUMN admin_role TEXT NOT NULL DEFAULT ''")
+                    if "actor_name" not in cols_sess:
+                        conn.execute("ALTER TABLE sessions ADD COLUMN actor_name TEXT NOT NULL DEFAULT ''")
                 now_s = time.time()
                 conn.execute("DELETE FROM otp_challenges WHERE expires_at < ?", (now_s,))
                 conn.execute("DELETE FROM sessions WHERE expires_at < ?", (now_s,))
@@ -364,6 +493,257 @@ class UrbainDB:
             cur.execute("DELETE FROM otp_challenges WHERE purpose = %s AND email = %s", (purpose, email))
             return {"ok": True}
 
+    def _bool(self, val: Any) -> Any:
+        return bool(val) if self.is_postgres else (1 if val else 0)
+
+    def seed_inventory(self, catalog: dict) -> None:
+        if not catalog:
+            return
+        now_s = time.time()
+        with self._conn(auth_system=True) as cur:
+            for handle, obj in catalog.items():
+                cur.execute(
+                    """
+                    INSERT INTO product_inventory (handle, title, price_num, stock_qty, low_stock_threshold, is_active, updated_at)
+                    VALUES (%s, %s, %s, 25, 5, %s, %s)
+                    ON CONFLICT (handle) DO NOTHING
+                    """,
+                    (handle, str(obj.get("title", handle)), int(obj.get("price_num", 0)), self._bool(True), now_s),
+                )
+
+    def get_catalog_availability(self) -> Dict[str, dict]:
+        with self._conn() as cur:
+            cur.execute("SELECT handle, stock_qty, low_stock_threshold, is_active FROM product_inventory ORDER BY handle ASC")
+            rows = cur.fetchall()
+        return {
+            r["handle"]: {
+                "stockQty": int(r["stock_qty"]),
+                "lowStock": int(r["stock_qty"]) <= int(r["low_stock_threshold"]),
+                "inStock": bool(r["is_active"]) and int(r["stock_qty"]) > 0,
+            }
+            for r in rows
+        }
+
+    def list_admin_inventory(self) -> List[dict]:
+        with self._conn(is_admin=True) as cur:
+            cur.execute("SELECT * FROM product_inventory ORDER BY title ASC")
+            rows = cur.fetchall()
+        return [
+            {
+                "handle": r["handle"],
+                "title": r["title"],
+                "priceNum": int(r["price_num"]),
+                "stockQty": int(r["stock_qty"]),
+                "lowStockThreshold": int(r["low_stock_threshold"]),
+                "isActive": bool(r["is_active"]),
+                "updatedAt": float(r["updated_at"]),
+            }
+            for r in rows
+        ]
+
+    def admin_update_inventory(self, handle: str, stock_qty: int, is_active: Optional[bool] = None) -> Optional[dict]:
+        now_s = time.time()
+        with self._conn(is_admin=True) as cur:
+            cur.execute("SELECT * FROM product_inventory WHERE handle = %s", (handle,))
+            row = cur.fetchone()
+            if not row:
+                return None
+            new_active = bool(row["is_active"]) if is_active is None else bool(is_active)
+            cur.execute(
+                "UPDATE product_inventory SET stock_qty = %s, is_active = %s, updated_at = %s WHERE handle = %s",
+                (max(0, int(stock_qty)), self._bool(new_active), now_s, handle),
+            )
+            cur.execute("SELECT * FROM product_inventory WHERE handle = %s", (handle,))
+            updated = cur.fetchone()
+        return {
+            "handle": updated["handle"],
+            "title": updated["title"],
+            "priceNum": int(updated["price_num"]),
+            "stockQty": int(updated["stock_qty"]),
+            "lowStockThreshold": int(updated["low_stock_threshold"]),
+            "isActive": bool(updated["is_active"]),
+            "updatedAt": float(updated["updated_at"]),
+        }
+
+    # ---------------- Coupons & Promos ----------------
+    def _evaluate_coupon_row(self, cur, code: str, subtotal_num: int, email: str, lock: bool = False) -> dict:
+        c_upper = code.strip().upper()
+        lock_sql = " FOR UPDATE" if (lock and self.is_postgres) else ""
+        cur.execute(f"SELECT * FROM coupons WHERE code = %s{lock_sql}", (c_upper,))
+        c = cur.fetchone()
+        if not c or not bool(c["active"]):
+            raise DomainError("Promo code is invalid or inactive.", 400)
+        exp = float(c["expires_at"] or 0)
+        if exp > 0 and time.time() > exp:
+            raise DomainError("Promo code has expired.", 400)
+        min_spend = int(c["min_spend"] or 0)
+        if subtotal_num < min_spend:
+            raise DomainError(f"Minimum subtotal of Tk {min_spend:,} required for {c_upper}.", 400)
+        if int(c["used_count"]) >= int(c["max_global_uses"]):
+            raise DomainError("Promo code usage limit reached.", 400)
+        if email:
+            cur.execute(
+                "SELECT COUNT(*) AS cnt FROM coupon_redemptions WHERE coupon_code = %s AND email = %s",
+                (c_upper, email.lower()),
+            )
+            used_by_user = int(cur.fetchone()["cnt"])
+            if used_by_user >= int(c["max_per_user"]):
+                raise DomainError("You have already reached the usage limit for this promo code.", 400)
+
+        dtype = str(c["discount_type"]).upper()
+        dval = int(c["discount_value"])
+        if dtype == "PERCENT":
+            disc = min(subtotal_num, max(0, (subtotal_num * min(100, dval)) // 100))
+        else:
+            disc = min(subtotal_num, max(0, dval))
+        return {
+            "code": c_upper,
+            "discountType": dtype,
+            "discountValue": dval,
+            "discountNum": disc,
+            "minSpend": min_spend,
+        }
+
+    def preview_coupon(self, code: str, subtotal_num: int, email: str) -> dict:
+        with self._conn(user_email=email, auth_system=True) as cur:
+            return self._evaluate_coupon_row(cur, code, subtotal_num, email, lock=False)
+
+    def list_admin_coupons(self) -> List[dict]:
+        with self._conn(is_admin=True) as cur:
+            cur.execute("SELECT * FROM coupons ORDER BY created_at DESC")
+            rows = cur.fetchall()
+        return [
+            {
+                "code": r["code"],
+                "discountType": r["discount_type"],
+                "discountValue": int(r["discount_value"]),
+                "minSpend": int(r["min_spend"]),
+                "maxGlobalUses": int(r["max_global_uses"]),
+                "maxPerUser": int(r["max_per_user"]),
+                "usedCount": int(r["used_count"]),
+                "expiresAt": float(r["expires_at"] or 0),
+                "active": bool(r["active"]),
+                "createdAt": float(r["created_at"]),
+            }
+            for r in rows
+        ]
+
+    def admin_create_coupon(self, data: dict) -> dict:
+        now_s = time.time()
+        with self._conn(is_admin=True) as cur:
+            cur.execute(
+                """
+                INSERT INTO coupons (code, discount_type, discount_value, min_spend, max_global_uses, max_per_user, used_count, expires_at, active, created_at)
+                VALUES (%s, %s, %s, %s, %s, %s, 0, %s, %s, %s)
+                ON CONFLICT (code) DO UPDATE SET
+                    discount_type = EXCLUDED.discount_type,
+                    discount_value = EXCLUDED.discount_value,
+                    min_spend = EXCLUDED.min_spend,
+                    max_global_uses = EXCLUDED.max_global_uses,
+                    max_per_user = EXCLUDED.max_per_user,
+                    expires_at = EXCLUDED.expires_at,
+                    active = EXCLUDED.active
+                """,
+                (
+                    data["code"],
+                    data["discountType"],
+                    data["discountValue"],
+                    data["minSpend"],
+                    data["maxGlobalUses"],
+                    data["maxPerUser"],
+                    data["expiresAt"],
+                    self._bool(data["active"]),
+                    now_s,
+                ),
+            )
+            cur.execute("SELECT * FROM coupons WHERE code = %s", (data["code"],))
+            r = cur.fetchone()
+        return {
+            "code": r["code"],
+            "discountType": r["discount_type"],
+            "discountValue": int(r["discount_value"]),
+            "minSpend": int(r["min_spend"]),
+            "maxGlobalUses": int(r["max_global_uses"]),
+            "maxPerUser": int(r["max_per_user"]),
+            "usedCount": int(r["used_count"]),
+            "expiresAt": float(r["expires_at"] or 0),
+            "active": bool(r["active"]),
+            "createdAt": float(r["created_at"]),
+        }
+
+    def admin_toggle_coupon(self, code: str, active: bool) -> Optional[dict]:
+        c_upper = code.strip().upper()
+        with self._conn(is_admin=True) as cur:
+            cur.execute("UPDATE coupons SET active = %s WHERE code = %s", (self._bool(active), c_upper))
+            if cur.rowcount == 0:
+                return None
+            cur.execute("SELECT * FROM coupons WHERE code = %s", (c_upper,))
+            r = cur.fetchone()
+        return {
+            "code": r["code"],
+            "discountType": r["discount_type"],
+            "discountValue": int(r["discount_value"]),
+            "minSpend": int(r["min_spend"]),
+            "maxGlobalUses": int(r["max_global_uses"]),
+            "maxPerUser": int(r["max_per_user"]),
+            "usedCount": int(r["used_count"]),
+            "expiresAt": float(r["expires_at"] or 0),
+            "active": bool(r["active"]),
+            "createdAt": float(r["created_at"]),
+        }
+
+    # ---------------- Admin Staff & RBAC ----------------
+    def create_or_update_admin_user(self, staff_id: str, display_name: str, role: str, passcode_hash: str, totp_secret: str = "") -> dict:
+        now_s = time.time()
+        sid = staff_id.strip().lower()
+        with self._conn(is_admin=True) as cur:
+            cur.execute(
+                """
+                INSERT INTO admin_users (staff_id, display_name, role, passcode_hash, totp_secret, active, created_at)
+                VALUES (%s, %s, %s, %s, %s, %s, %s)
+                ON CONFLICT (staff_id) DO UPDATE SET
+                    display_name = EXCLUDED.display_name,
+                    role = EXCLUDED.role,
+                    passcode_hash = EXCLUDED.passcode_hash,
+                    totp_secret = EXCLUDED.totp_secret,
+                    active = EXCLUDED.active
+                """,
+                (sid, display_name, role, passcode_hash, totp_secret, self._bool(True), now_s),
+            )
+            cur.execute("SELECT staff_id, display_name, role, totp_secret, active, created_at FROM admin_users WHERE staff_id = %s", (sid,))
+            r = cur.fetchone()
+        return {
+            "staffId": r["staff_id"],
+            "displayName": r["display_name"],
+            "role": r["role"],
+            "totpEnabled": bool(r["totp_secret"]),
+            "active": bool(r["active"]),
+            "createdAt": float(r["created_at"]),
+        }
+
+    def get_admin_user(self, staff_id: str) -> Optional[dict]:
+        sid = staff_id.strip().lower()
+        with self._conn(auth_system=True) as cur:
+            cur.execute("SELECT * FROM admin_users WHERE staff_id = %s", (sid,))
+            r = cur.fetchone()
+            return dict(r) if r else None
+
+    def list_admin_users(self) -> List[dict]:
+        with self._conn(is_admin=True) as cur:
+            cur.execute("SELECT staff_id, display_name, role, totp_secret, active, created_at FROM admin_users ORDER BY created_at ASC")
+            rows = cur.fetchall()
+        return [
+            {
+                "staffId": r["staff_id"],
+                "displayName": r["display_name"],
+                "role": r["role"],
+                "totpEnabled": bool(r["totp_secret"]),
+                "active": bool(r["active"]),
+                "createdAt": float(r["created_at"]),
+            }
+            for r in rows
+        ]
+
     # ---------------- Sessions & Users ----------------
     def create_user_and_session(
         self, email: str, token_hash: str, ttl_sec: int, ip_addr: str, user_agent: str
@@ -381,30 +761,32 @@ class UrbainDB:
             )
             cur.execute(
                 """
-                INSERT INTO sessions (token_hash, email, is_admin, ip_addr, user_agent, created_at, expires_at)
-                VALUES (%s, %s, %s, %s, %s, %s, %s)
+                INSERT INTO sessions (token_hash, email, is_admin, admin_role, actor_name, ip_addr, user_agent, created_at, expires_at)
+                VALUES (%s, %s, %s, '', %s, %s, %s, %s, %s)
                 """,
-                (token_hash, email, False if self.is_postgres else 0, ip_addr[:64], user_agent[:200], now_s, now_s + ttl_sec),
+                (token_hash, email, self._bool(False), email, ip_addr[:64], user_agent[:200], now_s, now_s + ttl_sec),
             )
             cur.execute("SELECT * FROM users WHERE email = %s", (email,))
             u = dict(cur.fetchone())
         return self._format_user(u)
 
-    def create_admin_session(self, token_hash: str, ttl_sec: int, ip_addr: str, user_agent: str) -> None:
+    def create_admin_session(
+        self, token_hash: str, ttl_sec: int, ip_addr: str, user_agent: str, role: str = "SUPER_ADMIN", actor_name: str = "admin@urbain"
+    ) -> None:
         now_s = time.time()
         with self._conn(is_admin=True, auth_system=True) as cur:
             cur.execute(
                 """
-                INSERT INTO sessions (token_hash, email, is_admin, ip_addr, user_agent, created_at, expires_at)
-                VALUES (%s, %s, %s, %s, %s, %s, %s)
+                INSERT INTO sessions (token_hash, email, is_admin, admin_role, actor_name, ip_addr, user_agent, created_at, expires_at)
+                VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
                 """,
-                (token_hash, "admin@urbain", True if self.is_postgres else 1, ip_addr[:64], user_agent[:200], now_s, now_s + ttl_sec),
+                (token_hash, actor_name, self._bool(True), role, actor_name, ip_addr[:64], user_agent[:200], now_s, now_s + ttl_sec),
             )
 
     def get_session(self, token_hash: str, require_admin: bool = False) -> Optional[dict]:
         with self._conn(auth_system=True) as cur:
             cur.execute(
-                "SELECT token_hash, email, is_admin, expires_at FROM sessions WHERE token_hash = %s",
+                "SELECT token_hash, email, is_admin, admin_role, actor_name, expires_at FROM sessions WHERE token_hash = %s",
                 (token_hash,),
             )
             row = cur.fetchone()
@@ -420,8 +802,45 @@ class UrbainDB:
                 "token_hash": row["token_hash"],
                 "email": row["email"],
                 "is_admin": is_admin,
+                "admin_role": (row["admin_role"] or ("SUPER_ADMIN" if is_admin else "")),
+                "actor_name": (row["actor_name"] or row["email"]),
                 "expires_at": float(row["expires_at"]),
             }
+
+    def list_user_sessions(self, email: str, current_token_hash: str) -> List[dict]:
+        now_s = time.time()
+        with self._conn(user_email=email) as cur:
+            cur.execute(
+                "SELECT token_hash, ip_addr, user_agent, created_at, expires_at FROM sessions WHERE email = %s AND is_admin = %s AND expires_at > %s ORDER BY created_at DESC",
+                (email, self._bool(False), now_s),
+            )
+            rows = cur.fetchall()
+        out = []
+        for r in rows:
+            th = str(r["token_hash"])
+            out.append({
+                "sessionId": th[:12],
+                "isCurrent": hmac.compare_digest(th, current_token_hash),
+                "ipMasked": self._mask_ip(str(r["ip_addr"] or "")),
+                "deviceLabel": self._summarize_ua(str(r["user_agent"] or "")),
+                "createdAt": float(r["created_at"]),
+                "expiresAt": float(r["expires_at"]),
+            })
+        return out
+
+    def revoke_other_sessions(self, email: str, current_token_hash: str) -> List[str]:
+        with self._conn(user_email=email, auth_system=True) as cur:
+            cur.execute(
+                "SELECT token_hash FROM sessions WHERE email = %s AND is_admin = %s AND token_hash <> %s",
+                (email, self._bool(False), current_token_hash),
+            )
+            to_revoke = [str(r["token_hash"]) for r in cur.fetchall()]
+            if to_revoke:
+                cur.execute(
+                    "DELETE FROM sessions WHERE email = %s AND is_admin = %s AND token_hash <> %s",
+                    (email, self._bool(False), current_token_hash),
+                )
+        return to_revoke
 
     def delete_session(self, token_hash: str) -> None:
         with self._conn(auth_system=True) as cur:
@@ -458,31 +877,195 @@ class UrbainDB:
 
     def delete_user_and_sessions(self, email: str) -> None:
         with self._conn(user_email=email, auth_system=True) as cur:
+            cur.execute("DELETE FROM user_addresses WHERE email = %s", (email,))
+            cur.execute("DELETE FROM support_tickets WHERE email = %s", (email,))
             cur.execute("DELETE FROM users WHERE email = %s", (email,))
             cur.execute("DELETE FROM sessions WHERE email = %s", (email,))
 
+    # ---------------- Saved Addresses ----------------
+    def list_user_addresses(self, email: str) -> List[dict]:
+        with self._conn(user_email=email) as cur:
+            cur.execute(
+                "SELECT * FROM user_addresses WHERE email = %s ORDER BY is_default DESC, created_at DESC",
+                (email,),
+            )
+            rows = cur.fetchall()
+        return [self._format_address(dict(r)) for r in rows]
+
+    def create_user_address(self, email: str, data: dict) -> dict:
+        now_s = time.time()
+        with self._conn(user_email=email) as cur:
+            cur.execute("SELECT COUNT(*) AS cnt FROM user_addresses WHERE email = %s", (email,))
+            cnt = int(cur.fetchone()["cnt"])
+            if cnt >= 10:
+                raise DomainError("Maximum 10 saved addresses allowed.", 400)
+            make_def = bool(data.get("isDefault")) or cnt == 0
+            if make_def:
+                cur.execute("UPDATE user_addresses SET is_default = %s WHERE email = %s", (self._bool(False), email))
+            ret_sql = " RETURNING id" if self.is_postgres else ""
+            cur.execute(
+                f"""
+                INSERT INTO user_addresses (email, label, recipient_name, phone10, district, area, street_address, postal_code, is_default, created_at)
+                VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s){ret_sql}
+                """,
+                (
+                    email,
+                    data["label"],
+                    data["recipientName"],
+                    data["phone10"],
+                    data["district"],
+                    data["area"],
+                    data["streetAddress"],
+                    data["postalCode"],
+                    self._bool(make_def),
+                    now_s,
+                ),
+            )
+            new_id = int(cur.fetchone()["id"]) if self.is_postgres else int(cur.lastrowid)
+            if make_def:
+                cur.execute(
+                    "UPDATE users SET district = %s, area = %s, address = %s WHERE email = %s",
+                    (data["district"], data["area"], data["streetAddress"], email),
+                )
+            cur.execute("SELECT * FROM user_addresses WHERE id = %s AND email = %s", (new_id, email))
+            row = cur.fetchone()
+        return self._format_address(dict(row))
+
+    def set_default_address(self, email: str, addr_id: int) -> Optional[dict]:
+        with self._conn(user_email=email) as cur:
+            cur.execute("SELECT * FROM user_addresses WHERE id = %s AND email = %s", (addr_id, email))
+            row = cur.fetchone()
+            if not row:
+                return None
+            cur.execute("UPDATE user_addresses SET is_default = %s WHERE email = %s", (self._bool(False), email))
+            cur.execute("UPDATE user_addresses SET is_default = %s WHERE id = %s AND email = %s", (self._bool(True), addr_id, email))
+            cur.execute(
+                "UPDATE users SET district = %s, area = %s, address = %s WHERE email = %s",
+                (row["district"], row["area"], row["street_address"], email),
+            )
+            cur.execute("SELECT * FROM user_addresses WHERE id = %s AND email = %s", (addr_id, email))
+            updated = cur.fetchone()
+        return self._format_address(dict(updated))
+
+    def delete_user_address(self, email: str, addr_id: int) -> bool:
+        with self._conn(user_email=email) as cur:
+            cur.execute("DELETE FROM user_addresses WHERE id = %s AND email = %s", (addr_id, email))
+            deleted = cur.rowcount > 0
+            if deleted:
+                cur.execute("SELECT id FROM user_addresses WHERE email = %s ORDER BY is_default DESC, created_at DESC LIMIT 1", (email,))
+                nxt = cur.fetchone()
+                if nxt:
+                    cur.execute("UPDATE user_addresses SET is_default = %s WHERE id = %s", (self._bool(True), nxt["id"]))
+        return deleted
+
+    # ---------------- Support & Return Tickets ----------------
+    def create_user_ticket(self, email: str, data: dict) -> dict:
+        now_s = time.time()
+        user = self.get_user(email)
+        p10 = user["phone10"] if user else ""
+        order_no = data["orderNo"]
+        with self._conn(user_email=email, user_phone10=p10) as cur:
+            if p10:
+                cur.execute("SELECT order_no FROM orders WHERE order_no = %s AND (email = %s OR phone10 = %s)", (order_no, email, p10))
+            else:
+                cur.execute("SELECT order_no FROM orders WHERE order_no = %s AND email = %s", (order_no, email))
+            if not cur.fetchone():
+                raise DomainError("Order not found in your account.", 404)
+            ticket_no = f"TKT-{100000 + secrets.randbelow(900000)}"
+            cur.execute(
+                """
+                INSERT INTO support_tickets (ticket_no, order_no, email, category, subject, message, status, admin_reply, created_at, updated_at)
+                VALUES (%s, %s, %s, %s, %s, %s, 'Open', '', %s, %s)
+                """,
+                (ticket_no, order_no, email, data["category"], data["subject"], data["message"], now_s, now_s),
+            )
+            cur.execute("SELECT * FROM support_tickets WHERE ticket_no = %s", (ticket_no,))
+            row = cur.fetchone()
+        return self._format_ticket(dict(row))
+
+    def list_user_tickets(self, email: str) -> List[dict]:
+        with self._conn(user_email=email) as cur:
+            cur.execute("SELECT * FROM support_tickets WHERE email = %s ORDER BY created_at DESC", (email,))
+            rows = cur.fetchall()
+        return [self._format_ticket(dict(r)) for r in rows]
+
+    def list_admin_tickets(self) -> List[dict]:
+        with self._conn(is_admin=True) as cur:
+            cur.execute("SELECT * FROM support_tickets ORDER BY updated_at DESC LIMIT 200")
+            rows = cur.fetchall()
+        return [self._format_ticket(dict(r)) for r in rows]
+
+    def admin_update_ticket(self, ticket_no: str, status: str, admin_reply: str) -> Optional[dict]:
+        now_s = time.time()
+        t_up = ticket_no.strip().upper()
+        with self._conn(is_admin=True) as cur:
+            cur.execute("SELECT * FROM support_tickets WHERE ticket_no = %s", (t_up,))
+            if not cur.fetchone():
+                return None
+            cur.execute(
+                "UPDATE support_tickets SET status = %s, admin_reply = %s, updated_at = %s WHERE ticket_no = %s",
+                (status, admin_reply, now_s, t_up),
+            )
+            cur.execute("SELECT * FROM support_tickets WHERE ticket_no = %s", (t_up,))
+            row = cur.fetchone()
+        return self._format_ticket(dict(row))
+
     # ---------------- Orders ----------------
     def create_order(self, order_data: dict, is_pos: bool) -> dict:
-        now_ms = int(time.time() * 1000)
-        date_text = time.strftime("%d %b %Y", time.localtime(now_ms / 1000.0))
+        now_s = time.time()
+        now_ms = int(now_s * 1000)
+        date_text = time.strftime("%d %b %Y", time.localtime(now_s))
         email_val = order_data["email"]
         p10 = order_data["phone10"]
 
         with self._conn(user_email=email_val, is_admin=is_pos, auth_system=True) as cur:
+            # 1. Atomic stock check & decrement (prevents race overselling)
+            for vit in order_data["items"]:
+                cur.execute("SELECT stock_qty, is_active FROM product_inventory WHERE handle = %s", (vit["handle"],))
+                inv_row = cur.fetchone()
+                if inv_row is not None:
+                    if not bool(inv_row["is_active"]):
+                        raise DomainError(f"{vit['title']} is currently unavailable.", 409)
+                    cur.execute(
+                        "UPDATE product_inventory SET stock_qty = stock_qty - %s, updated_at = %s WHERE handle = %s AND is_active = %s AND stock_qty >= %s",
+                        (vit["qty"], now_s, vit["handle"], self._bool(True), vit["qty"]),
+                    )
+                    if cur.rowcount != 1:
+                        raise DomainError(f"Insufficient stock for {vit['title']}.", 409)
+
+            # 2. Atomic coupon evaluation & reservation
+            coupon_code = ""
+            discount_num = 0
+            req_coupon = str(order_data.get("coupon_code") or "").strip().upper()
+            if req_coupon:
+                eval_res = self._evaluate_coupon_row(cur, req_coupon, int(order_data["subtotal_num"]), email_val, lock=True)
+                coupon_code = eval_res["code"]
+                discount_num = int(eval_res["discountNum"])
+                cur.execute(
+                    "UPDATE coupons SET used_count = used_count + 1 WHERE code = %s AND used_count < max_global_uses",
+                    (coupon_code,),
+                )
+                if cur.rowcount != 1:
+                    raise DomainError("Promo code usage limit reached.", 409)
+
+            subtotal_num = int(order_data["subtotal_num"])
+            shipping_fee = int(order_data["shipping_fee"])
+            total_num = max(0, subtotal_num - discount_num) + shipping_fee
+
             order_no = self._pick_unique_order_no(cur, order_data.get("order_no_candidate", ""))
-            dispatched_val = bool(order_data["dispatched"]) if self.is_postgres else (1 if order_data["dispatched"] else 0)
+            dispatched_val = self._bool(order_data["dispatched"])
             cur.execute(
                 """
                 INSERT INTO orders (
                     order_no, timestamp, date_text, channel, status, dispatch_stage, dispatched,
-                    courier_note, shipping_zone, shipping_fee, subtotal_num, total_num, eta_text,
+                    courier_note, shipping_zone, shipping_fee, subtotal_num, coupon_code, discount_num, total_num, eta_text,
                     customer_name, phone10, email, city, delivery_address, billing_address, payment_method, payment_status
-                ) VALUES (%s, %s, %s, %s, %s, %s, %s, '', %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                ) VALUES (%s, %s, %s, %s, %s, %s, %s, '', %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
                 """,
                 (
                     order_no, now_ms, date_text, order_data["channel"], order_data["status"],
                     order_data["dispatch_stage"], dispatched_val, order_data["shipping_zone"],
-                    order_data["shipping_fee"], order_data["subtotal_num"], order_data["total_num"],
+                    shipping_fee, subtotal_num, coupon_code, discount_num, total_num,
                     order_data["eta_text"], order_data["customer_name"], p10, email_val,
                     order_data["city"], order_data["delivery_address"], order_data["billing_address"],
                     order_data["payment_method"], order_data["payment_status"],
@@ -495,6 +1078,12 @@ class UrbainDB:
                     VALUES (%s, %s, %s, %s, %s, %s, %s)
                     """,
                     (order_no, vit["handle"], vit["title"], vit["color"], vit["price_num"], vit["qty"], vit["image"]),
+                )
+
+            if coupon_code:
+                cur.execute(
+                    "INSERT INTO coupon_redemptions (coupon_code, email, order_no, discount_num, created_at) VALUES (%s, %s, %s, %s, %s)",
+                    (coupon_code, email_val or "pos@urbain", order_no, discount_num, now_s),
                 )
 
             if email_val and "@" in email_val:
@@ -536,6 +1125,23 @@ class UrbainDB:
                 return None
             return self._serialize_order(cur, dict(row), mask_pii=True)
 
+    def get_user_order_by_no(self, email: str, order_no: str) -> Optional[dict]:
+        user = self.get_user(email)
+        p10 = user["phone10"] if user else ""
+        with self._conn(user_email=email, user_phone10=p10) as cur:
+            if p10:
+                cur.execute(
+                    "SELECT * FROM orders WHERE UPPER(order_no) = %s AND (email = %s OR phone10 = %s)",
+                    (order_no.upper(), email, p10),
+                )
+            else:
+                cur.execute(
+                    "SELECT * FROM orders WHERE UPPER(order_no) = %s AND email = %s",
+                    (order_no.upper(), email),
+                )
+            row = cur.fetchone()
+            return self._serialize_order(cur, dict(row), mask_pii=False) if row else None
+
     def get_user_orders(self, email: str, cutoff_ms: int, channel: str = "all") -> List[dict]:
         user = self.get_user(email)
         p10 = user["phone10"] if user else ""
@@ -563,17 +1169,23 @@ class UrbainDB:
         with self._conn(is_admin=True) as cur:
             cur.execute("SELECT * FROM orders ORDER BY timestamp DESC LIMIT %s", (limit,))
             rows = cur.fetchall()
-            return [self._serialize_order(cur, dict(r), mask_pii=False) for r in rows]
+            orders = [self._serialize_order(cur, dict(r), mask_pii=False) for r in rows]
+        self._annotate_fraud_flags(orders)
+        return orders
 
-    def admin_update_order(self, order_no: str, stage: int, status_txt: str, courier_note: str) -> Optional[dict]:
-        dispatched_val = (stage >= 3) if self.is_postgres else (1 if stage >= 3 else 0)
+    def admin_update_order(
+        self, order_no: str, stage: int, status_txt: str, courier_note: str, payment_status: Optional[str] = None
+    ) -> Optional[dict]:
+        dispatched_val = self._bool(stage >= 3)
         with self._conn(is_admin=True) as cur:
             cur.execute("SELECT * FROM orders WHERE order_no = %s", (order_no,))
-            if not cur.fetchone():
+            existing = cur.fetchone()
+            if not existing:
                 return None
+            new_pay_status = payment_status if payment_status else existing["payment_status"]
             cur.execute(
-                "UPDATE orders SET dispatch_stage = %s, dispatched = %s, status = %s, courier_note = %s WHERE order_no = %s",
-                (stage, dispatched_val, status_txt, courier_note, order_no),
+                "UPDATE orders SET dispatch_stage = %s, dispatched = %s, status = %s, courier_note = %s, payment_status = %s WHERE order_no = %s",
+                (stage, dispatched_val, status_txt, courier_note, new_pay_status, order_no),
             )
             cur.execute("SELECT * FROM orders WHERE order_no = %s", (order_no,))
             row = dict(cur.fetchone())
@@ -600,7 +1212,73 @@ class UrbainDB:
         except Exception:
             pass
 
+    def list_audit_logs(self, limit: int = 200) -> List[dict]:
+        with self._conn(is_admin=True) as cur:
+            cur.execute("SELECT * FROM audit_logs ORDER BY created_at DESC LIMIT %s", (limit,))
+            rows = cur.fetchall()
+        out = []
+        for r in rows:
+            det = r["details"]
+            if isinstance(det, str):
+                try:
+                    det = json.loads(det)
+                except Exception:
+                    det = {}
+            out.append({
+                "id": int(r["id"]),
+                "actor": r["actor"],
+                "action": r["action"],
+                "targetId": r["target_id"],
+                "ipAddr": r["ip_addr"],
+                "details": det if isinstance(det, dict) else {},
+                "createdAt": float(r["created_at"]),
+            })
+        return out
+
     # ---------------- Internal Helpers ----------------
+    @staticmethod
+    def _annotate_fraud_flags(orders: List[dict]) -> None:
+        now_ms = int(time.time() * 1000)
+        day_ago = now_ms - 86_400_000
+        cod_phone_counts: Dict[str, int] = {}
+        cod_email_counts: Dict[str, int] = {}
+        for o in orders:
+            is_cod = "COD" in str(o.get("paymentStatus", "")) or "cash on delivery" in str(o.get("paymentMethod", "")).lower()
+            if is_cod and int(o.get("timestamp", 0)) >= day_ago and int(o.get("dispatchStage", 2)) < 4:
+                p = str(o.get("phone10") or "").strip()
+                em = str(o.get("email") or "").strip().lower()
+                if p:
+                    cod_phone_counts[p] = cod_phone_counts.get(p, 0) + 1
+                if em:
+                    cod_email_counts[em] = cod_email_counts.get(em, 0) + 1
+        for o in orders:
+            flags: List[str] = []
+            is_cod = "COD" in str(o.get("paymentStatus", "")) or "cash on delivery" in str(o.get("paymentMethod", "")).lower()
+            if is_cod and int(o.get("totalNum", 0)) >= 10000:
+                flags.append("HIGH_VALUE_COD")
+            p = str(o.get("phone10") or "").strip()
+            em = str(o.get("email") or "").strip().lower()
+            if is_cod and ((p and cod_phone_counts.get(p, 0) >= 2) or (em and cod_email_counts.get(em, 0) >= 2)):
+                flags.append("REPEAT_COD_24H")
+            o["riskFlags"] = flags
+            o["riskLevel"] = "HIGH" if len(flags) >= 2 else ("MEDIUM" if flags else "LOW")
+
+    @staticmethod
+    def _mask_ip(ip: str) -> str:
+        if not ip:
+            return "Unknown"
+        if "." in ip:
+            parts = ip.split(".")
+            return f"{parts[0]}.{parts[1]}.*.*" if len(parts) == 4 else ip
+        return ip[:12] + "..." if len(ip) > 12 else ip
+
+    @staticmethod
+    def _summarize_ua(ua: str) -> str:
+        u = ua.lower()
+        browser = "Chrome" if "chrome" in u and "edg" not in u else ("Safari" if "safari" in u and "chrome" not in u else ("Firefox" if "firefox" in u else ("Edge" if "edg" in u else "Browser")))
+        os_name = "iPhone" if "iphone" in u else ("iPad" if "ipad" in u else ("Android" if "android" in u else ("macOS" if "mac os" in u or "macintosh" in u else ("Windows" if "windows" in u else "Device"))))
+        return f"{browser} on {os_name}"
+
     def _pick_unique_order_no(self, cur, candidate: str = "") -> str:
         if candidate:
             cur.execute("SELECT 1 FROM orders WHERE order_no = %s", (candidate,))
@@ -622,6 +1300,35 @@ class UrbainDB:
             "district": row.get("district", ""),
             "area": row.get("area", ""),
             "address": row.get("address", ""),
+        }
+
+    @staticmethod
+    def _format_address(row: dict) -> dict:
+        return {
+            "id": int(row["id"]),
+            "label": row.get("label") or "Home",
+            "recipientName": row.get("recipient_name") or "",
+            "phone10": row.get("phone10") or "",
+            "district": row.get("district") or "",
+            "area": row.get("area") or "",
+            "streetAddress": row.get("street_address") or "",
+            "postalCode": row.get("postal_code") or "",
+            "isDefault": bool(row.get("is_default")),
+        }
+
+    @staticmethod
+    def _format_ticket(row: dict) -> dict:
+        return {
+            "ticketNo": row["ticket_no"],
+            "orderNo": row["order_no"],
+            "email": row["email"],
+            "category": row["category"],
+            "subject": row["subject"],
+            "message": row["message"],
+            "status": row["status"],
+            "adminReply": row.get("admin_reply") or "",
+            "createdAt": float(row["created_at"]),
+            "updatedAt": float(row["updated_at"]),
         }
 
     @staticmethod
@@ -659,6 +1366,8 @@ class UrbainDB:
             "shippingZone": row["shipping_zone"],
             "shippingFee": int(row["shipping_fee"]),
             "subtotalNum": int(row["subtotal_num"]),
+            "couponCode": row.get("coupon_code") or "",
+            "discountNum": int(row.get("discount_num") or 0),
             "totalNum": int(row["total_num"]),
             "totalFormatted": self._format_bdt(row["total_num"]),
             "etaText": row["eta_text"],
@@ -684,6 +1393,14 @@ class _SqliteCursorAdapter:
 
     def __init__(self, conn: sqlite3.Connection):
         self._cur = conn.cursor()
+
+    @property
+    def rowcount(self) -> int:
+        return self._cur.rowcount
+
+    @property
+    def lastrowid(self) -> int:
+        return self._cur.lastrowid
 
     def execute(self, sql: str, params: tuple = ()):
         q = sql.replace("%s", "?")

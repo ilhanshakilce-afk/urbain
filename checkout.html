@@ -756,6 +756,11 @@
               <h2 class="co-sec-title">Delivery</h2>
             </div>
 
+            <div class="co-field" id="co-saved-addr-wrap" style="display:none;">
+              <label class="co-label" for="co-saved-addr-sel">Saved Address Book</label>
+              <select id="co-saved-addr-sel" class="co-select"></select>
+            </div>
+
             <div class="co-field">
               <label class="co-label" for="co-country">Country / Region</label>
               <select id="co-country" class="co-select">
@@ -903,10 +908,22 @@
 
         <div class="co-items-stack" id="co-items-stack"></div>
 
+        <div class="co-promo-box" style="margin: 14px 0 6px; padding: 12px 0 14px; border-top: 1px solid #E5E4DE; border-bottom: 1px solid #E5E4DE;">
+          <div style="display:flex; gap:8px;">
+            <input type="text" id="co-promo-code" class="co-input" placeholder="Promo / Voucher Code" maxlength="24" style="height:40px; flex:1; text-transform:uppercase;">
+            <button type="button" id="co-apply-promo-btn" class="co-verify-btn" style="height:40px; padding:0 16px;">Apply</button>
+          </div>
+          <p id="co-promo-feedback" style="margin:6px 0 0 0; font-size:0.78rem; font-weight:600; display:none;"></p>
+        </div>
+
         <div class="co-totals-box">
           <div class="co-tot-line">
             <span>Subtotal</span>
             <strong id="co-subtotal-val">Tk 0.00</strong>
+          </div>
+          <div class="co-tot-line" id="co-discount-row" style="display:none; color:#1B6B41;">
+            <span id="co-discount-lbl">Promo Discount</span>
+            <strong id="co-discount-val">- Tk 0.00</strong>
           </div>
           <div class="co-tot-line">
             <span id="co-shipping-lbl">Shipping (Inside Dhaka)</span>
@@ -957,6 +974,9 @@
       var shippingZoneName = 'Inside Dhaka';
       var verifiedEmail = '';
       var otpInterval = null;
+      var appliedCouponCode = '';
+      var appliedDiscountNum = 0;
+      var savedAddressesCache = [];
 
       function formatTk(num) {
         var n = Math.max(0, Math.round(Number(num) || 0));
@@ -1087,9 +1107,22 @@
 
         countLbl.textContent = totalQty + (totalQty === 1 ? ' piece' : ' pieces');
         subEl.textContent = formatTk(subtotal);
+        var discRow = document.getElementById('co-discount-row');
+        var discVal = document.getElementById('co-discount-val');
+        var discLbl = document.getElementById('co-discount-lbl');
+        var activeDisc = appliedCouponCode ? Math.min(subtotal, Math.max(0, appliedDiscountNum)) : 0;
+        if (discRow && discVal && discLbl) {
+          if (activeDisc > 0) {
+            discRow.style.display = 'flex';
+            discLbl.textContent = 'Promo (' + appliedCouponCode + ')';
+            discVal.textContent = '- ' + formatTk(activeDisc);
+          } else {
+            discRow.style.display = 'none';
+          }
+        }
         shipLbl.textContent = 'Shipping (' + shippingZoneName + ')';
         shipVal.textContent = formatTk(shippingFee);
-        grandEl.textContent = formatTk(subtotal + shippingFee);
+        grandEl.textContent = formatTk(Math.max(0, subtotal - activeDisc) + shippingFee);
       }
 
       // 3. Auto-fill Delivery Fields from User Record (without overwriting fields user already typed)
@@ -1513,7 +1546,8 @@
           shippingZone: shippingZoneName,
           shippingFee: shippingFee,
           subtotalNum: subtotal,
-          totalNum: subtotal + shippingFee,
+          couponCode: appliedCouponCode,
+          totalNum: Math.max(0, subtotal - appliedDiscountNum) + shippingFee,
           paymentMethod: 'Cash on Delivery (COD)',
           status: 'Order Confirmed',
           dispatchStage: 2,
@@ -1567,11 +1601,124 @@
         });
       });
 
+      function loadSavedAddressesForCheckout() {
+        var wrap = document.getElementById('co-saved-addr-wrap');
+        var sel = document.getElementById('co-saved-addr-sel');
+        if (!wrap || !sel || !window.urbainAccount || !window.urbainAccount.apiFetch) return;
+        window.urbainAccount.apiFetch('/api/account/addresses')
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (data) {
+            if (!data || !data.ok || !Array.isArray(data.addresses) || !data.addresses.length) {
+              wrap.style.display = 'none';
+              return;
+            }
+            savedAddressesCache = data.addresses;
+            sel.textContent = '';
+            var ph = document.createElement('option');
+            ph.value = '';
+            ph.textContent = 'Choose a saved delivery address...';
+            sel.appendChild(ph);
+            data.addresses.forEach(function (a, i) {
+              var opt = document.createElement('option');
+              opt.value = String(i);
+              opt.textContent = a.label + ' — ' + a.recipientName + ' (' + a.district + (a.area ? ', ' + a.area : '') + ')' + (a.isDefault ? ' ★ Default' : '');
+              sel.appendChild(opt);
+            });
+            wrap.style.display = 'block';
+            var defIdx = data.addresses.findIndex(function (x) { return x.isDefault; });
+            if (defIdx >= 0 && !document.getElementById('co-address').value.trim()) {
+              sel.value = String(defIdx);
+              applySavedAddressToForm(data.addresses[defIdx]);
+            }
+          }).catch(function () {});
+      }
+
+      function applySavedAddressToForm(a) {
+        if (!a) return;
+        var parts = String(a.recipientName || '').trim().split(/\s+/);
+        if (parts[0]) document.getElementById('co-fname').value = parts[0];
+        if (parts.length > 1) document.getElementById('co-lname').value = parts.slice(1).join(' ');
+        if (a.streetAddress) document.getElementById('co-address').value = a.streetAddress;
+        if (a.area) document.getElementById('co-apt').value = a.area;
+        if (a.postalCode) document.getElementById('co-postal').value = a.postalCode;
+        if (a.phone10) document.getElementById('co-phone').value = '0' + a.phone10;
+        if (a.district) {
+          citySel.value = a.district;
+          syncShippingToDistrict(a.district);
+        }
+      }
+
+      var savedSel = document.getElementById('co-saved-addr-sel');
+      if (savedSel) {
+        savedSel.addEventListener('change', function () {
+          var idx = parseInt(savedSel.value, 10);
+          if (!isNaN(idx) && savedAddressesCache[idx]) applySavedAddressToForm(savedAddressesCache[idx]);
+        });
+      }
+
+      var promoBtn = document.getElementById('co-apply-promo-btn');
+      var promoInput = document.getElementById('co-promo-code');
+      var promoFeedback = document.getElementById('co-promo-feedback');
+      if (promoBtn && promoInput) {
+        promoBtn.addEventListener('click', function () {
+          var code = promoInput.value.trim().toUpperCase();
+          var items = getBagItems();
+          if (!code) {
+            appliedCouponCode = '';
+            appliedDiscountNum = 0;
+            promoFeedback.style.display = 'none';
+            renderOrderSummary();
+            return;
+          }
+          if (!items.length) {
+            promoFeedback.style.display = 'block';
+            promoFeedback.style.color = '#B42318';
+            promoFeedback.textContent = 'Add items to your bag before applying a promo code.';
+            return;
+          }
+          promoBtn.disabled = true;
+          window.urbainAccount.apiFetch('/api/checkout/preview-coupon', {
+            method: 'POST',
+            body: JSON.stringify({
+              code: code,
+              items: items.map(function (it) { return { handle: it.handle, title: it.title, qty: it.qty || 1 }; })
+            })
+          }).then(function (r) {
+            return r.json().then(function (d) { return { ok: r.ok, data: d }; });
+          }).then(function (res) {
+            promoBtn.disabled = false;
+            if (res.ok && res.data && res.data.ok && res.data.coupon) {
+              appliedCouponCode = res.data.coupon.code;
+              appliedDiscountNum = Number(res.data.coupon.discountNum || 0);
+              promoFeedback.style.display = 'block';
+              promoFeedback.style.color = '#1B6B41';
+              promoFeedback.textContent = 'Applied ' + appliedCouponCode + ' (-' + formatTk(appliedDiscountNum) + ')';
+              renderOrderSummary();
+            } else {
+              appliedCouponCode = '';
+              appliedDiscountNum = 0;
+              promoFeedback.style.display = 'block';
+              promoFeedback.style.color = '#B42318';
+              promoFeedback.textContent = (res.data && res.data.error) || 'Invalid promo code.';
+              renderOrderSummary();
+            }
+          }).catch(function () {
+            promoBtn.disabled = false;
+            promoFeedback.style.display = 'block';
+            promoFeedback.style.color = '#B42318';
+            promoFeedback.textContent = 'Could not validate promo code right now.';
+          });
+        });
+      }
+
+      window.addEventListener('urbain:account-updated', loadSavedAddressesForCheckout);
+
       // Initialize Checkout View
       var initialUser = window.urbainAccount.getCurrentUser();
       renderContactSection(false);
       if (initialUser) {
         autofillDeliveryFromUser(initialUser, true);
+        loadSavedAddressesForCheckout();
       }
       renderOrderSummary();
     })();

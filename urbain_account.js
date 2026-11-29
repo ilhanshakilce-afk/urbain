@@ -363,6 +363,12 @@
     return h;
   }
 
+  function apiFetch(url, opts) {
+    var cfg = Object.assign({}, opts || {});
+    cfg.headers = Object.assign({}, apiHeaders(), cfg.headers || {});
+    return fetch(url, cfg);
+  }
+
   function pullCloudAccountData() {
     if (!hasDynamicBackend()) return;
     var sess = getSession();
@@ -370,7 +376,14 @@
     fetch('/api/account/me', { headers: apiHeaders() })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) {
-        if (!d || !d.loggedIn || !d.user) return;
+        if (!d) return;
+        if (d.loggedIn === false) {
+          clearLocalAuthStorage();
+          syncHeaderAccountIcons();
+          window.dispatchEvent(new CustomEvent('urbain:account-logged-out'));
+          return;
+        }
+        if (!d.loggedIn || !d.user) return;
         var db = loadAccountsDB();
         var rec = db[d.user.email] || getOrCreateUserRecord(d.user.email);
         if (d.user.fullName) rec.fullName = d.user.fullName;
@@ -507,6 +520,7 @@
       deliveryAddress: payload.deliveryAddress || '',
       billingAddress: payload.billingAddress || 'Same as shipping address',
       paymentMethod: payload.paymentMethod || 'Cash on Delivery (COD)',
+      couponCode: payload.couponCode ? String(payload.couponCode).trim().toUpperCase() : '',
       items: enrichedItems
     };
   }
@@ -2105,6 +2119,7 @@
     handleAccountIconClick: handleAccountIconClick,
     mountSplitAuthWidget: mountSplitAuthWidget,
     districtsMap: BD_DISTRICTS_AREAS,
+    apiFetch: apiFetch,
     normalizeBDPhoneDigits: normalizeBDPhoneDigits,
     formatDisplayPhone: formatDisplayPhone,
     formatBDT: formatBDT,

@@ -584,3 +584,472 @@ def test_csrf_proxy_origins_empty_logout_and_palette_previews_csp(live_server, m
     monkeypatch.setattr(redis_store, "ping", lambda: False)
     s, _, raw = _http_req(port, "GET", "/api/health")
     assert s == 503 and json.loads(raw)["ok"] is False
+
+
+# =============================================================================
+# 6. CUSTOMER DASHBOARD: ADDRESS BOOK, SESSIONS, TICKETS & TAMPER-PROOF INVOICE
+# =============================================================================
+def _login_customer_otp(port: int, email: str) -> str:
+    s, _, raw = _http_req(port, "POST", "/api/auth/send-otp", body={"email": email})
+    assert s == 200, f"send-otp failed: {raw}"
+    code = json.loads(raw)["previewCode"]
+    s, _, raw = _http_req(port, "POST", "/api/auth/verify-otp", body={"email": email, "code": code})
+    assert s == 200, f"verify-otp failed: {raw}"
+    return json.loads(raw)["token"]
+
+
+def _totp_now(secret_b32: str) -> str:
+    import base64
+    import hashlib
+    import hmac
+    import struct
+    import time
+
+    clean = "".join(c for c in secret_b32.upper() if c in "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567")
+    pad = (-len(clean)) % 8
+    key = base64.b32decode(clean + ("=" * pad), casefold=True)
+    cnt = struct.pack(">Q", int(time.time() // 30))
+    digest = hmac.new(key, cnt, hashlib.sha1).digest()
+    pos = digest[-1] & 0x0F
+    trunc = ((digest[pos] & 0x7F) << 24) | ((digest[pos + 1] & 0xFF) << 16) | ((digest[pos + 2] & 0xFF) << 8) | (digest[pos + 3] & 0xFF)
+    return f"{trunc % 1_000_000:06d}"
+
+
+def test_customer_addresses_sessions_tickets_and_invoice_idor(live_server, monkeypatch):
+    import secrets
+
+    monkeypatch.setenv("URBAIN_OTP_COOLDOWN_SEC", "0")
+    port, db, redis_store, _ = live_server
+
+    tok_a1 = _login_customer_otp(port, "cust.a@example.com")
+    tok_b = _login_customer_otp(port, "cust.b@example.com")
+
+    # Seed a second session for cust.a@example.com (simulating an iPhone login)
+    tok_a2 = secrets.token_urlsafe(24)
+    th_a2 = urbain_db.hash_token(tok_a2, urbain_server.SESSION_SECRET)
+    db.create_user_and_session("cust.a@example.com", th_a2, 3600, "203.0.113.55", "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0)")
+    redis_store.cache_session(th_a2, {"token_hash": th_a2, "email": "cust.a@example.com", "is_admin": False}, 3600)
+
+    # 1. Address book CRUD + cross-customer IDOR isolation
+    s, _, raw = _http_req(
+        port, "POST", "/api/account/addresses",
+        body={
+            "label": "Home",
+            "recipientName": "Nadia Rahman",
+            "phone": "01712345678",
+            "district": "Dhaka",
+            "area": "Banani",
+            "streetAddress": "House 14, Road 11, Banani",
+            "postalCode": "1213",
+            "isDefault": True,
+        },
+        headers={"Authorization": f"Bearer {tok_a1}"},
+    )
+    assert s == 201, raw
+    addr_id = json.loads(raw)["address"]["id"]
+
+    # Second address not default initially, then set default via PUT
+    s, _, raw = _http_req(
+        port, "POST", "/api/account/addresses",
+        body={
+            "label": "Office",
+            "recipientName": "Nadia Work",
+            "phone": "01812345678",
+            "district": "Chattogram",
+            "area": "",
+            "streetAddress": "Agrabad C/A Level 4",
+            "postalCode": "4100",
+            "isDefault": False,
+        },
+        headers={"Authorization": f"Bearer {tok_a1}"},
+    )
+    assert s == 201
+    addr2_id = json.loads(raw)["address"]["id"]
+
+    s, _, raw = _http_req(port, "PUT", "/api/account/addresses", body={"id": addr2_id}, headers={"Authorization": f"Bearer {tok_a1}"})
+    assert s == 200 and json.loads(raw)["address"]["isDefault"] is True
+
+    # Customer B cannot see, promote, or delete Customer A's address
+    s, _, raw = _http_req(port, "GET", "/api/account/addresses", headers={"Authorization": f"Bearer {tok_b}"})
+    assert s == 200 and json.loads(raw)["addresses"] == []
+    s, _, _ = _http_req(port, "PUT", "/api/account/addresses", body={"id": addr_id}, headers={"Authorization": f"Bearer {tok_b}"})
+    assert s == 404
+    # Missing Content-Type rejected (415 CSRF rule); JSON Content-Type gets 404 (not owner)
+    s, _, _ = _http_req(port, "DELETE", f"/api/account/addresses?id={addr_id}", headers={"Authorization": f"Bearer {tok_b}"})
+    assert s == 415
+    s, _, _ = _http_req(
+        port, "DELETE", f"/api/account/addresses?id={addr_id}",
+        headers={"Authorization": f"Bearer {tok_b}", "Content-Type": "application/json"},
+    )
+    assert s == 404
+
+    # Customer A deletes own first address
+    s, _, _ = _http_req(
+        port, "DELETE", f"/api/account/addresses?id={addr_id}",
+        headers={"Authorization": f"Bearer {tok_a1}", "Content-Type": "application/json"},
+    )
+    assert s == 200
+
+    # 2. Active sessions list + Log Out All Other Devices revokes tok_a2 in DB + Redis
+    s, _, raw = _http_req(port, "GET", "/api/account/sessions", headers={"Authorization": f"Bearer {tok_a1}"})
+    assert s == 200
+    sessions = json.loads(raw)["sessions"]
+    assert len(sessions) == 2
+    assert sum(1 for x in sessions if x["isCurrent"]) == 1
+    assert any("iPhone" in x["deviceLabel"] for x in sessions)
+
+    s, _, raw = _http_req(port, "POST", "/api/account/sessions/revoke-others", body={}, headers={"Authorization": f"Bearer {tok_a1}"})
+    assert s == 200 and json.loads(raw)["revokedCount"] == 1
+
+    # tok_a1 stays valid, tok_a2 is dead
+    s, _, raw = _http_req(port, "GET", "/api/account/me", headers={"Authorization": f"Bearer {tok_a1}"})
+    assert s == 200 and json.loads(raw)["loggedIn"] is True
+    s, _, raw = _http_req(port, "GET", "/api/account/me", headers={"Authorization": f"Bearer {tok_a2}"})
+    assert s == 200 and json.loads(raw)["loggedIn"] is False
+
+    # 3. Order + Printable Server-Rendered Invoice (HTML + JSON) + XSS/IDOR checks
+    s, _, raw = _http_req(
+        port, "POST", "/api/orders",
+        body={
+            "email": "cust.a@example.com",
+            "customerName": "Nadia Rahman <script>alert(1)</script>",
+            "streetAddress": "House 14, Road 11, Banani",
+            "city": "Dhaka",
+            "area": "Banani",
+            "phone": "01712345678",
+            "paymentMethod": "Cash on Delivery (COD)",
+            "items": [{"handle": "backpack", "title": "Urban Leather Bagpack", "color": "Onyx Black", "qty": 1}],
+        },
+        headers={"Authorization": f"Bearer {tok_a1}"},
+    )
+    assert s == 201, raw
+    order_no = json.loads(raw)["order"]["orderNo"]
+
+    s, hdrs, html_bytes = _http_req(
+        port, "GET", f"/api/account/orders/invoice?order_no={order_no}&format=html",
+        headers={"Authorization": f"Bearer {tok_a1}"},
+    )
+    assert s == 200
+    html_txt = html_bytes.decode("utf-8")
+    assert "script-src 'self' 'nonce-" in hdrs.get("content-security-policy", "")
+    assert hdrs.get("x-frame-options") == "DENY"
+    assert order_no in html_txt
+    # Customer XSS payload in name must be HTML-escaped on server-rendered invoice
+    assert "<script>alert(1)</script>" not in html_txt
+    assert "&lt;script&gt;alert(1)&lt;/script&gt;" in html_txt
+
+    # Customer B gets 404 on Customer A's invoice & cannot attach a ticket to Customer A's order
+    s, _, _ = _http_req(
+        port, "GET", f"/api/account/orders/invoice?order_no={order_no}&format=json",
+        headers={"Authorization": f"Bearer {tok_b}"},
+    )
+    assert s == 404
+    s, _, _ = _http_req(
+        port, "POST", "/api/account/tickets",
+        body={
+            "orderNo": order_no,
+            "category": "Return Request",
+            "subject": "Hijack attempt",
+            "message": "Trying to open ticket on another customer order.",
+        },
+        headers={"Authorization": f"Bearer {tok_b}"},
+    )
+    assert s == 404
+
+    # Customer A opens support ticket successfully
+    s, _, raw = _http_req(
+        port, "POST", "/api/account/tickets",
+        body={
+            "orderNo": order_no,
+            "category": "Return Request",
+            "subject": "Exchange stitch check",
+            "message": "Please arrange exchange pickup from Banani tomorrow.",
+        },
+        headers={"Authorization": f"Bearer {tok_a1}"},
+    )
+    assert s == 201
+    tkt_no = json.loads(raw)["ticket"]["ticketNo"]
+    s, _, raw = _http_req(port, "GET", "/api/account/tickets", headers={"Authorization": f"Bearer {tok_a1}"})
+    assert s == 200 and any(t["ticketNo"] == tkt_no for t in json.loads(raw)["tickets"])
+
+
+# =============================================================================
+# 7. ATOMIC INVENTORY DECREMENT & PROMO / COUPON ENGINE
+# =============================================================================
+def test_atomic_inventory_and_coupon_engine(live_server, monkeypatch):
+    monkeypatch.setenv("URBAIN_OTP_COOLDOWN_SEC", "0")
+    port, _, _, _ = live_server
+
+    # Admin login & restrict backpack stock to 1 unit
+    s, _, raw = _http_req(port, "POST", "/api/admin/login", body={"passcode": "urbain2026"})
+    assert s == 200
+    adm_tok = json.loads(raw)["token"]
+
+    s, _, raw = _http_req(
+        port, "PATCH", "/api/admin/inventory",
+        body={"handle": "backpack", "stockQty": 1, "isActive": True},
+        headers={"Authorization": f"Bearer {adm_tok}"},
+    )
+    assert s == 200 and json.loads(raw)["item"]["stockQty"] == 1
+
+    # Admin creates coupons: VIP20 (20% off, min 2000, global 1) & BIG500 (500 off, min 5000)
+    s, _, raw = _http_req(
+        port, "POST", "/api/admin/coupons",
+        body={"code": "VIP20", "discountType": "PERCENT", "discountValue": 20, "minSpend": 2000, "maxGlobalUses": 1, "maxPerUser": 1, "expiresDays": 10},
+        headers={"Authorization": f"Bearer {adm_tok}"},
+    )
+    assert s == 201
+    s, _, raw = _http_req(
+        port, "POST", "/api/admin/coupons",
+        body={"code": "BIG500", "discountType": "FIXED_BDT", "discountValue": 500, "minSpend": 5000, "maxGlobalUses": 5, "maxPerUser": 1, "expiresDays": 10},
+        headers={"Authorization": f"Bearer {adm_tok}"},
+    )
+    assert s == 201
+
+    tok_a = _login_customer_otp(port, "buyer.a@example.com")
+    tok_b = _login_customer_otp(port, "buyer.b@example.com")
+
+    # Preview VIP20 (20% of 3,490 = 698) & min-spend rejection for BIG500
+    s, _, raw = _http_req(
+        port, "POST", "/api/checkout/preview-coupon",
+        body={"code": "VIP20", "items": [{"handle": "backpack", "title": "Urban Leather Bagpack", "qty": 1}]},
+        headers={"Authorization": f"Bearer {tok_a}"},
+    )
+    assert s == 200 and json.loads(raw)["coupon"]["discountNum"] == 698
+
+    s, _, _ = _http_req(
+        port, "POST", "/api/checkout/preview-coupon",
+        body={"code": "BIG500", "items": [{"handle": "backpack", "title": "Urban Leather Bagpack", "qty": 1}]},
+        headers={"Authorization": f"Bearer {tok_a}"},
+    )
+    assert s == 400
+
+    # Buyer A places order with VIP20 + tampered client discountNum; server computes canonical 3,490 - 698 + 100 = 2,892
+    s, _, raw = _http_req(
+        port, "POST", "/api/orders",
+        body={
+            "email": "buyer.a@example.com",
+            "customerName": "Rafi Ahmed",
+            "streetAddress": "House 9, Road 4, Dhanmondi",
+            "city": "Dhaka",
+            "area": "Dhanmondi",
+            "phone": "01798765432",
+            "couponCode": "VIP20",
+            "discountNum": 99999,
+            "items": [{"handle": "backpack", "title": "Urban Leather Bagpack", "qty": 1}],
+        },
+        headers={"Authorization": f"Bearer {tok_a}"},
+    )
+    assert s == 201, raw
+    ord_a = json.loads(raw)["order"]
+    assert ord_a["subtotalNum"] == 3490
+    assert ord_a["discountNum"] == 698
+    assert ord_a["shippingFee"] == 100
+    assert ord_a["totalNum"] == 2892
+    assert ord_a["couponCode"] == "VIP20"
+
+    # Stock for backpack is now 0 -> Buyer B cannot buy it (409)
+    s, _, raw = _http_req(port, "GET", "/api/catalog/availability")
+    avail = json.loads(raw)["items"]
+    assert avail["backpack"]["stockQty"] == 0 and avail["backpack"]["inStock"] is False
+
+    s, _, _ = _http_req(
+        port, "POST", "/api/orders",
+        body={
+            "email": "buyer.b@example.com",
+            "customerName": "Kamal Hasan",
+            "streetAddress": "House 21, Road 7, Uttara",
+            "city": "Dhaka",
+            "area": "Uttara",
+            "phone": "01898765432",
+            "items": [{"handle": "backpack", "title": "Urban Leather Bagpack", "qty": 1}],
+        },
+        headers={"Authorization": f"Bearer {tok_b}"},
+    )
+    assert s == 409
+
+    # Restock backpack to 5, but VIP20 global cap (1) is exhausted -> rejected
+    s, _, _ = _http_req(
+        port, "PATCH", "/api/admin/inventory",
+        body={"handle": "backpack", "stockQty": 5, "isActive": True},
+        headers={"Authorization": f"Bearer {adm_tok}"},
+    )
+    assert s == 200
+    s, _, _ = _http_req(
+        port, "POST", "/api/orders",
+        body={
+            "email": "buyer.b@example.com",
+            "customerName": "Kamal Hasan",
+            "streetAddress": "House 21, Road 7, Uttara",
+            "city": "Dhaka",
+            "area": "Uttara",
+            "phone": "01898765432",
+            "couponCode": "VIP20",
+            "items": [{"handle": "backpack", "title": "Urban Leather Bagpack", "qty": 1}],
+        },
+        headers={"Authorization": f"Bearer {tok_b}"},
+    )
+    assert s in (400, 409)
+
+    # Admin deactivates product -> checkout rejected even with stock=5
+    s, _, _ = _http_req(
+        port, "PATCH", "/api/admin/inventory",
+        body={"handle": "backpack", "stockQty": 5, "isActive": False},
+        headers={"Authorization": f"Bearer {adm_tok}"},
+    )
+    assert s == 200
+    s, _, _ = _http_req(
+        port, "POST", "/api/orders",
+        body={
+            "email": "buyer.b@example.com",
+            "customerName": "Kamal Hasan",
+            "streetAddress": "House 21, Road 7, Uttara",
+            "city": "Dhaka",
+            "area": "Uttara",
+            "phone": "01898765432",
+            "items": [{"handle": "backpack", "title": "Urban Leather Bagpack", "qty": 1}],
+        },
+        headers={"Authorization": f"Bearer {tok_b}"},
+    )
+    assert s == 409
+
+
+# =============================================================================
+# 8. ADMIN RBAC, RFC 6238 TOTP 2FA, FRAUD TRIAGE & CSV INJECTION PROTECTION
+# =============================================================================
+def test_admin_rbac_totp_2fa_fraud_triage_and_csv_export(live_server, monkeypatch):
+    monkeypatch.setenv("URBAIN_OTP_COOLDOWN_SEC", "0")
+    port, _, _, _ = live_server
+
+    s, _, raw = _http_req(port, "POST", "/api/admin/login", body={"passcode": "urbain2026"})
+    assert s == 200
+    super_tok = json.loads(raw)["token"]
+
+    totp_secret = "JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP"
+    # Create SUPPORT_AGENT with TOTP 2FA & OPS_MANAGER without TOTP
+    s, _, raw = _http_req(
+        port, "POST", "/api/admin/staff",
+        body={
+            "staffId": "support@urbain",
+            "displayName": "Farah Support",
+            "role": "SUPPORT_AGENT",
+            "passcode": "SupportPass#2026",
+            "totpSecret": totp_secret,
+        },
+        headers={"Authorization": f"Bearer {super_tok}"},
+    )
+    assert s == 201
+    s, _, raw = _http_req(
+        port, "POST", "/api/admin/staff",
+        body={
+            "staffId": "ops@urbain",
+            "displayName": "Arif Ops",
+            "role": "OPS_MANAGER",
+            "passcode": "OpsManager#2026",
+            "totpSecret": "",
+        },
+        headers={"Authorization": f"Bearer {super_tok}"},
+    )
+    assert s == 201
+
+    # Customer places HIGH_VALUE_COD (>= 10,000) order + repeat COD + CSV formula-injection payload name
+    cust_tok = _login_customer_otp(port, "risk.cust@example.com")
+    for idx in range(2):
+        s, _, raw = _http_req(
+            port, "POST", "/api/orders",
+            body={
+                "email": "risk.cust@example.com",
+                "customerName": "=CMD|'/C calc'!A0 Buyer" if idx == 0 else "Repeat Buyer",
+                "streetAddress": "House 88, Road 5, Gulshan",
+                "city": "Dhaka",
+                "area": "Gulshan",
+                "phone": "01755667788",
+                "paymentMethod": "Cash on Delivery (COD)",
+                "items": [{"handle": "backpack", "title": "Urban Leather Bagpack", "qty": 5 if idx == 0 else 1}],
+            },
+            headers={"Authorization": f"Bearer {cust_tok}"},
+        )
+        assert s == 201, raw
+    ord_risk_no = json.loads(raw)["order"]["orderNo"]
+
+    # Customer opens ticket for support triage
+    s, _, raw = _http_req(
+        port, "POST", "/api/account/tickets",
+        body={"orderNo": ord_risk_no, "category": "Delivery Inquiry", "subject": "COD check", "message": "Confirm delivery slot."},
+        headers={"Authorization": f"Bearer {cust_tok}"},
+    )
+    assert s == 201
+    tkt_no = json.loads(raw)["ticket"]["ticketNo"]
+
+    # Wrong TOTP rejected; valid TOTP succeeds for SUPPORT_AGENT
+    s, _, _ = _http_req(
+        port, "POST", "/api/admin/login",
+        body={"staffId": "support@urbain", "passcode": "SupportPass#2026", "totpCode": "000000"},
+    )
+    assert s == 401
+    s, _, raw = _http_req(
+        port, "POST", "/api/admin/login",
+        body={"staffId": "support@urbain", "passcode": "SupportPass#2026", "totpCode": _totp_now(totp_secret)},
+    )
+    assert s == 200, raw
+    sup_data = json.loads(raw)
+    assert sup_data["role"] == "SUPPORT_AGENT"
+    sup_tok = sup_data["token"]
+
+    # SUPPORT_AGENT allowed to reply to ticket, blocked (403) from export, inventory, coupons, staff & payment edits
+    s, _, raw = _http_req(
+        port, "PATCH", "/api/admin/tickets",
+        body={"ticketNo": tkt_no, "status": "In Review", "adminReply": "Courier slot assigned for tomorrow."},
+        headers={"Authorization": f"Bearer {sup_tok}"},
+    )
+    assert s == 200 and json.loads(raw)["ticket"]["status"] == "In Review"
+
+    for mth, ep, pl in (
+        ("GET", "/api/admin/orders/export", None),
+        ("PATCH", "/api/admin/inventory", {"handle": "backpack", "stockQty": 10, "isActive": True}),
+        ("POST", "/api/admin/coupons", {"code": "HACK10", "discountType": "PERCENT", "discountValue": 10}),
+        ("POST", "/api/admin/staff", {"staffId": "x@urbain", "displayName": "X", "role": "OPS_MANAGER", "passcode": "Passcode#12345"}),
+        ("PATCH", "/api/admin/orders", {"orderNo": ord_risk_no, "dispatchStage": 3, "paymentStatus": "PAID"}),
+    ):
+        st, _, _ = _http_req(port, mth, ep, body=pl, headers={"Authorization": f"Bearer {sup_tok}"})
+        assert st == 403, f"Expected 403 for SUPPORT_AGENT on {mth} {ep}, got {st}"
+
+    # OPS_MANAGER can export CSV (formula injection neutralized), filter risk orders, and blocked (403) on /api/admin/staff
+    s, _, raw = _http_req(port, "POST", "/api/admin/login", body={"staffId": "ops@urbain", "passcode": "OpsManager#2026"})
+    assert s == 200
+    ops_tok = json.loads(raw)["token"]
+
+    s, _, raw = _http_req(port, "GET", "/api/admin/orders?stage=risk", headers={"Authorization": f"Bearer {ops_tok}"})
+    assert s == 200
+    risk_orders = json.loads(raw)["orders"]
+    all_flags = {fl for o in risk_orders for fl in (o.get("riskFlags") or [])}
+    assert "HIGH_VALUE_COD" in all_flags
+    assert "REPEAT_COD_24H" in all_flags
+
+    s, hdrs, csv_bytes = _http_req(port, "GET", "/api/admin/orders/export", headers={"Authorization": f"Bearer {ops_tok}"})
+    assert s == 200 and hdrs.get("content-type", "").startswith("text/csv")
+    csv_txt = csv_bytes.decode("utf-8")
+    assert "'=CMD" in csv_txt
+    assert ",=CMD" not in csv_txt
+
+    s, _, _ = _http_req(
+        port, "POST", "/api/admin/staff",
+        body={"staffId": "y@urbain", "displayName": "Y", "role": "FINANCE", "passcode": "Passcode#12345"},
+        headers={"Authorization": f"Bearer {ops_tok}"},
+    )
+    assert s == 403
+
+    # OPS_MANAGER CAN update paymentStatus to PAID and advance dispatchStage
+    s, _, raw = _http_req(
+        port, "PATCH", "/api/admin/orders",
+        body={"orderNo": ord_risk_no, "dispatchStage": 3, "courierNote": "Steadfast SF-9921", "paymentStatus": "PAID"},
+        headers={"Authorization": f"Bearer {ops_tok}"},
+    )
+    assert s == 200 and json.loads(raw)["order"]["paymentStatus"] == "PAID"
+
+    # Immutable audit log captures ticket reply, order mutations, and CSV export
+    s, _, raw = _http_req(port, "GET", "/api/admin/audit-logs", headers={"Authorization": f"Bearer {super_tok}"})
+    assert s == 200
+    actions = {log["action"] for log in json.loads(raw)["logs"]}
+    assert {"admin_staff_created", "admin_order_updated", "admin_ticket_updated", "admin_orders_exported", "admin_login_ok"} <= actions
+

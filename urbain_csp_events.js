@@ -66,6 +66,8 @@
         invokeGlobal('selectSortOption', arg, stopTarget);
       } else if (action === 'resetPriceFilter') {
         invokeGlobal('resetPriceFilter');
+      } else if (action === 'printInvoice') {
+        if (typeof window.print === 'function') window.print();
       }
       return;
     }

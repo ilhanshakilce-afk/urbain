@@ -68,10 +68,35 @@ BD_DISTRICTS = (
 )
 BD_DISTRICTS_MAP = {d.lower(): d for d in BD_DISTRICTS}
 
+ALLOWED_TICKET_CATEGORIES = frozenset({
+    "Return Request",
+    "Size / Color Exchange",
+    "Delivery Inquiry",
+    "Leather Care / Warranty",
+    "Payment / Invoice",
+})
+ALLOWED_TICKET_STATUSES = frozenset({"Open", "In Review", "Resolved", "Closed"})
+ALLOWED_PAYMENT_STATUSES = frozenset({"COD_PENDING", "POS_PAID", "PAID", "REFUNDED", "CANCELLED"})
+ALLOWED_ADMIN_ROLES = frozenset({"SUPER_ADMIN", "OPS_MANAGER", "SUPPORT_AGENT", "FINANCE"})
+ALLOWED_ADDRESS_LABELS = frozenset({"Home", "Office", "Custom"})
+
 EMAIL_RE = re.compile(r"^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)+$")
 OTP_4_RE = re.compile(r"^\d{4}$")
 OTP_6_RE = re.compile(r"^\d{6}$")
 ORDER_NO_RE = re.compile(r"^URB-[A-Z0-9]{4,16}$")
+TICKET_NO_RE = re.compile(r"^TKT-[A-Z0-9]{4,16}$")
+COUPON_RE = re.compile(r"^[A-Z0-9_-]{3,24}$")
+STAFF_ID_RE = re.compile(r"^[a-z0-9._@-]{3,60}$")
+
+
+def csv_safe_cell(val: Any) -> str:
+    """Prevent CSV / Excel formula injection by quoting dangerous leading characters."""
+    s = clean_text(val, 500)
+    if s and s[0] in ("=", "+", "-", "@", "\t", "\r"):
+        s = "'" + s
+    if any(ch in s for ch in (",", '"', "\n")):
+        s = '"' + s.replace('"', '""') + '"'
+    return s
 
 
 def clean_text(val: Any, max_len: int = 200) -> str:
@@ -92,6 +117,8 @@ def reject_unexpected_keys(
         raise ValidationError("Request payload must be a JSON object.")
     for k in payload.keys():
         kl = str(k).lower()
+        if kl in ("__proto__", "constructor", "prototype"):
+            raise ValidationError(f"Forbidden field rejected: {k}", status_code=400, field=str(k))
         if check_privileged and kl in FORBIDDEN_PRIVILEGED_KEYS:
             raise ValidationError(f"Forbidden field rejected: {k}", status_code=400, field=str(k))
         if k not in allowed_keys:
@@ -246,7 +273,7 @@ def validate_create_order(
         "shippingZone", "shippingFee", "subtotalNum", "totalNum",
         "customerName", "phone", "phone10", "email", "city", "area",
         "streetAddress", "deliveryAddress", "billingAddress", "paymentMethod",
-        "items", "cfTurnstileToken", "website_hp",
+        "couponCode", "discountNum", "items", "cfTurnstileToken", "website_hp",
     })
     reject_unexpected_keys(body, allowed)
 
@@ -341,8 +368,13 @@ def validate_create_order(
     if not re.match(r"^URB-\d{6}$", req_no):
         req_no = ""
 
+    raw_coupon = clean_text(body.get("couponCode", ""), 24).upper()
+    if raw_coupon and not COUPON_RE.match(raw_coupon):
+        raise ValidationError("Invalid promo code format.", field="couponCode")
+
     return {
         "order_no_candidate": req_no,
+        "coupon_code": raw_coupon,
         "channel": channel,
         "status": "Completed" if is_pos else "Order Confirmed",
         "dispatch_stage": 4 if is_pos else 2,
@@ -366,18 +398,24 @@ def validate_create_order(
     }
 
 
-def validate_admin_login(body: dict) -> str:
-    allowed = frozenset({"passcode"})
+def validate_admin_login(body: dict) -> dict:
+    allowed = frozenset({"passcode", "staffId", "totpCode"})
     reject_unexpected_keys(body, allowed)
     pw = clean_text(body.get("passcode", ""), 128)
     if not pw:
         raise ValidationError("Admin passcode is required.", status_code=400, field="passcode")
-    return pw
+    staff_id = clean_text(body.get("staffId", ""), 60).lower()
+    if staff_id and not STAFF_ID_RE.match(staff_id):
+        raise ValidationError("Invalid staff identifier.", status_code=400, field="staffId")
+    totp_raw = re.sub(r"\D", "", clean_text(body.get("totpCode", ""), 12))
+    if totp_raw and not OTP_6_RE.match(totp_raw):
+        raise ValidationError("2FA authenticator code must be 6 digits.", status_code=400, field="totpCode")
+    return {"passcode": pw, "staffId": staff_id, "totpCode": totp_raw}
 
 
 def validate_admin_patch_order(body: dict) -> dict:
-    allowed = frozenset({"orderNo", "dispatchStage", "courierNote"})
-    reject_unexpected_keys(body, allowed)
+    allowed = frozenset({"orderNo", "dispatchStage", "courierNote", "paymentStatus"})
+    reject_unexpected_keys(body, allowed, check_privileged=False)
     order_no = clean_text(body.get("orderNo", ""), 24).upper()
     if not ORDER_NO_RE.match(order_no):
         raise ValidationError("Invalid order number.", field="orderNo")
@@ -390,10 +428,14 @@ def validate_admin_patch_order(body: dict) -> dict:
     if not (1 <= raw_stage <= 4):
         raise ValidationError("Dispatch stage must be between 1 and 4.", field="dispatchStage")
     courier_note = clean_text(body.get("courierNote", ""), 140)
+    pay_status = clean_text(body.get("paymentStatus", ""), 32).upper()
+    if pay_status and pay_status not in ALLOWED_PAYMENT_STATUSES:
+        raise ValidationError("Invalid payment status.", field="paymentStatus")
     return {
         "orderNo": order_no,
         "dispatchStage": raw_stage,
         "courierNote": courier_note,
+        "paymentStatus": pay_status,
     }
 
 
@@ -404,3 +446,181 @@ def validate_track_order_query(raw: str) -> str:
     if not ORDER_NO_RE.match(order_no):
         raise ValidationError("Order not found.", status_code=404, field="order_no")
     return order_no
+
+
+def validate_address_payload(body: dict) -> dict:
+    allowed = frozenset({"label", "recipientName", "phone", "phone10", "district", "area", "streetAddress", "postalCode", "isDefault"})
+    reject_unexpected_keys(body, allowed)
+    label = clean_text(body.get("label", "Home"), 24) or "Home"
+    if label not in ALLOWED_ADDRESS_LABELS:
+        raise ValidationError("Address label must be Home, Office, or Custom.", field="label")
+    recipient = clean_text(body.get("recipientName", ""), 80)
+    if len(recipient) < 2:
+        raise ValidationError("Recipient name is required.", field="recipientName")
+    raw_phone = body.get("phone") if body.get("phone") not in (None, "") else body.get("phone10", "")
+    phone10 = normalize_bd_phone10(raw_phone, required=True)
+    district = validate_bd_district(body.get("district", ""), required=True)
+    area = clean_text(body.get("area", ""), 80)
+    street = clean_text(body.get("streetAddress", ""), 220)
+    if len(street) < 4:
+        raise ValidationError("Street delivery address is required.", field="streetAddress")
+    postal = re.sub(r"[^0-9A-Za-z -]", "", clean_text(body.get("postalCode", ""), 16))
+    return {
+        "label": label,
+        "recipientName": recipient,
+        "phone10": phone10,
+        "district": district,
+        "area": area,
+        "streetAddress": street,
+        "postalCode": postal,
+        "isDefault": bool(body.get("isDefault", False)),
+    }
+
+
+def validate_create_ticket(body: dict) -> dict:
+    allowed = frozenset({"orderNo", "category", "subject", "message"})
+    reject_unexpected_keys(body, allowed)
+    order_no = clean_text(body.get("orderNo", ""), 24).upper()
+    if not ORDER_NO_RE.match(order_no):
+        raise ValidationError("Please select a valid order number.", field="orderNo")
+    category = clean_text(body.get("category", ""), 48)
+    if category not in ALLOWED_TICKET_CATEGORIES:
+        raise ValidationError("Invalid support category.", field="category")
+    subject = clean_text(body.get("subject", ""), 120)
+    if len(subject) < 3:
+        raise ValidationError("Please provide a short subject.", field="subject")
+    message = clean_text(body.get("message", ""), 800)
+    if len(message) < 8:
+        raise ValidationError("Please describe your request (at least 8 characters).", field="message")
+    return {"orderNo": order_no, "category": category, "subject": subject, "message": message}
+
+
+def validate_admin_reply_ticket(body: dict) -> dict:
+    allowed = frozenset({"ticketNo", "status", "adminReply"})
+    reject_unexpected_keys(body, allowed)
+    tno = clean_text(body.get("ticketNo", ""), 24).upper()
+    if not TICKET_NO_RE.match(tno):
+        raise ValidationError("Invalid ticket number.", field="ticketNo")
+    status = clean_text(body.get("status", "In Review"), 24)
+    if status not in ALLOWED_TICKET_STATUSES:
+        raise ValidationError("Invalid ticket status.", field="status")
+    reply = clean_text(body.get("adminReply", ""), 600)
+    return {"ticketNo": tno, "status": status, "adminReply": reply}
+
+
+def validate_admin_inventory_patch(body: dict) -> dict:
+    allowed = frozenset({"handle", "stockQty", "isActive"})
+    reject_unexpected_keys(body, allowed)
+    handle = re.sub(r"[^a-z0-9_-]", "", clean_text(body.get("handle", ""), 48).lower())
+    if not handle:
+        raise ValidationError("Invalid product handle.", field="handle")
+    raw_qty = body.get("stockQty")
+    if isinstance(raw_qty, bool) or not isinstance(raw_qty, int):
+        if isinstance(raw_qty, str) and raw_qty.isdigit():
+            raw_qty = int(raw_qty)
+        else:
+            raise ValidationError("Stock quantity must be an integer 0..10000.", field="stockQty")
+    if not (0 <= raw_qty <= 10_000):
+        raise ValidationError("Stock quantity must be between 0 and 10,000.", field="stockQty")
+    is_active = body.get("isActive")
+    if is_active is not None and not isinstance(is_active, bool):
+        raise ValidationError("isActive must be boolean.", field="isActive")
+    return {"handle": handle, "stockQty": raw_qty, "isActive": is_active}
+
+
+def validate_admin_coupon_create(body: dict) -> dict:
+    allowed = frozenset({"code", "discountType", "discountValue", "minSpend", "maxGlobalUses", "maxPerUser", "expiresDays", "active"})
+    reject_unexpected_keys(body, allowed)
+    code = clean_text(body.get("code", ""), 24).upper()
+    if not COUPON_RE.match(code):
+        raise ValidationError("Coupon code must be 3-24 uppercase letters, numbers, '-' or '_'.", field="code")
+    dtype = clean_text(body.get("discountType", "PERCENT"), 16).upper()
+    if dtype not in ("PERCENT", "FIXED_BDT"):
+        raise ValidationError("Discount type must be PERCENT or FIXED_BDT.", field="discountType")
+
+    def parse_int(name: str, lo: int, hi: int, default_val: Optional[int] = None) -> int:
+        v = body.get(name, default_val)
+        if isinstance(v, bool) or not isinstance(v, int):
+            if isinstance(v, str) and v.isdigit():
+                v = int(v)
+            else:
+                raise ValidationError(f"{name} must be an integer.", field=name)
+        if not (lo <= v <= hi):
+            raise ValidationError(f"{name} must be between {lo} and {hi}.", field=name)
+        return v
+
+    dval = parse_int("discountValue", 1, 90 if dtype == "PERCENT" else 100_000)
+    min_spend = parse_int("minSpend", 0, 500_000, 0)
+    max_global = parse_int("maxGlobalUses", 1, 1_000_000, 100)
+    max_per_user = parse_int("maxPerUser", 1, 100, 1)
+    exp_days = parse_int("expiresDays", 0, 3650, 30)
+    import time as _t
+    expires_at = (_t.time() + exp_days * 86400.0) if exp_days > 0 else 0.0
+    return {
+        "code": code,
+        "discountType": dtype,
+        "discountValue": dval,
+        "minSpend": min_spend,
+        "maxGlobalUses": max_global,
+        "maxPerUser": max_per_user,
+        "expiresAt": expires_at,
+        "active": bool(body.get("active", True)),
+    }
+
+
+def validate_admin_coupon_toggle(body: dict) -> dict:
+    allowed = frozenset({"code", "active"})
+    reject_unexpected_keys(body, allowed)
+    code = clean_text(body.get("code", ""), 24).upper()
+    if not COUPON_RE.match(code):
+        raise ValidationError("Invalid coupon code.", field="code")
+    if not isinstance(body.get("active"), bool):
+        raise ValidationError("active must be boolean.", field="active")
+    return {"code": code, "active": body["active"]}
+
+
+def validate_coupon_preview(body: dict, resolve_product_fn: Callable[[str, str], Optional[dict]]) -> dict:
+    allowed = frozenset({"code", "items"})
+    reject_unexpected_keys(body, allowed)
+    code = clean_text(body.get("code", ""), 24).upper()
+    if not COUPON_RE.match(code):
+        raise ValidationError("Invalid promo code format.", field="code")
+    items = body.get("items")
+    if not isinstance(items, list) or not (1 <= len(items) <= 25):
+        raise ValidationError("Cart items required to validate promo code.", field="items")
+    subtotal = 0
+    for it in items:
+        if not isinstance(it, dict):
+            raise ValidationError("Invalid item entry.", field="items")
+        prod = resolve_product_fn(str(it.get("handle", "")), str(it.get("title", "")))
+        if not prod:
+            raise ValidationError("Unrecognized product in cart.", field="items")
+        q = it.get("qty", 1)
+        if isinstance(q, bool) or not isinstance(q, int) or not (1 <= q <= 20):
+            if isinstance(q, str) and q.isdigit() and 1 <= int(q) <= 20:
+                q = int(q)
+            else:
+                raise ValidationError("Invalid quantity.", field="items")
+        subtotal += int(prod["price_num"]) * q
+    return {"code": code, "subtotalNum": subtotal}
+
+
+def validate_admin_staff_create(body: dict) -> dict:
+    allowed = frozenset({"staffId", "displayName", "role", "passcode", "totpSecret"})
+    reject_unexpected_keys(body, allowed, check_privileged=False)
+    sid = clean_text(body.get("staffId", ""), 60).lower()
+    if not STAFF_ID_RE.match(sid) or sid in ("founder", "admin@urbain"):
+        raise ValidationError("Staff ID must be 3-60 lowercase characters (e.g. ops@urbain).", field="staffId")
+    dname = clean_text(body.get("displayName", ""), 80)
+    if len(dname) < 2:
+        raise ValidationError("Display name required.", field="displayName")
+    role = clean_text(body.get("role", ""), 24).upper()
+    if role not in ALLOWED_ADMIN_ROLES:
+        raise ValidationError("Invalid staff role.", field="role")
+    pw = clean_text(body.get("passcode", ""), 128)
+    if len(pw) < 10:
+        raise ValidationError("Staff passcode must be at least 10 characters.", field="passcode")
+    totp = re.sub(r"[^A-Za-z2-7]", "", clean_text(body.get("totpSecret", ""), 64)).upper()
+    if totp and len(totp) < 16:
+        raise ValidationError("Optional TOTP Base32 secret must be at least 16 chars.", field="totpSecret")
+    return {"staffId": sid, "displayName": dname, "role": role, "passcode": pw, "totpSecret": totp}
