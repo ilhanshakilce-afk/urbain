@@ -1,0 +1,1609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; img-src 'self' https: data: blob:; media-src 'self' https: data: blob:; style-src 'self' 'unsafe-inline' https:; font-src 'self' https: data:; script-src 'self' 'unsafe-inline'; connect-src 'self' https:; base-uri 'self'; object-src 'none';">
+  <title>Signature Leather Collection | URBAIN Official</title>
+  <meta name="description" content="Explore handcrafted luxury leather collections from URBAIN. Authentic craftsmanship, architectural silhouettes.">
+  <link rel="icon" type="image/svg+xml" href="urbain_favicon.svg?v=2">
+  <style>
+    :root {
+      --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --bg-page: #FFFFFF;
+      --text-dark: #122118;
+      --text-muted: #555555;
+      --text-light: #767676;
+      --line-subtle: #E5E7EB;
+      --brand-gold: #8B7355;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    html { overflow-y: scroll; }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg-page);
+      color: var(--text-dark);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* =========================================================================
+       1. TOP HEADER (Matching urbain.com.bd — Desktop & Mobile Responsive)
+       ========================================================================= */
+    #urbain-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--line-subtle);
+      width: 100%;
+      height: 84px;
+    }
+
+    .header-inner {
+      position: relative;
+      max-width: 1560px;
+      margin: 0 auto;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+    }
+
+    .mobile-menu-trigger {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #122118;
+      padding: 6px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .header-left-nav {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .nav-item-link, .nav-trigger-btn {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #222222;
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      padding: 0.5rem 0;
+      transition: color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .nav-item-link:hover, .nav-trigger-btn:hover {
+      color: var(--brand-gold);
+    }
+
+    .nav-dropdown-wrap {
+      position: relative;
+    }
+
+    .mega-menu-popover {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: #FFFFFF;
+      min-width: 220px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+      border: 1px solid var(--line-subtle);
+      padding: 0.75rem 0;
+      display: none;
+      z-index: 1010;
+    }
+
+    .nav-dropdown-wrap:hover .mega-menu-popover {
+      display: block;
+    }
+
+    .mega-menu-list {
+      list-style: none;
+    }
+
+    .mega-menu-list li a {
+      display: block;
+      padding: 0.5rem 1.25rem;
+      font-size: 0.82rem;
+      color: #333333;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .mega-menu-list li a:hover {
+      background: #F8F9FA;
+      color: #000000;
+      font-weight: 600;
+    }
+
+    /* Center Brand: Logo on TOP (44px), URBAIN on BOTTOM */
+    .header-center-brand {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      pointer-events: auto;
+    }
+
+    .brand-anchor {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      text-decoration: none;
+      padding: 2px 8px;
+    }
+
+    .brand-monogram-img {
+      width: 44px;
+      height: 44px;
+      display: block;
+      object-fit: contain;
+      margin-top: -4px;
+      margin-bottom: 2px;
+      transition: transform 0.2s ease;
+    }
+
+    .brand-anchor:hover .brand-monogram-img {
+      transform: scale(1.04);
+    }
+
+    .brand-wordmark {
+      font-family: var(--font-body);
+      font-size: 0.90rem;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      color: #122118;
+      text-transform: uppercase;
+      line-height: 1;
+      display: block;
+    }
+
+    .header-right-nav {
+      display: flex;
+      align-items: center;
+      gap: 1.15rem;
+    }
+
+    .header-icon-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #222222;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 4px;
+      transition: color 0.15s ease;
+    }
+
+    .header-icon-btn:hover {
+      color: var(--brand-gold);
+    }
+
+    .bag-badge {
+      position: absolute;
+      top: -2px;
+      right: -4px;
+      background: #111111;
+      color: #FFFFFF;
+      font-size: 0.65rem;
+      font-weight: 700;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* =========================================================================
+       2. FILTER & SORT TOOLBAR (Matching urbain.com.bd)
+       ========================================================================= */
+    .catalog-filter-bar {
+      max-width: 1560px;
+      margin: 0 auto;
+      padding: 1.25rem 1.5rem 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #F0F0F0;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .filter-left-actions {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      position: relative;
+    }
+
+    .filter-popover-wrap {
+      position: relative;
+    }
+
+    .filter-dropdown-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 0.8rem;
+      color: #4A4A4A;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 4px 0;
+    }
+
+    .filter-dropdown-btn::after {
+      content: "▾";
+      font-size: 0.7rem;
+    }
+
+    .filter-popover-box {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      background: #FFFFFF;
+      border: 1px solid var(--line-subtle);
+      box-shadow: 0 10px 28px rgba(0,0,0,0.09);
+      padding: 0.85rem 1rem;
+      min-width: 210px;
+      display: none;
+      z-index: 950;
+      border-radius: 4px;
+    }
+
+    .filter-popover-box.open {
+      display: block;
+    }
+
+    .filter-option-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      color: #333333;
+      padding: 0.35rem 0;
+      cursor: pointer;
+    }
+
+    .filter-right-stats {
+      display: flex;
+      align-items: center;
+      gap: 1.35rem;
+      font-size: 0.8rem;
+      color: #555555;
+    }
+
+    .items-count-indicator {
+      color: #777777;
+    }
+
+    .sort-control-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .sort-select {
+      border: none;
+      background: transparent;
+      font-size: 0.8rem;
+      color: #333333;
+      cursor: pointer;
+      outline: none;
+      font-family: inherit;
+    }
+
+    .layout-grid-icons {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .grid-mode-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #999999;
+      padding: 2px;
+      display: inline-flex;
+      align-items: center;
+      transition: color 0.15s ease;
+    }
+
+    .grid-mode-btn.active, .grid-mode-btn:hover {
+      color: #111111;
+    }
+
+    /* =========================================================================
+       3. PRODUCT CARDS GRID (Exact 4/5 Aspect Ratio matching urbain.com.bd)
+       ========================================================================= */
+    .collection-main-section {
+      max-width: 1560px;
+      margin: 0 auto;
+      padding: 1.5rem 1.5rem 4rem;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      column-gap: 18px;
+      row-gap: 40px;
+      width: 100%;
+    }
+
+    .products-grid.cols-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    @media (max-width: 1400px) {
+      .products-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    @media (max-width: 1024px) {
+      .products-grid {
+        grid-template-columns: repeat(3, 1fr);
+        column-gap: 14px;
+        row-gap: 30px;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .header-left-nav {
+        display: none !important;
+      }
+      .mobile-menu-trigger {
+        display: inline-flex !important;
+      }
+      #urbain-header {
+        height: 74px;
+      }
+      .brand-monogram-img {
+        width: 36px;
+        height: 36px;
+      }
+      .brand-wordmark {
+        font-size: 0.80rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .products-grid, .products-grid.cols-3 {
+        grid-template-columns: repeat(2, 1fr);
+        column-gap: 10px;
+        row-gap: 24px;
+      }
+      .catalog-filter-bar {
+        padding: 0.9rem 1rem 0.65rem;
+      }
+      .collection-main-section {
+        padding: 1rem 1rem 3rem;
+      }
+      .layout-grid-icons {
+        display: none;
+      }
+    }
+
+    .product-card {
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .product-card-visual-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      background: #F4F3F0;
+      overflow: hidden;
+      display: block;
+    }
+
+    .product-img,
+    .product-img-hover {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .product-img-hover {
+      opacity: 0;
+    }
+
+    .product-card:hover .product-img-hover {
+      opacity: 1;
+      transform: scale(1.03);
+    }
+
+    .product-card:hover .product-img {
+      transform: scale(1.03);
+    }
+
+    .sold-out-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: #000000;
+      color: #FFFFFF;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 3px 6px;
+      z-index: 2;
+    }
+
+    .product-card-info {
+      padding-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .product-title {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: #111111;
+      line-height: 1.35;
+      text-decoration: none;
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .product-title:hover {
+      color: var(--brand-gold);
+    }
+
+    .product-price {
+      font-size: 0.78rem;
+      color: #555555;
+      font-weight: 400;
+    }
+
+    .product-swatches-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .color-swatch-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      display: inline-block;
+      border: 1px solid rgba(0,0,0,0.15);
+    }
+
+    /* =========================================================================
+       5. MOBILE DRAWER, SEARCH MODAL & SHOPPING BAG DRAWER
+       ========================================================================= */
+    .overlay-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 2000;
+      display: none;
+      align-items: flex-start;
+      justify-content: flex-end;
+    }
+
+    .overlay-backdrop.open {
+      display: flex;
+    }
+
+    .overlay-backdrop.left-drawer {
+      justify-content: flex-start;
+    }
+
+    .side-drawer-panel {
+      width: 100%;
+      max-width: 360px;
+      height: 100%;
+      background: #FFFFFF;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 0 30px rgba(0,0,0,0.18);
+      overflow-y: auto;
+    }
+
+    .drawer-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--line-subtle);
+      margin-bottom: 1rem;
+    }
+
+    .drawer-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .drawer-close-x {
+      background: none;
+      border: none;
+      font-size: 1.35rem;
+      cursor: pointer;
+      color: #333333;
+      line-height: 1;
+    }
+
+    .mobile-nav-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .mobile-nav-links a {
+      padding: 0.85rem 0.25rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border-bottom: 1px solid #F3F4F6;
+      color: #122118;
+    }
+
+    .search-input-box {
+      width: 100%;
+      padding: 0.75rem 0.9rem;
+      border: 1px solid #CCCCCC;
+      font-size: 0.9rem;
+      outline: none;
+      margin-bottom: 1rem;
+    }
+
+    .search-results-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .search-result-item {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      padding: 0.5rem;
+      border: 1px solid #F0F0F0;
+      transition: background 0.15s ease;
+    }
+
+    .search-result-item:hover {
+      background: #F9F9F9;
+    }
+
+    .search-result-thumb {
+      width: 48px;
+      height: 60px;
+      object-fit: cover;
+      background: #F4F3F0;
+      flex-shrink: 0;
+    }
+  /* =========================================================================
+       7. GREEN ARCHITECTURAL LUXURY FOOTER
+       ========================================================================= */
+    #site-footer.urbain-footer,
+    #site-footer {
+      background: #182B1F !important;
+      color: #FFFFFF !important;
+      border-top: 1px solid rgba(202, 187, 159, 0.3) !important;
+      padding: 5rem 1.5rem 3rem !important;
+      position: relative !important;
+      overflow: hidden !important;
+    }
+
+    .footer-grid-balanced {
+      display: grid;
+      grid-template-columns: minmax(280px, 430px) max-content max-content;
+      justify-content: center;
+      gap: 5rem;
+      align-items: flex-start;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    @media (max-width: 1080px) {
+      .footer-grid-balanced {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+        gap: 2.75rem;
+      }
+      .footer-grid-balanced .footer-links {
+        align-items: center;
+      }
+    }
+
+    .footer-address-nowrap { white-space: nowrap; }
+    @media (max-width: 640px) { .footer-address-nowrap { white-space: normal; } }
+
+    .footer-brand-column {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .footer-brand-box {
+      margin-bottom: 1.25rem;
+    }
+
+    .footer-social-icons {
+      display: flex;
+      gap: 0.85rem;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .footer-icon-link {
+      width: 40px !important;
+      height: 40px !important;
+      min-width: 40px !important;
+      min-height: 40px !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      background: rgba(255, 255, 255, 0.06) !important;
+      border-radius: 8px !important;
+      border: 1px solid rgba(202, 187, 159, 0.25) !important;
+      transition: all 0.25s ease !important;
+      text-decoration: none !important;
+      padding: 0 !important;
+      overflow: hidden !important;
+    }
+
+    .footer-icon-link:hover {
+      background: rgba(202, 187, 159, 0.2) !important;
+      border-color: var(--gold) !important;
+      transform: translateY(-2px) !important;
+    }
+
+    .footer-icon-link img,
+    .footer-social-icons a img {
+      width: 20px !important;
+      height: 20px !important;
+      max-width: 20px !important;
+      max-height: 20px !important;
+      object-fit: contain !important;
+      display: block !important;
+    }
+
+    .footer-icon-link svg {
+      width: 20px !important;
+      height: 20px !important;
+      display: block !important;
+    }
+
+    .footer-giant-watermark {
+      font-family: 'Cinzel', serif !important;
+      font-size: clamp(1.2rem, 6.2vw, 9rem) !important;
+      font-weight: 800 !important;
+      letter-spacing: 0.14em !important;
+      color: #FFFFFF !important;
+      opacity: 0.35 !important;
+      text-align: center !important;
+      margin: 3.5rem auto 1.5rem !important;
+      line-height: 1 !important;
+      user-select: none !important;
+      pointer-events: none !important;
+      text-transform: uppercase !important;
+      white-space: nowrap !important;
+      max-width: 100% !important;
+      overflow: hidden !important;
+    }
+
+    
+    :root {
+      --gold: #CABB9F;
+      --forest: #182B1F;
+    }
+
+
+    
+    /* Sticky Bottom Footer: Always anchored flush to page bottom with 0px gap underneath */
+    html { height: 100%; }
+    body {
+      min-height: 100vh !important;
+      min-height: 100dvh !important;
+      display: flex !important;
+      flex-direction: column !important;
+      margin: 0 !important;
+    }
+    body > main {
+      flex: 1 0 auto !important;
+      width: 100%;
+    }
+    #site-footer,
+    footer.urbain-footer {
+      margin-top: auto !important;
+      margin-bottom: 0 !important;
+      width: 100% !important;
+      flex-shrink: 0 !important;
+    }
+  
+    /* Compact Editorial Footer Layout: Classic Top Row (Brand left + Links right) over Big URBAIN below */
+    footer#site-footer,
+    footer.urbain-footer {
+      padding: 3.5rem 1.5rem 2rem !important;
+    }
+    .footer-grid-balanced {
+      display: grid !important;
+      grid-template-columns: minmax(280px, 410px) max-content max-content !important;
+      justify-content: space-between !important;
+      gap: 3rem !important;
+      align-items: flex-start !important;
+      max-width: 1400px !important;
+      width: 100% !important;
+      margin: 0 auto !important;
+    }
+    .footer-brand-column {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      text-align: center !important;
+      padding-bottom: 0 !important;
+    }
+    .footer-brand-box {
+      margin-bottom: 1rem !important;
+    }
+    .footer-social-icons {
+      justify-content: center !important;
+    }
+    .footer-links-columns {
+      display: contents !important;
+    }
+    .footer-giant-watermark {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+      font-size: clamp(3.4rem, 10.2vw, 11rem) !important;
+      font-weight: 800 !important;
+      letter-spacing: 0.2em !important;
+      color: #FFFFFF !important;
+      opacity: 0.34 !important;
+      text-align: center !important;
+      margin: 2.5rem auto 1.5rem !important;
+      line-height: 0.95 !important;
+      padding: 0 !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      overflow: hidden !important;
+      white-space: nowrap !important;
+    }
+    @media (max-width: 1080px) {
+      .footer-grid-balanced {
+        grid-template-columns: 1fr !important;
+        justify-items: center !important;
+        text-align: center !important;
+        gap: 2.5rem !important;
+      }
+      .footer-grid-balanced .footer-links {
+        align-items: center !important;
+      }
+    }
+  
+/* =========================================================================
+       1. PIXEL-LOCKED CANONICAL URBAIN HEADER & MEGA-DROPDOWNS
+       ========================================================================= */
+    #posh-header {
+      position: fixed !important;
+      top: 0; left: 0; right: 0; width: 100%;
+      z-index: 1000;
+      background: #FFFFFF !important;
+      border-bottom: 1px solid #ECECEC !important;
+      min-height: 64px !important;
+      height: 64px !important;
+      padding: 0 !important;
+      display: flex;
+      align-items: center;
+      transition: all 0.3s ease;
+    }
+    #posh-header:has(.nav-dropdown-wrap:hover),
+    #posh-header:has(.nav-dropdown-wrap.is-open) {
+      background: #FFFFFF !important;
+      border-bottom-color: transparent !important;
+      box-shadow: none !important;
+    }
+    .header-container-trio {
+      max-width: 100%;
+      margin: 0 auto;
+      padding-left: 40px !important;
+      padding-right: 40px !important;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+    }
+    .header-left-nav {
+      display: flex;
+      align-items: center;
+      gap: 16px !important;
+      justify-content: flex-start;
+      flex: 0 1 auto;
+    }
+    .nav-static-link,
+    .nav-trigger-btn {
+      font-family: "Plus Jakarta Sans", sans-serif !important;
+      font-size: 10.5px !important;
+      font-weight: 500 !important;
+      letter-spacing: 0.12em !important;
+      text-transform: uppercase !important;
+      color: #1C1D1F !important;
+      background: transparent !important;
+      border: none !important;
+      cursor: pointer !important;
+      padding: 0.75rem 0 !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      white-space: nowrap !important;
+      line-height: 1 !important;
+      transition: color 0.2s ease !important;
+    }
+    .nav-static-link:hover,
+    .nav-trigger-btn:hover,
+    .nav-dropdown-wrap:hover .nav-trigger-btn,
+    .nav-dropdown-wrap.is-open .nav-trigger-btn {
+      color: #8B7355 !important;
+    }
+    .nav-dropdown-wrap { position: relative; display: inline-flex; align-items: center; }
+    .nav-dropdown-wrap::after {
+      content: ""; position: absolute; top: 100%; left: -15px; right: -15px; height: 45px;
+      background: transparent; z-index: 1002; pointer-events: auto;
+    }
+    .header-center-lockup {
+      position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+      display: flex; justify-content: center; align-items: center; z-index: 1010;
+    }
+    #posh-header .urbain-wordmark-text {
+      font-family: "Plus Jakarta Sans", sans-serif !important;
+      font-size: 1.55rem !important;
+      font-weight: 800 !important;
+      letter-spacing: 0.22em !important;
+      color: #122118 !important;
+      text-transform: uppercase !important;
+      white-space: nowrap !important;
+      line-height: 1 !important;
+    }
+    .header-right-nav { display: flex; align-items: center; justify-content: flex-end; }
+    .header-utility-icons { display: flex; align-items: center; gap: 1.25rem; }
+    .util-icon-btn {
+      color: #1C1D1F; display: inline-flex; align-items: center; justify-content: center;
+      position: relative; transition: color 0.2s ease;
+    }
+    .util-icon-btn:hover { color: #8B7355; }
+    .cart-count {
+      position: absolute; top: -6px; right: -8px; background: #00524d; color: #FFFFFF;
+      font-size: 0.65rem; font-weight: 700; width: 16px; height: 16px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .header-menu-hamburger {
+      display: none; background: none; border: none; font-size: 1.25rem; cursor: pointer; color: #1C1D1F;
+    }
+    .mega-full-dropdown {
+      position: fixed; top: 63px !important; left: 0; right: 0; width: 100% !important;
+      background: #FFFFFF; border-top: none !important; border-bottom: 1px solid #ECECEC;
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.07); padding: 1.75rem 0 2.5rem !important;
+      opacity: 0; pointer-events: none; visibility: hidden; transform: translateY(-4px);
+      transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease; z-index: 999;
+    }
+    .nav-dropdown-wrap:hover .mega-full-dropdown,
+    .nav-dropdown-wrap.is-open .mega-full-dropdown {
+      opacity: 1 !important; pointer-events: auto !important; visibility: visible !important; transform: translateY(0) !important;
+    }
+    .mega-panel-inner {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      width: 100%; padding: 0 40px !important;
+    }
+    .mega-subcats-col { display: flex; flex-direction: column; gap: 1.35rem; min-width: 240px; }
+    .mega-subcat-item { font-size: 1rem; font-weight: 500; color: #1C1D1F; transition: color 0.2s, transform 0.2s; display: inline-block; }
+    .mega-subcat-item:hover { color: #8B7355; transform: translateX(4px); }
+    .mega-visuals-col { display: flex; gap: 1.75rem; align-items: center; }
+    .mega-card-item {
+      position: relative; width: 220px; height: 225px; border-radius: 4px; overflow: hidden;
+      display: block; background: #F4F2EC; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+      transition: transform 0.35s ease;
+    }
+    .mega-card-item:hover { transform: translateY(-3px); }
+    .mega-card-item img { width: 100%; height: 100%; object-fit: cover; object-position: center 42%; display: block; }
+    .mega-card-item::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.42) 0%, rgba(0,0,0,0.08) 28%, rgba(0,0,0,0) 52%);
+      pointer-events: none; z-index: 1;
+    }
+    .mega-card-pill {
+      position: absolute; bottom: 14px; left: 16px; z-index: 2;
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      color: #FFFFFF; text-shadow: 0 1px 8px rgba(0,0,0,0.55);
+    }
+
+    /* Mobile Drawer */
+    .overlay-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 2000;
+      opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.28s ease, visibility 0.28s;
+    }
+    .overlay-backdrop.open { opacity: 1; visibility: visible; pointer-events: auto; }
+    .side-drawer-panel {
+      position: fixed; top: 0; left: 0; bottom: 0; width: min(340px, 86vw);
+      background: #FFFFFF; padding: 22px 24px; display: flex; flex-direction: column;
+      transform: translateX(-100%); transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .overlay-backdrop.open .side-drawer-panel { transform: translateX(0); }
+    .drawer-header-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 16px; border-bottom: 1px solid #EAEAEA; margin-bottom: 16px;
+    }
+    .drawer-title { font-size: 0.85rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--forest); }
+    .drawer-close-x { border: none; background: none; font-size: 1.6rem; cursor: pointer; color: #333; line-height: 1; }
+    .mobile-nav-links { display: flex; flex-direction: column; gap: 14px; }
+    .mobile-nav-links a { font-size: 0.92rem; font-weight: 600; color: #1C1D1F; padding: 6px 0; border-bottom: 1px solid #F3F3F3; }
+
+    /* =========================================================================
+       2. EDITORIAL 2-COLUMN SPLIT PRODUCT SHOWCASE (LEFT 2-COL PHOTOS | RIGHT STICKY PANEL)
+       ========================================================================= */
+    
+    main, .catalog-hero, .catalog-filter-bar { margin-top: 0; }
+    body { padding-top: 64px; }
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="urbain_responsive.css?v=7">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="URBAIN">
+  <meta property="og:title" content="Signature Leather Collection | URBAIN Official">
+  <meta property="og:description" content="Explore handcrafted luxury leather collections from URBAIN. Authentic craftsmanship, architectural silhouettes.">
+  <meta property="og:image" content="extracted_assets/urbain_store/images/backpack/img_01.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+
+  <!-- =========================================================================
+       1. TOP NAVIGATION BAR (Matching urbain.com.bd)
+       ========================================================================= -->
+  <header id="posh-header">
+    <div class="header-container-trio">
+      <nav class="header-left-nav">
+        <!-- Dropdown 1: GENT -->
+        <div class="nav-dropdown-wrap" data-menu="men">
+          <button class="nav-trigger-btn" type="button" data-href="bags.html?gender=men" aria-expanded="false" aria-haspopup="true">
+            <span>GENT</span>
+          </button>
+          <div class="mega-full-dropdown">
+            <div class="mega-panel-inner">
+              <div class="mega-subcats-col">
+                <a href="backpacks.html?gender=men" class="mega-subcat-item">Bags</a>
+                <a href="accessories.html" class="mega-subcat-item">Accessories</a>
+                <a href="professionals.html?gender=men" class="mega-subcat-item">Professionals</a>
+              </div>
+              <div class="mega-visuals-col">
+                <a href="bags.html?gender=men" class="mega-card-item">
+                  <img src="extracted_assets/urbain_store/images/backpack/img_01.jpg" alt="Gent Collection" decoding="async">
+                  <span class="mega-card-pill pill-light">GENT</span>
+                </a>
+                <a href="accessories.html" class="mega-card-item">
+                  <img src="extracted_assets/urbain_store/images/sunglass-holder/img_03.jpg" alt="Accessories" decoding="async">
+                  <span class="mega-card-pill pill-light">ACCESSORIES</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dropdown 2: MUSE -->
+        <div class="nav-dropdown-wrap" data-menu="women">
+          <button class="nav-trigger-btn" type="button" data-href="women.html" aria-expanded="false" aria-haspopup="true">
+            <span>MUSE</span>
+          </button>
+          <div class="mega-full-dropdown">
+            <div class="mega-panel-inner">
+              <div class="mega-subcats-col">
+                <a href="backpacks.html?gender=women" class="mega-subcat-item">Bags</a>
+                <a href="accessories.html" class="mega-subcat-item">Accessories</a>
+                <a href="professionals.html?gender=women" class="mega-subcat-item">Professionals</a>
+              </div>
+              <div class="mega-visuals-col">
+                <a href="women.html" class="mega-card-item">
+                  <img src="extracted_assets/urbain_store/images/victoria/img_02.jpg" alt="Muse Collection" decoding="async">
+                  <span class="mega-card-pill pill-light">MUSE</span>
+                </a>
+                <a href="accessories.html" class="mega-card-item">
+                  <img src="extracted_assets/urbain_store/images/sunglass-holder/img_03.jpg" alt="Accessories" decoding="async">
+                  <span class="mega-card-pill pill-light">ACCESSORIES</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dropdown 3: PROFESSIONALS -->
+        <div class="nav-dropdown-wrap" data-menu="professionals">
+          <button class="nav-trigger-btn" type="button" data-href="professionals.html" aria-expanded="false" aria-haspopup="true">
+            <span>PROFESSIONALS</span>
+          </button>
+          <div class="mega-full-dropdown">
+            <div class="mega-panel-inner">
+              <div class="mega-subcats-col">
+                <a href="professionals.html?gender=men" class="mega-subcat-item">For Gent</a>
+                <a href="professionals.html?gender=women" class="mega-subcat-item">For Muse</a>
+                <a href="professionals.html" class="mega-subcat-item">All Professionals</a>
+              </div>
+              <div class="mega-visuals-col">
+                <a href="professionals.html?gender=men" class="mega-card-item">
+                  <img src="extracted_assets/urbain_store/images/urban-exclusive/img_01.jpg" alt="Gent Professionals" decoding="async">
+                  <span class="mega-card-pill pill-light">FOR GENT</span>
+                </a>
+                <a href="professionals.html?gender=women" class="mega-card-item">
+                  <img src="extracted_assets/urbain_store/images/victoria/img_01.jpg" alt="Muse Professionals" decoding="async">
+                  <span class="mega-card-pill pill-light">FOR MUSE</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 4: ACCESSORIES -->
+        <a href="accessories.html" class="nav-static-link">ACCESSORIES</a>
+
+        <!-- Dropdown 5: BAGPACK -->
+        <div class="nav-dropdown-wrap" data-menu="bagpack">
+          <button class="nav-trigger-btn" type="button" data-href="backpacks.html" aria-expanded="false" aria-haspopup="true">
+            <span>BAGPACK</span>
+          </button>
+          <div class="mega-full-dropdown">
+            <div class="mega-panel-inner">
+              <div class="mega-subcats-col">
+                <a href="backpacks.html?gender=men" class="mega-subcat-item">For Gent</a>
+                <a href="backpacks.html?gender=women" class="mega-subcat-item">For Muse</a>
+                <a href="backpacks.html" class="mega-subcat-item">All Bagpacks</a>
+              </div>
+              <div class="mega-visuals-col">
+                <a href="backpacks.html?gender=men" class="mega-card-item">
+                  <img src="extracted_assets/products_hd/backpack_black.jpg" alt="Gent Bagpacks" decoding="async">
+                  <span class="mega-card-pill pill-light">FOR GENT</span>
+                </a>
+                <a href="backpacks.html?gender=women" class="mega-card-item">
+                  <img src="extracted_assets/products_hd/amara_cognac.jpg" alt="Muse Bagpacks" decoding="async">
+                  <span class="mega-card-pill pill-light">FOR MUSE</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 6: BESTSELLERS -->
+        <a href="bestsellers.html" class="nav-static-link">BESTSELLERS</a>
+        <a href="#track-order" class="nav-static-link">ORDER</a>
+      </nav>
+
+      <!-- Center Brand Lockup -->
+      <div class="header-center-lockup" id="header-center-brand">
+        <a href="urbain.html" class="urbain-morph-brand" aria-label="URBAIN Home">
+          <div class="urbain-wordmark-box">
+            <span class="urbain-wordmark-text">URBAIN</span>
+          </div>
+        </a>
+      </div>
+
+      <!-- Right Utility Icons -->
+      <nav class="header-right-nav">
+        <div class="header-utility-icons">
+          <a href="#search" class="util-icon-btn" title="Search" onclick="toggleSearchModal(true); return false;">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          </a>
+          <a href="#account" class="util-icon-btn" title="Account Concierge" onclick="toggleConciergeDrawer(true); return false;">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+          </a>
+          <a href="#cart" class="util-icon-btn util-cart-badge" title="Shopping Bag" onclick="toggleCartDrawer(true); return false;">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+            <span class="cart-count">0</span>
+          </a>
+          <button class="header-menu-hamburger" onclick="toggleMobileDrawer(true); return false;" aria-label="Open Navigation Menu">
+            <span>☰</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       2. FILTER & SORT TOOLBAR (Matching urbain.com.bd)
+       ========================================================================= -->
+  <section class="catalog-filter-bar">
+    <div class="filter-left-actions">
+      <!-- Availability Filter -->
+      <div class="filter-popover-wrap">
+        <button class="filter-dropdown-btn" type="button" onclick="toggleFilterBox('avail-filter-box')">Availability</button>
+        <div id="avail-filter-box" class="filter-popover-box">
+          <label class="filter-option-row">
+            <input type="radio" name="avail_filter" value="all" checked onchange="applyCatalogFilters()"> All items
+          </label>
+          <label class="filter-option-row">
+            <input type="radio" name="avail_filter" value="instock" onchange="applyCatalogFilters()"> In stock
+          </label>
+          <label class="filter-option-row">
+            <input type="radio" name="avail_filter" value="outofstock" onchange="applyCatalogFilters()"> Out of stock
+          </label>
+        </div>
+      </div>
+
+      <!-- Price Filter -->
+      <div class="filter-popover-wrap">
+        <button class="filter-dropdown-btn" type="button" onclick="toggleFilterBox('price-filter-box')">Price</button>
+        <div id="price-filter-box" class="filter-popover-box">
+          <label class="filter-option-row">
+            <input type="radio" name="price_filter" value="all" checked onchange="applyCatalogFilters()"> All prices (Up to Tk 4,690)
+          </label>
+          <label class="filter-option-row">
+            <input type="radio" name="price_filter" value="under2500" onchange="applyCatalogFilters()"> Under Tk 2,500 BDT
+          </label>
+          <label class="filter-option-row">
+            <input type="radio" name="price_filter" value="2500plus" onchange="applyCatalogFilters()"> Tk 2,500 – Tk 4,690 BDT
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="filter-right-stats">
+      <span class="items-count-indicator" id="items-count-label">5 items</span>
+      <div class="sort-control-wrap">
+        <span>Sort</span>
+        <select class="sort-select" id="catalog-sort-select" aria-label="Sort products" onchange="applyCatalogSort(this.value)">
+          <option value="featured">Featured</option>
+          <option value="relevant">Most relevant</option>
+          <option value="bestselling">Best selling</option>
+          <option value="az">Alphabetically, A-Z</option>
+          <option value="za">Alphabetically, Z-A</option>
+          <option value="price_asc">Price, low to high</option>
+          <option value="price_desc">Price, high to low</option>
+          <option value="date_asc">Date, old to new</option>
+          <option value="date_desc">Date, new to old</option>
+        </select>
+      </div>
+      <div class="layout-grid-icons">
+        <button type="button" class="grid-mode-btn active" id="grid-btn-5" onclick="setGridCols(5)" title="5-Column View" aria-label="5 columns">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect></svg>
+        </button>
+        <button type="button" class="grid-mode-btn" id="grid-btn-3" onclick="setGridCols(3)" title="Compact View" aria-label="3 columns">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="4" width="18" height="6"></rect><rect x="3" y="14" width="18" height="6"></rect></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       3. COLLECTION PRODUCTS GRID (100% Local Synchronized Assets)
+       ========================================================================= -->
+  <main class="collection-main-section">
+    <div class="products-grid" id="main-products-grid">
+      <article class="product-card" data-handle="executive" data-index="0" data-title="Executive" data-price="3490.0" data-stock="1" data-collections="men,bags,professionals">
+        <a href="product.html?item=executive" class="product-card-visual-wrap">
+          
+          <img src="extracted_assets/urbain_store/images/executive/img_01.jpg" alt="Executive" class="product-img" loading="lazy" decoding="async">
+          <img src="extracted_assets/urbain_store/images/executive/img_02.jpg" alt="Executive" class="product-img-hover" loading="lazy" decoding="async">
+        </a>
+        <div class="product-card-info">
+          <a href="product.html?item=executive" class="product-title">Executive</a>
+          <div class="product-price">Tk 3,490.00 BDT</div>
+          <div class="product-swatches-row">
+            <span class="color-swatch-dot" style="background-color: #1C1D1F;"></span>
+          </div>
+        </div>
+      </article>
+      <article class="product-card" data-handle="urban-exclusive" data-index="1" data-title="Urban Exclusive" data-price="3590.0" data-stock="1" data-collections="men,bags,professionals">
+        <a href="product.html?item=urban-exclusive" class="product-card-visual-wrap">
+          
+          <img src="extracted_assets/urbain_store/images/urban-exclusive/img_01.jpg" alt="Urban Exclusive" class="product-img" loading="lazy" decoding="async">
+          <img src="extracted_assets/urbain_store/images/urban-exclusive/img_02.jpg" alt="Urban Exclusive" class="product-img-hover" loading="lazy" decoding="async">
+        </a>
+        <div class="product-card-info">
+          <a href="product.html?item=urban-exclusive" class="product-title">Urban Exclusive</a>
+          <div class="product-price">Tk 3,590.00 BDT</div>
+          <div class="product-swatches-row">
+            <span class="color-swatch-dot" style="background-color: #1C1D1F;"></span>
+          </div>
+        </div>
+      </article>
+      <article class="product-card" data-handle="metro" data-index="2" data-title="Metro" data-price="3990.0" data-stock="1" data-collections="men,bags,professionals">
+        <a href="product.html?item=metro" class="product-card-visual-wrap">
+          
+          <img src="extracted_assets/urbain_store/images/metro/img_01.jpg" alt="Metro" class="product-img" loading="lazy" decoding="async">
+          <img src="extracted_assets/urbain_store/images/metro/img_02.jpg" alt="Metro" class="product-img-hover" loading="lazy" decoding="async">
+        </a>
+        <div class="product-card-info">
+          <a href="product.html?item=metro" class="product-title">Metro</a>
+          <div class="product-price">Tk 3,990.00 BDT</div>
+          <div class="product-swatches-row">
+            <span class="color-swatch-dot" style="background-color: #A0522D;"></span><span class="color-swatch-dot" style="background-color: #1C1D1F;"></span>
+          </div>
+        </div>
+      </article>
+      <article class="product-card" data-handle="metro-vault" data-index="3" data-title="Metro Vault" data-price="3290.0" data-stock="1" data-collections="men,bags,professionals">
+        <a href="product.html?item=metro-vault" class="product-card-visual-wrap">
+          
+          <img src="extracted_assets/urbain_store/images/metro-vault/img_01.jpg" alt="Metro Vault" class="product-img" loading="lazy" decoding="async">
+          <img src="extracted_assets/urbain_store/images/metro-vault/img_02.jpg" alt="Metro Vault" class="product-img-hover" loading="lazy" decoding="async">
+        </a>
+        <div class="product-card-info">
+          <a href="product.html?item=metro-vault" class="product-title">Metro Vault</a>
+          <div class="product-price">Tk 3,290.00 BDT</div>
+          <div class="product-swatches-row">
+            <span class="color-swatch-dot" style="background-color: #1C1D1F;"></span>
+          </div>
+        </div>
+      </article>
+      <article class="product-card" data-handle="ceo" data-index="4" data-title="Ceo" data-price="2990.0" data-stock="1" data-collections="men,bags,professionals">
+        <a href="product.html?item=ceo" class="product-card-visual-wrap">
+          
+          <img src="extracted_assets/urbain_store/images/ceo/img_01.jpg" alt="Ceo" class="product-img" loading="lazy" decoding="async">
+          <img src="extracted_assets/urbain_store/images/ceo/img_02.jpg" alt="Ceo" class="product-img-hover" loading="lazy" decoding="async">
+        </a>
+        <div class="product-card-info">
+          <a href="product.html?item=ceo" class="product-title">Ceo</a>
+          <div class="product-price">Tk 2,990.00 BDT</div>
+          <div class="product-swatches-row">
+            <span class="color-swatch-dot" style="background-color: #8B5A2B;"></span><span class="color-swatch-dot" style="background-color: #1C1D1F;"></span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <!-- =========================================================================
+       4. EMAIL SIGNUP NEWSLETTER (Matching urbain.com.bd)
+       ========================================================================= -->
+  <footer id="site-footer" class="urbain-footer">
+    <div class="container footer-grid-balanced">
+      
+      <!-- Left Column: Master Brand Block (Centered crest + bio + icons) -->
+      <div class="footer-brand-column">
+        <div class="footer-brand-box">
+          <img src="urbain_crest_gold.svg" alt="URBAIN Crest Logo" style="height: 105px; width: auto; object-fit: contain;" decoding="async">
+        </div>
+        <p style="color: rgba(255, 255, 255, 0.72); font-size: 0.96rem; line-height: 1.68; margin-bottom: 1.35rem; max-width: 44ch;">
+          Urbain blends cutting-edge fashion with artisanal craftsmanship. Elevate your look with our meticulously crafted leather goods.
+        </p>
+        <div class="footer-social-icons">
+          <a href="https://instagram.com/urbain_dhaka" target="_blank" rel="noopener noreferrer" title="Instagram" class="footer-icon-link">
+            <img src="social_logos/instagram.svg" alt="Instagram" decoding="async">
+          </a>
+          <a href="https://wa.me/8801774041984" target="_blank" rel="noopener noreferrer" title="WhatsApp Concierge" class="footer-icon-link">
+            <img src="social_logos/whatsapp.svg" alt="WhatsApp" decoding="async">
+          </a>
+          <a href="https://facebook.com/theRAWcorporation/" target="_blank" rel="noopener noreferrer" title="Facebook" class="footer-icon-link">
+            <img src="social_logos/facebook.svg" alt="Facebook" decoding="async">
+          </a>
+          <a href="mailto:urbaindhaka@gmail.com" title="Email" class="footer-icon-link">
+            <img src="social_logos/email.svg" alt="Email" decoding="async">
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Columns: Collections & Boutiques + Flagship Salon & Concierge -->
+      <div class="footer-links-columns">
+        <!-- Right Column 1: Collections & Boutiques -->
+        <div>
+          <p class="footer-heading" style="color: var(--gold); font-size: 0.84rem; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 1.15rem; font-weight: 700;">Collections &amp; Boutiques</p>
+          <ul class="footer-links" style="list-style: none; display: flex; flex-direction: column; gap: 0.72rem;">
+            <li><a href="professionals.html" style="color: rgba(255, 255, 255, 0.72); text-decoration: none; font-size: 0.88rem;">Professionals</a></li>
+            <li><a href="accessories.html" style="color: rgba(255, 255, 255, 0.72); text-decoration: none; font-size: 0.88rem;">Accessories</a></li>
+            <li><a href="backpacks.html" style="color: rgba(255, 255, 255, 0.72); text-decoration: none; font-size: 0.88rem;">Bagpack</a></li>
+            <li><a href="#track-order" style="color: rgba(255, 255, 255, 0.72); text-decoration: none; font-size: 0.88rem;">Track My Order</a></li>
+            <li><a href="https://ilhanshakilce-afk.github.io/raw-corporation/" target="_blank" rel="noopener noreferrer" style="color: var(--gold); text-decoration: none; font-size: 0.88rem;">← Return to RAW Atelier</a></li>
+          </ul>
+        </div>
+
+        <!-- Right Column 2: Flagship Salon & Concierge -->
+        <div>
+          <p class="footer-heading" style="color: var(--gold); font-size: 0.84rem; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 1.15rem; font-weight: 700;">Flagship Salon &amp; Concierge</p>
+          <ul class="footer-links" style="list-style: none; display: flex; flex-direction: column; gap: 0.72rem;">
+            <li><span style="color: rgba(255, 255, 255, 0.92); font-size: 0.88rem; font-weight: 600;">Banani Flagship Studio</span></li>
+            <li><span class="footer-address-nowrap" style="color: rgba(255, 255, 255, 0.72); font-size: 0.85rem;">Stitches BD, House 142, Road 12, Banani, Dhaka</span></li>
+            <li><a href="tel:01774041984" style="color: var(--gold); text-decoration: none; font-size: 0.88rem;">Concierge: 01774-041984</a></li>
+            <li><a href="mailto:urbaindhaka@gmail.com" style="color: rgba(255, 255, 255, 0.72); text-decoration: none; font-size: 0.88rem;">urbaindhaka@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Copyright Ledger -->
+    <div class="container" style="max-width: 1400px; margin: 0 auto; border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 1.25rem; display: flex; justify-content: flex-start; align-items: center; font-size: 0.78rem; color: rgba(255, 255, 255, 0.65);">
+      <div>
+        <p style="margin: 0;">© 2026 URBAIN. All Rights Reserved. A Haute Couture Diffusion Trademark of RAW Corporation.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       6. MOBILE NAVIGATION DRAWER (Phone & Tablet Responsive Menu)
+       ========================================================================= -->
+  <div id="mobile-drawer-overlay" class="overlay-backdrop left-drawer" onclick="if(event.target===this) toggleMobileDrawer(false)">
+    <div class="side-drawer-panel">
+      <div class="drawer-header-bar">
+        <span class="drawer-title">URBAIN Menu</span>
+        <button type="button" class="drawer-close-x" onclick="toggleMobileDrawer(false)" aria-label="Close menu">&times;</button>
+      </div>
+      <nav class="mobile-nav-links">
+        <a href="urbain.html">URBAIN Home</a>
+        <a href="bags.html?gender=men">GENT Collection</a>
+        <a href="bags.html?gender=women">MUSE Collection</a>
+        <a href="professionals.html">PROFESSIONALS</a>
+        <a href="accessories.html">ACCESSORIES</a>
+        <a href="backpacks.html?gender=men">BAGPACK - For Gent</a>
+        <a href="backpacks.html?gender=women">BAGPACK - For Muse</a>
+        <a href="backpacks.html">ALL BAGPACKS</a>
+        <a href="bestsellers.html">BESTSELLERS</a>
+        <a href="#track-order" onclick="if(window.toggleMobileDrawer)toggleMobileDrawer(false);">ORDER — Track My Order</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       7. LIVE SEARCH MODAL (Safe DOM Rendering, Zero XSS)
+       ========================================================================= -->
+  <div id="search-modal-overlay" class="overlay-backdrop" onclick="if(event.target===this) toggleSearchModal(false)">
+    <div class="side-drawer-panel">
+      <div class="drawer-header-bar">
+        <span class="drawer-title">Search URBAIN</span>
+        <button type="button" class="drawer-close-x" onclick="toggleSearchModal(false)" aria-label="Close search">&times;</button>
+      </div>
+      <input type="search" id="live-search-input" class="search-input-box" placeholder="Search bags, bagpacks, pouches..." oninput="runLiveSearch(this.value)">
+      <div id="live-search-results" class="search-results-list"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       8. SHOPPING BAG DRAWER
+       ========================================================================= -->
+  <div id="cart-drawer-overlay" class="overlay-backdrop" onclick="if(event.target===this) toggleCartDrawer(false)">
+    <div class="side-drawer-panel">
+      <div class="drawer-header-bar">
+        <span class="drawer-title">Shopping Bag</span>
+        <button type="button" class="drawer-close-x" onclick="toggleCartDrawer(false)" aria-label="Close bag">&times;</button>
+      </div>
+      <div id="cart-items-container" style="flex:1; font-size:0.85rem; color:#555555;">
+        Your shopping bag is currently empty. Click any product to explore details or inquire via WhatsApp Concierge.
+      </div>
+      <a href="https://wa.me/8801774041984" target="_blank" rel="noopener noreferrer" style="display:block; text-align:center; background:#122118; color:#FFFFFF; padding:0.85rem; font-size:0.8rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; margin-top:1rem;">
+        Order via WhatsApp Concierge
+      </a>
+    </div>
+  </div>
+
+  <script src="products_data.js"></script>
+  <script>
+    function toggleMobileDrawer(open) {
+      const el = document.getElementById('mobile-drawer-overlay');
+      if (el) el.classList.toggle('open', !!open);
+    }
+
+    function toggleSearchModal(open) {
+      const el = document.getElementById('search-modal-overlay');
+      if (el) {
+        el.classList.toggle('open', !!open);
+        if (open) {
+          const inp = document.getElementById('live-search-input');
+          if (inp) { inp.focus(); runLiveSearch(inp.value); }
+        }
+      }
+    }
+
+    function toggleCartDrawer(open) {
+      const el = document.getElementById('cart-drawer-overlay');
+      if (el) el.classList.toggle('open', !!open);
+    }
+
+    function toggleFilterBox(boxId) {
+      document.querySelectorAll('.filter-popover-box').forEach(b => {
+        if (b.id === boxId) b.classList.toggle('open');
+        else b.classList.remove('open');
+      });
+    }
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.filter-popover-wrap')) {
+        document.querySelectorAll('.filter-popover-box').forEach(b => b.classList.remove('open'));
+      }
+    });
+
+    function setGridCols(cols) {
+      const grid = document.getElementById('main-products-grid');
+      if (!grid) return;
+      grid.classList.toggle('cols-3', cols === 3);
+      document.getElementById('grid-btn-5')?.classList.toggle('active', cols === 5);
+      document.getElementById('grid-btn-3')?.classList.toggle('active', cols === 3);
+    }
+
+    function applyCatalogFilters() {
+      const avail = document.querySelector('input[name="avail_filter"]:checked')?.value || 'all';
+      const price = document.querySelector('input[name="price_filter"]:checked')?.value || 'all';
+      const params = new URLSearchParams(window.location.search);
+      const genderParam = (params.get('gender') || '').toLowerCase().trim();
+
+      const cards = Array.from(document.querySelectorAll('#main-products-grid .product-card'));
+      let visibleCount = 0;
+
+      cards.forEach(card => {
+        const stock = Number(card.getAttribute('data-stock') || '1');
+        const pnum = Number(card.getAttribute('data-price') || '0');
+        const cols = (card.getAttribute('data-collections') || '').split(',');
+        const isDefaultHidden = card.getAttribute('data-default-hidden') === '1';
+
+        let matchGender = true;
+        if (genderParam === 'women') {
+          matchGender = cols.includes('women');
+        } else if (genderParam === 'men') {
+          matchGender = cols.includes('men');
+        } else {
+          matchGender = !isDefaultHidden;
+        }
+
+        let matchAvail = true;
+        if (avail === 'instock') matchAvail = stock > 0;
+        else if (avail === 'outofstock') matchAvail = stock === 0;
+
+        let matchPrice = true;
+        if (price === 'under2500') matchPrice = pnum < 2500;
+        else if (price === '2500plus') matchPrice = pnum >= 2500;
+
+        const show = matchGender && matchAvail && matchPrice;
+        card.style.display = show ? '' : 'none';
+        if (show) visibleCount++;
+      });
+
+      const lbl = document.getElementById('items-count-label');
+      if (lbl) lbl.textContent = visibleCount + (visibleCount === 1 ? ' item' : ' items');
+    }
+
+    function applyCatalogSort(mode) {
+      const grid = document.getElementById('main-products-grid');
+      if (!grid) return;
+      const cards = Array.from(grid.querySelectorAll('.product-card'));
+
+      cards.sort((a, b) => {
+        const idxA = Number(a.getAttribute('data-index') || '0');
+        const idxB = Number(b.getAttribute('data-index') || '0');
+        const titleA = (a.getAttribute('data-title') || '').toLowerCase();
+        const titleB = (b.getAttribute('data-title') || '').toLowerCase();
+        const priceA = Number(a.getAttribute('data-price') || '0');
+        const priceB = Number(b.getAttribute('data-price') || '0');
+
+        if (mode === 'az') return titleA.localeCompare(titleB);
+        if (mode === 'za') return titleB.localeCompare(titleA);
+        if (mode === 'price_asc') return priceA - priceB;
+        if (mode === 'price_desc') return priceB - priceA;
+        if (mode === 'date_desc') return idxB - idxA;
+        return idxA - idxB;
+      });
+
+      cards.forEach(c => grid.appendChild(c));
+    }
+
+    function runLiveSearch(query) {
+      const container = document.getElementById('live-search-results');
+      if (!container || typeof URBAIN_PRODUCTS_REGISTRY === 'undefined') return;
+      container.textContent = '';
+      const q = (query || '').toLowerCase().trim();
+      const entries = Object.entries(URBAIN_PRODUCTS_REGISTRY);
+
+      entries.forEach(([handle, item]) => {
+        if (!q || item.title.toLowerCase().includes(q) || (item.category || '').toLowerCase().includes(q)) {
+          const link = document.createElement('a');
+          link.href = 'product.html?item=' + encodeURIComponent(handle);
+          link.className = 'search-result-item';
+
+          const img = document.createElement('img');
+          img.src = (item.images && item.images[0]) ? item.images[0] : 'extracted_assets/urbain_monogram_icon.svg';
+          img.alt = item.title;
+          img.className = 'search-result-thumb';
+
+          const info = document.createElement('div');
+          const titleDiv = document.createElement('div');
+          titleDiv.style.fontWeight = '600';
+          titleDiv.style.fontSize = '0.84rem';
+          titleDiv.textContent = item.title;
+
+          const priceDiv = document.createElement('div');
+          priceDiv.style.fontSize = '0.78rem';
+          priceDiv.style.color = '#666666';
+          priceDiv.textContent = item.price;
+
+          info.appendChild(titleDiv);
+          info.appendChild(priceDiv);
+          link.appendChild(img);
+          link.appendChild(info);
+          container.appendChild(link);
+        }
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      applyCatalogFilters();
+    });
+  </script>
+  <script src="urbain_search.js?v=5"></script>
+  <script src="urbain_account.js?v=3"></script>
+  <script src="urbain_cart.js?v=3"></script>
+  <script src="urbain_gallery_scrub.js?v=8"></script>
+<script>
+(function initHeaderDropdowns() {
+      var dropdowns = document.querySelectorAll('.nav-dropdown-wrap');
+      dropdowns.forEach(function (wrap) {
+        var btn = wrap.querySelector('.nav-trigger-btn');
+        var closeTimer = null;
+        wrap.addEventListener('mouseenter', function () {
+          if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
+          dropdowns.forEach(function (w) { if (w !== wrap) w.classList.remove('is-open'); });
+          wrap.classList.add('is-open');
+        });
+        wrap.addEventListener('mouseleave', function () {
+          closeTimer = setTimeout(function () { wrap.classList.remove('is-open'); }, 200);
+        });
+        if (btn) {
+          btn.addEventListener('click', function (e) {
+            var targetHref = btn.getAttribute('data-href');
+            var isHoverDevice = window.matchMedia && window.matchMedia('(hover: hover)').matches;
+            if (targetHref && (isHoverDevice || wrap.classList.contains('is-open'))) {
+              window.location.href = targetHref;
+              return;
+            }
+            e.preventDefault();
+            e.stopPropagation();
+            var wasOpen = wrap.classList.contains('is-open');
+            dropdowns.forEach(function (w) { w.classList.remove('is-open'); });
+            if (!wasOpen) wrap.classList.add('is-open');
+          });
+        }
+      });
+      document.addEventListener('click', function (e) {
+        if (!e.target.closest('.nav-dropdown-wrap')) {
+          dropdowns.forEach(function (w) { w.classList.remove('is-open'); });
+        }
+      });
+    })();
+</script>
+</body>
+</html>

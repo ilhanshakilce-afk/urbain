@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>URBAIN — Palette 07 · Slate & Copper (Live Storefront HTML)</title>
+  <link rel="icon" type="image/svg+xml" href="../urbain_favicon.svg?v=2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --p-primary: #182B1F;
+      --p-deep: #122118;
+      --p-accent: #CABB9F;
+      --p-accent-strong: #8B7355;
+      --p-canvas: #F5F4F0;
+      --p-surface: #FFFFFF;
+      --p-ink: #161718;
+      --p-muted: #5C6064;
+      --p-border: #E4E2DC;
+      --p-header-bg: #FFFFFF;
+      --p-header-ink: #161718;
+      --p-heading-font: "Plus Jakarta Sans", sans-serif;
+      --p-btn-radius: 3px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--p-surface);
+      color: var(--p-ink);
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.28s ease, color 0.28s ease;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* =========================================================================
+       1. STICKY INTERACTIVE DESIGN & ARCHITECTURE STUDIO DOCK
+       ========================================================================= */
+    .studio-dock {
+      position: sticky;
+      top: 0;
+      z-index: 2000;
+      background: #0E1114;
+      color: #F3F4F6;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      box-shadow: 0 14px 36px rgba(0,0,0,0.34);
+    }
+    .dock-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 8px 20px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .dock-brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .dock-badge {
+      background: var(--p-accent);
+      color: #111;
+      font-size: 0.66rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .dock-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    /* 1-Click Full Redesign Concept Pills */
+    .concept-presets {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .concept-lbl {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #9CA3AF;
+      margin-right: 2px;
+    }
+    .concept-btn {
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.05);
+      color: #E5E7EB;
+      font-family: inherit;
+      font-size: 0.7rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .concept-btn:hover { background: rgba(255,255,255,0.13); }
+    .concept-btn.active {
+      background: var(--p-accent);
+      border-color: var(--p-accent);
+      color: #111214;
+      font-weight: 800;
+    }
+
+    .dock-mode-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .dock-tab-btn {
+      height: 30px;
+      padding: 0 12px;
+      border-radius: 5px;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.05);
+      color: #E5E7EB;
+      font-family: inherit;
+      font-size: 0.73rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      transition: all 0.18s ease;
+    }
+    .dock-tab-btn:hover { background: rgba(255,255,255,0.12); }
+    .dock-tab-btn.active {
+      background: #FFFFFF;
+      color: #0F1214;
+      border-color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    /* Collapsible Dock Body */
+    .studio-dock.minimized .dock-collapsible { display: none; }
+
+    /* 15 Palette Strip */
+    .dock-palettes-row {
+      display: grid;
+      grid-template-columns: repeat(15, minmax(102px, 1fr));
+      gap: 6px;
+      padding: 8px 20px;
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+    .pal-pill {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 6px;
+      padding: 5px 6px;
+      cursor: pointer;
+      text-align: left;
+      color: #F9FAFB;
+      font-family: inherit;
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+    }
+    .pal-pill:hover {
+      background: rgba(255,255,255,0.11);
+      transform: translateY(-1px);
+    }
+    .pal-pill.active {
+      background: rgba(255,255,255,0.18);
+      border-color: #FDE68A;
+      box-shadow: 0 0 0 1.5px #FDE68A;
+    }
+    .pal-mini-bars {
+      display: flex;
+      height: 11px;
+      border-radius: 3px;
+      overflow: hidden;
+      margin-bottom: 4px;
+      border: 1px solid rgba(255,255,255,0.18);
+    }
+    .pal-mini-bars span { flex: 1; height: 100%; }
+    .pal-pill-num {
+      font-size: 0.62rem;
+      font-weight: 800;
+      color: #D1D5DB;
+      display: block;
+    }
+    .pal-pill-name {
+      font-size: 0.69rem;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: block;
+    }
+
+    /* Architectural & UI Controls Bar ("Arro Changes") */
+    .dock-controls-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      padding: 7px 20px 9px;
+      background: #161A1F;
+      border-top: 1px solid rgba(255,255,255,0.07);
+      font-size: 0.72rem;
+    }
+    .ctrl-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .ctrl-lbl {
+      color: #9CA3AF;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-size: 0.64rem;
+      margin-right: 2px;
+    }
+    .ctrl-chip {
+      height: 24px;
+      padding: 0 8px;
+      border-radius: 4px;
+      border: 1px solid rgba(255,255,255,0.15);
+      background: transparent;
+      color: #D1D5DB;
+      font-family: inherit;
+      font-size: 0.69rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .ctrl-chip:hover { background: rgba(255,255,255,0.08); }
+    .ctrl-chip.active {
+      background: var(--p-accent);
+      border-color: var(--p-accent);
+      color: #121314;
+      font-weight: 700;
+    }
+    .hex-strip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .hex-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.14);
+      color: #FFF;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.67rem;
+      cursor: pointer;
+    }
+    .hex-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.45);
+    }
+
+    /* =========================================================================
+       2. LIVE STOREFRONT HEADER ARCHITECTURES (3 DISTINCT VARIATIONS)
+       ========================================================================= */
+    .preview-heading-font { font-family: var(--p-heading-font); }
+
+    .sim-header-wrap {
+      background: var(--p-surface);
+      transition: all 0.28s ease;
+    }
+    .sim-header {
+      background: var(--p-header-bg);
+      color: var(--p-header-ink);
+      min-height: 64px;
+      padding: 0 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--p-border);
+      transition: all 0.28s ease;
+    }
+    /* Variation 2: Hermès / Celine Stacked Atelier Header */
+    .sim-header-wrap.nav-stacked .sim-header {
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+      padding: 16px 40px 12px;
+    }
+    .sim-header-wrap.nav-stacked .sim-wordmark {
+      order: -1;
+      font-size: 1.95rem;
+      letter-spacing: 0.34em;
+    }
+    .sim-header-wrap.nav-stacked .sim-header-utils {
+      position: absolute;
+      right: 40px;
+      top: 20px;
+    }
+    .sim-header-wrap.nav-stacked { position: relative; }
+
+    /* Variation 3: Floating Glass Pill Bar */
+    .sim-header-wrap.nav-floating {
+      padding: 14px 28px;
+      background: var(--p-canvas);
+    }
+    .sim-header-wrap.nav-floating .sim-header {
+      border-radius: 999px;
+      border: 1px solid var(--p-border);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.08);
+      padding: 0 28px;
+      min-height: 58px;
+    }
+
+    .sim-nav-left {
+      display: flex;
+      gap: 16px;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+    .sim-nav-left span { cursor: pointer; opacity: 0.88; transition: opacity 0.15s; }
+    .sim-nav-left span:hover { color: var(--p-accent-strong); opacity: 1; }
+    .sim-wordmark {
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+    }
+    .sim-header-utils {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .sim-bag-pill {
+      background: var(--p-primary);
+      color: var(--p-accent);
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--p-btn-radius);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* =========================================================================
+       3. HERO ARCHITECTURES (3 DISTINCT VARIATIONS)
+       ========================================================================= */
+    .sim-hero {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      height: 480px;
+      overflow: hidden;
+      background: var(--p-deep);
+      transition: all 0.3s ease;
+    }
+    .sim-hero-media {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: contrast(1.03);
+    }
+    .sim-hero-tint {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.16) 0%, rgba(0,0,0,0.48) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #FFFFFF;
+      padding: 32px;
+      transition: all 0.3s ease;
+    }
+    /* Hero Variation 2: Editorial Magazine Asymmetric Split */
+    .sim-hero.hero-editorial {
+      background: var(--p-canvas);
+      padding: 24px 40px;
+      gap: 24px;
+      height: 500px;
+      grid-template-columns: 1.25fr 0.75fr;
+    }
+    .sim-hero.hero-editorial .sim-hero-media {
+      border-radius: 6px;
+    }
+    .sim-hero.hero-editorial .sim-hero-media.hero-img-right {
+      display: none;
+    }
+    .sim-hero.hero-editorial .sim-hero-tint {
+      position: static;
+      background: var(--p-deep);
+      border-radius: 6px;
+      align-items: flex-start;
+      text-align: left;
+      padding: 44px 40px;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    /* Hero Variation 3: Cinematic Left-Aligned Luxury */
+    .sim-hero.hero-cinematic .sim-hero-tint {
+      align-items: flex-start;
+      justify-content: flex-end;
+      text-align: left;
+      padding: 48px 52px;
+      background: linear-gradient(90deg, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.18) 65%, rgba(0,0,0,0.08) 100%);
+    }
+
+    .sim-hero-kicker {
+      font-size: 0.73rem;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--p-accent);
+      margin: 0 0 10px 0;
+    }
+    .sim-hero-title {
+      font-family: var(--p-heading-font);
+      font-size: clamp(2.3rem, 4.3vw, 3.7rem);
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      margin: 0 0 12px 0;
+      line-height: 1.08;
+    }
+    .sim-hero-sub {
+      max-width: 440px;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: rgba(255,255,255,0.84);
+      margin: 0 0 22px 0;
+    }
+    .sim-cta-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .sim-cta-btn {
+      padding: 13px 28px;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.17em;
+      text-transform: uppercase;
+      border-radius: var(--p-btn-radius);
+      cursor: pointer;
+      transition: all 0.22s ease;
+      background: var(--p-primary);
+      color: #FFFFFF;
+      border: 1.5px solid var(--p-accent);
+    }
+    .sim-cta-btn.secondary {
+      background: rgba(255,255,255,0.12);
+      backdrop-filter: blur(6px);
+      color: #FFFFFF;
+      border: 1.5px solid rgba(255,255,255,0.42);
+    }
+
+    .sim-marquee {
+      background: var(--p-primary);
+      color: var(--p-accent);
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-around;
+      gap: 28px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      overflow: hidden;
+      white-space: nowrap;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    /* =========================================================================
+       4. PRODUCT SHOWCASE GRID (4-COL BOUTIQUE vs ASYMMETRIC LOOKBOOK)
+       ========================================================================= */
+    .sim-section {
+      padding: 52px clamp(20px, 4vw, 52px);
+      background: var(--p-surface);
+      transition: background 0.28s ease;
+    }
+    .sim-section.alt-canvas {
+      background: var(--p-canvas);
+    }
+    .sim-sec-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+    .sim-eyebrow {
+      font-size: 0.71rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--p-accent-strong);
+      margin: 0 0 6px 0;
+    }
+    .sim-h2 {
+      font-family: var(--p-heading-font);
+      font-size: clamp(1.6rem, 2.4vw, 2.2rem);
+      font-weight: 700;
+      color: var(--p-ink);
+      margin: 0;
+    }
+
+    .sim-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+    }
+    /* Asymmetric Editorial Lookbook Variation */
+    .sim-cards-grid.grid-lookbook {
+      grid-template-columns: 1.45fr 1fr 1fr;
+      grid-auto-rows: auto;
+    }
+    .sim-cards-grid.grid-lookbook .sim-card:first-child {
+      grid-row: span 2;
+    }
+    .sim-cards-grid.grid-lookbook .sim-card:first-child .sim-card-img-box {
+      aspect-ratio: auto;
+      flex: 1;
+      min-height: 420px;
+    }
+
+    .sim-card {
+      display: flex;
+      flex-direction: column;
+      transition: all 0.25s ease;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .sim-card.card-framed {
+      background: #FFFFFF;
+      border: 1px solid var(--p-border);
+      padding: 12px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.04);
+    }
+    .sim-card.card-mat {
+      background: var(--p-canvas);
+      padding: 14px;
+      border-radius: 8px;
+      border: 1px solid var(--p-border);
+    }
+    .sim-card-img-box {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      background: #EFEEEA;
+      overflow: hidden;
+      margin-bottom: 12px;
+      border-radius: 3px;
+    }
+    .sim-card-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s ease;
+    }
+    .sim-card:hover .sim-card-img-box img { transform: scale(1.04); }
+    .sim-card-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--p-primary);
+      color: var(--p-accent);
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 4px 9px;
+      border-radius: var(--p-btn-radius);
+    }
+    .sim-card-title {
+      font-family: var(--p-heading-font);
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--p-ink);
+      margin: 0 0 4px 0;
+    }
+    .sim-card-price {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--p-muted);
+      margin: 0 0 8px 0;
+    }
+    .sim-swatches { display: flex; gap: 8px; }
+    .sim-dot { width: 15px; height: 15px; border-radius: 50%; }
+    .sim-dot.active {
+      box-shadow: inset 0 0 0 2px #FFFFFF, 0 0 0 1.5px var(--p-primary);
+    }
+
+    /* =========================================================================
+       5. PRODUCT DETAIL, MEMBERSHIP, CHECKOUT & ACCOUNT OTP BENTO
+       ========================================================================= */
+    .sim-bento {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+      align-items: stretch;
+      margin-bottom: 24px;
+    }
+    .sim-pdp-card {
+      background: #FFFFFF;
+      border: 1px solid var(--p-border);
+      border-radius: 8px;
+      padding: 26px;
+      display: grid;
+      grid-template-columns: 210px 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+    .sim-pdp-card img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 5px;
+    }
+    .sim-add-bag-btn {
+      width: 100%;
+      height: 46px;
+      background: var(--p-primary);
+      color: #FFFFFF;
+      border: 1px solid var(--p-primary);
+      border-radius: var(--p-btn-radius);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      margin-top: 14px;
+      transition: all 0.2s ease;
+    }
+    .sim-vip-box {
+      background: linear-gradient(135deg, var(--p-primary) 0%, var(--p-deep) 100%);
+      color: #FFFFFF;
+      border-radius: 8px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .sim-vip-accent {
+      color: var(--p-accent);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    /* Checkout + Account OTP & Order Tracking Live Row */
+    .sim-flows-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .sim-flow-card {
+      background: #FFFFFF;
+      border: 1px solid var(--p-border);
+      border-radius: 8px;
+      padding: 24px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .sim-checkout-showcase {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 14px;
+      background: var(--p-canvas);
+      border-radius: 6px;
+      border: 1px solid var(--p-border);
+    }
+    .sim-checkout-showcase img {
+      width: 72px;
+      height: 84px;
+      object-fit: cover;
+      border-radius: 4px;
+    }
+    .sim-otp-boxes {
+      display: flex;
+      gap: 12px;
+      margin: 6px 0;
+    }
+    .sim-otp-digit {
+      width: 48px;
+      height: 50px;
+      border-bottom: 2px solid var(--p-primary);
+      background: var(--p-canvas);
+      border-radius: 4px 4px 0 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--p-heading-font);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--p-ink);
+    }
+    .sim-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--p-primary);
+      color: var(--p-accent);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* Simulated URBAIN Footer Stripe */
+    .sim-footer {
+      background: var(--p-deep);
+      color: #FFFFFF;
+      padding: 52px 48px 28px;
+      border-top: 2px solid var(--p-accent);
+      transition: background 0.3s ease;
+    }
+    .sim-footer-grid {
+      max-width: 1340px;
+      margin: 0 auto 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 36px;
+    }
+    .sim-footer-col-title {
+      color: var(--p-accent);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin: 0 0 12px 0;
+    }
+    .sim-footer-links {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.78);
+    }
+
+    /* =========================================================================
+       6. ALL-15 SIDE-BY-SIDE COMPARISON GALLERY VIEW
+       ========================================================================= */
+    .all-grid-view {
+      display: none;
+      padding: 36px clamp(18px, 3.5vw, 44px) 72px;
+      background: #F3F4F6;
+    }
+    .all-grid-cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+    .compare-card {
+      background: #FFFFFF;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #E5E7EB;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.06);
+      display: flex;
+      flex-direction: column;
+    }
+    .compare-swatches {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      height: 68px;
+    }
+    .compare-swatches div {
+      display: flex;
+      align-items: flex-end;
+      padding: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.64rem;
+      font-weight: 700;
+    }
+    .compare-body {
+      padding: 18px 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    @media (max-width: 1024px) {
+      .sim-cards-grid, .sim-cards-grid.grid-lookbook { grid-template-columns: repeat(2, 1fr); }
+      .sim-cards-grid.grid-lookbook .sim-card:first-child { grid-row: auto; }
+      .sim-bento, .sim-flows-grid { grid-template-columns: 1fr; }
+      .all-grid-cards { grid-template-columns: repeat(2, 1fr); }
+      .sim-hero.hero-editorial { grid-template-columns: 1fr; height: auto; }
+    }
+    @media (max-width: 640px) {
+      .sim-hero { grid-template-columns: 1fr; height: 370px; }
+      .sim-hero-media.hero-img-right { display: none; }
+      .sim-pdp-card { grid-template-columns: 1fr; }
+      .all-grid-cards { grid-template-columns: 1fr; }
+      .sim-nav-left { display: none; }
+      .sim-header-wrap.nav-stacked .sim-header-utils { position: static; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================================
+       STICKY INTERACTIVE PALETTE & ARCHITECTURAL STUDIO DOCK
+       ========================================================================= -->
+  <div class="studio-dock" id="studio-dock">
+    <div class="dock-top-bar">
+      <div class="dock-brand">
+        <span class="dock-badge" id="dock-active-badge">#01 ACTIVE</span>
+        <span class="dock-title" id="dock-active-name">Heritage Forest — Current Signature</span>
+      </div>
+
+      <!-- 6 One-Click Complete Storefront Redesign Presets -->
+      <div class="concept-presets" id="concept-presets">
+        <span class="concept-lbl">1-Click Concepts:</span>
+        <button type="button" class="concept-btn active" data-concept="0">A · Current Heritage</button>
+        <button type="button" class="concept-btn" data-concept="1">B · Parisian Maison</button>
+        <button type="button" class="concept-btn" data-concept="2">C · Milanese Dark</button>
+        <button type="button" class="concept-btn" data-concept="3">D · Savile Club</button>
+        <button type="button" class="concept-btn" data-concept="4">E · Quiet Linen</button>
+        <button type="button" class="concept-btn" data-concept="5">F · Executive Navy</button>
+      </div>
+
+      <div class="dock-mode-tabs">
+        <button type="button" class="dock-tab-btn active" id="btn-mode-live">Live Storefront</button>
+        <button type="button" class="dock-tab-btn" id="btn-mode-grid">Compare All 15</button>
+        <button type="button" class="dock-tab-btn" id="btn-toggle-dock" title="Collapse or Expand Studio Controls">Minimize ▴</button>
+        <a href="../palettes.html" class="dock-tab-btn">All-in-One Studio</a>
+        <a href="../urbain.html" class="dock-tab-btn">← URBAIN</a>
+      </div>
+    </div>
+
+    <div class="dock-collapsible">
+      <!-- 15 Clickable Palettes -->
+      <div class="dock-palettes-row" id="dock-palettes-row"></div>
+
+      <!-- 8 Architectural & UI Variations ("Arro Changes") -->
+      <div class="dock-controls-bar">
+        <div class="ctrl-group">
+          <span class="ctrl-lbl">Nav Layout:</span>
+          <button type="button" class="ctrl-chip active" data-ctrl="nav" data-val="split">Classic Split</button>
+          <button type="button" class="ctrl-chip" data-ctrl="nav" data-val="stacked">Hermès Stacked</button>
+          <button type="button" class="ctrl-chip" data-ctrl="nav" data-val="floating">Floating Pill</button>
+        </div>
+
+        <div class="ctrl-group">
+          <span class="ctrl-lbl">Header Mood:</span>
+          <button type="button" class="ctrl-chip active" data-ctrl="header" data-val="white">Crisp White</button>
+          <button type="button" class="ctrl-chip" data-ctrl="header" data-val="cream">Warm Canvas</button>
+          <button type="button" class="ctrl-chip" data-ctrl="header" data-val="dark">Dark Luxury</button>
+        </div>
+
+        <div class="ctrl-group">
+          <span class="ctrl-lbl">Hero Layout:</span>
+          <button type="button" class="ctrl-chip active" data-ctrl="hero" data-val="split">50/50 Duo</button>
+          <button type="button" class="ctrl-chip" data-ctrl="hero" data-val="editorial">Magazine Frame</button>
+          <button type="button" class="ctrl-chip" data-ctrl="hero" data-val="cinematic">Cinematic Left</button>
+        </div>
+
+        <div class="ctrl-group">
+          <span class="ctrl-lbl">Surface:</span>
+          <button type="button" class="ctrl-chip active" data-ctrl="surface" data-val="white">Gallery White</button>
+          <button type="button" class="ctrl-chip" data-ctrl="surface" data-val="tinted">Warm Stone</button>
+        </div>
+
+        <div class="ctrl-group">
+          <span class="ctrl-lbl">Grid:</span>
+          <button type="button" class="ctrl-chip active" data-ctrl="grid" data-val="boutique">4-Col Boutique</button>
+          <button type="button" class="ctrl-chip" data-ctrl="grid" data-val="lookbook">Editorial Lookbook</button>
+        </div>
+
+        <div class="ctrl-group">
+          <span class="ctrl-lbl">Cards:</span>
+          <button type="button" class="ctrl-chip active" data-ctrl="card" data-val="minimal">Flush</button>
+          <button type="button" class="ctrl-chip" data-ctrl="card" data-val="framed">Framed</button>
+          <button type="button" class="ctrl-chip" data-ctrl="card" data-val="mat">Soft Mat</button>
+        </div>
+
+        <div class="ctrl-group">
+          <span class="ctrl-lbl">Type:</span>
+          <button type="button" class="ctrl-chip active" data-ctrl="font" data-val="sans">Modern Sans</button>
+          <button type="button" class="ctrl-chip" data-ctrl="font" data-val="serif">Editorial Serif</button>
+          <button type="button" class="ctrl-chip" data-ctrl="font" data-val="cinzel">Haute Roman</button>
+        </div>
+
+        <div class="ctrl-group">
+          <span class="ctrl-lbl">Buttons:</span>
+          <button type="button" class="ctrl-chip active" data-ctrl="btn" data-val="sharp">Sharp</button>
+          <button type="button" class="ctrl-chip" data-ctrl="btn" data-val="pill">Pill</button>
+        </div>
+
+        <div class="hex-strip" id="active-hex-strip"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODE A: FULL-SCALE LIVE URBAIN STOREFRONT PREVIEW
+       ========================================================================= -->
+  <div id="live-storefront-view">
+    <!-- Header Architecture -->
+    <div class="sim-header-wrap" id="sim-header-wrap">
+      <header class="sim-header">
+        <nav class="sim-nav-left">
+          <span>GENT</span>
+          <span>MUSE</span>
+          <span>PROFESSIONALS</span>
+          <span>ACCESSORIES</span>
+          <span>BAGPACK</span>
+          <span>BESTSELLERS</span>
+          <span>ORDER</span>
+        </nav>
+        <div class="sim-wordmark preview-heading-font">URBAIN</div>
+        <div class="sim-header-utils">
+          <span style="font-size:0.78rem; font-weight:600;">Search · Account</span>
+          <span class="sim-bag-pill">Bag 2</span>
+        </div>
+      </header>
+    </div>
+
+    <!-- Hero Architecture + Marquee -->
+    <section class="sim-hero" id="sim-hero">
+      <img class="sim-hero-media hero-img-left" src="../extracted_assets/urbain_store/images/urban-exclusive/img_01.jpg" alt="URBAIN Briefcase">
+      <img class="sim-hero-media hero-img-right" src="../extracted_assets/urbain_store/images/amara/img_06.jpg" alt="URBAIN Muse">
+      <div class="sim-hero-tint">
+        <p class="sim-hero-kicker">DHAKA MAISON · HANDCRAFTED FULL-GRAIN LEATHER</p>
+        <h1 class="sim-hero-title">URBAIN</h1>
+        <p class="sim-hero-sub">Architectural silhouettes milled from 100% full-grain hides and finished with solid brass hardware at our Banani Atelier.</p>
+        <div class="sim-cta-row">
+          <button type="button" class="sim-cta-btn">Explore Collection</button>
+          <button type="button" class="sim-cta-btn secondary">Muse Edition</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="sim-marquee">
+      <span>✦ 100% FULL-GRAIN MILLED LEATHER</span>
+      <span>✦ HANDCRAFTED AT BANANI ATELIER</span>
+      <span>✦ COMPLIMENTARY BLIND-EMBOSS MONOGRAMMING</span>
+      <span>✦ EXPRESS DELIVERY ACROSS BANGLADESH</span>
+    </div>
+
+    <!-- Bestseller Grid (4-Col Boutique vs Asymmetric Editorial Lookbook) -->
+    <section class="sim-section">
+      <div class="sim-sec-head">
+        <div>
+          <p class="sim-eyebrow">SIGNATURE COLLECTION</p>
+          <h2 class="sim-h2">Introducing Our Bestsellers</h2>
+        </div>
+        <button type="button" class="sim-cta-btn" style="padding:10px 22px; font-size:0.74rem;">View All 19 Pieces</button>
+      </div>
+
+      <div class="sim-cards-grid" id="sim-product-cards">
+        <article class="sim-card">
+          <div class="sim-card-img-box">
+            <span class="sim-card-tag">Bestseller</span>
+            <img src="../extracted_assets/urbain_store/images/ceo/img_01.jpg" alt="The CEO Briefcase">
+          </div>
+          <h3 class="sim-card-title">The CEO Briefcase</h3>
+          <p class="sim-card-price">Tk 2,990.00 BDT</p>
+          <div class="sim-swatches">
+            <span class="sim-dot active" style="background:#7B4B2A;"></span>
+            <span class="sim-dot" style="background:#1C1D1F;"></span>
+          </div>
+        </article>
+
+        <article class="sim-card">
+          <div class="sim-card-img-box">
+            <span class="sim-card-tag">Muse Edition</span>
+            <img src="../extracted_assets/urbain_store/images/amara/img_06.jpg" alt="Amara Turn-Lock Bagpack">
+          </div>
+          <h3 class="sim-card-title">Amara Turn-Lock Bagpack</h3>
+          <p class="sim-card-price">Tk 3,390.00 BDT</p>
+          <div class="sim-swatches">
+            <span class="sim-dot" style="background:#1C1D1F;"></span>
+            <span class="sim-dot active" style="background:#5C3A2E;"></span>
+          </div>
+        </article>
+
+        <article class="sim-card">
+          <div class="sim-card-img-box">
+            <span class="sim-card-tag">Limited Nubuck</span>
+            <img src="../extracted_assets/urbain_store/images/nubuck-backpack/img_01.jpg" alt="Nubuck Bagpack">
+          </div>
+          <h3 class="sim-card-title">Nubuck Bagpack</h3>
+          <p class="sim-card-price">Tk 4,490.00 BDT</p>
+          <div class="sim-swatches">
+            <span class="sim-dot active" style="background:#6B442A;"></span>
+            <span class="sim-dot" style="background:#1C1D1F;"></span>
+          </div>
+        </article>
+
+        <article class="sim-card">
+          <div class="sim-card-img-box">
+            <span class="sim-card-tag">Everyday Sling</span>
+            <img src="../extracted_assets/urbain_store/images/satchel/img_01.jpg" alt="Satchel Cross-Body">
+          </div>
+          <h3 class="sim-card-title">Satchel Cross-Body</h3>
+          <p class="sim-card-price">Tk 1,890.00 BDT</p>
+          <div class="sim-swatches">
+            <span class="sim-dot active" style="background:#1C1D1F;"></span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Product Detail, Privilege Membership, Checkout & Account OTP Bento -->
+    <section class="sim-section alt-canvas">
+      <div class="sim-sec-head">
+        <div>
+          <p class="sim-eyebrow">PRODUCT PAGE, CHECKOUT, ORDER TRACKER &amp; MY ACCOUNT</p>
+          <h2 class="sim-h2">Every Customer Touchpoint Adapts Live</h2>
+        </div>
+      </div>
+
+      <div class="sim-bento">
+        <div class="sim-pdp-card">
+          <img src="../extracted_assets/urbain_store/images/victoria/img_02.jpg" alt="Victoria Structured Tote">
+          <div>
+            <p class="sim-eyebrow" style="margin-bottom:4px;">MUSE EXECUTIVE TOTE</p>
+            <h3 class="sim-h2" style="font-size:1.5rem; margin-bottom:6px;">Victoria Structured Tote</h3>
+            <p style="font-size:1.06rem; font-weight:700; margin:0 0 10px 0;">Tk 3,490.00 BDT</p>
+            <p style="font-size:0.85rem; line-height:1.6; color:var(--p-muted); margin:0;">
+              Tailored from cross-grain leather with solid brass hardware, suede-lined laptop sleeve, and complimentary blind-emboss initials.
+            </p>
+            <button type="button" class="sim-add-bag-btn">Add to Shopping Bag</button>
+          </div>
+        </div>
+
+        <div class="sim-vip-box">
+          <div>
+            <span class="sim-vip-accent">URBAIN PRIVATE CIRCLE</span>
+            <h3 class="preview-heading-font" style="font-size:1.45rem; margin:10px 0 8px 0;">Gold Privilege Membership</h3>
+            <p style="font-size:0.85rem; line-height:1.6; color:rgba(255,255,255,0.84); margin:0;">
+              Enjoy 10% instant privilege on online &amp; Banani salon purchases, priority seasonal previews, and 3-year digital archive access.
+            </p>
+          </div>
+          <div style="display:flex; align-items:center; justify-content:space-between; padding-top:18px; border-top:1px solid rgba(255,255,255,0.14); font-size:0.8rem;">
+            <span>Banani Flagship Salon</span>
+            <strong style="color:var(--p-accent);">10% GOLD PRIVILEGE →</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Checkout + Order Tracker & Email OTP Preview -->
+      <div class="sim-flows-grid">
+        <div class="sim-flow-card">
+          <div>
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
+              <span class="sim-eyebrow" style="margin:0;">FULL-BLEED CHECKOUT &amp; TRACKER</span>
+              <span class="sim-status-pill">● Dispatched · URB-849201</span>
+            </div>
+            <div class="sim-checkout-showcase">
+              <img src="../extracted_assets/urbain_store/images/executive/img_01.jpg" alt="Executive Briefcase">
+              <div style="flex:1;">
+                <strong class="preview-heading-font" style="display:block; font-size:0.98rem;">Executive Briefcase — Jet Black</strong>
+                <span style="font-size:0.8rem; color:var(--p-muted);">Inside Dhaka Express · Cash on Delivery</span>
+              </div>
+              <strong style="font-size:0.98rem;">Tk 3,590</strong>
+            </div>
+          </div>
+          <button type="button" class="sim-add-bag-btn" style="margin-top:0;">Complete Order — Tk 3,590.00</button>
+        </div>
+
+        <div class="sim-flow-card">
+          <div>
+            <span class="sim-eyebrow" style="display:block; margin-bottom:6px;">PASSWORDLESS EMAIL OTP PORTAL</span>
+            <h3 class="preview-heading-font" style="font-size:1.25rem; margin:0 0 6px 0;">One-Time Verification Code</h3>
+            <p style="font-size:0.83rem; color:var(--p-muted); margin:0 0 12px 0;">Sent to member@urbainbd.com · Expires in 00:54</p>
+            <div class="sim-otp-boxes">
+              <div class="sim-otp-digit">4</div>
+              <div class="sim-otp-digit">8</div>
+              <div class="sim-otp-digit">2</div>
+              <div class="sim-otp-digit">9</div>
+            </div>
+          </div>
+          <div style="display:flex; align-items:center; justify-content:space-between; font-size:0.8rem; color:var(--p-muted);">
+            <span>3-Year Online &amp; Store History Synced</span>
+            <strong style="color:var(--p-primary);">Verify &amp; Enter →</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer Stripe -->
+    <footer class="sim-footer">
+      <div class="sim-footer-grid">
+        <div style="max-width:340px; text-align:center;">
+          <img src="../urbain_crest_gold.svg" alt="URBAIN Crest" style="height:80px; margin-bottom:10px;">
+          <p style="font-size:0.88rem; line-height:1.6; color:rgba(255,255,255,0.76); margin:0;">
+            Urbain blends cutting-edge fashion with artisanal craftsmanship. Elevate your look with meticulously crafted leather goods.
+          </p>
+        </div>
+
+        <div style="display:flex; gap:52px; flex-wrap:wrap;">
+          <div>
+            <p class="sim-footer-col-title">Collections &amp; Boutiques</p>
+            <ul class="sim-footer-links">
+              <li>Professionals</li>
+              <li>Accessories</li>
+              <li>Bagpack</li>
+              <li>Track My Order</li>
+            </ul>
+          </div>
+          <div>
+            <p class="sim-footer-col-title">Flagship Salon &amp; Concierge</p>
+            <ul class="sim-footer-links">
+              <li><strong style="color:#FFF;">Banani Flagship Studio</strong></li>
+              <li>Stitches BD, House 142, Road 12, Banani, Dhaka</li>
+              <li style="color:var(--p-accent);">Concierge: 01774-041984</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- =========================================================================
+       MODE B: ALL 15 PALETTES SIDE-BY-SIDE COMPARISON GALLERY
+       ========================================================================= -->
+  <section class="all-grid-view" id="all-grid-view">
+    <div style="max-width:1400px; margin:0 auto;">
+      <div style="margin-bottom:24px;">
+        <h2 style="font-size:1.65rem; margin:0 0 6px 0; color:#111;">All 15 URBAIN Luxury Color Palettes — Side-by-Side</h2>
+        <p style="font-size:0.92rem; color:#555; margin:0;">Click <strong>"Preview Full Page"</strong> on any card to test that palette live across the entire URBAIN storefront.</p>
+      </div>
+      <div class="all-grid-cards" id="all-grid-cards"></div>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      var PALETTES = [
+        { id: 1, name: "Heritage Forest", sub: "Current Signature · Bottega & Mulberry", primary: "#182B1F", deep: "#122118", accent: "#CABB9F", accentStrong: "#8B7355", canvas: "#F5F4F0", ink: "#161718" },
+        { id: 2, name: "Parisian Espresso", sub: "Roasted Cacao & Brushed Brass · Hermès / Polène", primary: "#2C1D16", deep: "#1D130E", accent: "#C89D66", accentStrong: "#9A6E3A", canvas: "#F7F3EE", ink: "#1A1614" },
+        { id: 3, name: "Savile Oxblood", sub: "Deep Oxblood & Antique Gold · Cartier Bridle", primary: "#4A171E", deep: "#2E0D12", accent: "#D4AF6A", accentStrong: "#9E7836", canvas: "#F8F5F2", ink: "#1C1718" },
+        { id: 4, name: "Milanese Noir", sub: "Jet Obsidian & Travertine · Prada / YSL Minimal", primary: "#161617", deep: "#0C0C0D", accent: "#C2B7A8", accentStrong: "#7A7064", canvas: "#F4F3F1", ink: "#141414" },
+        { id: 5, name: "Midnight & Cognac", sub: "Executive Navy & Saddle Tan · Ralph Lauren Club", primary: "#142238", deep: "#0C1626", accent: "#C88A55", accentStrong: "#9B6232", canvas: "#F4F6F9", ink: "#151A22" },
+        { id: 6, name: "Tuscan Olive", sub: "Quiet Luxury Moss & Raw Linen · Loro Piana", primary: "#2F3A28", deep: "#1E2619", accent: "#CEBA9B", accentStrong: "#857356", canvas: "#F6F4EE", ink: "#1D201B" },
+        { id: 7, name: "Slate & Copper", sub: "Gunmetal Iron & Burnished Patina · Berluti", primary: "#26292E", deep: "#17191D", accent: "#C68357", accentStrong: "#985B34", canvas: "#F3F2F0", ink: "#17181A" },
+        { id: 8, name: "Bordeaux Muse", sub: "Velvet Merlot & Rose Champagne · Celine", primary: "#3D1A24", deep: "#260F16", accent: "#DFBEB0", accentStrong: "#996F5F", canvas: "#F9F6F4", ink: "#1E1719" },
+        { id: 9, name: "Nordic Pine", sub: "Fjord Teal-Pine & Brushed Silver · Scandi Luxury", primary: "#1B302B", deep: "#101E1B", accent: "#BCC5CC", accentStrong: "#647480", canvas: "#F2F5F5", ink: "#141918" },
+        { id: 10, name: "Sahara Umber", sub: "Artisanal Bark & Desert Ochre · Loewe Earth", primary: "#463C33", deep: "#29231D", accent: "#D1B084", accentStrong: "#8F6E43", canvas: "#F7F5F0", ink: "#1F1C19" },
+        { id: 11, name: "Royal Emerald", sub: "Deep Malachite & Vermeil Gold · Mayfair", primary: "#0E3B2E", deep: "#08241C", accent: "#D9B648", accentStrong: "#997B1E", canvas: "#F5F7F4", ink: "#121A17" },
+        { id: 12, name: "Smoked Aubergine", sub: "Night Plum & Warm Greige · The Row Editorial", primary: "#31252E", deep: "#1F171D", accent: "#CBBDB2", accentStrong: "#827165", canvas: "#F6F4F3", ink: "#1A1719" },
+        { id: 13, name: "Havana Tobacco", sub: "Dark Mahogany & Old Brass · Vintage Trunk", primary: "#3B2618", deep: "#24160D", accent: "#C9AA6E", accentStrong: "#8C6F39", canvas: "#F6F2EB", ink: "#1C1612" },
+        { id: 14, name: "Prussian Petrol", sub: "Deep Baltic & Pale Gold · Executive Carry", primary: "#15323C", deep: "#0C1F26", accent: "#D4BE8E", accentStrong: "#8B7648", canvas: "#F3F6F7", ink: "#141C1F" },
+        { id: 15, name: "Saddle Limestone", sub: "Light Gallery Stone & Rich Saddle · Jacquemus", primary: "#26221E", deep: "#181512", accent: "#B87D4B", accentStrong: "#8C582C", canvas: "#FAF7F2", ink: "#181614" }
+      ];
+
+      var CONCEPTS = [
+        { idx: 0,  nav: "split",    header: "white", surface: "white",  hero: "split",     grid: "boutique", card: "minimal", font: "sans",   btn: "sharp" },
+        { idx: 1,  nav: "stacked",  header: "cream", surface: "tinted", hero: "editorial", grid: "lookbook", card: "framed",  font: "serif",  btn: "sharp" },
+        { idx: 3,  nav: "floating", header: "dark",  surface: "white",  hero: "cinematic", grid: "boutique", card: "framed",  font: "sans",   btn: "sharp" },
+        { idx: 2,  nav: "stacked",  header: "white", surface: "tinted", hero: "editorial", grid: "lookbook", card: "framed",  font: "cinzel", btn: "sharp" },
+        { idx: 5,  nav: "floating", header: "cream", surface: "tinted", hero: "split",     grid: "boutique", card: "mat",     font: "serif",  btn: "pill"  },
+        { idx: 4,  nav: "split",    header: "dark",  surface: "white",  hero: "cinematic", grid: "boutique", card: "framed",  font: "serif",  btn: "sharp" }
+      ];
+
+      var state = {
+        idx: 6,
+        concept: -1,
+        nav: "split",
+        header: "dark",
+        hero: "cinematic",
+        surface: "tinted",
+        grid: "boutique",
+        card: "framed",
+        font: "sans",
+        btn: "sharp"
+      };
+
+      var root = document.documentElement;
+
+      function syncControlChips() {
+        ["nav", "header", "hero", "surface", "grid", "card", "font", "btn"].forEach(function (group) {
+          document.querySelectorAll('.ctrl-chip[data-ctrl="' + group + '"]').forEach(function (c) {
+            c.classList.toggle("active", c.getAttribute("data-val") === state[group]);
+          });
+        });
+        document.querySelectorAll(".concept-btn").forEach(function (b) {
+          b.classList.toggle("active", Number(b.getAttribute("data-concept")) === state.concept);
+        });
+      }
+
+      function applyDesignState() {
+        var p = PALETTES[state.idx];
+        root.style.setProperty("--p-primary", p.primary);
+        root.style.setProperty("--p-deep", p.deep);
+        root.style.setProperty("--p-accent", p.accent);
+        root.style.setProperty("--p-accent-strong", p.accentStrong);
+        root.style.setProperty("--p-canvas", p.canvas);
+        root.style.setProperty("--p-ink", p.ink);
+        root.style.setProperty("--p-surface", state.surface === "tinted" ? p.canvas : "#FFFFFF");
+
+        if (state.header === "dark") {
+          root.style.setProperty("--p-header-bg", p.deep);
+          root.style.setProperty("--p-header-ink", "#FFFFFF");
+        } else if (state.header === "cream") {
+          root.style.setProperty("--p-header-bg", p.canvas);
+          root.style.setProperty("--p-header-ink", p.ink);
+        } else {
+          root.style.setProperty("--p-header-bg", "#FFFFFF");
+          root.style.setProperty("--p-header-ink", p.ink);
+        }
+
+        if (state.font === "serif") {
+          root.style.setProperty("--p-heading-font", '"Cormorant Garamond", Georgia, serif');
+        } else if (state.font === "cinzel") {
+          root.style.setProperty("--p-heading-font", '"Cinzel", Georgia, serif');
+        } else {
+          root.style.setProperty("--p-heading-font", '"Plus Jakarta Sans", sans-serif');
+        }
+
+        root.style.setProperty("--p-btn-radius", state.btn === "pill" ? "999px" : "3px");
+
+        // Header Architecture
+        var hw = document.getElementById("sim-header-wrap");
+        hw.classList.remove("nav-stacked", "nav-floating");
+        if (state.nav === "stacked") hw.classList.add("nav-stacked");
+        if (state.nav === "floating") hw.classList.add("nav-floating");
+
+        // Hero Architecture
+        var hero = document.getElementById("sim-hero");
+        hero.classList.remove("hero-editorial", "hero-cinematic");
+        if (state.hero === "editorial") hero.classList.add("hero-editorial");
+        if (state.hero === "cinematic") hero.classList.add("hero-cinematic");
+
+        // Grid Layout
+        var grid = document.getElementById("sim-product-cards");
+        grid.classList.toggle("grid-lookbook", state.grid === "lookbook");
+
+        // Card Framing
+        document.querySelectorAll("#sim-product-cards .sim-card").forEach(function (c) {
+          c.classList.remove("card-framed", "card-mat");
+          if (state.card === "framed") c.classList.add("card-framed");
+          if (state.card === "mat") c.classList.add("card-mat");
+        });
+
+        // Update Top Dock Labels & Active Pill
+        document.getElementById("dock-active-badge").textContent = "#" + String(p.id).padStart(2, "0") + " ACTIVE";
+        document.getElementById("dock-active-name").textContent = p.name + " — " + p.sub;
+
+        document.querySelectorAll(".pal-pill").forEach(function (el, i) {
+          el.classList.toggle("active", i === state.idx);
+        });
+
+        syncControlChips();
+
+        // Render Click-to-Copy Hex Strip
+        var hexWrap = document.getElementById("active-hex-strip");
+        hexWrap.textContent = "";
+        [
+          ["Primary", p.primary],
+          ["Footer", p.deep],
+          ["Accent", p.accent],
+          ["Canvas", p.canvas]
+        ].forEach(function (pair) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "hex-badge";
+          b.title = "Click to copy " + pair[1];
+          var dot = document.createElement("span");
+          dot.className = "hex-dot";
+          dot.style.background = pair[1];
+          var txt = document.createElement("span");
+          txt.textContent = pair[0] + " " + pair[1];
+          b.appendChild(dot);
+          b.appendChild(txt);
+          b.onclick = function () {
+            if (navigator.clipboard) navigator.clipboard.writeText(pair[1]);
+            txt.textContent = "Copied " + pair[1] + " ✓";
+            setTimeout(function () { txt.textContent = pair[0] + " " + pair[1]; }, 1400);
+          };
+          hexWrap.appendChild(b);
+        });
+      }
+
+      // Build Top 15 Palette Selector Pills
+      var row = document.getElementById("dock-palettes-row");
+      PALETTES.forEach(function (p, idx) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pal-pill" + (idx === 0 ? " active" : "");
+        btn.onclick = function () {
+          state.idx = idx;
+          state.concept = -1;
+          setViewMode("live");
+          applyDesignState();
+        };
+
+        var bars = document.createElement("div");
+        bars.className = "pal-mini-bars";
+        [p.primary, p.deep, p.accent, p.canvas].forEach(function (hx) {
+          var s = document.createElement("span");
+          s.style.background = hx;
+          bars.appendChild(s);
+        });
+
+        var num = document.createElement("span");
+        num.className = "pal-pill-num";
+        num.textContent = "#" + String(p.id).padStart(2, "0");
+
+        var nm = document.createElement("span");
+        nm.className = "pal-pill-name";
+        nm.textContent = p.name;
+
+        btn.appendChild(bars);
+        btn.appendChild(num);
+        btn.appendChild(nm);
+        row.appendChild(btn);
+      });
+
+      // Build All-15 Side-by-Side Comparison Cards
+      var gridWrap = document.getElementById("all-grid-cards");
+      PALETTES.forEach(function (p, idx) {
+        var card = document.createElement("div");
+        card.className = "compare-card";
+
+        var sw = document.createElement("div");
+        sw.className = "compare-swatches";
+        [
+          [p.primary, "#FFF"],
+          [p.deep, "#FFF"],
+          [p.accent, "#111"],
+          [p.canvas, "#111"],
+          [p.ink, "#FFF"]
+        ].forEach(function (pair) {
+          var c = document.createElement("div");
+          c.style.background = pair[0];
+          c.style.color = pair[1];
+          c.textContent = pair[0];
+          sw.appendChild(c);
+        });
+
+        var body = document.createElement("div");
+        body.className = "compare-body";
+
+        var top = document.createElement("div");
+        var h3 = document.createElement("h3");
+        h3.style.cssText = "margin:0 0 4px 0; font-size:1.08rem; color:#111;";
+        h3.textContent = "#" + String(p.id).padStart(2, "0") + " · " + p.name;
+        var sub = document.createElement("p");
+        sub.style.cssText = "margin:0; font-size:0.82rem; color:#666;";
+        sub.textContent = p.sub;
+        top.appendChild(h3);
+        top.appendChild(sub);
+
+        var miniSample = document.createElement("div");
+        miniSample.style.cssText = "padding:14px; border-radius:6px; display:flex; align-items:center; justify-content:space-between; background:" + p.deep + "; color:#FFF;";
+        var mBrand = document.createElement("span");
+        mBrand.style.cssText = "font-weight:800; letter-spacing:0.2em; font-size:0.85rem;";
+        mBrand.textContent = "URBAIN";
+        var mAccent = document.createElement("span");
+        mAccent.style.cssText = "font-size:0.74rem; font-weight:700; letter-spacing:0.1em; color:" + p.accent + ";";
+        mAccent.textContent = "ATELIER EDITION";
+        miniSample.appendChild(mBrand);
+        miniSample.appendChild(mAccent);
+
+        var tryBtn = document.createElement("button");
+        tryBtn.type = "button";
+        tryBtn.style.cssText = "width:100%; height:40px; border:none; border-radius:5px; font-family:inherit; font-size:0.8rem; font-weight:700; cursor:pointer; background:" + p.primary + "; color:#FFF;";
+        tryBtn.textContent = "Preview #" + String(p.id).padStart(2, "0") + " Full Page →";
+        tryBtn.onclick = function () {
+          state.idx = idx;
+          state.concept = -1;
+          setViewMode("live");
+          applyDesignState();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        };
+
+        body.appendChild(top);
+        body.appendChild(miniSample);
+        body.appendChild(tryBtn);
+        card.appendChild(sw);
+        card.appendChild(body);
+        gridWrap.appendChild(card);
+      });
+
+      // 1-Click Concept Preset Buttons
+      document.querySelectorAll(".concept-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var cIdx = Number(btn.getAttribute("data-concept"));
+          var preset = CONCEPTS[cIdx];
+          if (!preset) return;
+          state.concept = cIdx;
+          state.idx = preset.idx;
+          state.nav = preset.nav;
+          state.header = preset.header;
+          state.hero = preset.hero;
+          state.surface = preset.surface;
+          state.grid = preset.grid;
+          state.card = preset.card;
+          state.font = preset.font;
+          state.btn = preset.btn;
+          setViewMode("live");
+          applyDesignState();
+        });
+      });
+
+      // Individual Style Control Chips
+      document.querySelectorAll(".ctrl-chip").forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          var group = chip.getAttribute("data-ctrl");
+          var val = chip.getAttribute("data-val");
+          state[group] = val;
+          state.concept = -1;
+          applyDesignState();
+        });
+      });
+
+      function setViewMode(mode) {
+        var isLive = mode === "live";
+        document.getElementById("live-storefront-view").style.display = isLive ? "block" : "none";
+        document.getElementById("all-grid-view").style.display = isLive ? "none" : "block";
+        document.getElementById("btn-mode-live").classList.toggle("active", isLive);
+        document.getElementById("btn-mode-grid").classList.toggle("active", !isLive);
+      }
+
+      document.getElementById("btn-mode-live").onclick = function () { setViewMode("live"); };
+      document.getElementById("btn-mode-grid").onclick = function () { setViewMode("grid"); };
+
+      var dock = document.getElementById("studio-dock");
+      var toggleBtn = document.getElementById("btn-toggle-dock");
+      toggleBtn.onclick = function () {
+        var min = dock.classList.toggle("minimized");
+        toggleBtn.textContent = min ? "Expand Studio ▾" : "Minimize ▴";
+      };
+
+      applyDesignState();
+    })();
+  </script>
+</body>
+</html>

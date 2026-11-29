@@ -1,0 +1,53 @@
+# macOS & OS Junk
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+
+# Private Customer/Order SQLite DB, Local Server & Internal POS (NEVER PUSH PUBLIC)
+.private_data/
+*.db
+*.db-wal
+*.db-shm
+.env
+.env.*
+urbain_server.py
+admin.html
+CODEBASE_INTEGRITY_AND_SECURITY_RULES.md
+
+# Heavy Offline Source Photo/Video Dumps (Not Referenced by Live Website)
+Instagram_Photos_and_Videos/
+Website Photos/
+MASTER_HD_LOGOS/
+urbain_master_card_raw.svg
+urbain_master_gold.svg
+
+# Legacy Unreferenced Subfolders & Scratch Files Inside extracted_assets
+extracted_assets/accessories/
+extracted_assets/bags/
+extracted_assets/branding/
+extracted_assets/catalog/
+extracted_assets/jackets/
+extracted_assets/lifestyle/
+extracted_assets/products/
+extracted_assets/products_all/
+extracted_assets/wallets/
+extracted_assets/canonical_header.html
+extracted_assets/URBAIN_Master_Square_ForestGreen.svg
+extracted_assets/clean_urbain_*
+extracted_assets/rendered_urbain_*
+extracted_assets/test_urbain_*
+extracted_assets/urbain_gold_active_crop.png
+extracted_assets/urbain_instagram_grid.jpg
+extracted_assets/urbain_logo_brand_hd*
+extracted_assets/urbain_monogram_hd_vector.svg
+extracted_assets/urbain_wordmark_hd.svg
+extracted_assets/urnain_wordmark*
+extracted_assets/horizon_clutch_season.jpg
+extracted_assets/nav_*
+extracted_assets/new_arrivals_text_crop.jpg
+extracted_assets/na_card_*
+extracted_assets/check_step_*
+extracted_assets/what_is_rendered.png
+extracted_assets/urbain_instagram/ig_reel_poster_*.png
+extracted_assets/products_hd/*.png

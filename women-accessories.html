@@ -1,0 +1,2003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; img-src 'self' https: data: blob:; media-src 'self' https: data: blob:; style-src 'self' 'unsafe-inline' https:; font-src 'self' https: data:; script-src 'self' 'unsafe-inline'; connect-src 'self' https:; base-uri 'self'; object-src 'none';">
+  <title>Muse Accessories &amp; Wallets | URBAIN Official</title>
+  <meta name="description" content="Explore handcrafted luxury leather women's accessories from URBAIN. Pouches, clutches, holders, and everyday essentials.">
+  <link rel="icon" type="image/svg+xml" href="urbain_favicon.svg?v=2">
+  <style>
+
+    :root {
+      --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --bg-page: #FFFFFF;
+      --text-dark: #122118;
+      --text-muted: #555555;
+      --text-light: #767676;
+      --line-subtle: #E5E7EB;
+      --brand-green: #00524d;
+      --gold: #CABB9F;
+      --forest: #182B1F;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    html { overflow-y: scroll; }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg-page);
+      color: var(--text-dark);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* =========================================================================
+       1. FIXED MORPHING TOP NAVIGATION BAR (WHITE CLEAN LUXURY)
+       ========================================================================= */
+    /* --- CANONICAL LUXURY HEADER (100% IDENTICAL TO urbain.html) --- */
+    /* =========================================================================
+       CANONICAL LUXURY HEADER & MEGA-DROPDOWN ARCHITECTURE
+       ========================================================================= */
+    #posh-header {
+      position: fixed !important;
+      top: 0; left: 0; right: 0; width: 100%;
+      z-index: 1000;
+      background: #FFFFFF !important;
+      border-bottom: none !important;
+      min-height: 64px !important;
+      height: 64px !important;
+      padding: 0 !important;
+      display: flex;
+      align-items: center;
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    #posh-header.scrolled {
+      min-height: 64px !important;
+      height: 64px !important;
+      padding: 0 !important;
+      background: rgba(255, 255, 255, 0.98) !important;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid #ECECEC !important;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04) !important;
+    }
+
+    #posh-header:has(.nav-dropdown-wrap:hover),
+    #posh-header:has(.nav-dropdown-wrap.is-open) {
+      background: #FFFFFF !important;
+      border-bottom-color: transparent !important;
+      box-shadow: none !important;
+    }
+
+
+    .header-container-trio {
+      max-width: 100%;
+      margin: 0 auto;
+      padding-left: 40px !important;
+      padding-right: 40px !important;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+    }
+
+    /* Left Nav Group */
+    .header-left-nav {
+      display: flex;
+      align-items: center;
+      gap: 16px !important;
+      justify-content: flex-start;
+      flex: 0 1 auto;
+    }
+
+    .nav-static-link,
+    .nav-trigger-btn {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+      font-size: 10.5px !important;
+      font-weight: 500 !important;
+      letter-spacing: 0.12em !important;
+      text-transform: uppercase !important;
+      color: #1C1D1F !important;
+      text-decoration: none !important;
+      background: transparent !important;
+      border: none !important;
+      cursor: pointer !important;
+      padding: 0.75rem 0 !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 0.3rem !important;
+      transition: color 0.2s ease !important;
+      white-space: nowrap !important;
+      line-height: 1 !important;
+    }
+
+    .nav-static-link:hover,
+    .nav-trigger-btn:hover,
+    .nav-dropdown-wrap:hover .nav-trigger-btn,
+    .nav-dropdown-wrap.is-open .nav-trigger-btn {
+      color: #8B7355 !important;
+    }
+
+    /* Hover Bridge: Covers any gap between trigger button and mega-dropdown */
+    .nav-dropdown-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .nav-dropdown-wrap::after {
+      content: "";
+      position: absolute;
+      top: 100%;
+      left: -15px;
+      right: -15px;
+      height: 45px;
+      background: transparent;
+      z-index: 1002;
+      pointer-events: auto;
+    }
+
+    /* Center Brand Lockup */
+    .header-center-lockup {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      opacity: 1 !important;
+      visibility: visible !important;
+      pointer-events: auto !important;
+      z-index: 1010;
+      transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1), transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .urbain-morph-brand {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .urbain-wordmark-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #posh-header .urbain-wordmark-text {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+      font-size: 1.55rem !important;
+      font-weight: 800 !important;
+      letter-spacing: 0.22em !important;
+      color: #122118 !important;
+      text-transform: uppercase !important;
+      white-space: nowrap !important;
+      line-height: 1 !important;
+      display: inline-block;
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    #posh-header.scrolled .urbain-wordmark-text {
+      font-size: 1.55rem !important;
+      letter-spacing: 0.22em !important;
+      color: #122118 !important;
+    }
+
+    /* Right Nav Group */
+    .header-right-nav {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex: 0 1 auto;
+    }
+
+    .header-utility-icons {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .util-icon-btn {
+      color: #1C1D1F;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      text-decoration: none;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+    .util-icon-btn:hover {
+      color: #8B7355;
+      transform: translateY(-1px);
+    }
+
+    .cart-count {
+      position: absolute;
+      top: -6px;
+      right: -8px;
+      background: #00524d;
+      color: #FFFFFF;
+      font-size: 0.65rem;
+      font-weight: 700;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .header-menu-hamburger {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.25rem;
+      cursor: pointer;
+      color: #1C1D1F;
+    }
+
+    /* Mega Full Dropdown: Seamless hover bridge and click support */
+    .mega-full-dropdown {
+      position: fixed;
+      top: 63px !important;
+      left: 0;
+      right: 0;
+      width: 100% !important;
+      background: #FFFFFF;
+      border-top: none !important;
+      border-bottom: 1px solid #ECECEC;
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.07);
+      padding: 1.75rem 0 2.5rem !important;
+      opacity: 0;
+      pointer-events: none;
+      visibility: hidden;
+      transform: translateY(-4px);
+      transition: opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1), transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.25s ease;
+      z-index: 999;
+    }
+
+    #posh-header.scrolled .mega-full-dropdown {
+      top: 63px !important;
+    }
+
+    .nav-dropdown-wrap:hover .mega-full-dropdown,
+    .nav-dropdown-wrap.is-open .mega-full-dropdown {
+      opacity: 1 !important;
+      pointer-events: auto !important;
+      visibility: visible !important;
+      transform: translateY(0) !important;
+    }
+
+    .mega-panel-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      max-width: 100% !important;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 40px !important;
+    }
+
+    .mega-subcats-col {
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
+      min-width: 240px;
+    }
+
+    .mega-subcat-item {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 1rem;
+      font-weight: 500;
+      color: #1C1D1F;
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      transition: color 0.2s ease, transform 0.2s ease;
+      display: inline-block;
+    }
+
+    .mega-subcat-item:hover {
+      color: #8B7355;
+      transform: translateX(4px);
+    }
+
+    .mega-visuals-col {
+      display: flex;
+      gap: 1.75rem;
+      align-items: center;
+    }
+
+    /* 1.5x TALLER MEGA-CARDS WITH CRISP HIGH-DEFINITION IMAGERY */
+    .mega-card-item {
+      position: relative;
+      width: 220px;
+      height: 225px; /* Minimum 1.5x taller! (140px * 1.6 = 225px) */
+      border-radius: 4px;
+      overflow: hidden;
+      display: block;
+      text-decoration: none;
+      background: #F4F2EC;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
+    }
+
+    .mega-card-item:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+    }
+
+    .mega-card-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 42%;
+      transform: scale(1.13);
+      display: block;
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .mega-card-item:hover img {
+      transform: scale(1.18);
+    }
+
+    .mega-card-item::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.42) 0%, rgba(0, 0, 0, 0.08) 28%, rgba(0, 0, 0, 0) 52%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .mega-card-pill {
+      position: absolute;
+      bottom: 14px;
+      left: 16px;
+      background: transparent !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      color: #111111;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0 !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      z-index: 2;
+    }
+
+    .mega-card-pill.pill-light {
+      color: #FFFFFF !important;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.55);
+    }
+
+    .mega-card-pill.pill-dark {
+      color: #111111 !important;
+      text-shadow: 0 1px 4px rgba(255, 255, 255, 0.45);
+    }
+
+    /* --- CATALOG TOOLBAR (NATURAL FLOW: SLIDES UP SMOOTHLY ON SCROLL) --- */
+    .catalog-header-bar {
+      margin-top: 64px;
+      width: 100%;
+      background: #FFFFFF;
+      border-top: none !important;
+      border-bottom: 1px solid #ECECEC;
+      padding: 0.65rem 0 0.85rem;
+      min-height: 60px;
+      position: relative;
+      z-index: 50;
+      transition: opacity 0.25s ease;
+    }
+
+    .catalog-toolbar-inner {
+      max-width: 1560px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .toolbar-left-col {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex: 1;
+      justify-content: flex-start;
+    }
+
+    .toolbar-center-brand {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 52px;
+      height: 52px;
+    }
+
+    .hero-brand-anchor {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      width: 100%;
+      height: 100%;
+    }
+
+    .hero-brand-monogram {
+      width: 46px;
+      height: 46px;
+      max-width: 46px;
+      max-height: 46px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .toolbar-right-col {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      flex: 1;
+      justify-content: flex-end;
+    }
+
+    .collection-main-section {
+      max-width: 1560px;
+      margin: 0 auto;
+      padding: 2.5rem 2rem 100px;
+      width: 100%;
+      box-sizing: border-box;
+      position: relative;
+    }
+
+    .items-count-label {
+      font-size: 0.88rem;
+      color: #666666;
+      font-weight: 400;
+    }
+
+    /* Popover wrappers & dropdown buttons */
+    .filter-popover-wrap,
+    .sort-popover-wrap {
+      position: relative;
+      display: inline-block;
+    }
+
+    .filter-dropdown-btn,
+    .sort-dropdown-btn {
+      background: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-size: 0.85rem;
+      color: #333333;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 4px;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .filter-dropdown-btn:hover,
+    .sort-dropdown-btn:hover,
+    .filter-dropdown-btn.open,
+    .sort-dropdown-btn.open {
+      background: #F5F5F5;
+      color: #000000;
+    }
+
+    .dropdown-chevron {
+      transition: transform 0.2s ease;
+    }
+
+    .filter-dropdown-btn.open .dropdown-chevron,
+    .sort-dropdown-btn.open .dropdown-chevron {
+      transform: rotate(180deg);
+    }
+
+    .filter-popover-box {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      background: #FFFFFF;
+      border: 1px solid #ECECEC;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      padding: 16px 20px;
+      min-width: 220px;
+      display: none !important;
+      z-index: 1050;
+      border-radius: 6px;
+    }
+
+    .filter-popover-box.open {
+      display: block !important;
+      animation: popoverFadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes popoverFadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Custom Checkboxes inside Availability Popover */
+    .custom-checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 0;
+      cursor: pointer;
+      user-select: none;
+      font-size: 0.86rem;
+      color: #333333;
+    }
+
+    .custom-checkbox-row input[type="checkbox"] {
+      display: none;
+    }
+
+    .custom-checkbox-box {
+      width: 18px;
+      height: 18px;
+      border: 1.5px solid #8E8E8E;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+      background: #FFFFFF;
+      flex-shrink: 0;
+    }
+
+    .custom-checkbox-box .check-svg {
+      display: none;
+    }
+
+    .custom-checkbox-row input[type="checkbox"]:checked + .custom-checkbox-box {
+      background: #00524d;
+      border-color: #00524d;
+    }
+
+    .custom-checkbox-row input[type="checkbox"]:checked + .custom-checkbox-box .check-svg {
+      display: block;
+      stroke: #FFFFFF;
+    }
+
+    .checkbox-label-text {
+      font-size: 0.86rem;
+      color: #333333;
+    }
+
+    /* Price Popover */
+    .price-popover {
+      min-width: 280px;
+    }
+
+    .price-popover-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      font-size: 0.8rem;
+      color: #666666;
+    }
+
+    .price-reset-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 0.8rem;
+      color: #00524d;
+      text-decoration: underline;
+      padding: 0;
+    }
+
+    .price-inputs-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .price-input-field {
+      display: flex;
+      align-items: center;
+      border: 1px solid #D5D5D5;
+      border-radius: 4px;
+      padding: 4px 8px;
+      flex: 1;
+      background: #FFFFFF;
+    }
+
+    .price-curr-label {
+      font-size: 0.8rem;
+      color: #777777;
+      margin-right: 4px;
+    }
+
+    .price-input-field input {
+      width: 100%;
+      border: none;
+      outline: none;
+      font-size: 0.85rem;
+      color: #111111;
+      font-family: inherit;
+    }
+
+    .price-sep {
+      color: #888888;
+      font-size: 0.9rem;
+    }
+
+    .price-slider-wrap {
+      width: 100%;
+      padding-top: 4px;
+    }
+
+    .price-slider-wrap input[type="range"] {
+      width: 100%;
+      accent-color: #00524d;
+    }
+
+    /* Sort Popover */
+    .sort-popover-menu {
+      min-width: 230px;
+      padding: 8px 0;
+      right: 0;
+      left: auto;
+    }
+
+    .sort-options-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .sort-opt-btn {
+      width: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      text-align: left;
+      padding: 8px 18px;
+      font-size: 0.86rem;
+      color: #333333;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: background 0.15s ease, color 0.15s ease;
+      font-family: inherit;
+    }
+
+    .sort-opt-btn:hover {
+      background: #F5F5F5;
+      color: #000000;
+    }
+
+    .sort-opt-btn .sort-check {
+      display: inline-block;
+      width: 14px;
+      visibility: hidden;
+      color: #00524d;
+      font-weight: 700;
+    }
+
+    .sort-opt-btn.active .sort-check {
+      visibility: visible;
+    }
+
+    .sort-opt-btn.active {
+      font-weight: 600;
+      color: #00524d;
+    }
+
+    /* Grid Mode Toggles */
+    .layout-grid-icons {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .grid-mode-btn {
+      background: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      color: #888888;
+      padding: 4px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+    }
+
+    .grid-mode-btn:hover,
+    .grid-mode-btn.active {
+      color: #00524d;
+      background: #F0F4F3;
+    }
+
+    /* =========================================================================
+       3. COLLECTION MAIN SECTION & PRODUCT CARDS (Clean spacing & NO overlap)
+       ========================================================================= */
+    .collection-main-section {
+      max-width: 1560px;
+      margin: 0 auto;
+      padding: 2.5rem 2rem 100px; /* 140px accommodates 58px top bar + 60px catalog bar + 22px spacing */
+      width: 100%;
+      box-sizing: border-box;
+      position: relative;
+    }
+
+    .products-grid {
+      display: grid;
+      width: 100%;
+      column-gap: 20px;
+      row-gap: 44px;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .products-grid.cols-4 {
+      grid-template-columns: repeat(4, 1fr) !important;
+      column-gap: 28px;
+      row-gap: 52px;
+    }
+
+    .products-grid.cols-7 {
+      grid-template-columns: repeat(7, 1fr) !important;
+      column-gap: 16px;
+      row-gap: 36px;
+    }
+
+    .product-card {
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .product-card-visual-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5; /* 1.5x height, 1.2x width (haute couture 4:5 portrait) */
+      background: #F4F3F0;
+      overflow: hidden;
+      display: block;
+      border-radius: 2px;
+    }
+
+    .product-img,
+    .product-img-hover {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .product-img-hover {
+      opacity: 0;
+    }
+
+    .product-card:hover .product-img-hover {
+      opacity: 1;
+      transform: scale(1.03);
+    }
+
+    .product-card:hover .product-img {
+      transform: scale(1.03);
+    }
+
+    .product-card-info {
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .product-title {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: #111111;
+      text-decoration: none;
+      line-height: 1.35;
+    }
+
+    .product-price {
+      font-size: 0.88rem;
+      font-weight: 400;
+      color: #555555;
+    }
+
+    /* Color Swatches */
+    .color-swatches-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .color-swatch-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 1px solid rgba(0,0,0,0.15);
+      display: inline-block;
+      cursor: pointer;
+    }
+
+    /* Overlay backdrops & drawer */
+    .overlay-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 2000;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .overlay-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .side-drawer {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      width: 100%;
+      max-width: 380px;
+      background: #FFFFFF;
+      z-index: 2010;
+      box-shadow: 0 0 30px rgba(0,0,0,0.2);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex;
+      flex-direction: column;
+      padding: 1.5rem;
+    }
+
+    .side-drawer-left {
+      left: 0;
+      transform: translateX(-100%);
+    }
+
+    .side-drawer-right {
+      right: 0;
+      transform: translateX(100%);
+    }
+
+    .side-drawer.open {
+      transform: translateX(0);
+    }
+
+    /* Search modal */
+    .search-modal-box {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: #FFFFFF;
+      z-index: 2020;
+      padding: 2.5rem 2rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      transform: translateY(-100%);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .search-modal-box.open {
+      transform: translateY(0);
+    }
+
+    /* Green Architectural Footer */
+    #site-footer.urbain-footer {
+      background: #182B1F !important;
+      color: #FFFFFF !important;
+      border-top: 1px solid rgba(202, 187, 159, 0.3) !important;
+      padding: 5rem 1.5rem 3rem !important;
+      position: relative !important;
+      overflow: hidden !important;
+    }
+
+    .footer-grid-balanced {
+      display: grid;
+      grid-template-columns: minmax(280px, 430px) max-content max-content;
+      justify-content: center;
+      gap: 5rem;
+      align-items: flex-start;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    @media (max-width: 1080px) {
+      .footer-grid-balanced {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+        gap: 2.75rem;
+      }
+      .footer-grid-balanced .footer-links {
+        align-items: center;
+      }
+    }
+
+    .footer-address-nowrap { white-space: nowrap; }
+    @media (max-width: 640px) { .footer-address-nowrap { white-space: normal; } }
+
+    .footer-brand-column {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .footer-brand-box {
+      margin-bottom: 1.25rem;
+    }
+
+    .footer-social-icons {
+      display: flex;
+      gap: 0.85rem;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .footer-icon-link {
+      width: 40px !important;
+      height: 40px !important;
+      min-width: 40px !important;
+      min-height: 40px !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      background: rgba(255, 255, 255, 0.06) !important;
+      border-radius: 8px !important;
+      border: 1px solid rgba(202, 187, 159, 0.25) !important;
+      transition: all 0.25s ease !important;
+      text-decoration: none !important;
+      padding: 0 !important;
+      overflow: hidden !important;
+    }
+
+    .footer-icon-link:hover {
+      background: rgba(202, 187, 159, 0.2) !important;
+      border-color: var(--gold) !important;
+      transform: translateY(-2px) !important;
+    }
+
+    .footer-icon-link img,
+    .footer-social-icons a img {
+      width: 20px !important;
+      height: 20px !important;
+      max-width: 20px !important;
+      max-height: 20px !important;
+      object-fit: contain !important;
+      display: block !important;
+    }
+
+    .footer-icon-link svg {
+      width: 20px !important;
+      height: 20px !important;
+      display: block !important;
+    }
+
+    .footer-giant-watermark {
+      font-family: 'Cinzel', serif !important;
+      font-size: clamp(1.2rem, 6.2vw, 9rem) !important;
+      font-weight: 800 !important;
+      letter-spacing: 0.14em !important;
+      color: #FFFFFF !important;
+      opacity: 0.35 !important;
+      text-align: center !important;
+      margin: 3.5rem auto 1.5rem !important;
+      line-height: 1 !important;
+      user-select: none !important;
+      pointer-events: none !important;
+      text-transform: uppercase !important;
+      white-space: nowrap !important;
+      max-width: 100% !important;
+      overflow: hidden !important;
+    }
+
+  
+    /* Sticky Bottom Footer: Always anchored flush to page bottom with 0px gap underneath */
+    html { height: 100%; }
+    body {
+      min-height: 100vh !important;
+      min-height: 100dvh !important;
+      display: flex !important;
+      flex-direction: column !important;
+      margin: 0 !important;
+    }
+    body > main {
+      flex: 1 0 auto !important;
+      width: 100%;
+    }
+    #site-footer,
+    footer.urbain-footer {
+      margin-top: auto !important;
+      margin-bottom: 0 !important;
+      width: 100% !important;
+      flex-shrink: 0 !important;
+    }
+  
+    /* Compact Editorial Footer Layout: Classic Top Row (Brand left + Links right) over Big URBAIN below */
+    footer#site-footer,
+    footer.urbain-footer {
+      padding: 3.5rem 1.5rem 2rem !important;
+    }
+    .footer-grid-balanced {
+      display: grid !important;
+      grid-template-columns: minmax(280px, 410px) max-content max-content !important;
+      justify-content: space-between !important;
+      gap: 3rem !important;
+      align-items: flex-start !important;
+      max-width: 1400px !important;
+      width: 100% !important;
+      margin: 0 auto !important;
+    }
+    .footer-brand-column {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      text-align: center !important;
+      padding-bottom: 0 !important;
+    }
+    .footer-brand-box {
+      margin-bottom: 1rem !important;
+    }
+    .footer-social-icons {
+      justify-content: center !important;
+    }
+    .footer-links-columns {
+      display: contents !important;
+    }
+    .footer-giant-watermark {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+      font-size: clamp(3.4rem, 10.2vw, 11rem) !important;
+      font-weight: 800 !important;
+      letter-spacing: 0.2em !important;
+      color: #FFFFFF !important;
+      opacity: 0.34 !important;
+      text-align: center !important;
+      margin: 2.5rem auto 1.5rem !important;
+      line-height: 0.95 !important;
+      padding: 0 !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      overflow: hidden !important;
+      white-space: nowrap !important;
+    }
+    @media (max-width: 1080px) {
+      .footer-grid-balanced {
+        grid-template-columns: 1fr !important;
+        justify-items: center !important;
+        text-align: center !important;
+        gap: 2.5rem !important;
+      }
+      .footer-grid-balanced .footer-links {
+        align-items: center !important;
+      }
+    }
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="urbain_responsive.css?v=7">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="URBAIN">
+  <meta property="og:title" content="Muse Accessories &amp; Wallets | URBAIN Official">
+  <meta property="og:description" content="Explore handcrafted luxury leather women's accessories from URBAIN. Pouches, clutches, holders, and everyday essentials.">
+  <meta property="og:image" content="extracted_assets/urbain_store/images/backpack/img_01.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+
+  <!-- =========================================================================
+       1. TOP NAVIGATION BAR (Exact Font & Size Matching urbain.html)
+       ========================================================================= -->
+    <!-- =========================================================================
+       UNIFIED CATALOG HEADER (Single Element: Nav, Filters, Big Logo, Sort, Icons)
+       ========================================================================= -->
+    <!-- =========================================================================
+       1. FIXED TOP NAVIGATION BAR
+       ========================================================================= -->
+    <!-- =========================================================================
+       1. FIXED TOP NAVIGATION BAR
+       ========================================================================= -->
+  <header id="posh-header">
+    <div class="header-container-trio">
+      
+      <!-- Left Navigation: GENT, MUSE, PROFESSIONALS, ACCESSORIES, BAGPACK, BESTSELLERS -->
+      <nav class="header-left-nav">
+        
+        <!-- Dropdown 1: GENT -->
+        <div class="nav-dropdown-wrap" data-menu="men">
+          <button class="nav-trigger-btn" type="button" data-href="bags.html?gender=men" aria-expanded="false" aria-haspopup="true">
+            <span>GENT</span>
+          </button>
+          <div class="mega-full-dropdown">
+            <div class="mega-panel-inner">
+              <div class="mega-subcats-col">
+                <a href="backpacks.html?gender=men" class="mega-subcat-item">Bags</a>
+                <a href="accessories.html" class="mega-subcat-item">Accessories</a>
+                <a href="professionals.html?gender=men" class="mega-subcat-item">Professionals</a>
+              </div>
+              <div class="mega-visuals-col">
+                <a href="bags.html?gender=men" class="mega-card-item">
+                  <img src="extracted_assets/urbain_store/images/backpack/img_01.jpg" alt="Gent Collection" decoding="async">
+                  <span class="mega-card-pill pill-light">GENT</span>
+                </a>
+                <a href="accessories.html" class="mega-card-item">
+                  <img src="extracted_assets/urbain_store/images/sunglass-holder/img_03.jpg" alt="Accessories" decoding="async">
+                  <span class="mega-card-pill pill-light">ACCESSORIES</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dropdown 2: MUSE -->
+        <div class="nav-dropdown-wrap" data-menu="women">
+          <button class="nav-trigger-btn" type="button" data-href="women.html" aria-expanded="false" aria-haspopup="true">
+            <span>MUSE</span>
+          </button>
+          <div class="mega-full-dropdown">
+            <div class="mega-panel-inner">
+              <div class="mega-subcats-col">
+                <a href="backpacks.html?gender=women" class="mega-subcat-item">Bags</a>
+                <a href="accessories.html" class="mega-subcat-item">Accessories</a>
+                <a href="professionals.html?gender=women" class="mega-subcat-item">Professionals</a>
+              </div>
+              <div class="mega-visuals-col">
+                <a href="women.html" class="mega-card-item">
+                  <img src="extracted_assets/urbain_store/images/victoria/img_02.jpg" alt="Muse Collection" decoding="async">
+                  <span class="mega-card-pill pill-light">MUSE</span>
+                </a>
+                <a href="accessories.html" class="mega-card-item">
+                  <img src="extracted_assets/urbain_store/images/sunglass-holder/img_03.jpg" alt="Accessories" decoding="async">
+                  <span class="mega-card-pill pill-light">ACCESSORIES</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dropdown 3: PROFESSIONALS -->
+        <div class="nav-dropdown-wrap" data-menu="professionals">
+          <button class="nav-trigger-btn" type="button" data-href="professionals.html" aria-expanded="false" aria-haspopup="true">
+            <span>PROFESSIONALS</span>
+          </button>
+          <div class="mega-full-dropdown">
+            <div class="mega-panel-inner">
+              <div class="mega-subcats-col">
+                <a href="professionals.html?gender=men" class="mega-subcat-item">For Gent</a>
+                <a href="professionals.html?gender=women" class="mega-subcat-item">For Muse</a>
+                <a href="professionals.html" class="mega-subcat-item">All Professionals</a>
+              </div>
+              <div class="mega-visuals-col">
+                <a href="professionals.html?gender=men" class="mega-card-item">
+                  <img src="extracted_assets/urbain_store/images/urban-exclusive/img_01.jpg" alt="Gent Professionals" decoding="async">
+                  <span class="mega-card-pill pill-light">FOR GENT</span>
+                </a>
+                <a href="professionals.html?gender=women" class="mega-card-item">
+                  <img src="extracted_assets/urbain_store/images/victoria/img_01.jpg" alt="Muse Professionals" decoding="async">
+                  <span class="mega-card-pill pill-light">FOR MUSE</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 4: ACCESSORIES -->
+        <a href="accessories.html" class="nav-static-link">ACCESSORIES</a>
+
+        <!-- Dropdown 5: BAGPACK -->
+        <div class="nav-dropdown-wrap" data-menu="bagpack">
+          <button class="nav-trigger-btn" type="button" data-href="backpacks.html" aria-expanded="false" aria-haspopup="true">
+            <span>BAGPACK</span>
+          </button>
+          <div class="mega-full-dropdown">
+            <div class="mega-panel-inner">
+              <div class="mega-subcats-col">
+                <a href="backpacks.html?gender=men" class="mega-subcat-item">For Gent</a>
+                <a href="backpacks.html?gender=women" class="mega-subcat-item">For Muse</a>
+                <a href="backpacks.html" class="mega-subcat-item">All Bagpacks</a>
+              </div>
+              <div class="mega-visuals-col">
+                <a href="backpacks.html?gender=men" class="mega-card-item">
+                  <img src="extracted_assets/products_hd/backpack_black.jpg" alt="Gent Bagpacks" decoding="async">
+                  <span class="mega-card-pill pill-light">FOR GENT</span>
+                </a>
+                <a href="backpacks.html?gender=women" class="mega-card-item">
+                  <img src="extracted_assets/products_hd/amara_cognac.jpg" alt="Muse Bagpacks" decoding="async">
+                  <span class="mega-card-pill pill-light">FOR MUSE</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 6: BESTSELLERS -->
+        <a href="bestsellers.html" class="nav-static-link">BESTSELLERS</a>
+        <a href="#track-order" class="nav-static-link">ORDER</a>
+
+      </nav>
+
+      <!-- Center Brand Lockup: Centered URBAIN wordmark -->
+      <div class="header-center-lockup" id="header-center-brand">
+        <a href="urbain.html" class="urbain-morph-brand" aria-label="URBAIN Home">
+          <div class="urbain-wordmark-box">
+            <span class="urbain-wordmark-text">URBAIN</span>
+          </div>
+        </a>
+      </div>
+
+      <!-- Right Navigation: Utility Icons pinned to far right -->
+      <nav class="header-right-nav">
+        <div class="header-utility-icons">
+          <a href="#search" class="util-icon-btn" title="Search" onclick="toggleSearchModal(true); return false;">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          </a>
+          <a href="#account" class="util-icon-btn" title="Account Concierge" onclick="toggleConciergeDrawer(true); return false;">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+          </a>
+          <a href="#cart" class="util-icon-btn util-cart-badge" title="Shopping Bag" onclick="toggleCartDrawer(true); return false;">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+            <span class="cart-count">0</span>
+          </a>
+          <button class="header-menu-hamburger" onclick="if(typeof toggleDrawer==='function')toggleDrawer(true); return false;" aria-label="Open Navigation Menu">
+            <span>☰</span>
+          </button>
+        </div>
+      </nav>
+
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       2. CATALOG HEADER BAR (Availability, Large Center Monogram Logo, Sorting)
+          Slides up smoothly on scroll!
+       ========================================================================= -->
+  <section class="catalog-header-bar" id="catalog-header-bar">
+    <div class="catalog-toolbar-inner">
+      
+      <!-- Left Side: Availability & Price -->
+      <div class="toolbar-left-col">
+        <div class="filter-popover-wrap">
+          <button class="filter-dropdown-btn" id="avail-filter-btn" type="button" onclick="toggleFilterPopover('avail-popover', this)">
+            <span>Availability</span>
+            <svg class="dropdown-chevron" width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1L5 5L9 1"/></svg>
+          </button>
+          
+          <div id="avail-popover" class="filter-popover-box avail-popover">
+            <label class="custom-checkbox-row">
+              <input type="checkbox" id="avail-in-stock" onchange="applyCatalogFilters()">
+              <span class="custom-checkbox-box">
+                <svg class="check-svg" width="11" height="9" viewBox="0 0 11 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1.5 4.5 4 7 9.5 1.5"/></svg>
+              </span>
+              <span class="checkbox-label-text">In stock</span>
+            </label>
+            
+            <label class="custom-checkbox-row">
+              <input type="checkbox" id="avail-out-of-stock" onchange="applyCatalogFilters()">
+              <span class="custom-checkbox-box">
+                <svg class="check-svg" width="11" height="9" viewBox="0 0 11 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1.5 4.5 4 7 9.5 1.5"/></svg>
+              </span>
+              <span class="checkbox-label-text">Out of stock</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="filter-popover-wrap">
+          <button class="filter-dropdown-btn" id="price-filter-btn" type="button" onclick="toggleFilterPopover('price-popover', this)">
+            <span>Price</span>
+            <svg class="dropdown-chevron" width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1L5 5L9 1"/></svg>
+          </button>
+          
+          <div id="price-popover" class="filter-popover-box price-popover">
+            <div class="price-popover-header">
+              <span class="price-highest-hint">The highest price is <strong id="price-max-display">Tk 4,690.00</strong></span>
+              <button type="button" class="price-reset-btn" onclick="resetPriceFilter()">Reset</button>
+            </div>
+            
+            <div class="price-inputs-row">
+              <div class="price-input-field">
+                <span class="price-curr-label">Tk</span>
+                <input type="number" id="price-min-input" placeholder="From" min="0" max="4690" oninput="handlePriceInputChange()">
+              </div>
+              <span class="price-sep">-</span>
+              <div class="price-input-field">
+                <span class="price-curr-label">Tk</span>
+                <input type="number" id="price-max-input" placeholder="4,690.00" min="0" max="4690" value="4690" oninput="handlePriceInputChange()">
+              </div>
+            </div>
+
+            <div class="price-slider-wrap">
+              <input type="range" id="price-slider" min="0" max="4690" step="50" value="4690" oninput="handlePriceSliderChange(this.value)">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Center: Large HD Monogram Logo Lockup (Crisp, clean 'r') -->
+      <div class="toolbar-center-brand">
+        <a href="urbain.html" class="hero-brand-anchor" aria-label="URBAIN Home">
+          <img src="extracted_assets/urbain_monogram_hd.svg" alt="URBAIN" class="hero-brand-monogram" width="46" height="46" decoding="async">
+        </a>
+      </div>
+
+      <!-- Right Side: Item count, Sorting Popover, Grid view toggles -->
+      <div class="toolbar-right-col">
+        <span class="items-count-label" id="items-count-label">7 items</span>
+
+        <div class="sort-popover-wrap">
+          <button class="sort-dropdown-btn" id="sort-filter-btn" type="button" onclick="toggleSortPopover(this)">
+            <span id="sort-selected-label">Sort</span>
+            <svg class="dropdown-chevron" width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1L5 5L9 1"/></svg>
+          </button>
+          
+          <div id="sort-popover" class="filter-popover-box sort-popover-menu">
+            <ul class="sort-options-list">
+              <li><button type="button" class="sort-opt-btn active" data-sort="featured" onclick="selectSortOption('featured', this)"><span class="sort-check">✓</span><span>Featured</span></button></li>
+              <li><button type="button" class="sort-opt-btn" data-sort="relevant" onclick="selectSortOption('relevant', this)"><span class="sort-check">✓</span><span>Most relevant</span></button></li>
+              <li><button type="button" class="sort-opt-btn" data-sort="bestselling" onclick="selectSortOption('bestselling', this)"><span class="sort-check">✓</span><span>Best selling</span></button></li>
+              <li><button type="button" class="sort-opt-btn" data-sort="az" onclick="selectSortOption('az', this)"><span class="sort-check">✓</span><span>Alphabetically, A-Z</span></button></li>
+              <li><button type="button" class="sort-opt-btn" data-sort="za" onclick="selectSortOption('za', this)"><span class="sort-check">✓</span><span>Alphabetically, Z-A</span></button></li>
+              <li><button type="button" class="sort-opt-btn" data-sort="price_asc" onclick="selectSortOption('price_asc', this)"><span class="sort-check">✓</span><span>Price, low to high</span></button></li>
+              <li><button type="button" class="sort-opt-btn" data-sort="price_desc" onclick="selectSortOption('price_desc', this)"><span class="sort-check">✓</span><span>Price, high to low</span></button></li>
+              <li><button type="button" class="sort-opt-btn" data-sort="date-asc" onclick="selectSortOption('date-asc', this)"><span class="sort-check">✓</span><span>Date, old to new</span></button></li>
+              <li><button type="button" class="sort-opt-btn" data-sort="date-desc" onclick="selectSortOption('date-desc', this)"><span class="sort-check">✓</span><span>Date, new to old</span></button></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="layout-grid-icons">
+          <button type="button" class="grid-mode-btn active" id="grid-btn-4" onclick="setGridCols(4)" title="5 items per row" aria-label="5 items per row">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2.5" y="2.5" width="5.5" height="5.5" rx="1.2"/>
+              <rect x="10" y="2.5" width="5.5" height="5.5" rx="1.2"/>
+              <rect x="2.5" y="10" width="5.5" height="5.5" rx="1.2"/>
+              <rect x="10" y="10" width="5.5" height="5.5" rx="1.2"/>
+            </svg>
+          </button>
+          <button type="button" class="grid-mode-btn" id="grid-btn-7" onclick="setGridCols(7)" title="8 items per row" aria-label="8 items per row">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor">
+              <circle cx="3" cy="5" r="1.3"/>
+              <circle cx="7" cy="5" r="1.3"/>
+              <circle cx="11" cy="5" r="1.3"/>
+              <circle cx="15" cy="5" r="1.3"/>
+              <circle cx="3" cy="13" r="1.3"/>
+              <circle cx="7" cy="13" r="1.3"/>
+              <circle cx="11" cy="13" r="1.3"/>
+              <circle cx="15" cy="13" r="1.3"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="collection-main-section">
+    <div class="products-grid cols-4" id="main-products-grid">
+      <script>
+        (function() {
+          try {
+            var p = new URLSearchParams(window.location.search);
+            var saved = localStorage.getItem('urbain_grid_cols');
+            var use7 = (p.get('cols') === '7' || (!p.has('cols') && saved === '7'));
+            var g = document.getElementById('main-products-grid');
+            if (g && use7) { g.className = 'products-grid cols-7'; }
+          } catch(e) {}
+        })();
+      </script>
+
+      <article class="product-card" data-handle="crest-pouch" data-index="0" data-title="Crest Pouch" data-price="1890.0" data-stock="1" data-collections="men,women,bags,accessories,wallets">
+        <a href="product.html?item=crest-pouch" class="product-card-visual-wrap">
+          
+          <img src="extracted_assets/urbain_store/images/crest-pouch/img_01.jpg" alt="Crest Pouch" class="product-img" loading="lazy" decoding="async">
+          <img src="extracted_assets/urbain_store/images/crest-pouch/img_02.jpg" alt="Crest Pouch" class="product-img-hover" loading="lazy" decoding="async">
+        </a>
+        <div class="product-card-info">
+          <a href="product.html?item=crest-pouch" class="product-title">Crest Pouch</a>
+          <div class="product-price">Tk 1,890.00 BDT</div>
+          <div class="product-swatches-row">
+            <span class="color-swatch-dot" style="background-color: #8B5A2B;"></span><span class="color-swatch-dot" style="background-color: #1C1D1F;"></span>
+          </div>
+        </div>
+      </article>
+      <article class="product-card" data-handle="fanny-pack" data-index="1" data-title="Fanny Pack" data-price="1690.0" data-stock="1" data-collections="men,women,accessories,wallets">
+        <a href="product.html?item=fanny-pack" class="product-card-visual-wrap">
+          
+          <img src="extracted_assets/urbain_store/images/fanny-pack/img_01.jpg" alt="Fanny Pack" class="product-img" loading="lazy" decoding="async">
+          <img src="extracted_assets/urbain_store/images/fanny-pack/img_02.jpg" alt="Fanny Pack" class="product-img-hover" loading="lazy" decoding="async">
+        </a>
+        <div class="product-card-info">
+          <a href="product.html?item=fanny-pack" class="product-title">Fanny Pack</a>
+          <div class="product-price">Tk 1,690.00 BDT</div>
+          <div class="product-swatches-row">
+            <span class="color-swatch-dot" style="background-color: #8B5A2B;"></span><span class="color-swatch-dot" style="background-color: #1C1D1F;"></span>
+          </div>
+        </div>
+      </article>
+      <article class="product-card" data-handle="horizon-clutch" data-index="2" data-title="HORIZON Clutch" data-price="2490.0" data-stock="1" data-collections="men,women,bags,accessories,wallets">
+        <a href="product.html?item=horizon-clutch" class="product-card-visual-wrap">
+          
+          <img src="extracted_assets/urbain_store/images/horizon-clutch/img_01.jpg" alt="HORIZON Clutch" class="product-img" loading="lazy" decoding="async">
+          <img src="extracted_assets/urbain_store/images/horizon-clutch/img_02.jpg" alt="HORIZON Clutch" class="product-img-hover" loading="lazy" decoding="async">
+        </a>
+        <div class="product-card-info">
+          <a href="product.html?item=horizon-clutch" class="product-title">HORIZON Clutch</a>
+          <div class="product-price">Tk 2,490.00 BDT</div>
+          <div class="product-swatches-row">
+            <span class="color-swatch-dot" style="background-color: #1C1D1F;"></span><span class="color-swatch-dot" style="background-color: #8B5A2B;"></span>
+          </div>
+        </div>
+      </article>
+      <article class="product-card" data-handle="satchel" data-index="3" data-title="Satchel" data-price="1890.0" data-stock="1" data-collections="men,women,bags,accessories,wallets">
+        <a href="product.html?item=satchel" class="product-card-visual-wrap">
+          
+          <img src="extracted_assets/urbain_store/images/satchel/img_01.jpg" alt="Satchel" class="product-img" loading="lazy" decoding="async">
+          <img src="extracted_assets/urbain_store/images/satchel/img_02.jpg" alt="Satchel" class="product-img-hover" loading="lazy" decoding="async">
+        </a>
+        <div class="product-card-info">
+          <a href="product.html?item=satchel" class="product-title">Satchel</a>
+          <div class="product-price">Tk 1,890.00 BDT</div>
+          <div class="product-swatches-row">
+            <span class="color-swatch-dot" style="background-color: #1C1D1F;"></span>
+          </div>
+        </div>
+      </article>
+      <article class="product-card" data-handle="sunglass-holder" data-index="4" data-title="Sunglass Holder" data-price="790.0" data-stock="1" data-collections="men,women,accessories,wallets">
+        <a href="product.html?item=sunglass-holder" class="product-card-visual-wrap">
+          
+          <img src="extracted_assets/urbain_store/images/sunglass-holder/img_01.jpg" alt="Sunglass Holder" class="product-img" loading="lazy" decoding="async">
+          <img src="extracted_assets/urbain_store/images/sunglass-holder/img_02.jpg" alt="Sunglass Holder" class="product-img-hover" loading="lazy" decoding="async">
+        </a>
+        <div class="product-card-info">
+          <a href="product.html?item=sunglass-holder" class="product-title">Sunglass Holder</a>
+          <div class="product-price">Tk 790.00 BDT</div>
+          <div class="product-swatches-row">
+            <span class="color-swatch-dot" style="background-color: #1C1D1F;"></span><span class="color-swatch-dot" style="background-color: #8B5A2B;"></span>
+          </div>
+        </div>
+      </article>
+      <article class="product-card" data-handle="dopp-kit" data-index="5" data-title="Dopp Kit" data-price="1590.0" data-stock="0" data-collections="men,women,bags,accessories,wallets">
+        <a href="product.html?item=dopp-kit" class="product-card-visual-wrap">
+          <div class="sold-out-badge">SOLD OUT</div>
+          <img src="extracted_assets/urbain_store/images/dopp-kit/img_01.jpg" alt="Dopp Kit" class="product-img" loading="lazy" decoding="async">
+          <img src="extracted_assets/urbain_store/images/dopp-kit/img_02.jpg" alt="Dopp Kit" class="product-img-hover" loading="lazy" decoding="async">
+        </a>
+        <div class="product-card-info">
+          <a href="product.html?item=dopp-kit" class="product-title">Dopp Kit</a>
+          <div class="product-price">Tk 1,590.00 BDT</div>
+          <div class="product-swatches-row">
+            <span class="color-swatch-dot" style="background-color: #1C1D1F;"></span>
+          </div>
+        </div>
+      </article>
+      <article class="product-card" data-handle="stash" data-index="6" data-title="Stash" data-price="490.0" data-stock="1" data-collections="men,women,accessories,wallets">
+        <a href="product.html?item=stash" class="product-card-visual-wrap">
+          <img src="extracted_assets/urbain_store/images/stash/img_01.jpg" alt="Stash" class="product-img" loading="lazy" decoding="async">
+          <img src="extracted_assets/urbain_store/images/stash/img_02.jpg" alt="Stash" class="product-img-hover" loading="lazy" decoding="async">
+        </a>
+        <div class="product-card-info">
+          <a href="product.html?item=stash" class="product-title">Stash</a>
+          <div class="product-price">Tk 490.00 BDT</div>
+          <div class="product-swatches-row">
+            <span class="color-swatch-dot" style="background-color: #1C1D1F;"></span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <!-- =========================================================================
+       4. EMAIL SIGNUP NEWSLETTER (Matching urbain.com.bd)
+       ========================================================================= -->
+  <footer id="site-footer" class="urbain-footer">
+    <div class="container footer-grid-balanced">
+      
+      <!-- Left Column: Master Brand Block (Centered crest + bio + icons) -->
+      <div class="footer-brand-column">
+        <div class="footer-brand-box">
+          <img src="urbain_crest_gold.svg" alt="URBAIN Crest Logo" style="height: 105px; width: auto; object-fit: contain;" decoding="async">
+        </div>
+        <p style="color: rgba(255, 255, 255, 0.72); font-size: 0.96rem; line-height: 1.68; margin-bottom: 1.35rem; max-width: 44ch;">
+          Urbain blends cutting-edge fashion with artisanal craftsmanship. Elevate your look with our meticulously crafted leather goods.
+        </p>
+        <div class="footer-social-icons">
+          <a href="https://instagram.com/urbain_dhaka" target="_blank" rel="noopener noreferrer" title="Instagram" class="footer-icon-link">
+            <img src="social_logos/instagram.svg" alt="Instagram" decoding="async">
+          </a>
+          <a href="https://wa.me/8801774041984" target="_blank" rel="noopener noreferrer" title="WhatsApp Concierge" class="footer-icon-link">
+            <img src="social_logos/whatsapp.svg" alt="WhatsApp" decoding="async">
+          </a>
+          <a href="https://facebook.com/theRAWcorporation/" target="_blank" rel="noopener noreferrer" title="Facebook" class="footer-icon-link">
+            <img src="social_logos/facebook.svg" alt="Facebook" decoding="async">
+          </a>
+          <a href="mailto:urbaindhaka@gmail.com" title="Email" class="footer-icon-link">
+            <img src="social_logos/email.svg" alt="Email" decoding="async">
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Columns: Collections & Boutiques + Flagship Salon & Concierge -->
+      <div class="footer-links-columns">
+        <!-- Right Column 1: Collections & Boutiques -->
+        <div>
+          <p class="footer-heading" style="color: var(--gold); font-size: 0.84rem; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 1.15rem; font-weight: 700;">Collections &amp; Boutiques</p>
+          <ul class="footer-links" style="list-style: none; display: flex; flex-direction: column; gap: 0.72rem;">
+            <li><a href="professionals.html" style="color: rgba(255, 255, 255, 0.72); text-decoration: none; font-size: 0.88rem;">Professionals</a></li>
+            <li><a href="accessories.html" style="color: rgba(255, 255, 255, 0.72); text-decoration: none; font-size: 0.88rem;">Accessories</a></li>
+            <li><a href="backpacks.html" style="color: rgba(255, 255, 255, 0.72); text-decoration: none; font-size: 0.88rem;">Bagpack</a></li>
+            <li><a href="#track-order" style="color: rgba(255, 255, 255, 0.72); text-decoration: none; font-size: 0.88rem;">Track My Order</a></li>
+            <li><a href="https://ilhanshakilce-afk.github.io/raw-corporation/" target="_blank" rel="noopener noreferrer" style="color: var(--gold); text-decoration: none; font-size: 0.88rem;">← Return to RAW Atelier</a></li>
+          </ul>
+        </div>
+
+        <!-- Right Column 2: Flagship Salon & Concierge -->
+        <div>
+          <p class="footer-heading" style="color: var(--gold); font-size: 0.84rem; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 1.15rem; font-weight: 700;">Flagship Salon &amp; Concierge</p>
+          <ul class="footer-links" style="list-style: none; display: flex; flex-direction: column; gap: 0.72rem;">
+            <li><span style="color: rgba(255, 255, 255, 0.92); font-size: 0.88rem; font-weight: 600;">Banani Flagship Studio</span></li>
+            <li><span class="footer-address-nowrap" style="color: rgba(255, 255, 255, 0.72); font-size: 0.85rem;">Stitches BD, House 142, Road 12, Banani, Dhaka</span></li>
+            <li><a href="tel:01774041984" style="color: var(--gold); text-decoration: none; font-size: 0.88rem;">Concierge: 01774-041984</a></li>
+            <li><a href="mailto:urbaindhaka@gmail.com" style="color: rgba(255, 255, 255, 0.72); text-decoration: none; font-size: 0.88rem;">urbaindhaka@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Copyright Ledger -->
+    <div class="container" style="max-width: 1400px; margin: 0 auto; border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 1.25rem; display: flex; justify-content: flex-start; align-items: center; font-size: 0.78rem; color: rgba(255, 255, 255, 0.65);">
+      <div>
+        <p style="margin: 0;">© 2026 URBAIN. All Rights Reserved. A Haute Couture Diffusion Trademark of RAW Corporation.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       6. MOBILE NAVIGATION DRAWER (Phone & Tablet Responsive Menu)
+       ========================================================================= -->
+  <div id="mobile-drawer-overlay" class="overlay-backdrop left-drawer" onclick="if(event.target===this) toggleMobileDrawer(false)">
+    <div class="side-drawer-panel">
+      <div class="drawer-header-bar">
+        <span class="drawer-title">URBAIN Menu</span>
+        <button type="button" class="drawer-close-x" onclick="toggleMobileDrawer(false)" aria-label="Close menu">&times;</button>
+      </div>
+      <nav class="mobile-nav-links">
+        <a href="urbain.html">URBAIN Home</a>
+        <a href="bags.html?gender=men">GENT Collection</a>
+        <a href="women.html">MUSE Collection</a>
+        <a href="professionals.html?gender=men">PROFESSIONALS - For Gent</a>
+        <a href="professionals.html?gender=women">PROFESSIONALS - For Muse</a>
+        <a href="accessories.html">ACCESSORIES</a>
+        <a href="backpacks.html?gender=men">BAGPACK - For Gent</a>
+        <a href="backpacks.html?gender=women">BAGPACK - For Muse</a>
+        <a href="backpacks.html">ALL BAGPACKS</a>
+        <a href="bestsellers.html">BESTSELLERS</a>
+        <a href="#track-order" onclick="if(window.toggleMobileDrawer)toggleMobileDrawer(false);">ORDER — Track My Order</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       7. LIVE SEARCH MODAL (Safe DOM Rendering, Zero XSS)
+       ========================================================================= -->
+  <div id="search-modal-overlay" class="overlay-backdrop" onclick="if(event.target===this) toggleSearchModal(false)">
+    <div class="side-drawer-panel">
+      <div class="drawer-header-bar">
+        <span class="drawer-title">Search URBAIN</span>
+        <button type="button" class="drawer-close-x" onclick="toggleSearchModal(false)" aria-label="Close search">&times;</button>
+      </div>
+      <input type="search" id="live-search-input" class="search-input-box" placeholder="Search bags, bagpacks, pouches..." oninput="runLiveSearch(this.value)">
+      <div id="live-search-results" class="search-results-list"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       8. SHOPPING BAG DRAWER
+       ========================================================================= -->
+  <div id="cart-drawer-overlay" class="overlay-backdrop" onclick="if(event.target===this) toggleCartDrawer(false)">
+    <div class="side-drawer-panel">
+      <div class="drawer-header-bar">
+        <span class="drawer-title">Shopping Bag</span>
+        <button type="button" class="drawer-close-x" onclick="toggleCartDrawer(false)" aria-label="Close bag">&times;</button>
+      </div>
+      <div id="cart-items-container" style="flex:1; font-size:0.85rem; color:#555555;">
+        Your shopping bag is currently empty. Click any product to explore details or inquire via WhatsApp Concierge.
+      </div>
+      <a href="https://wa.me/8801774041984" target="_blank" rel="noopener noreferrer" style="display:block; text-align:center; background:#122118; color:#FFFFFF; padding:0.85rem; font-size:0.8rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; margin-top:1rem;">
+        Order via WhatsApp Concierge
+      </a>
+    </div>
+  </div>
+
+  <script src="products_data.js"></script>
+  <script>
+    function toggleMobileDrawer(open) {
+      const el = document.getElementById('mobile-drawer-overlay');
+      if (el) el.classList.toggle('open', !!open);
+    }
+
+    function toggleSearchModal(open) {
+      const el = document.getElementById('search-modal-overlay');
+      if (el) {
+        el.classList.toggle('open', !!open);
+        if (open) {
+          const inp = document.getElementById('live-search-input');
+          if (inp) { inp.focus(); runLiveSearch(inp.value); }
+        }
+      }
+    }
+
+    function toggleCartDrawer(open) {
+      const el = document.getElementById('cart-drawer-overlay');
+      if (el) el.classList.toggle('open', !!open);
+    }
+
+    /* ---------------------------------------------------------
+       POPOVER CONTROLS (Availability, Price, Sort)
+       --------------------------------------------------------- */
+    function toggleFilterPopover(popoverId, btn) {
+      const target = document.getElementById(popoverId);
+      const isAlreadyOpen = target && target.classList.contains('open');
+
+      closeAllPopovers();
+
+      if (!isAlreadyOpen && target) {
+        target.classList.add('open');
+        if (btn) btn.classList.add('open');
+      }
+    }
+
+    function toggleSortPopover(btn) {
+      const popover = document.getElementById('sort-popover');
+      const isAlreadyOpen = popover && popover.classList.contains('open');
+
+      closeAllPopovers();
+
+      if (!isAlreadyOpen && popover) {
+        popover.classList.add('open');
+        if (btn) btn.classList.add('open');
+      }
+    }
+
+    function closeAllPopovers() {
+      document.querySelectorAll('.filter-popover-box, .sort-popover-box').forEach(el => el.classList.remove('open'));
+      document.querySelectorAll('.filter-dropdown-btn, .sort-dropdown-btn').forEach(btn => btn.classList.remove('open'));
+    }
+
+    // Close on click outside popovers
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.filter-popover-wrap') && !e.target.closest('.sort-popover-wrap')) {
+        closeAllPopovers();
+      }
+    });
+
+    // Global, Rock-Solid Grid Columns Controller (4 vs 8 items per row)
+    function setGridCols(cols) {
+      const grid = document.getElementById('main-products-grid');
+      const btn4 = document.getElementById('grid-btn-4');
+      const btn7 = document.getElementById('grid-btn-7');
+      const isSeven = (String(cols) === '7' || Number(cols) === 7);
+
+      if (grid) {
+        grid.classList.remove('cols-4', 'cols-7', 'cols-3', 'cols-6');
+        if (isSeven) {
+          grid.classList.add('cols-7');
+        } else {
+          grid.classList.add('cols-4');
+        }
+      }
+
+      if (btn4) {
+        if (isSeven) btn4.classList.remove('active');
+        else btn4.classList.add('active');
+      }
+      if (btn7) {
+        if (isSeven) btn7.classList.add('active');
+        else btn7.classList.remove('active');
+      }
+
+      try {
+        localStorage.setItem('urbain_grid_cols', isSeven ? '7' : '4');
+      } catch(e) {}
+    }
+
+    /* ---------------------------------------------------------
+       DYNAMIC PRICE FILTER & AVAILABILITY LOGIC
+       --------------------------------------------------------- */
+    function parseNumericPrice(val) {
+      if (!val) return 0;
+      const cleaned = String(val).replace(/[^0-9.]/g, '');
+      return parseFloat(cleaned) || 0;
+    }
+
+    function handlePriceInput(inputEl, type) {
+      applyCatalogFilters();
+    }
+
+    function resetPriceFilter() {
+      const minInp = document.getElementById('price-min-input');
+      const maxInp = document.getElementById('price-max-input');
+      if (minInp) minInp.value = '0';
+      if (maxInp) maxInp.value = '2,490.00';
+      applyCatalogFilters();
+    }
+
+    function selectSortOption(mode, element) {
+      document.querySelectorAll('.sort-opt-btn, .sort-option-item').forEach(el => el.classList.remove('active'));
+      if (element) element.classList.add('active');
+      closeAllPopovers();
+      applyCatalogSort(mode);
+    }
+
+    function applyCatalogFilters() {
+      const inStockChecked = document.getElementById('avail-in-stock')?.checked || false;
+      const outOfStockChecked = document.getElementById('avail-out-of-stock')?.checked || false;
+
+      const minInp = document.getElementById('price-min-input');
+      const maxInp = document.getElementById('price-max-input');
+
+      const minVal = parseNumericPrice(minInp ? minInp.value : '0');
+      const rawMax = maxInp ? maxInp.value.trim() : '';
+      const maxVal = (rawMax !== '') ? parseNumericPrice(rawMax) : 999999;
+
+      const params = new URLSearchParams(window.location.search);
+      const genderParam = (params.get('gender') || '').toLowerCase().trim();
+
+      const cards = Array.from(document.querySelectorAll('#main-products-grid .product-card'));
+      let visibleCount = 0;
+
+      cards.forEach(card => {
+        const stock = Number(card.getAttribute('data-stock') || '1');
+        const pnum = Number(card.getAttribute('data-price') || '0');
+        const cols = (card.getAttribute('data-collections') || '').split(',');
+        const isDefaultHidden = card.getAttribute('data-default-hidden') === '1';
+
+        let matchGender = true;
+        if (genderParam === 'women') {
+          matchGender = cols.includes('women');
+        } else if (genderParam === 'men') {
+          matchGender = cols.includes('men');
+        } else {
+          matchGender = !isDefaultHidden;
+        }
+
+        let matchAvail = true;
+        if (inStockChecked && !outOfStockChecked) {
+          matchAvail = (stock > 0);
+        } else if (!inStockChecked && outOfStockChecked) {
+          matchAvail = (stock === 0);
+        } else {
+          matchAvail = true;
+        }
+
+        let matchPrice = (pnum >= minVal && pnum <= maxVal);
+
+        const show = matchGender && matchAvail && matchPrice;
+        card.style.display = show ? '' : 'none';
+        if (show) visibleCount++;
+      });
+
+      const lbl = document.getElementById('items-count-label');
+      if (lbl) {
+        lbl.textContent = visibleCount + (visibleCount === 1 ? ' item' : ' items');
+      }
+    }
+
+    /* ---------------------------------------------------------
+       SORTING LOGIC
+       --------------------------------------------------------- */
+    function applyCatalogSort(mode) {
+      const grid = document.getElementById('main-products-grid');
+      if (!grid) return;
+      const cards = Array.from(grid.querySelectorAll('.product-card'));
+
+      cards.sort((a, b) => {
+        const idxA = Number(a.getAttribute('data-index') || '0');
+        const idxB = Number(b.getAttribute('data-index') || '0');
+        const titleA = (a.getAttribute('data-title') || '').toLowerCase();
+        const titleB = (b.getAttribute('data-title') || '').toLowerCase();
+        const priceA = Number(a.getAttribute('data-price') || '0');
+        const priceB = Number(b.getAttribute('data-price') || '0');
+
+        if (mode === 'az') return titleA.localeCompare(titleB);
+        if (mode === 'za') return titleB.localeCompare(titleA);
+        if (mode === 'price_asc') return priceA - priceB;
+        if (mode === 'price_desc') return priceB - priceA;
+        if (mode === 'date_desc') return idxB - idxA;
+        if (mode === 'date_asc') return idxA - idxB;
+        return idxA - idxB;
+      });
+
+      cards.forEach(c => grid.appendChild(c));
+    }
+
+    // Robust Mega-Dropdown Controller (Hover bridge + 200ms grace period + Click-toggle)
+    function initMegaDropdowns() {
+      const dropdowns = document.querySelectorAll('.nav-dropdown-wrap');
+
+      dropdowns.forEach(function(wrap) {
+        const btn = wrap.querySelector('.nav-trigger-btn');
+        let closeTimer = null;
+
+        // Hover handling with 200ms grace period so moving downward into menu never closes
+        wrap.addEventListener('mouseenter', function() {
+          if (closeTimer) {
+            clearTimeout(closeTimer);
+            closeTimer = null;
+          }
+          dropdowns.forEach(function(w) {
+            if (w !== wrap) {
+              w.classList.remove('is-open');
+              const ob = w.querySelector('.nav-trigger-btn');
+              if (ob) ob.setAttribute('aria-expanded', 'false');
+            }
+          });
+          wrap.classList.add('is-open');
+          if (btn) btn.setAttribute('aria-expanded', 'true');
+        });
+
+        wrap.addEventListener('mouseleave', function() {
+          closeTimer = setTimeout(function() {
+            wrap.classList.remove('is-open');
+            if (btn) btn.setAttribute('aria-expanded', 'false');
+          }, 200);
+        });
+
+        // Click handling: navigate directly on desktop (hover opens dropdown); toggle on touch
+        if (btn) {
+          btn.addEventListener('click', function(e) {
+            const targetHref = btn.getAttribute('data-href');
+            const isHoverDevice = window.matchMedia && window.matchMedia('(hover: hover)').matches;
+            if (targetHref && (isHoverDevice || wrap.classList.contains('is-open'))) {
+              window.location.href = targetHref;
+              return;
+            }
+            e.preventDefault();
+            e.stopPropagation();
+            if (closeTimer) {
+              clearTimeout(closeTimer);
+              closeTimer = null;
+            }
+            const wasOpen = wrap.classList.contains('is-open');
+            dropdowns.forEach(function(w) { 
+              w.classList.remove('is-open');
+              const b = w.querySelector('.nav-trigger-btn');
+              if (b) b.setAttribute('aria-expanded', 'false');
+            });
+            if (!wasOpen) {
+              wrap.classList.add('is-open');
+              btn.setAttribute('aria-expanded', 'true');
+            }
+          });
+        }
+      });
+
+      // Close dropdown when clicking outside
+      document.addEventListener('click', function(e) {
+        if (!e.target.closest('.nav-dropdown-wrap')) {
+          dropdowns.forEach(function(w) { 
+            w.classList.remove('is-open');
+            const b = w.querySelector('.nav-trigger-btn');
+            if (b) b.setAttribute('aria-expanded', 'false');
+          });
+        }
+      });
+    }
+
+    function handleScrollHeader() {
+      const header = document.getElementById('posh-header');
+      const scrollY = window.scrollY || window.pageYOffset;
+      if (scrollY > 20 || window.location.search.includes('scrolled_preview=1')) {
+        if (header) header.classList.add('scrolled');
+        document.body.classList.add('is-scrolled');
+      } else {
+        if (header) header.classList.remove('scrolled');
+        document.body.classList.remove('is-scrolled');
+      }
+    }
+
+    window.addEventListener('scroll', handleScrollHeader, { passive: true });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initMegaDropdowns();
+      applyCatalogFilters();
+
+      // Enforce user's grid column preference (default 4, or saved 7)
+      try {
+        const p = new URLSearchParams(window.location.search);
+        const saved = localStorage.getItem('urbain_grid_cols');
+        if (p.get('cols') === '7' || (!p.has('cols') && saved === '7')) {
+          setGridCols(7);
+        } else {
+          setGridCols(4);
+        }
+      } catch(e) {
+        setGridCols(4);
+      }
+
+      handleScrollHeader();
+    });
+
+    function runLiveSearch(query) {
+      const container = document.getElementById('live-search-results');
+      if (!container || typeof URBAIN_PRODUCTS_REGISTRY === 'undefined') return;
+      container.textContent = '';
+      const q = (query || '').toLowerCase().trim();
+      const entries = Object.entries(URBAIN_PRODUCTS_REGISTRY);
+
+      entries.forEach(([handle, item]) => {
+        if (!q || item.title.toLowerCase().includes(q) || (item.category || '').toLowerCase().includes(q)) {
+          const link = document.createElement('a');
+          link.href = 'product.html?item=' + encodeURIComponent(handle);
+          link.className = 'search-result-item';
+
+          const img = document.createElement('img');
+          img.src = (item.images && item.images[0]) ? item.images[0] : 'extracted_assets/urbain_monogram_icon.svg';
+          img.alt = item.title;
+          img.className = 'search-result-thumb';
+
+          const info = document.createElement('div');
+          const titleDiv = document.createElement('div');
+          titleDiv.style.fontWeight = '600';
+          titleDiv.style.fontSize = '0.84rem';
+          titleDiv.textContent = item.title;
+
+          const priceDiv = document.createElement('div');
+          priceDiv.style.fontSize = '0.78rem';
+          priceDiv.style.color = '#666666';
+          priceDiv.textContent = item.price;
+
+          info.appendChild(titleDiv);
+          info.appendChild(priceDiv);
+          link.appendChild(img);
+          link.appendChild(info);
+          container.appendChild(link);
+        }
+      });
+    }
+  </script>
+
+  
+
+  <script src="urbain_search.js?v=5"></script>
+  <script src="urbain_account.js?v=3"></script>
+  <script src="urbain_cart.js?v=3"></script>
+  <script src="urbain_gallery_scrub.js?v=8"></script>
+</body>
+</html>

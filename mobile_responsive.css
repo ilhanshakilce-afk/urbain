@@ -1,0 +1,1930 @@
+/* =============================================================================
+   SHARED ARCHITECTURAL FOOTER STYLES (RAW CORPORATION & URBAIN SUBPAGES)
+   ============================================================================= */
+#site-footer,
+.urbain-footer {
+  background: #182B1F !important;
+  color: #FFFFFF !important;
+  border-top: 1px solid rgba(202, 187, 159, 0.3) !important;
+  padding: 5rem 1.5rem 3rem !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+.footer-grid-balanced {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr 1fr 1fr;
+  gap: 3rem;
+  align-items: flex-start;
+}
+.footer-brand-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.footer-brand-box {
+  margin-bottom: 1.25rem;
+}
+.footer-social-icons {
+  display: flex;
+  justify-content: center;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+.footer-icon-link {
+  width: 2.4rem;
+  height: 2.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.25s ease;
+}
+.footer-icon-link:hover {
+  background: rgba(202, 187, 159, 0.2);
+  border-color: #CABB9F;
+  transform: translateY(-2px);
+}
+.footer-links-columns {
+  display: contents;
+}
+.footer-giant-watermark {
+  font-family: 'Cinzel', 'Playfair Display', serif;
+  font-size: clamp(3.5rem, 14vw, 11rem);
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: 0.28em;
+  color: rgba(255, 255, 255, 0.035);
+  user-select: none;
+  pointer-events: none;
+  margin: 3rem 0 1.5rem;
+  line-height: 1;
+}
+
+/* =============================================================================
+   RAW CORPORATION & URBAIN — MOBILE & TABLET RESPONSIVE ENGINE
+   Flawless Device Adaptation for Phones (Samsung, Pixel, iPhone) & Tablets (iPad, Tab)
+   ============================================================================= */
+
+/* -----------------------------------------------------------------------------
+   1. TABLET & IPAD ADAPTATIONS (769px to 1024px)
+   ----------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  /* HIDE TOP UTILITY / GREEN BAR ON IPAD AND ALL TABLETS */
+  #top-utility-bar,
+  .top-utility-bar,
+  .utility-bar {
+    display: none !important;
+  }
+
+  .container {
+    padding: 0 1.75rem !important;
+  }
+  
+  /* Header for iPad / Tablets: RAW Corporation centered, Menu on Right */
+  .header-container-centered {
+    padding: 0 1.5rem !important;
+  }
+  .brand-master-centered-img {
+    height: 70px !important;
+  }
+  
+  /* Hero section adjustments */
+  .hero-grid {
+    grid-template-columns: 1fr !important;
+    gap: 3rem !important;
+    text-align: center !important;
+  }
+  .hero-content {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+  }
+  .hero-title {
+    font-size: clamp(2.4rem, 5.5vw, 3rem) !important;
+  }
+  .hero-lead {
+    margin: 0 auto 2rem !important;
+  }
+  .hero-cta-group {
+    justify-content: center !important;
+  }
+  .hero-facts-ledger {
+    justify-content: center !important;
+  }
+  
+  /* Collection Pillars 2x2 on tablets */
+  .pillar-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 1.5rem !important;
+  }
+  .pillar-card {
+    padding: 0 0 1.5rem 0 !important;
+    overflow: hidden !important;
+    border-radius: 0 !important;
+  }
+  .pillar-img-box {
+    width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    aspect-ratio: 1 / 1 !important;
+    margin-bottom: 1.25rem !important;
+    overflow: hidden !important;
+  }
+  .pillar-full-img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    display: block !important;
+  }
+  .pillar-content {
+    padding: 0 1.35rem !important;
+  }
+  
+  /* Spaces & Merchandise 2-column or stack */
+  .spaces-showcase-grid {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 1.5rem !important;
+  }
+  
+  /* Subpages product grids */
+  .jackets-grid, .bags-grid, .wallets-grid, .accessories-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 1.5rem !important;
+  }
+  
+  /* Footer grid on tablets */
+  .footer-grid-balanced {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 2.5rem !important;
+  }
+
+  /* About Founder / CEO on Tablets (Side-by-side 2-column, non-sticky natural flow) */
+  .ceo-grid {
+    display: grid !important;
+    grid-template-columns: 320px 1fr !important;
+    gap: 2.5rem !important;
+    align-items: start !important;
+  }
+  .ceo-photo-plate {
+    position: static !important;
+    top: auto !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08) !important;
+    border-radius: 0 !important;
+  }
+  .ceo-img-window-box {
+    height: 380px !important;
+    max-height: 380px !important;
+    aspect-ratio: auto !important;
+  }
+  .ceo-quote {
+    font-size: 1.45rem !important;
+    line-height: 1.4 !important;
+    margin-top: 0.75rem !important;
+    margin-bottom: 1.25rem !important;
+  }
+  .ceo-bio {
+    font-size: 0.92rem !important;
+    line-height: 1.6 !important;
+    margin-bottom: 1.5rem !important;
+  }
+  .ceo-social-ledger {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0.65rem !important;
+    margin-top: 1rem !important;
+  }
+  .ceo-social-channel {
+    padding: 0.75rem 1.2rem !important;
+    font-size: 0.85rem !important;
+  }
+
+  /* Footer watermark on tablets: Full 'RAW CORPORATION' fits within viewport */
+  .footer-giant-watermark {
+    font-size: clamp(1.8rem, 6.5vw, 4.2rem) !important;
+    letter-spacing: 0.14em !important;
+    white-space: nowrap !important;
+    max-width: 100% !important;
+    overflow: hidden !important;
+    text-align: center !important;
+  }
+}
+
+/* -----------------------------------------------------------------------------
+   2. MOBILE PHONE ADAPTATIONS (<= 768px: Samsung, Pixel, iPhone)
+   ----------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+  
+  /* A. HIDE TOP UTILITY BAR ON PHONES */
+  #top-utility-bar,
+  .top-utility-bar,
+  .utility-bar {
+    display: none !important;
+  }
+  
+  /* B. SAFE-AREA HINGE/NOTCH CLEARANCE & LUXURY MOBILE HEADER:
+     - 54px top padding brings the white ribbon cleanly down over the dynamic island/notch
+     - The RAW Corporation logo sits 100% visible below the notch with zero obstruction
+     - Compact Menu button in bottom-right corner of header ribbon */
+  #site-header,
+  .sub-header-glass {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    background: #0D0E10 !important;
+    backdrop-filter: blur(16px) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+    padding-top: max(58px, calc(env(safe-area-inset-top, 0px) + 40px)) !important;
+    padding-bottom: 0.75rem !important;
+    padding-left: 0.75rem !important;
+    padding-right: 0.75rem !important;
+    z-index: 1000 !important;
+    transition: padding 0.35s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s ease, box-shadow 0.3s ease !important;
+  }
+
+  .header-container-centered {
+    position: relative !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .header-left-space {
+    display: none !important;
+  }
+
+  .header-center-brand {
+    width: 100% !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    padding: 0 55px !important; /* Safe clearance ensuring logo text never touches menu button */
+    box-sizing: border-box !important;
+  }
+
+  /* RAW CORPORATION LOGO: Compact & perfectly proportioned */
+  .brand-master-centered-img {
+    height: 52px !important;
+    max-width: 220px !important;
+    margin: 0 auto !important;
+    display: block !important;
+  }
+
+  /* Subpage centered header logo */
+  .header-center-logo img {
+    height: 52px !important;
+    max-width: 220px !important;
+    margin: 0 auto !important;
+    display: block !important;
+  }
+
+  .header-grid {
+    display: flex !important;
+    position: relative !important;
+    justify-content: center !important;
+    align-items: center !important;
+  }
+  .header-left {
+    display: none !important;
+  }
+  .header-right {
+    position: absolute !important;
+    right: 0.65rem !important;
+    top: 50% !important;
+    bottom: auto !important;
+    transform: translateY(-50%) !important;
+  }
+
+  /* COMPACT MENU BUTTON ON FAR RIGHT (Never overlaps logo or 'N') */
+  .header-right-action {
+    position: absolute !important;
+    right: 0.65rem !important;
+    top: 50% !important;
+    bottom: auto !important;
+    transform: translateY(-50%) !important;
+    width: auto !important;
+    margin: 0 !important;
+    z-index: 10 !important;
+  }
+
+  .menu-trigger-btn {
+    padding: 0.2rem 0.5rem !important;
+    font-size: 0.58rem !important;
+    height: 26px !important;
+    letter-spacing: 0.06em !important;
+    gap: 0.25rem !important;
+    border-radius: 0 !important;
+    background: rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  }
+  .menu-trigger-icon {
+    font-size: 0.68rem !important;
+  }
+
+  /* C. SYMMETRIC LUXURY EYEBROWS ON BOTH LEFT & RIGHT */
+  .eyebrow {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 0.75rem !important;
+    text-align: center !important;
+  }
+  .eyebrow::before,
+  .eyebrow::after {
+    content: "" !important;
+    display: inline-block !important;
+    width: 2rem !important;
+    height: 1px !important;
+    background: var(--ink-muted) !important;
+  }
+  .eyebrow-dark::before,
+  .eyebrow-dark::after {
+    background: var(--gold) !important;
+    opacity: 0.8 !important;
+  }
+
+  /* D. GENERAL MOBILE TYPOGRAPHY & PADDING RESCALE */
+  .container {
+    padding: 0 1.25rem !important;
+  }
+
+  section {
+    padding: 3.5rem 0 !important;
+  }
+
+  /* Headings */
+  h1, .hero-title {
+    font-size: clamp(1.85rem, 7.5vw, 2.35rem) !important;
+    line-height: 1.22 !important;
+    letter-spacing: -0.01em !important;
+    margin-bottom: 1rem !important;
+  }
+
+  h2, h2.serif, .section-title, .dialogue-title {
+    font-size: clamp(1.65rem, 6.5vw, 2.1rem) !important;
+    line-height: 1.28 !important;
+    margin-bottom: 0.85rem !important;
+  }
+
+  h3, .pillar-title, .space-card-title, .mat-sub-title, .jacket-name, .bag-title, .wallet-title, .accessory-title {
+    font-size: 1.25rem !important;
+  }
+
+  p, .hero-lead, .pillar-desc, .space-card-desc, .mat-sub-desc, .jacket-desc, .bag-desc, .wallet-desc, .accessory-desc {
+    font-size: 0.9rem !important;
+    line-height: 1.6 !important;
+  }
+
+  /* E. HERO SECTION CTA BUTTONS: IDENTICAL FOOTPRINT & SINGLE-LINE RFQ */
+  #hero {
+    padding-top: calc(max(58px, calc(env(safe-area-inset-top, 0px) + 40px)) + 52px + 1.5rem) !important;
+    padding-bottom: 3.5rem !important;
+  }
+  .hero-grid {
+    grid-template-columns: 1fr !important;
+    gap: 2.25rem !important;
+    text-align: center !important;
+  }
+  .hero-content {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+  }
+  .hero-cta-group {
+    flex-direction: column !important;
+    width: 100% !important;
+    max-width: 310px !important;
+    margin: 0 auto 2rem !important;
+    gap: 0.75rem !important;
+  }
+  .hero-cta-group .cta-btn {
+    width: 100% !important;
+    height: 48px !important;
+    font-size: 0.78rem !important;
+    white-space: nowrap !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 1rem !important;
+    box-sizing: border-box !important;
+    border-radius: 4px !important;
+  }
+  .hero-facts-ledger {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 0.75rem !important;
+    padding-top: 1.5rem !important;
+  }
+  .hero-facts-ledger dt {
+    font-size: 0.65rem !important;
+  }
+  .hero-facts-ledger dd {
+    font-size: 0.82rem !important;
+  }
+
+  /* F. VALUE BAR */
+  .luxury-value-bar {
+    padding: 1.5rem 0 !important;
+  }
+  .value-bar-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 1rem !important;
+  }
+  .value-bar-item {
+    gap: 0.85rem !important;
+  }
+  .value-bar-icon {
+    font-size: 1.2rem !important;
+  }
+  .value-bar-text strong {
+    font-size: 0.82rem !important;
+  }
+  .value-bar-text span {
+    font-size: 0.74rem !important;
+  }
+  .value-bar-sep {
+    display: none !important;
+  }
+
+  /* G. SINGLE-COLUMN CARDS ON PHONES */
+  .pillar-grid,
+  .spaces-showcase-grid,
+  .jackets-grid,
+  .bags-grid,
+  .wallets-grid,
+  .accessories-grid,
+  .mat-sub-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1.25rem !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  .pillar-card {
+    padding: 0 0 1.4rem 0 !important;
+    border-radius: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+  }
+  .pillar-img-box {
+    width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    aspect-ratio: 1 / 1 !important;
+    margin-bottom: 1.25rem !important;
+    border-radius: 0 !important;
+    overflow: hidden !important;
+  }
+  .pillar-full-img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    display: block !important;
+  }
+  .pillar-content {
+    padding: 0 1.25rem !important;
+  }
+  .pillar-title {
+    font-size: 1.25rem !important;
+    margin-bottom: 0.45rem !important;
+  }
+  .pillar-desc {
+    font-size: 0.8rem !important;
+    line-height: 1.5 !important;
+    margin-bottom: 1.15rem !important;
+  }
+  .pillar-card .cta-btn {
+    height: 44px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    line-height: 1.25 !important;
+    font-size: 0.78rem !important;
+    padding: 0.4rem 1rem !important;
+    box-sizing: border-box !important;
+    border-radius: 0 !important;
+  }
+
+  /* Product Card Image Box: Proportional on Phones */
+  .jacket-img-plate,
+  .bag-img-plate,
+  .wallet-img-plate,
+  .accessory-img-plate {
+    height: 300px !important;
+    padding: 2.75rem 1rem 1.5rem !important;
+  }
+  .jacket-img,
+  .bag-img,
+  .wallet-img,
+  .accessory-img,
+  .belt-img {
+    max-height: 240px !important;
+  }
+
+  /* Product Card Content Box */
+  .jacket-content,
+  .bag-content,
+  .wallet-content,
+  .accessory-content,
+  .space-card-body {
+    padding: 1.5rem 1.25rem !important;
+  }
+  .jacket-name, .bag-title, .wallet-title, .accessory-title {
+    min-height: auto !important;
+  }
+
+  /* H. URBAIN COUTURE SUITE ON MOBILE (BUTTONS STRICTLY INSIDE TEXT WIDTH & 1.5X INNER LOGO) */
+  #urbain-suite {
+    padding: 3.5rem 0 !important;
+    overflow: hidden !important;
+    text-align: center !important;
+  }
+  .urbain-layout {
+    grid-template-columns: 1fr !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 2rem !important;
+    text-align: center !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  .urbain-text-col {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+    width: 100% !important;
+  }
+  #urbain-suite .eyebrow {
+    margin: 0 auto 1rem !important;
+  }
+  .urbain-title {
+    font-size: 2.2rem !important;
+    line-height: 1.15 !important;
+    text-align: center !important;
+    margin: 0 auto 0.85rem !important;
+    width: 100% !important;
+  }
+  .urbain-title-cinzel {
+    font-size: 2.4rem !important;
+    text-align: center !important;
+    display: block !important;
+    margin-bottom: 0.2rem !important;
+  }
+  .urbain-title-sub {
+    font-size: 1.35rem !important;
+    display: block !important;
+    text-align: center !important;
+  }
+  .urbain-desc {
+    text-align: center !important;
+    margin: 0 auto 1.5rem !important;
+    font-size: 0.86rem !important;
+    line-height: 1.55 !important;
+    max-width: 100% !important;
+    color: var(--on-dark-muted) !important;
+  }
+  /* Buttons strictly kept INSIDE the box width (full-width stack for long luxury copy) */
+  .urbain-action-group {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0.65rem !important;
+    justify-content: center !important;
+    width: 100% !important;
+    max-width: 320px !important;
+    margin: 0 auto 1.75rem !important;
+    box-sizing: border-box !important;
+  }
+  .urbain-action-group .cta-btn {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 44px !important;
+    font-size: 0.8rem !important;
+    padding: 0.6rem 1rem !important;
+    white-space: nowrap !important;
+    letter-spacing: 0.05em !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    box-sizing: border-box !important;
+    border-radius: 0 !important;
+  }
+  .urbain-logo-box {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    width: 100% !important;
+    text-align: center !important;
+  }
+  .urbain-master-img,
+  #urbain-suite img[src*="urbain_master_card"] {
+    max-width: 290px !important;
+    width: 85% !important;
+    height: auto !important;
+    margin: 0 auto !important;
+    display: block !important;
+  }
+
+  /* I. MATERIALS SECTION ON MOBILE (HORIZONTAL WIDE CARDS, COMPACT SPECS) */
+  #materials {
+    padding: 3.5rem 0 !important;
+  }
+  .materials-tabs-5 {
+    gap: 0.5rem !important;
+    padding-bottom: 0.75rem !important;
+    margin-bottom: 1.75rem !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+  .mat-tab-btn-5 {
+    padding: 0.5rem 0.95rem !important;
+    font-size: 0.75rem !important;
+  }
+  .materials-specs-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1.5rem !important;
+  }
+  .materials-scan-frame {
+    padding: 0.85rem !important;
+    border-radius: 6px !important;
+  }
+  .materials-specs-panel {
+    padding: 1.25rem 0.65rem !important;
+    border-radius: 6px !important;
+  }
+  #spec-header-title {
+    font-size: 1.2rem !important;
+  }
+  #spec-leathers-list {
+    gap: 0.75rem !important;
+    width: 100% !important;
+  }
+  #spec-leathers-list > div {
+    padding: 0.75rem 0.75rem !important;
+    border-radius: 6px !important;
+  }
+  #spec-leathers-list h4 {
+    font-size: 0.95rem !important;
+    margin-bottom: 0.15rem !important;
+  }
+  #spec-leathers-list strong[style*="monospace"] {
+    font-size: 0.68rem !important;
+    padding: 0.15rem 0.35rem !important;
+  }
+  #spec-leathers-list p {
+    font-size: 0.78rem !important;
+    line-height: 1.4 !important;
+    margin-bottom: 0.4rem !important;
+  }
+  #spec-leathers-list div[style*="grid-template-columns"] {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 0.25rem 0.85rem !important;
+    font-size: 0.7rem !important;
+    padding-top: 0.4rem !important;
+    margin-bottom: 0.35rem !important;
+  }
+  #spec-leathers-list div[style*="border-top: 1px dashed"] {
+    font-size: 0.7rem !important;
+    padding-top: 0.3rem !important;
+  }
+  #materials .cta-btn {
+    font-size: 0.76rem !important;
+    padding: 0.55rem 0.95rem !important;
+    letter-spacing: 0.04em !important;
+  }
+
+  /* J. ABOUT CEO SECTION ON MOBILE (NATURAL SCROLLING, NO STICKY BLOCK) */
+  #about-ceo {
+    padding: 3.5rem 0 !important;
+  }
+  .ceo-grid {
+    grid-template-columns: 1fr !important;
+    gap: 2rem !important;
+  }
+  .ceo-photo-plate {
+    position: static !important;
+    top: auto !important;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06) !important;
+    margin-bottom: 1.5rem !important;
+  }
+  .ceo-img-window-box {
+    height: 250px !important;
+    max-height: 250px !important;
+  }
+  .ceo-quote {
+    font-size: 1.05rem !important;
+    line-height: 1.45 !important;
+    margin: 1rem 0 0.85rem !important;
+  }
+  .ceo-bio {
+    font-size: 0.82rem !important;
+    line-height: 1.55 !important;
+    margin-bottom: 1.25rem !important;
+  }
+  .ceo-social-ledger {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 0.5rem !important;
+  }
+  .ceo-social-channel {
+    padding: 0.35rem 0.65rem !important;
+    font-size: 0.72rem !important;
+    height: auto !important;
+    gap: 0.4rem !important;
+    border-radius: 4px !important;
+  }
+  .social-brand-icon {
+    width: 15px !important;
+    height: 15px !important;
+  }
+
+  /* K. CLIENTELE PARTNER LOGOS: 50% SMALLER & 2X FASTER */
+  .client-marquee-card {
+    min-width: 125px !important;
+    height: 72px !important;
+    padding: 0.45rem 0.75rem !important;
+    border-radius: 8px !important;
+  }
+  .client-marquee-logo {
+    height: 22px !important;
+    max-height: 22px !important;
+    max-width: 85px !important;
+  }
+  .client-marquee-name {
+    font-size: 0.56rem !important;
+    margin-top: 0.25rem !important;
+  }
+  .client-marquee-cat {
+    font-size: 0.48rem !important;
+  }
+  .marquee-track {
+    gap: 0.75rem !important;
+    animation: marqueeContinuous 14s linear infinite !important;
+  }
+
+  /* L. CONTACT CTA SUITE: SINGLE-LINE WHATSAPP + 2 MATCHING SLEEK BOXES */
+  .contact-cta-suite {
+    width: 100% !important;
+    max-width: 320px !important;
+    margin: 1.75rem auto 0 !important;
+    gap: 0.75rem !important;
+  }
+  .contact-whatsapp-line {
+    width: 100% !important;
+    padding: 0.5rem 0.85rem !important;
+    font-size: 0.82rem !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    box-sizing: border-box !important;
+    justify-content: center !important;
+  }
+  .contact-wa-icon {
+    width: 18px !important;
+    height: 18px !important;
+  }
+  .contact-wa-action {
+    font-size: 0.78rem !important;
+  }
+  .contact-boxes-row {
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 0.65rem !important;
+    width: 100% !important;
+  }
+  .contact-cta-box {
+    flex: 1 1 50% !important;
+    height: 46px !important;
+    font-size: 0.75rem !important;
+    padding: 0 0.5rem !important;
+    white-space: nowrap !important;
+    box-sizing: border-box !important;
+    border-radius: 6px !important;
+  }
+  .contact-box-icon {
+    width: 15px !important;
+    height: 15px !important;
+  }
+
+  /* M. COMPREHENSIVE B2B CATALOG & RFQ MODAL ON MOBILE */
+  #rfq-modal .rfq-dialog {
+    width: 95% !important;
+    margin: 2.5svh auto !important;
+    padding: 2.25rem 1.25rem 1.5rem !important;
+    max-height: 93svh !important;
+    border-radius: 8px !important;
+  }
+  #rfq-modal .rfq-close {
+    top: 0.85rem !important;
+    right: 0.85rem !important;
+    font-size: 1.4rem !important;
+    padding: 0.4rem !important;
+  }
+  #rfq-modal .rfq-dialog h2 {
+    font-size: 1.65rem !important;
+    line-height: 1.2 !important;
+    margin-bottom: 0.5rem !important;
+  }
+  #rfq-modal .rfq-dialog p {
+    font-size: 0.82rem !important;
+    margin-bottom: 1.5rem !important;
+    line-height: 1.45 !important;
+  }
+  #rfq-modal .rfq-form-group {
+    margin-bottom: 1.25rem !important;
+  }
+  #rfq-modal .rfq-label {
+    font-size: 0.72rem !important;
+    letter-spacing: 0.14em !important;
+    margin-bottom: 0.5rem !important;
+  }
+  #rfq-modal .rfq-chip-grid {
+    gap: 0.4rem !important;
+  }
+  #rfq-modal .rfq-chip {
+    padding: 0.45rem 0.8rem !important;
+    font-size: 0.74rem !important;
+  }
+  #rfq-modal .rfq-input-row {
+    grid-template-columns: 1fr !important;
+    gap: 0.65rem !important;
+  }
+  #rfq-modal .rfq-input,
+  #rfq-modal .rfq-textarea {
+    font-size: 0.86rem !important;
+    padding: 0.75rem 0.85rem !important;
+    margin-bottom: 0.65rem !important;
+    border-radius: 4px !important;
+  }
+  #rfq-modal .cta-btn.cta-solid-gold,
+  #rfq-modal .cta-btn.cta-ghost-gold {
+    width: 100% !important;
+    height: 48px !important;
+    font-size: 0.82rem !important;
+    padding: 0 1rem !important;
+    justify-content: center !important;
+  }
+
+  /* N. FOOTER ON MOBILE */
+  #site-footer {
+    padding: 4rem 0 2rem !important;
+  }
+  .footer-grid-balanced {
+    grid-template-columns: 1fr !important;
+    gap: 2.5rem !important;
+    text-align: center !important;
+  }
+  .footer-brand-column {
+    align-items: center !important;
+    text-align: center !important;
+  }
+  .footer-links {
+    align-items: center !important;
+  }
+  .footer-social-pill-group {
+    justify-content: center !important;
+  }
+  .footer-giant-watermark {
+    font-size: clamp(1.1rem, 5.8vw, 2.2rem) !important;
+    letter-spacing: 0.1em !important;
+    white-space: nowrap !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    text-align: center !important;
+    margin: 2rem auto 1rem !important;
+    overflow: hidden !important;
+  }
+  .footer-bottom-bar {
+    flex-direction: column !important;
+    text-align: center !important;
+    gap: 0.5rem !important;
+  }
+
+  /* O. URBAIN SUBPAGES COLLECTION SWITCHER BAR (COMPACT, NON-BLOCKING SCROLL) */
+  .urbain-collection-bar {
+    position: relative !important;
+    top: auto !important;
+    padding: 0.35rem 0 !important;
+    background: #F4F2EC !important;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08) !important;
+  }
+  .urbain-nav-container {
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 0.4rem !important;
+    padding: 0 0.75rem !important;
+  }
+  .urbain-nav-label {
+    display: none !important;
+  }
+  .urbain-nav-pills {
+    width: 100% !important;
+    overflow-x: auto !important;
+    flex-wrap: nowrap !important;
+    padding: 0.2rem 0 !important;
+    gap: 0.35rem !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: none !important;
+  }
+  .urbain-nav-pills::-webkit-scrollbar {
+    display: none !important;
+  }
+  .urbain-nav-pill {
+    padding: 0.25rem 0.55rem !important;
+    font-size: 0.62rem !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+  }
+
+  /* P. PRODUCT BADGES & ACTION BUTTONS (NO OVERLAP, INCREASED STYLE) */
+  .jacket-style-code,
+  .product-style-pill {
+    position: absolute !important;
+    top: 0.65rem !important;
+    left: 0.65rem !important;
+    font-size: 0.58rem !important;
+    padding: 0.2rem 0.5rem !important;
+    letter-spacing: 0.08em !important;
+    white-space: nowrap !important;
+    z-index: 5 !important;
+  }
+  .jacket-gender-badge,
+  .product-leather-pill {
+    position: absolute !important;
+    top: 0.65rem !important;
+    right: 0.65rem !important;
+    font-size: 0.55rem !important;
+    padding: 0.2rem 0.5rem !important;
+    letter-spacing: 0.06em !important;
+    white-space: nowrap !important;
+    z-index: 5 !important;
+  }
+  .jacket-actions,
+  .product-actions {
+    display: flex !important;
+    gap: 0.5rem !important;
+    align-items: center !important;
+    margin-top: 1rem !important;
+  }
+  .btn-inquire,
+  .btn-action-primary {
+    flex: 1 1 auto !important;
+    padding: 0.6rem 0.85rem !important;
+    font-size: 0.68rem !important;
+    letter-spacing: 0.08em !important;
+    white-space: nowrap !important;
+    text-align: center !important;
+  }
+  .btn-wa,
+  .btn-action-sec {
+    flex: 0 0 auto !important;
+    padding: 0.6rem 0.85rem !important;
+    font-size: 0.65rem !important;
+    letter-spacing: 0.08em !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    white-space: nowrap !important;
+    background: #182B1F !important;
+    color: #CABB9F !important;
+    border: 1px solid rgba(202, 187, 159, 0.4) !important;
+    border-radius: 8px !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
+    transition: all 0.25s ease !important;
+  }
+}
+
+/* -----------------------------------------------------------------------------
+   3. EXTRA COMPACT PHONES (<= 400px: iPhone SE, Galaxy A-series)
+   ----------------------------------------------------------------------------- */
+@media (max-width: 400px) {
+  h1, .hero-title {
+    font-size: 1.75rem !important;
+  }
+  h2, h2.serif, .section-title {
+    font-size: 1.5rem !important;
+  }
+  .hero-facts-ledger {
+    grid-template-columns: 1fr !important;
+  }
+  .jacket-img-plate, .bag-img-plate, .wallet-img-plate {
+    height: 260px !important;
+  }
+  .brand-master-centered-img {
+    height: 58px !important;
+  }
+  .client-marquee-card {
+    min-width: 115px !important;
+    height: 68px !important;
+  }
+}
+
+
+/* =============================================================================
+   4. MOBILE LANDSCAPE ADAPTATION ENGINE
+   Applies to any mobile device in horizontal orientation (height <= 550px)
+   (iPhone, Samsung Galaxy, Google Pixel in Landscape)
+   ============================================================================= */
+@media (orientation: landscape) and (max-height: 550px),
+       (max-width: 950px) and (max-height: 550px) {
+
+  /* HIDE TOP UTILITY BAR IN MOBILE LANDSCAPE */
+  #top-utility-bar,
+  .top-utility-bar,
+  .utility-bar {
+    display: none !important;
+  }
+
+  /* A. HEADER & COMPACT BRAND LOGO IN LANDSCAPE */
+  #site-header {
+    padding: 0 1rem !important;
+    min-height: auto !important;
+    height: 48px !important;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    z-index: 1000 !important;
+    display: flex !important;
+    align-items: center !important;
+    background: #0D0E10 !important;
+  }
+  .header-container-centered {
+    padding: 0 !important;
+    width: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    position: relative !important;
+  }
+  .header-center-brand {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  .brand-morph-link {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 0.65rem !important;
+    text-decoration: none !important;
+  }
+  .brand-crest-box {
+    max-height: 24px !important;
+    height: 24px !important;
+    margin: 0 !important;
+    opacity: 1 !important;
+    transform: none !important;
+    display: flex !important;
+    align-items: center !important;
+    pointer-events: auto !important;
+  }
+  .brand-crest-img {
+    height: 24px !important;
+    width: auto !important;
+    display: block !important;
+  }
+  .brand-wordmark-text {
+    font-size: 0.88rem !important;
+    letter-spacing: 0.16em !important;
+    color: #FFFFFF !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+    display: block !important;
+  }
+  .header-right-action {
+    position: absolute !important;
+    right: 0.5rem !important;
+    top: 50% !important;
+    bottom: auto !important;
+    transform: translateY(-50%) !important;
+    margin: 0 !important;
+  }
+  .brand-master-centered-img {
+    height: 32px !important;
+    max-width: 140px !important;
+    width: auto !important;
+  }
+  .menu-trigger-btn {
+    height: 26px !important;
+    padding: 0.2rem 0.5rem !important;
+    font-size: 0.58rem !important;
+    letter-spacing: 0.06em !important;
+    border-radius: 0 !important;
+  }
+  .mobile-drawer,
+  .drawer-inner,
+  .drawer-body {
+    padding: 1rem 1.5rem !important;
+  }
+  .drawer-nav a {
+    font-size: 0.95rem !important;
+    padding: 0.25rem 0 !important;
+  }
+
+  /* B. HERO SECTION IN MOBILE LANDSCAPE */
+  #hero {
+    padding: 1.5rem 0 2rem !important;
+    min-height: auto !important;
+  }
+  #hero .hero-grid {
+    display: grid !important;
+    grid-template-columns: 1.35fr 0.65fr !important;
+    gap: 1.25rem !important;
+    align-items: center !important;
+    text-align: left !important;
+  }
+  #hero .hero-content {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    text-align: left !important;
+  }
+  #hero .eyebrow {
+    font-size: 0.62rem !important;
+    letter-spacing: 0.14em !important;
+    margin-bottom: 0.35rem !important;
+  }
+  #hero .hero-title {
+    font-size: clamp(1.4rem, 3.2vw, 1.85rem) !important;
+    line-height: 1.15 !important;
+    margin-bottom: 0.45rem !important;
+  }
+  #hero .hero-lead {
+    font-size: 0.76rem !important;
+    line-height: 1.35 !important;
+    margin: 0 0 0.85rem !important;
+    max-width: 52ch !important;
+  }
+  #hero .hero-cta-group {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: flex-start !important;
+    gap: 0.5rem !important;
+    margin-bottom: 0.85rem !important;
+    flex-wrap: nowrap !important;
+  }
+  #hero .hero-cta-group .btn,
+  #hero .hero-cta-group .cta-btn {
+    padding: 0.42rem 0.85rem !important;
+    font-size: 0.68rem !important;
+    height: auto !important;
+    white-space: nowrap !important;
+  }
+  #hero .hero-facts-ledger {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 0.5rem !important;
+    margin-top: 0.5rem !important;
+    padding-top: 0.5rem !important;
+    border-top: 1px solid rgba(0,0,0,0.06) !important;
+    width: 100% !important;
+  }
+  #hero .hero-facts-ledger dt {
+    font-size: 0.58rem !important;
+  }
+  #hero .hero-facts-ledger dd {
+    font-size: 0.72rem !important;
+    font-weight: 700 !important;
+  }
+  #hero .hero-visual {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+  }
+  #hero .ratio-3-4 {
+    width: 155px !important;
+    height: 155px !important;
+    max-width: 155px !important;
+    max-height: 155px !important;
+    aspect-ratio: 1/1 !important;
+    border-radius: 6px !important;
+    overflow: hidden !important;
+    margin: 0 auto !important;
+  }
+  #hero .ratio-3-4 img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+  }
+  #hero .hero-floating-badge {
+    display: none !important;
+  }
+
+  /* C. LUXURY VALUE PROPOSITION BAR */
+  .luxury-value-bar {
+    padding: 0.75rem 0 !important;
+  }
+  .value-bar-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 0.75rem !important;
+  }
+  .value-bar-item {
+    font-size: 0.68rem !important;
+    gap: 0.45rem !important;
+  }
+  .value-bar-text strong {
+    font-size: 0.72rem !important;
+  }
+  .value-bar-text span {
+    font-size: 0.62rem !important;
+    line-height: 1.25 !important;
+  }
+
+  /* D. MASTER ATELIER COLLECTION PILLARS (HORIZONTAL CARDS) */
+  #collection {
+    padding: 2.5rem 0 !important;
+  }
+  #collection h2 {
+    font-size: 1.85rem !important;
+    margin-bottom: 0.5rem !important;
+  }
+  #collection p {
+    font-size: 0.85rem !important;
+    margin-bottom: 1.25rem !important;
+  }
+  .pillar-grid {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 1.25rem !important;
+  }
+  .pillar-card {
+    display: grid !important;
+    grid-template-columns: 140px 1fr !important;
+    gap: 1rem !important;
+    align-items: center !important;
+    padding: 0.85rem 1rem !important;
+    text-align: left !important;
+    border-radius: 0 !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow: hidden !important;
+  }
+  .pillar-img-box {
+    width: 100% !important;
+    height: 120px !important;
+    max-height: 120px !important;
+    margin-bottom: 0 !important;
+    border-radius: 0 !important;
+    overflow: hidden !important;
+  }
+  .pillar-full-img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+  }
+  .pillar-content {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    text-align: left !important;
+    align-items: flex-start !important;
+  }
+  .pillar-tag {
+    font-size: 0.65rem !important;
+    margin-bottom: 0.35rem !important;
+  }
+  .pillar-title {
+    font-size: 1.15rem !important;
+    margin-bottom: 0.45rem !important;
+  }
+  .pillar-desc {
+    font-size: 0.78rem !important;
+    line-height: 1.4 !important;
+    margin-bottom: 0.75rem !important;
+  }
+  .pillar-content .cta-btn {
+    padding: 0.45rem 1rem !important;
+    font-size: 0.72rem !important;
+    width: auto !important;
+  }
+
+  /* E. ABOUT CEO & FOUNDER (NON-STICKY, NATURAL SCROLL) */
+  #about-ceo {
+    padding: 2.5rem 0 !important;
+  }
+  #about-ceo .ceo-grid {
+    display: grid !important;
+    grid-template-columns: 200px 1fr !important;
+    gap: 1.5rem !important;
+    align-items: start !important;
+  }
+  #about-ceo .ceo-photo-plate {
+    position: static !important;
+    top: auto !important;
+    transform: none !important;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06) !important;
+    margin-bottom: 0 !important;
+  }
+  #about-ceo .ceo-img-window-box {
+    height: 200px !important;
+  }
+  #about-ceo .ceo-img-window-box img {
+    height: 100% !important;
+    width: 100% !important;
+    object-fit: cover !important;
+  }
+  #about-ceo .ceo-caption-box {
+    padding: 0.75rem !important;
+  }
+  #about-ceo .ceo-caption-role {
+    font-size: 0.6rem !important;
+  }
+  #about-ceo .ceo-caption-name {
+    font-size: 0.85rem !important;
+  }
+  #about-ceo .ceo-caption-title {
+    font-size: 0.65rem !important;
+  }
+  #about-ceo h2 {
+    font-size: 1.75rem !important;
+  }
+  #about-ceo .ceo-quote {
+    font-size: 0.85rem !important;
+    line-height: 1.45 !important;
+    padding-left: 1rem !important;
+    margin: 0.75rem 0 !important;
+  }
+  #about-ceo .ceo-bio {
+    font-size: 0.78rem !important;
+    line-height: 1.45 !important;
+    margin-bottom: 1rem !important;
+  }
+  #about-ceo .ceo-social-ledger {
+    gap: 0.65rem !important;
+    flex-wrap: wrap !important;
+  }
+  #about-ceo .ceo-social-channel {
+    padding: 0.35rem 0.65rem !important;
+    font-size: 0.7rem !important;
+  }
+
+  /* F. URBAIN HAUTE COUTURE SUITE */
+  #urbain-suite {
+    padding: 2.5rem 0 !important;
+  }
+  #urbain-suite .urbain-layout {
+    display: grid !important;
+    grid-template-columns: 1.35fr 0.65fr !important;
+    gap: 1.25rem !important;
+    align-items: center !important;
+    text-align: left !important;
+  }
+  #urbain-suite .urbain-content {
+    align-items: flex-start !important;
+    text-align: left !important;
+  }
+  #urbain-suite h2 {
+    font-size: 1.85rem !important;
+    margin-bottom: 0.45rem !important;
+  }
+  #urbain-suite p {
+    font-size: 0.78rem !important;
+    line-height: 1.4 !important;
+    margin-bottom: 0.85rem !important;
+  }
+  #urbain-suite .urbain-visual {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+  }
+  #urbain-suite .urbain-visual img {
+    max-width: 190px !important;
+    height: auto !important;
+  }
+  #urbain-suite .urbain-action-group {
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 0.5rem !important;
+    justify-content: flex-start !important;
+  }
+  #urbain-suite .urbain-action-group .cta-btn {
+    padding: 0.45rem 0.85rem !important;
+    font-size: 0.7rem !important;
+    white-space: nowrap !important;
+  }
+
+  /* G. SPACES & MERCHANDISE (HORIZONTAL CARDS) */
+  #spaces-merchandise {
+    padding: 2.5rem 0 !important;
+  }
+  #spaces-merchandise h2 {
+    font-size: 1.85rem !important;
+    margin-bottom: 0.5rem !important;
+  }
+  .spaces-showcase-grid {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 1.25rem !important;
+  }
+  .space-card {
+    display: grid !important;
+    grid-template-columns: 180px 1fr !important;
+    align-items: stretch !important;
+    text-align: left !important;
+  }
+  .space-card-img-wrap {
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 160px !important;
+    aspect-ratio: auto !important;
+    padding: 1rem !important;
+  }
+  .space-card-body {
+    padding: 1.25rem 1.5rem !important;
+    border-top: none !important;
+    border-left: 1px solid rgba(0,0,0,0.06) !important;
+  }
+  .space-card-tag {
+    font-size: 0.65rem !important;
+  }
+  .space-card-title {
+    font-size: 1.15rem !important;
+    margin-bottom: 0.45rem !important;
+  }
+  .space-card-desc {
+    font-size: 0.78rem !important;
+    line-height: 1.4 !important;
+    margin-bottom: 0.75rem !important;
+  }
+  .space-card-specs {
+    font-size: 0.72rem !important;
+    padding-top: 0.65rem !important;
+  }
+
+  /* H. MATERIALS SECTION (MASTER LEATHER FORMULATIONS) */
+  #materials {
+    padding: 2.5rem 0 !important;
+  }
+  #materials h2 {
+    font-size: 1.85rem !important;
+    margin-bottom: 0.45rem !important;
+  }
+  #materials p {
+    font-size: 0.78rem !important;
+    line-height: 1.4 !important;
+    margin-bottom: 1rem !important;
+  }
+  .materials-tabs-5 {
+    gap: 0.4rem !important;
+    margin-bottom: 1.25rem !important;
+    overflow-x: auto !important;
+    flex-wrap: nowrap !important;
+  }
+  .mat-tab-btn-5 {
+    padding: 0.35rem 0.65rem !important;
+    font-size: 0.68rem !important;
+    white-space: nowrap !important;
+  }
+  .materials-split-layout {
+    display: grid !important;
+    grid-template-columns: 210px 1fr !important;
+    gap: 1.25rem !important;
+    align-items: start !important;
+  }
+  .materials-scan-frame {
+    padding: 0.75rem !important;
+    width: 210px !important;
+    box-sizing: border-box !important;
+  }
+  .materials-scan-frame img {
+    max-height: 220px !important;
+    object-fit: contain !important;
+  }
+  .materials-specs-panel {
+    padding: 0 !important;
+  }
+
+  /* I. CLIENTELE SECTION */
+  #clientele {
+    padding: 2rem 0 !important;
+  }
+  #clientele h2 {
+    font-size: 1.65rem !important;
+    margin-bottom: 0.35rem !important;
+  }
+  #clientele p {
+    font-size: 0.78rem !important;
+    margin-bottom: 1.25rem !important;
+  }
+  .client-marquee-track {
+    gap: 0.75rem !important;
+  }
+  .client-marquee-card {
+    min-width: 95px !important;
+    height: 52px !important;
+    padding: 0.35rem 0.65rem !important;
+  }
+  .client-logo-img {
+    max-height: 24px !important;
+    max-width: 75px !important;
+  }
+
+  /* J. DIRECT ATELIER CHANNEL & CONTACT */
+  #contact-cta {
+    padding: 2.5rem 0 !important;
+  }
+  .dialogue-box {
+    padding: 1.75rem 1.25rem !important;
+  }
+  .dialogue-title {
+    font-size: 1.65rem !important;
+    margin-bottom: 0.45rem !important;
+  }
+  .dialogue-desc {
+    font-size: 0.78rem !important;
+    margin-bottom: 1.25rem !important;
+  }
+  .contact-whatsapp-line {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0.4rem 0 !important;
+    font-size: 0.85rem !important;
+  }
+  .contact-boxes-row {
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 0.65rem !important;
+    max-width: 480px !important;
+    margin: 0.75rem auto 0 !important;
+  }
+  .contact-cta-box {
+    height: 42px !important;
+    font-size: 0.75rem !important;
+    padding: 0 0.85rem !important;
+  }
+
+  /* K. FOOTER IN MOBILE LANDSCAPE */
+  #site-footer {
+    padding: 2.5rem 0 1.5rem !important;
+  }
+  .footer-grid-balanced {
+    display: grid !important;
+    grid-template-columns: 1.15fr 1.85fr !important;
+    gap: 1.5rem !important;
+    align-items: start !important;
+    text-align: left !important;
+  }
+  .footer-brand-column {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    text-align: left !important;
+  }
+  .footer-brand-box {
+    margin-bottom: 0.5rem !important;
+  }
+  .footer-brand-box img {
+    height: 42px !important;
+    width: auto !important;
+    margin: 0 !important;
+  }
+  .footer-brand-column p {
+    font-size: 0.74rem !important;
+    line-height: 1.4 !important;
+    text-align: left !important;
+    margin-bottom: 0.75rem !important;
+  }
+  .footer-social-icons {
+    display: flex !important;
+    justify-content: flex-start !important;
+    gap: 0.45rem !important;
+  }
+  .footer-icon-link {
+    width: 2.2rem !important;
+    height: 2.2rem !important;
+    background: #F7F5F0 !important;
+    border: 1px solid rgba(202, 187, 159, 0.45) !important;
+    border-radius: 0 !important;
+  }
+  .footer-icon-link img {
+    width: 16px !important;
+    height: 16px !important;
+    filter: none !important;
+  }
+  .footer-links-columns {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 0.75rem !important;
+    text-align: left !important;
+  }
+  .footer-links-columns .footer-heading {
+    font-size: 0.72rem !important;
+    margin-bottom: 0.65rem !important;
+    text-align: left !important;
+  }
+  .footer-links-columns .footer-links {
+    align-items: flex-start !important;
+    text-align: left !important;
+    gap: 0.45rem !important;
+  }
+  .footer-links-columns .footer-links a,
+  .footer-links-columns .footer-links li {
+    font-size: 0.72rem !important;
+    line-height: 1.35 !important;
+    text-align: left !important;
+  }
+  .footer-giant-watermark {
+    font-size: clamp(1.1rem, 5.8vw, 2.2rem) !important;
+    margin-top: 1.5rem !important;
+    letter-spacing: 0.1em !important;
+    white-space: nowrap !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    text-align: center !important;
+    overflow: hidden !important;
+  }
+
+  /* L. SUBPAGE HEADERS & PRODUCT CARDS IN MOBILE LANDSCAPE */
+  .header-center-logo img {
+    height: 32px !important;
+    max-width: 140px !important;
+    margin: 0 auto !important;
+  }
+  .header-grid {
+    display: flex !important;
+    position: relative !important;
+    justify-content: center !important;
+    align-items: center !important;
+  }
+  .header-left {
+    display: none !important;
+  }
+  .header-right {
+    position: absolute !important;
+    right: 1rem !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+  }
+  .urbain-collection-bar {
+    position: relative !important;
+    top: auto !important;
+    padding: 0.25rem 0 !important;
+    background: #F4F2EC !important;
+  }
+  .urbain-nav-container {
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 0.35rem !important;
+    padding: 0 0.75rem !important;
+  }
+  .urbain-nav-label {
+    display: none !important;
+  }
+  .urbain-nav-pills {
+    width: 100% !important;
+    overflow-x: auto !important;
+    flex-wrap: nowrap !important;
+    padding: 0.15rem 0 !important;
+    gap: 0.35rem !important;
+    scrollbar-width: none !important;
+  }
+  .urbain-nav-pill {
+    padding: 0.2rem 0.5rem !important;
+    font-size: 0.58rem !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+  }
+  .jackets-grid, .bags-grid, .wallets-grid, .accessories-grid, .product-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1.5rem !important;
+  }
+  @media (min-width: 520px) {
+    .jackets-grid, .bags-grid, .wallets-grid, .accessories-grid, .product-grid {
+      grid-template-columns: repeat(2, 1fr) !important;
+      gap: 1rem !important;
+    }
+  }
+  .product-img-box {
+    min-height: 250px !important;
+    height: 250px !important;
+    padding: 3rem 1rem 1rem 1rem !important;
+  }
+  .product-img {
+    max-height: 165px !important;
+    max-width: 90% !important;
+  }
+  .product-info {
+    padding: 1.25rem 1.15rem !important;
+  }
+  .product-name {
+    font-size: 1.15rem !important;
+  }
+  .spec-table {
+    margin-bottom: 1rem !important;
+  }
+  .jacket-style-code,
+  .product-style-pill {
+    position: absolute !important;
+    top: 0.5rem !important;
+    left: 0.5rem !important;
+    font-size: 0.52rem !important;
+    padding: 0.18rem 0.45rem !important;
+    letter-spacing: 0.08em !important;
+    white-space: nowrap !important;
+    z-index: 5 !important;
+  }
+  .jacket-gender-badge,
+  .product-leather-pill {
+    position: absolute !important;
+    top: 0.5rem !important;
+    right: 0.5rem !important;
+    font-size: 0.5rem !important;
+    padding: 0.18rem 0.45rem !important;
+    letter-spacing: 0.06em !important;
+    white-space: nowrap !important;
+    z-index: 5 !important;
+  }
+  .jacket-actions,
+  .product-actions {
+    display: flex !important;
+    gap: 0.4rem !important;
+    align-items: center !important;
+    margin-top: 0.75rem !important;
+  }
+  .btn-inquire,
+  .btn-action-primary {
+    padding: 0.45rem 0.65rem !important;
+    font-size: 0.62rem !important;
+  }
+  .btn-wa,
+  .btn-action-sec {
+    padding: 0.45rem 0.65rem !important;
+    font-size: 0.58rem !important;
+  }
+}
+
+
+
+/* ==========================================================================
+   MORPHING STICKY HEADERS (RAW CORPORATION & URBAIN)
+   - Initial state: Crest + Wordmark 1.4x larger
+   - Scrolled state: Crest smoothly collapses up; Wordmark stays pinned & sticky
+   ========================================================================== */
+.brand-morph-link,
+.urbain-morph-link {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-decoration: none !important;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.brand-crest-box {
+  max-height: 52px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 5px;
+  transition: max-height 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease, transform 0.35s ease, margin-bottom 0.35s ease;
+}
+
+.brand-crest-img {
+  height: 50px !important;
+  width: auto !important;
+  display: block !important;
+  transition: transform 0.35s ease;
+}
+
+.brand-text-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brand-wordmark-text {
+  font-family: 'Cinzel', 'Playfair Display', serif !important;
+  font-size: 1.18rem !important; /* 1.4x larger */
+  font-weight: 700 !important;
+  letter-spacing: 0.26em !important;
+  color: #FFFFFF !important;
+  text-transform: uppercase !important;
+  white-space: nowrap !important;
+  line-height: 1 !important;
+  transition: font-size 0.3s ease, letter-spacing 0.3s ease;
+}
+
+/* Scrolled state for RAW Header */
+#site-header.scrolled .brand-crest-box {
+  max-height: 0 !important;
+  height: 0 !important;
+  opacity: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  transform: translateY(-12px) !important;
+  pointer-events: none !important;
+}
+
+#site-header.scrolled .brand-crest-img {
+  height: 0 !important;
+  max-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  opacity: 0 !important;
+}
+
+#site-header.scrolled .brand-wordmark-text {
+  opacity: 1 !important;
+  visibility: visible !important;
+  color: #FFFFFF !important;
+}
+
+#site-header.scrolled {
+  padding-top: 0.55rem !important;
+  padding-bottom: 0.55rem !important;
+  background: rgba(13, 14, 16, 0.98) !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45) !important;
+}
+
+/* URBAIN Morphing Header */
+.urbain-crest-box {
+  max-height: 48px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+  transition: max-height 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease, transform 0.35s ease, margin-bottom 0.35s ease;
+}
+
+.urbain-crest-img {
+  height: 44px !important;
+  width: auto !important;
+  display: block !important;
+}
+
+.urbain-wordmark-text {
+  font-family: 'Cinzel', serif !important;
+  font-size: 1.25rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.28em !important;
+  color: var(--gold) !important;
+  text-transform: uppercase !important;
+  white-space: nowrap !important;
+  line-height: 1 !important;
+  transition: font-size 0.3s ease;
+}
+
+#site-header.scrolled .urbain-crest-box,
+#posh-header.scrolled .urbain-crest-box {
+  max-height: 0 !important;
+  opacity: 0 !important;
+  margin-bottom: 0 !important;
+  transform: translateY(-10px) !important;
+  pointer-events: none !important;
+}
+
+@media (max-width: 768px) {
+  .brand-crest-img {
+    height: 32px !important;
+    margin: 0 auto 3px !important;
+  }
+  .brand-wordmark-text {
+    font-size: 0.82rem !important;
+    letter-spacing: 0.12em !important;
+  }
+  .urbain-crest-img {
+    height: 38px !important;
+  }
+  .urbain-wordmark-text {
+    font-size: 1.05rem !important;
+    letter-spacing: 0.2em !important;
+  }
+  #site-header.scrolled,
+  #posh-header.scrolled {
+    padding-top: max(56px, calc(env(safe-area-inset-top, 0px) + 26px)) !important;
+    padding-bottom: 0.65rem !important;
+  }
+}
+
+/* Master leather formulation swatch scan zoom */
+#mat-scan-img {
+  transform: scale(1.24) !important;
+  transform-origin: center center !important;
+  transition: opacity 0.25s ease, transform 0.3s ease !important;
+}
+

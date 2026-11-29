@@ -1,0 +1,1524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'self';">
+  <title>Checkout — URBAIN Official Maison</title>
+  <meta name="description" content="Complete your URBAIN handcrafted leather goods order with secure Cash on Delivery across Bangladesh.">
+  <link rel="icon" type="image/svg+xml" href="urbain_favicon.svg?v=2">
+  <link rel="apple-touch-icon" href="urbain_favicon.svg?v=2">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --forest: #182B1F;
+      --forest-deep: #122118;
+      --forest-tint: #F2F7F4;
+      --gold: #CABB9F;
+      --gold-muted: #8B7355;
+      --ink: #141516;
+      --body: #323538;
+      --muted: #64686C;
+      --border: #D8D7D2;
+      --summary-bg: #F5F4F0;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; height: 100%; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      background: #FFFFFF;
+      color: var(--ink);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* =========================================================================
+       1. DEDICATED ELEVATED CHECKOUT HEADER
+       ========================================================================= */
+    .co-topbar {
+      height: 70px;
+      border-bottom: 1px solid #E8E7E2;
+      background: #FFFFFF;
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      display: flex;
+      align-items: center;
+    }
+    .co-topbar-inner {
+      max-width: 1360px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 clamp(18px, 4vw, 48px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .co-back-link {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--body);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.18s ease;
+    }
+    .co-back-link:hover { color: var(--forest); }
+    .co-brand {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: 0.24em;
+      color: var(--forest-deep);
+      text-transform: uppercase;
+    }
+    .co-top-actions {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .co-track-btn {
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--forest);
+      border: 1px solid rgba(24, 43, 31, 0.28);
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: #FAF9F6;
+      cursor: pointer;
+    }
+    .co-track-btn:hover { background: var(--forest); color: #FFFFFF; }
+
+    /* =========================================================================
+       2. TWO-COLUMN FULL-BLEED SPLIT CHECKOUT (REFINED PROPORTION, ZERO RIGHT GAP)
+       ========================================================================= */
+    .co-main {
+      flex: 1 0 auto;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 50% 50%;
+      margin: 0;
+    }
+
+    /* Left Form Column — Refined, Tailored Scale */
+    .co-form-col {
+      padding: 34px clamp(20px, 4vw, 58px) 64px;
+      background: #FFFFFF;
+      border-right: 1px solid #E8E7E2;
+    }
+    .co-form-inner {
+      max-width: 540px;
+      margin-left: auto;
+      margin-right: 0;
+    }
+
+    .co-section {
+      margin-bottom: 26px;
+    }
+    .co-sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .co-sec-title {
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.005em;
+      margin: 0;
+    }
+    .co-sec-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin: -6px 0 12px 0;
+      line-height: 1.45;
+    }
+
+    /* Contact Inline Login / Verified Pill */
+    .co-contact-card {
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 14px 16px;
+      background: #FAF9F6;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .co-contact-card.verified {
+      background: var(--forest-tint);
+      border-color: rgba(24, 43, 31, 0.3);
+    }
+    .co-contact-card.needs-attention {
+      border-color: #D92D20;
+      box-shadow: 0 0 0 3px rgba(217, 45, 32, 0.12);
+    }
+    .co-verified-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .co-verified-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+    .co-initial-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--forest);
+      color: #FFFFFF;
+      font-size: 0.86rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-transform: uppercase;
+    }
+    .co-verified-email {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin: 0;
+    }
+    .co-verified-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #13733D;
+      margin-top: 1px;
+    }
+    .co-switch-btn {
+      border: 1px solid #CFD0CC;
+      background: #FFFFFF;
+      color: var(--body);
+      padding: 5px 11px;
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .co-switch-btn:hover { border-color: var(--forest); color: var(--forest); }
+
+    .co-contact-note {
+      font-size: 0.8rem;
+      color: var(--body);
+      margin: 0 0 10px 0;
+      line-height: 1.45;
+    }
+    .co-inline-email-row {
+      display: flex;
+      gap: 8px;
+    }
+    .co-verify-btn {
+      height: 44px;
+      padding: 0 18px;
+      border: none;
+      border-radius: 5px;
+      background: var(--forest);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .co-verify-btn:hover { background: #233F2E; }
+    .co-verify-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .co-inline-otp-wrap {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid #E5E4DE;
+    }
+    .co-inline-otp-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+    .co-otp-box {
+      width: 46px;
+      height: 44px;
+      border: 1px solid #BFC0BB;
+      border-radius: 5px;
+      background: #FFFFFF;
+      text-align: center;
+      font-family: inherit;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ink);
+      outline: none;
+    }
+    .co-otp-box:focus { border-color: var(--forest); box-shadow: 0 0 0 2px rgba(24,43,31,0.12); }
+    .co-otp-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-left: 4px;
+    }
+    .co-otp-resend-link {
+      border: none;
+      background: none;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #999;
+      cursor: not-allowed;
+      padding: 0;
+    }
+    .co-otp-resend-link.ready {
+      color: var(--forest);
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    /* Form Inputs — Sleek, Balanced & Readable */
+    .co-field {
+      margin-bottom: 12px;
+    }
+    .co-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .co-label {
+      display: block;
+      font-size: 0.79rem;
+      font-weight: 600;
+      color: #26292C;
+      margin-bottom: 5px;
+    }
+    .co-opt {
+      font-weight: 400;
+      color: var(--muted);
+      font-size: 0.74rem;
+    }
+    .co-input, .co-select {
+      width: 100%;
+      height: 44px;
+      padding: 0 13px;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      background: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .co-input::placeholder {
+      color: #8D9196;
+      font-weight: 400;
+    }
+    .co-input:focus, .co-select:focus {
+      border-color: var(--forest);
+      box-shadow: 0 0 0 2px rgba(24, 43, 31, 0.08);
+    }
+
+    /* Tactile Radio Option Cards (Shipping & Billing) */
+    .co-radio-group {
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      overflow: hidden;
+      background: #FFFFFF;
+    }
+    .co-radio-option {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 16px;
+      cursor: pointer;
+      border-bottom: 1px solid #E6E5E0;
+      transition: background 0.16s ease;
+    }
+    .co-radio-option:last-child { border-bottom: none; }
+    .co-radio-option.selected {
+      background: var(--forest-tint);
+      box-shadow: inset 0 0 0 1px var(--forest);
+    }
+    .co-radio-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .co-radio-left input[type="radio"] {
+      width: 16px;
+      height: 16px;
+      margin-top: 2px;
+      accent-color: var(--forest);
+      cursor: pointer;
+    }
+    .co-radio-title {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin: 0;
+    }
+    .co-radio-desc {
+      font-size: 0.77rem;
+      color: var(--muted);
+      margin: 3px 0 0 0;
+      line-height: 1.4;
+    }
+    .co-radio-price {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    /* Payment COD Card */
+    .co-cod-card {
+      border: 1px solid var(--forest);
+      border-radius: 7px;
+      overflow: hidden;
+      background: #FFFFFF;
+    }
+    .co-cod-head {
+      background: var(--forest-tint);
+      padding: 12px 16px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--forest-deep);
+      border-bottom: 1px solid rgba(24, 43, 31, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .co-cod-body {
+      padding: 13px 16px;
+      font-size: 0.8rem;
+      line-height: 1.55;
+      color: var(--body);
+      background: #FAF9F6;
+    }
+
+    .co-billing-extra {
+      display: none;
+      padding: 14px 16px 4px;
+      background: #FAF9F6;
+      border-top: 1px solid #E6E5E0;
+    }
+    .co-billing-extra.open { display: block; }
+
+    .co-error-banner {
+      display: none;
+      background: #FEF3F2;
+      border: 1px solid #FECDCA;
+      color: #B42318;
+      padding: 10px 14px;
+      border-radius: 5px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .co-error-banner.show { display: block; }
+
+    .co-submit-btn {
+      width: 100%;
+      height: 46px;
+      border: none;
+      border-radius: 6px;
+      background: var(--forest);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+      box-shadow: 0 6px 18px rgba(24, 43, 31, 0.14);
+    }
+    .co-submit-btn:hover {
+      background: #223D2C;
+      transform: translateY(-1px);
+    }
+
+    .co-policy-note {
+      margin-top: 14px;
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* =========================================================================
+       3. RIGHT COLUMN — FULL-BLEED WIDE CREAM PANEL WITH CENTERED PHOTOS
+       ========================================================================= */
+    .co-summary-col {
+      background: var(--summary-bg);
+      padding: 36px clamp(24px, 4.5vw, 68px) 68px;
+      width: 100%;
+    }
+    .co-summary-sticky {
+      position: sticky;
+      top: 94px;
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto;
+    }
+    .co-sum-heading {
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0 0 16px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .co-sum-count {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    /* Stacked Large Product Showcase Cards Centered Inside Wide Cream Panel */
+    .co-items-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+    .co-item-showcase {
+      background: #FFFFFF;
+      border: 1px solid #E5E4DE;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
+    }
+    .co-item-photo-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 4.3;
+      background: #EFEEEA;
+      overflow: hidden;
+    }
+    .co-items-stack.multi-items .co-item-photo-frame {
+      aspect-ratio: 4 / 3.7;
+    }
+    .co-item-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .co-qty-pill {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: var(--forest-deep);
+      color: #FFFFFF;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+    .co-item-caption {
+      padding: 13px 16px 15px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .co-item-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0 0 3px 0;
+    }
+    .co-item-finish {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--gold-muted);
+      margin: 0;
+    }
+    .co-item-price {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    /* Totals Breakdown */
+    .co-totals-box {
+      border-top: 1px solid #DFDED8;
+      padding-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .co-tot-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      color: var(--body);
+    }
+    .co-tot-line strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+    .co-tot-grand {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding-top: 12px;
+      margin-top: 4px;
+      border-top: 1px solid #D5D4CE;
+    }
+    .co-tot-grand-lbl {
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .co-tot-grand-val {
+      font-size: 1.28rem;
+      font-weight: 800;
+      color: var(--forest-deep);
+    }
+    .co-tot-bdt {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-right: 5px;
+    }
+
+    /* =========================================================================
+       4. ORDER CONFIRMED + UNIQUE TRACKING NUMBER VIEW (REFINED SCALE)
+       ========================================================================= */
+    .co-success-wrap {
+      display: none;
+      max-width: 600px;
+      margin: 44px auto 72px;
+      padding: 0 20px;
+    }
+    .co-success-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E1DC;
+      border-radius: 8px;
+      padding: 32px 30px;
+      text-align: center;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.05);
+    }
+    .co-check-badge {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: #E7F6EC;
+      color: #0F6E38;
+      font-size: 1.35rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+    .co-track-code-box {
+      margin: 18px auto 20px;
+      padding: 15px 18px;
+      background: #FAF9F5;
+      border: 1.5px dashed var(--forest);
+      border-radius: 7px;
+      max-width: 390px;
+    }
+    .co-track-code-lbl {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 6px 0;
+    }
+    .co-track-code-val {
+      font-size: 1.38rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: var(--forest-deep);
+      margin: 0 0 12px 0;
+    }
+    .co-copy-btn {
+      border: 1px solid var(--forest);
+      background: #FFFFFF;
+      color: var(--forest);
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .co-copy-btn:hover { background: var(--forest); color: #FFFFFF; }
+    .co-success-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+    }
+
+    @media (max-width: 980px) {
+      .co-main {
+        grid-template-columns: 1fr;
+      }
+      .co-summary-col {
+        order: -1;
+        border-bottom: 1px solid #E5E4DE;
+        padding: 28px 20px 32px;
+      }
+      .co-summary-sticky {
+        position: static;
+        max-width: 620px;
+        margin: 0 auto;
+      }
+      .co-form-col {
+        border-right: none;
+        padding: 32px 20px 64px;
+      }
+      .co-form-inner {
+        margin: 0 auto;
+      }
+    }
+    @media (max-width: 600px) {
+      .co-grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .co-inline-email-row {
+        flex-direction: column;
+      }
+      .co-brand { font-size: 1.3rem; }
+      .co-success-card { padding: 28px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <header class="co-topbar">
+    <div class="co-topbar-inner">
+      <a href="urbain.html" class="co-back-link" id="co-back-link">← Continue Shopping</a>
+      <a href="urbain.html" class="co-brand">URBAIN</a>
+      <div class="co-top-actions">
+        <button type="button" class="co-track-btn" data-open-track-order="1">ORDER · Track</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Active 2-Column Checkout -->
+  <main class="co-main" id="co-checkout-grid">
+    <!-- LEFT: Contact + Delivery + Shipping + Payment + Billing -->
+    <div class="co-form-col">
+      <div class="co-form-inner">
+
+        <!-- 1. CONTACT (Verified Automatically if Logged In; Inline OTP if Guest) -->
+        <section class="co-section" id="co-contact-section">
+          <div class="co-sec-head">
+            <h2 class="co-sec-title">Contact</h2>
+          </div>
+
+          <div class="co-contact-card" id="co-contact-card">
+            <!-- Populated dynamically by checkout controller -->
+          </div>
+        </section>
+
+        <!-- 2. DELIVERY -->
+        <form id="co-order-form" noValidate>
+          <section class="co-section">
+            <div class="co-sec-head">
+              <h2 class="co-sec-title">Delivery</h2>
+            </div>
+
+            <div class="co-field">
+              <label class="co-label" for="co-country">Country / Region</label>
+              <select id="co-country" class="co-select">
+                <option value="Bangladesh" selected>Bangladesh</option>
+              </select>
+            </div>
+
+            <div class="co-grid-2">
+              <div>
+                <label class="co-label" for="co-fname">First name <span class="co-opt">(or Full name)</span></label>
+                <input type="text" id="co-fname" class="co-input" placeholder="e.g. Shakil" maxlength="60" required>
+              </div>
+              <div>
+                <label class="co-label" for="co-lname">Last name <span class="co-opt">(optional)</span></label>
+                <input type="text" id="co-lname" class="co-input" placeholder="e.g. Ilhan" maxlength="60">
+              </div>
+            </div>
+
+            <div class="co-field">
+              <label class="co-label" for="co-address">Street &amp; House Address</label>
+              <input type="text" id="co-address" class="co-input" placeholder="House no, Road no, Block / Sector" maxlength="200" required>
+            </div>
+
+            <div class="co-field">
+              <label class="co-label" for="co-apt">Apartment, area, suite, etc. <span class="co-opt">(optional)</span></label>
+              <input type="text" id="co-apt" class="co-input" placeholder="e.g. Wari, Banani, Dhanmondi, Floor 4" maxlength="120">
+            </div>
+
+            <div class="co-grid-2">
+              <div>
+                <label class="co-label" for="co-city">City / District</label>
+                <select id="co-city" class="co-select" required>
+                  <option value="Dhaka">Dhaka</option>
+                </select>
+              </div>
+              <div>
+                <label class="co-label" for="co-postal">Postal code <span class="co-opt">(optional)</span></label>
+                <input type="text" id="co-postal" class="co-input" placeholder="e.g. 1213" maxlength="12">
+              </div>
+            </div>
+
+            <div class="co-field">
+              <label class="co-label" for="co-phone">Mobile Phone Number</label>
+              <input type="tel" id="co-phone" class="co-input" placeholder="01XXXXXXXXX" maxlength="18" required>
+            </div>
+          </section>
+
+          <!-- 3. SHIPPING METHOD -->
+          <section class="co-section">
+            <div class="co-sec-head">
+              <h2 class="co-sec-title">Shipping method</h2>
+            </div>
+
+            <div class="co-radio-group" id="co-shipping-group">
+              <label class="co-radio-option selected" data-ship="inside">
+                <span class="co-radio-left">
+                  <input type="radio" name="shipping_zone" value="inside" checked>
+                  <span>
+                    <span class="co-radio-title" style="display:block;">Inside Dhaka</span>
+                    <span class="co-radio-desc" style="display:block;">Express doorstep delivery within 2 to 3 business days</span>
+                  </span>
+                </span>
+                <span class="co-radio-price">Tk 100.00</span>
+              </label>
+
+              <label class="co-radio-option" data-ship="outside">
+                <span class="co-radio-left">
+                  <input type="radio" name="shipping_zone" value="outside">
+                  <span>
+                    <span class="co-radio-title" style="display:block;">Outside Dhaka</span>
+                    <span class="co-radio-desc" style="display:block;">Nationwide insured courier (3 to 4 business days) · Send Money: 01774-041984</span>
+                  </span>
+                </span>
+                <span class="co-radio-price">Tk 130.00</span>
+              </label>
+            </div>
+          </section>
+
+          <!-- 4. PAYMENT -->
+          <section class="co-section">
+            <div class="co-sec-head">
+              <h2 class="co-sec-title">Payment</h2>
+            </div>
+            <p class="co-sec-sub">All transactions are secure and encrypted.</p>
+
+            <div class="co-cod-card">
+              <div class="co-cod-head">
+                <span>Cash on Delivery (COD)</span>
+                <span style="font-size:0.8rem; font-weight:700; color:#13733D;">Official URBAIN Guarantee</span>
+              </div>
+              <div class="co-cod-body">
+                You'll receive your handcrafted URBAIN leather piece within <strong>2 to 3 business days (Inside Dhaka)</strong> &amp; <strong>3 to 4 business days (Outside Dhaka)</strong>. Inspect and pay upon delivery.
+              </div>
+            </div>
+          </section>
+
+          <!-- 5. BILLING ADDRESS -->
+          <section class="co-section">
+            <div class="co-sec-head">
+              <h2 class="co-sec-title">Billing address</h2>
+            </div>
+
+            <div class="co-radio-group" id="co-billing-group">
+              <label class="co-radio-option selected" data-bill="same">
+                <span class="co-radio-left">
+                  <input type="radio" name="billing_mode" value="same" checked>
+                  <span class="co-radio-title">Same as shipping address</span>
+                </span>
+              </label>
+
+              <label class="co-radio-option" data-bill="different">
+                <span class="co-radio-left">
+                  <input type="radio" name="billing_mode" value="different">
+                  <span class="co-radio-title">Use a different billing address</span>
+                </span>
+              </label>
+
+              <div class="co-billing-extra" id="co-billing-extra">
+                <div class="co-field">
+                  <label class="co-label" for="co-bill-addr">Billing Name &amp; Full Address</label>
+                  <input type="text" id="co-bill-addr" class="co-input" placeholder="Enter billing recipient & full address">
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <div class="co-error-banner" id="co-error-banner"></div>
+
+          <button type="submit" class="co-submit-btn" id="co-complete-btn">Complete order</button>
+
+          <p class="co-policy-note">
+            Handcrafted by URBAIN Atelier · Stitches BD, House 142, Road 12, Banani, Dhaka
+          </p>
+        </form>
+      </div>
+    </div>
+
+    <!-- RIGHT: Large Color-Matched Product Showcase + Order Totals -->
+    <aside class="co-summary-col">
+      <div class="co-summary-sticky">
+        <h2 class="co-sum-heading">
+          <span>Your Selection</span>
+          <span class="co-sum-count" id="co-item-count-lbl">0 items</span>
+        </h2>
+
+        <div class="co-items-stack" id="co-items-stack"></div>
+
+        <div class="co-totals-box">
+          <div class="co-tot-line">
+            <span>Subtotal</span>
+            <strong id="co-subtotal-val">Tk 0.00</strong>
+          </div>
+          <div class="co-tot-line">
+            <span id="co-shipping-lbl">Shipping (Inside Dhaka)</span>
+            <strong id="co-shipping-val">Tk 100.00</strong>
+          </div>
+          <div class="co-tot-grand">
+            <span class="co-tot-grand-lbl">Total</span>
+            <span>
+              <span class="co-tot-bdt">BDT</span>
+              <span class="co-tot-grand-val" id="co-grand-total-val">Tk 0.00</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Post-Order Confirmation & Unique Tracking Number Screen -->
+  <section class="co-success-wrap" id="co-success-wrap">
+    <div class="co-success-card">
+      <div class="co-check-badge">✓</div>
+      <h1 style="font-size: 1.8rem; margin: 0 0 8px 0; color: #122118;">Thank You! Your Order is Confirmed</h1>
+      <p style="font-size: 1rem; color: #525558; margin: 0 auto; max-width: 50ch; line-height: 1.6;">
+        Save your unique Order Tracking Number below. Anytime you click <strong>ORDER</strong> at the top of the website, enter this number in <strong>Find My Order</strong> to check live dispatch &amp; delivery updates.
+      </p>
+
+      <div class="co-track-code-box">
+        <p class="co-track-code-lbl">Unique Order Tracking Number</p>
+        <p class="co-track-code-val" id="co-confirmed-order-no">URB-000000</p>
+        <button type="button" class="co-copy-btn" id="co-copy-order-btn">Copy Tracking Number</button>
+      </div>
+
+      <p id="co-confirmed-summary" style="font-size: 0.95rem; color: #333; margin: 0 0 8px 0;"></p>
+
+      <div class="co-success-actions">
+        <button type="button" class="co-verify-btn" id="co-track-now-btn">Track My Order Now</button>
+        <a href="urbain.html" class="co-switch-btn" style="display:inline-flex; align-items:center; height:52px; padding:0 22px; font-size:0.9rem;">Continue Shopping</a>
+      </div>
+    </div>
+  </section>
+
+  <script src="products_data.js"></script>
+  <script src="urbain_account.js?v=3"></script>
+  <script src="urbain_cart.js?v=3"></script>
+  <script>
+    (function initLuxuryCheckout() {
+      var shippingFee = 100;
+      var shippingZoneName = 'Inside Dhaka';
+      var verifiedEmail = '';
+      var otpInterval = null;
+
+      function formatTk(num) {
+        var n = Math.max(0, Math.round(Number(num) || 0));
+        return 'Tk ' + n.toLocaleString('en-US') + '.00';
+      }
+
+      // 1. Populate all 64 Bangladesh Districts in City / District dropdown
+      var citySel = document.getElementById('co-city');
+      var dMap = (window.urbainAccount && window.urbainAccount.districtsMap) || { Dhaka: [] };
+      citySel.textContent = '';
+      Object.keys(dMap).sort().forEach(function (dName) {
+        var opt = document.createElement('option');
+        opt.value = dName;
+        opt.textContent = dName;
+        if (dName === 'Dhaka') opt.selected = true;
+        citySel.appendChild(opt);
+      });
+
+      // 2. Render Right-Side Large Color-Matched Product Showcase
+      function getBagItems() {
+        if (window.urbainCart && typeof window.urbainCart.getItems === 'function') {
+          return window.urbainCart.getItems();
+        }
+        return [];
+      }
+
+      function renderOrderSummary() {
+        var items = getBagItems();
+        var stack = document.getElementById('co-items-stack');
+        var countLbl = document.getElementById('co-item-count-lbl');
+        var subEl = document.getElementById('co-subtotal-val');
+        var shipLbl = document.getElementById('co-shipping-lbl');
+        var shipVal = document.getElementById('co-shipping-val');
+        var grandEl = document.getElementById('co-grand-total-val');
+
+        stack.textContent = '';
+        stack.classList.toggle('multi-items', items.length >= 2);
+
+        var totalQty = 0;
+        var subtotal = 0;
+
+        if (!items.length) {
+          countLbl.textContent = '0 items';
+          var emp = document.createElement('div');
+          emp.style.padding = '28px 20px';
+          emp.style.background = '#FFFFFF';
+          emp.style.borderRadius = '8px';
+          emp.style.textAlign = 'center';
+          emp.style.fontSize = '0.96rem';
+          emp.textContent = 'Your shopping bag is currently empty. ';
+          var shopA = document.createElement('a');
+          shopA.href = 'bestsellers.html';
+          shopA.style.fontWeight = '700';
+          shopA.style.textDecoration = 'underline';
+          shopA.textContent = 'Explore URBAIN Collection';
+          emp.appendChild(shopA);
+          stack.appendChild(emp);
+          subEl.textContent = formatTk(0);
+          shipVal.textContent = formatTk(0);
+          grandEl.textContent = formatTk(0);
+          return;
+        }
+
+        items.forEach(function (it, idx) {
+          var qty = Math.max(1, Number(it.qty) || 1);
+          var unit = Math.max(0, Math.round(Number(it.priceNum) || 0));
+          totalQty += qty;
+          subtotal += unit * qty;
+
+          var exactImg = window.urbainAccount.resolveExactColorImage(it.handle, it.color, it.image);
+
+          var card = document.createElement('div');
+          card.className = 'co-item-showcase';
+
+          var frame = document.createElement('div');
+          frame.className = 'co-item-photo-frame';
+          var img = document.createElement('img');
+          img.className = 'co-item-photo';
+          img.src = exactImg;
+          img.alt = it.title + ' — ' + (it.color || 'Signature');
+          var badge = document.createElement('span');
+          badge.className = 'co-qty-pill';
+          badge.textContent = items.length > 1 ? ('Item ' + (idx + 1) + ' · Qty ' + qty) : ('Qty ' + qty);
+          frame.appendChild(img);
+          frame.appendChild(badge);
+
+          var cap = document.createElement('div');
+          cap.className = 'co-item-caption';
+          var left = document.createElement('div');
+          var nm = document.createElement('h3');
+          nm.className = 'co-item-name';
+          nm.textContent = it.title;
+          var fin = document.createElement('p');
+          fin.className = 'co-item-finish';
+          fin.textContent = it.color || 'Signature Finish';
+          left.appendChild(nm);
+          left.appendChild(fin);
+
+          var pr = document.createElement('div');
+          pr.className = 'co-item-price';
+          pr.textContent = formatTk(unit * qty);
+
+          cap.appendChild(left);
+          cap.appendChild(pr);
+
+          card.appendChild(frame);
+          card.appendChild(cap);
+          stack.appendChild(card);
+        });
+
+        countLbl.textContent = totalQty + (totalQty === 1 ? ' piece' : ' pieces');
+        subEl.textContent = formatTk(subtotal);
+        shipLbl.textContent = 'Shipping (' + shippingZoneName + ')';
+        shipVal.textContent = formatTk(shippingFee);
+        grandEl.textContent = formatTk(subtotal + shippingFee);
+      }
+
+      // 3. Auto-fill Delivery Fields from User Record (without overwriting fields user already typed)
+      function autofillDeliveryFromUser(user, overwriteExisting) {
+        if (!user) return;
+        var fIn = document.getElementById('co-fname');
+        var lIn = document.getElementById('co-lname');
+        var adIn = document.getElementById('co-address');
+        var apIn = document.getElementById('co-apt');
+        var phIn = document.getElementById('co-phone');
+
+        if (user.fullName && (overwriteExisting || !fIn.value.trim())) {
+          var parts = user.fullName.trim().split(/\s+/);
+          fIn.value = parts[0] || '';
+          if (parts.length > 1 && (overwriteExisting || !lIn.value.trim())) {
+            lIn.value = parts.slice(1).join(' ');
+          }
+        }
+        if (user.address && (overwriteExisting || !adIn.value.trim())) {
+          adIn.value = user.address;
+        }
+        if (user.area && (overwriteExisting || !apIn.value.trim())) {
+          apIn.value = user.area;
+        }
+        if (user.district && dMap[user.district]) {
+          citySel.value = user.district;
+          syncShippingToDistrict(user.district);
+        }
+        if (user.phone10 && (overwriteExisting || !phIn.value.trim())) {
+          phIn.value = '0' + user.phone10;
+        }
+      }
+
+      // 4. Contact Section: Verified Badge vs Inline 1-Minute OTP Verification
+      var contactCard = document.getElementById('co-contact-card');
+
+      function clearInlineTimer() {
+        if (otpInterval) { clearInterval(otpInterval); otpInterval = null; }
+      }
+
+      function renderContactSection(forceEditEmail) {
+        clearInlineTimer();
+        contactCard.textContent = '';
+        contactCard.classList.remove('needs-attention');
+
+        var currentUser = window.urbainAccount.getCurrentUser();
+        if (currentUser && !forceEditEmail) {
+          verifiedEmail = currentUser.email;
+          contactCard.classList.add('verified');
+
+          var row = document.createElement('div');
+          row.className = 'co-verified-row';
+
+          var left = document.createElement('div');
+          left.className = 'co-verified-left';
+
+          var circle = document.createElement('span');
+          circle.className = 'co-initial-circle';
+          var initialSource = currentUser.fullName || currentUser.email || 'U';
+          circle.textContent = initialSource.trim().charAt(0).toUpperCase();
+
+          var txtWrap = document.createElement('div');
+          var emP = document.createElement('p');
+          emP.className = 'co-verified-email';
+          emP.textContent = currentUser.email;
+          var vTag = document.createElement('span');
+          vTag.className = 'co-verified-tag';
+          vTag.textContent = '✓ Contact Verified';
+          txtWrap.appendChild(emP);
+          txtWrap.appendChild(vTag);
+
+          left.appendChild(circle);
+          left.appendChild(txtWrap);
+
+          var swBtn = document.createElement('button');
+          swBtn.type = 'button';
+          swBtn.className = 'co-switch-btn';
+          swBtn.textContent = 'Change email';
+          swBtn.onclick = function () {
+            verifiedEmail = '';
+            window.urbainAccount.logout();
+            renderContactSection(currentUser.email);
+          };
+
+          row.appendChild(left);
+          row.appendChild(swBtn);
+          contactCard.appendChild(row);
+          return;
+        }
+
+        // Guest Inline Contact Email Verification (No page redirect, preserves typed delivery form!)
+        verifiedEmail = '';
+        contactCard.classList.remove('verified');
+
+        var note = document.createElement('p');
+        note.className = 'co-contact-note';
+        note.textContent = 'Verify your email with a quick 1-minute code before completing your order—no separate account registration required.';
+
+        var emailRow = document.createElement('div');
+        emailRow.className = 'co-inline-email-row';
+
+        var emInput = document.createElement('input');
+        emInput.type = 'email';
+        emInput.id = 'co-contact-email-input';
+        emInput.className = 'co-input';
+        emInput.placeholder = 'Enter your email address (e.g. name@gmail.com)';
+        emInput.value = typeof forceEditEmail === 'string' ? forceEditEmail : '';
+
+        var sendBtn = document.createElement('button');
+        sendBtn.type = 'button';
+        sendBtn.id = 'co-send-otp-btn';
+        sendBtn.className = 'co-verify-btn';
+        sendBtn.textContent = 'Verify Email';
+
+        emailRow.appendChild(emInput);
+        emailRow.appendChild(sendBtn);
+
+        var msgP = document.createElement('p');
+        msgP.style.fontSize = '0.86rem';
+        msgP.style.margin = '8px 0 0 0';
+        msgP.style.color = '#B42318';
+        msgP.style.display = 'none';
+
+        var otpMount = document.createElement('div');
+
+        function showOtpBoxes(targetEmail, expiresAt) {
+          clearInlineTimer();
+          otpMount.textContent = '';
+          otpMount.className = 'co-inline-otp-wrap';
+
+          var prompt = document.createElement('p');
+          prompt.style.margin = '0 0 6px 0';
+          prompt.style.fontSize = '0.88rem';
+          prompt.style.fontWeight = '600';
+          prompt.textContent = 'Enter 4-digit code sent from ' + window.urbainAccount.senderEmail + ' to ' + targetEmail + ':';
+
+          var otpRow = document.createElement('div');
+          otpRow.className = 'co-inline-otp-row';
+
+          var boxes = [];
+          function checkCode() {
+            var code = boxes.map(function (b) { return b.value; }).join('');
+            if (code.length === 4) {
+              window.urbainAccount.verifyEmailOTP(code, function (res) {
+                if (!res.ok) {
+                  msgP.style.display = 'block';
+                  msgP.textContent = res.error || 'Invalid code.';
+                  if (!res.expired) {
+                    boxes.forEach(function (b) { b.value = ''; });
+                    boxes[0].focus();
+                  }
+                  return;
+                }
+                msgP.style.display = 'none';
+                var loggedU = window.urbainAccount.getCurrentUser();
+                autofillDeliveryFromUser(loggedU, false);
+                renderContactSection(false);
+              });
+            }
+          }
+
+          for (var i = 0; i < 4; i++) {
+            (function (idx) {
+              var b = document.createElement('input');
+              b.type = 'text';
+              b.inputMode = 'numeric';
+              b.maxLength = 1;
+              b.className = 'co-otp-box';
+              b.setAttribute('aria-label', 'OTP digit ' + (idx + 1));
+              b.addEventListener('input', function () {
+                var d = b.value.replace(/\D/g, '').slice(-1);
+                b.value = d;
+                msgP.style.display = 'none';
+                if (d && idx < 3) boxes[idx + 1].focus();
+                checkCode();
+              });
+              b.addEventListener('keydown', function (ev) {
+                if (ev.key === 'Backspace' && !b.value && idx > 0) {
+                  boxes[idx - 1].focus();
+                  boxes[idx - 1].value = '';
+                }
+              });
+              boxes.push(b);
+              otpRow.appendChild(b);
+            })(i);
+          }
+
+          var meta = document.createElement('div');
+          meta.className = 'co-otp-meta';
+          var clock = document.createElement('span');
+          var resend = document.createElement('button');
+          resend.type = 'button';
+          resend.className = 'co-otp-resend-link';
+          resend.textContent = 'Resend';
+          resend.disabled = true;
+
+          function tick() {
+            var rem = Math.max(0, Math.ceil((Number(expiresAt) - Date.now()) / 1000));
+            var mm = String(Math.floor(rem / 60)).padStart(2, '0');
+            var ss = String(rem % 60).padStart(2, '0');
+            clock.textContent = mm + ':' + ss;
+            if (rem <= 0) {
+              clearInlineTimer();
+              resend.disabled = false;
+              resend.classList.add('ready');
+            }
+          }
+          tick();
+          otpInterval = setInterval(tick, 250);
+
+          resend.onclick = function () {
+            if (resend.disabled) return;
+            window.urbainAccount.requestEmailOTP(targetEmail, function (r2) {
+              if (r2.ok) showOtpBoxes(r2.email, r2.expiresAt);
+            });
+          };
+
+          meta.appendChild(clock);
+          meta.appendChild(resend);
+          otpRow.appendChild(meta);
+
+          otpMount.appendChild(prompt);
+          otpMount.appendChild(otpRow);
+
+          var onAutoFill = function (ev) {
+            if (!document.body.contains(otpRow)) {
+              window.removeEventListener('urbain:autofill-otp', onAutoFill);
+              return;
+            }
+            var d4 = String((ev.detail && ev.detail.code) || '').replace(/\D/g, '').slice(0, 4);
+            if (d4.length === 4) {
+              for (var k = 0; k < 4; k++) boxes[k].value = d4[k];
+              checkCode();
+            }
+          };
+          window.addEventListener('urbain:autofill-otp', onAutoFill);
+          setTimeout(function () { boxes[0].focus(); }, 50);
+        }
+
+        function triggerSendOtp() {
+          var raw = emInput.value.trim();
+          if (!raw || raw.indexOf('@') === -1) {
+            msgP.style.display = 'block';
+            msgP.textContent = 'Please enter a valid email address to receive your 1-minute verification code.';
+            emInput.focus();
+            return;
+          }
+          msgP.style.display = 'none';
+          sendBtn.disabled = true;
+          sendBtn.textContent = 'Sending...';
+          window.urbainAccount.requestEmailOTP(raw, function (res) {
+            sendBtn.disabled = false;
+            sendBtn.textContent = 'Code Sent';
+            if (!res.ok) {
+              msgP.style.display = 'block';
+              msgP.textContent = res.error || 'Could not send code.';
+              return;
+            }
+            showOtpBoxes(res.email, res.expiresAt);
+          });
+        }
+
+        sendBtn.onclick = triggerSendOtp;
+        emInput.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            triggerSendOtp();
+          }
+        });
+
+        contactCard.appendChild(note);
+        contactCard.appendChild(emailRow);
+        contactCard.appendChild(msgP);
+        contactCard.appendChild(otpMount);
+      }
+
+      // 5. Shipping Method & City Synchronization
+      function setShippingMode(mode) {
+        shippingFee = mode === 'outside' ? 130 : 100;
+        shippingZoneName = mode === 'outside' ? 'Outside Dhaka' : 'Inside Dhaka';
+        document.querySelectorAll('#co-shipping-group .co-radio-option').forEach(function (lbl) {
+          var match = lbl.getAttribute('data-ship') === mode;
+          lbl.classList.toggle('selected', match);
+          var r = lbl.querySelector('input[type="radio"]');
+          if (r) r.checked = match;
+        });
+        renderOrderSummary();
+      }
+
+      function syncShippingToDistrict(distName) {
+        if (distName && distName !== 'Dhaka') setShippingMode('outside');
+        else setShippingMode('inside');
+      }
+
+      citySel.addEventListener('change', function () {
+        syncShippingToDistrict(citySel.value);
+      });
+
+      document.querySelectorAll('#co-shipping-group input[name="shipping_zone"]').forEach(function (radio) {
+        radio.addEventListener('change', function () {
+          setShippingMode(radio.value);
+        });
+      });
+
+      // 6. Billing Address Toggle
+      document.querySelectorAll('#co-billing-group input[name="billing_mode"]').forEach(function (radio) {
+        radio.addEventListener('change', function () {
+          document.querySelectorAll('#co-billing-group .co-radio-option').forEach(function (lbl) {
+            lbl.classList.toggle('selected', lbl.getAttribute('data-bill') === radio.value);
+          });
+          document.getElementById('co-billing-extra').classList.toggle('open', radio.value === 'different');
+        });
+      });
+
+      // 7. Complete Order Submission
+      var orderForm = document.getElementById('co-order-form');
+      var errBanner = document.getElementById('co-error-banner');
+
+      function showFormError(msg, focusEl) {
+        errBanner.textContent = msg;
+        errBanner.classList.add('show');
+        if (focusEl) focusEl.focus();
+      }
+
+      orderForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        errBanner.classList.remove('show');
+
+        var items = getBagItems();
+        if (!items.length) {
+          showFormError('Your shopping bag is empty. Please add a leather piece before placing an order.');
+          return;
+        }
+
+        // Enforce Contact Login / Email Verification at top before completing checkout!
+        var activeUser = window.urbainAccount.getCurrentUser();
+        if (!activeUser || !activeUser.email) {
+          contactCard.classList.add('needs-attention');
+          document.getElementById('co-contact-section').scrollIntoView({ behavior: 'smooth', block: 'center' });
+          var cInp = document.getElementById('co-contact-email-input');
+          showFormError('Please verify your Contact email at the top of this page before completing your order.', cInp);
+          return;
+        }
+
+        var fname = document.getElementById('co-fname').value.trim();
+        var lname = document.getElementById('co-lname').value.trim();
+        var fullName = (fname + (lname ? ' ' + lname : '')).trim();
+        var street = document.getElementById('co-address').value.trim();
+        var apt = document.getElementById('co-apt').value.trim();
+        var city = citySel.value;
+        var postal = document.getElementById('co-postal').value.trim();
+        var phoneRaw = document.getElementById('co-phone').value.trim();
+        var phone10 = window.urbainAccount.normalizeBDPhoneDigits(phoneRaw);
+
+        if (fullName.length < 2) {
+          showFormError('Please enter your name for delivery.', document.getElementById('co-fname'));
+          return;
+        }
+        if (street.length < 4) {
+          showFormError('Please enter your street / house delivery address.', document.getElementById('co-address'));
+          return;
+        }
+        if (!phone10) {
+          showFormError('Please enter a valid Bangladesh mobile number (e.g. 017XXXXXXXX).', document.getElementById('co-phone'));
+          return;
+        }
+
+        var billMode = document.querySelector('input[name="billing_mode"]:checked').value;
+        var billText = 'Same as shipping address';
+        if (billMode === 'different') {
+          var customBill = document.getElementById('co-bill-addr').value.trim();
+          if (customBill.length < 5) {
+            showFormError('Please enter your billing address.', document.getElementById('co-bill-addr'));
+            return;
+          }
+          billText = customBill;
+        }
+
+        var subtotal = items.reduce(function (s, it) {
+          return s + (Math.max(0, Math.round(Number(it.priceNum) || 0)) * Math.max(1, Number(it.qty) || 1));
+        }, 0);
+
+        var fullAddressParts = [street];
+        if (apt) fullAddressParts.push(apt);
+        if (city) fullAddressParts.push(city + (postal ? ' ' + postal : ''));
+        var combinedAddr = fullAddressParts.join(', ');
+
+        // Also save/sync profile details on the user's account for future orders
+        window.urbainAccount.updateProfile({
+          fullName: fullName,
+          phone10: phone10,
+          district: city,
+          area: apt || activeUser.area || '',
+          address: street
+        });
+
+        // Record Order with Unique Tracking Number!
+        var savedOrder = window.urbainAccount.recordOrder({
+          email: activeUser.email,
+          customerName: fullName,
+          phone: '0' + phone10,
+          streetAddress: street,
+          area: apt,
+          city: city,
+          deliveryAddress: combinedAddr,
+          billingAddress: billText,
+          shippingZone: shippingZoneName,
+          shippingFee: shippingFee,
+          subtotalNum: subtotal,
+          totalNum: subtotal + shippingFee,
+          paymentMethod: 'Cash on Delivery (COD)',
+          status: 'Order Confirmed',
+          dispatchStage: 2,
+          items: items
+        });
+
+        // Clear Shopping Bag
+        try {
+          localStorage.setItem('urbain_shopping_bag_v1', '[]');
+          if (window.urbainCart && window.urbainCart.syncBadges) window.urbainCart.syncBadges([]);
+        } catch (err) {}
+
+        // Show Luxury Confirmation & Unique Tracking Number View
+        document.getElementById('co-checkout-grid').style.display = 'none';
+        var succ = document.getElementById('co-success-wrap');
+        succ.style.display = 'block';
+        document.getElementById('co-confirmed-order-no').textContent = savedOrder.orderNo;
+        document.getElementById('co-confirmed-summary').textContent =
+          'Total: BDT ' + formatTk(savedOrder.totalNum) + ' · ' + shippingZoneName + ' (' + savedOrder.etaText + ') · Cash on Delivery';
+
+        var copyBtn = document.getElementById('co-copy-order-btn');
+        copyBtn.onclick = function () {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(savedOrder.orderNo);
+          }
+          copyBtn.textContent = 'Copied: ' + savedOrder.orderNo + ' ✓';
+        };
+
+        document.getElementById('co-track-now-btn').onclick = function () {
+          window.urbainAccount.openTrackOrderModal(savedOrder.orderNo);
+        };
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // Initialize Checkout View
+      var initialUser = window.urbainAccount.getCurrentUser();
+      renderContactSection(false);
+      if (initialUser) {
+        autofillDeliveryFromUser(initialUser, true);
+      }
+      renderOrderSummary();
+    })();
+  </script>
+</body>
+</html>

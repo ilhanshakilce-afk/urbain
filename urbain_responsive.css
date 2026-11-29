@@ -1,0 +1,512 @@
+/* ==========================================================================
+   URBAIN — Unified Production Responsive & Mobile/Tablet Polish Layer
+   Ensures zero horizontal overflow, clean mobile navigation, 2-col phone grids,
+   and crisp product page rendering on iPhone (390px), Android (360px), and iPad (768px).
+   ========================================================================== */
+
+/* Prevent accidental horizontal page overflow from hidden off-canvas drawers */
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* Fix product.html / jackets.html / wallets.html closed drawer desktop overflow */
+.mobile-drawer-overlay:not(.open):not(.active) {
+  visibility: hidden !important;
+  pointer-events: none !important;
+  overflow: hidden !important;
+}
+.mobile-drawer-overlay:not(.open):not(.active) .mobile-drawer-content {
+  display: none !important;
+}
+
+/* Product page primary Add-to-Bag button styling */
+.btn-add-to-bag-primary {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 1rem 1.5rem;
+  background: #182B1F;
+  color: #FFFFFF;
+  border: 1px solid #182B1F;
+  border-radius: 6px;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease;
+  margin-bottom: 0.75rem;
+}
+.btn-add-to-bag-primary:hover {
+  background: #102016;
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   UNIFIED PIXEL-LOCKED FOOTER ACROSS ALL 11 URBAIN PAGES
+   Identical geometry, +2 larger typography, right columns shifted right & lower
+   ========================================================================== */
+#site-footer,
+footer#site-footer.urbain-footer {
+  background: #182B1F !important;
+  color: #FFFFFF !important;
+  padding: 50px 24px 28px !important;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  box-sizing: border-box !important;
+}
+
+#site-footer .container {
+  max-width: 1340px !important;
+  width: 100% !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding-left: 16px !important;
+  padding-right: 16px !important;
+  box-sizing: border-box !important;
+}
+
+#site-footer .footer-grid-balanced {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  gap: 40px !important;
+  margin-bottom: 34px !important;
+}
+
+#site-footer .footer-brand-column {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  text-align: center !important;
+  flex: 0 0 auto !important;
+  width: 340px !important;
+  max-width: 100% !important;
+}
+
+#site-footer .footer-brand-box {
+  margin-bottom: 14px !important;
+}
+
+#site-footer .footer-brand-column p {
+  font-size: 16px !important;
+  line-height: 1.62 !important;
+  color: rgba(255, 255, 255, 0.78) !important;
+  max-width: 32ch !important;
+  margin: 0 0 18px 0 !important;
+}
+
+#site-footer .footer-social-icons {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-wrap: wrap !important;
+  gap: 14px !important;
+}
+
+#site-footer .footer-icon-link {
+  width: 40px !important;
+  height: 40px !important;
+  min-width: 40px !important;
+  min-height: 40px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  border-radius: 8px !important;
+  border: 1px solid rgba(202, 187, 159, 0.25) !important;
+  transition: all 0.25s ease !important;
+  text-decoration: none !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+
+#site-footer .footer-icon-link:hover {
+  background: rgba(202, 187, 159, 0.2) !important;
+  border-color: #CABB9F !important;
+  transform: translateY(-2px) !important;
+}
+
+#site-footer .footer-icon-link img,
+#site-footer .footer-social-icons a img {
+  width: 20px !important;
+  height: 20px !important;
+  max-width: 20px !important;
+  max-height: 20px !important;
+  object-fit: contain !important;
+  display: block !important;
+}
+
+/* Collections & Flagship Salon side-by-side on the right, cleanly balanced */
+#site-footer .footer-links-columns {
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: flex-end !important;
+  align-items: flex-start !important;
+  gap: 48px !important;
+  padding-top: 16px !important;
+  flex: 0 0 auto !important;
+  width: auto !important;
+  max-width: 100% !important;
+}
+
+#site-footer .footer-heading {
+  font-size: 14.5px !important;
+  letter-spacing: 0.14em !important;
+  margin: 0 0 14px 0 !important;
+  color: #CABB9F !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+}
+
+#site-footer .footer-links {
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+}
+
+#site-footer .footer-links a,
+#site-footer .footer-links span {
+  font-size: 15.5px !important;
+  line-height: 1.42 !important;
+}
+
+#site-footer .footer-address-nowrap {
+  font-size: 15px !important;
+  white-space: nowrap !important;
+}
+
+#site-footer .footer-giant-watermark {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  font-size: clamp(48px, 9.8vw, 154px) !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.2em !important;
+  color: #FFFFFF !important;
+  opacity: 0.34 !important;
+  text-align: center !important;
+  margin: 34px auto 22px !important;
+  line-height: 0.92 !important;
+  width: 100% !important;
+  white-space: nowrap !important;
+}
+
+#site-footer > .container:last-child {
+  border-top: 1px solid rgba(255, 255, 255, 0.12) !important;
+  padding-top: 20px !important;
+}
+
+#site-footer > .container:last-child p {
+  font-size: 14px !important;
+  color: rgba(255, 255, 255, 0.72) !important;
+  margin: 0 !important;
+}
+
+@media (max-width: 1120px) {
+  #site-footer .footer-grid-balanced {
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    gap: 32px !important;
+  }
+  #site-footer .footer-links-columns {
+    justify-content: center !important;
+    flex-wrap: wrap !important;
+    gap: 36px 48px !important;
+    padding-top: 0 !important;
+    text-align: center !important;
+  }
+  #site-footer .footer-links {
+    align-items: center !important;
+  }
+  #site-footer .footer-address-nowrap {
+    white-space: normal !important;
+  }
+}
+
+/* ==========================================================================
+   TABLET & MOBILE NAVIGATION (<= 1080px: iPad, iPhone, Android)
+   ========================================================================== */
+@media (max-width: 1080px) {
+  /* Hide desktop text nav links so they NEVER collide with centered URBAIN wordmark */
+  #posh-header .header-left-nav,
+  #urbain-header .header-left-nav {
+    display: none !important;
+  }
+
+  /* Keep header crisp, full-width, 60px high, zero horizontal overflow */
+  #posh-header,
+  #urbain-header {
+    height: 60px !important;
+    min-height: 60px !important;
+    max-height: 60px !important;
+  }
+
+  #posh-header .header-container-trio,
+  #urbain-header .header-inner {
+    height: 60px !important;
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    position: relative !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Show hamburger button cleanly on the left with comfortable 40px touch target */
+  #urbain-header .mobile-menu-trigger {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 40px !important;
+    height: 40px !important;
+    padding: 0 !important;
+    cursor: pointer !important;
+    flex-shrink: 0 !important;
+    z-index: 5 !important;
+  }
+
+  /* On #posh-header pages (urbain.html & catalog pages), keep right utility icons on right */
+  #posh-header .header-right-nav {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    width: 100% !important;
+    margin-left: 0 !important;
+    flex: 1 1 auto !important;
+  }
+
+  #posh-header .header-utility-icons {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 12px !important;
+    width: 100% !important;
+  }
+
+  /* Push hamburger button to the far LEFT via CSS order while keeping Search/Account/Bag on the RIGHT */
+  #posh-header .header-menu-hamburger {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    order: -1 !important;
+    margin-right: auto !important;
+    width: 38px !important;
+    height: 38px !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    color: #141414 !important;
+    cursor: pointer !important;
+  }
+
+  #posh-header .util-icon-btn,
+  #urbain-header .header-icon-btn {
+    width: 34px !important;
+    height: 34px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-shrink: 0 !important;
+  }
+
+  /* Centered URBAIN wordmark sized cleanly so it never overlaps left/right icons */
+  #posh-header .header-center-lockup,
+  #urbain-header .header-center-brand {
+    position: absolute !important;
+    left: 50% !important;
+    top: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    z-index: 4 !important;
+    pointer-events: auto !important;
+  }
+
+  #posh-header .urbain-wordmark-text,
+  #urbain-header .brand-wordmark {
+    font-size: 1.15rem !important;
+    letter-spacing: 0.16em !important;
+  }
+  #urbain-header .brand-monogram-img {
+    width: 18px !important;
+    height: 18px !important;
+  }
+  .price-box, .price-display-box, .price-row {
+    flex-wrap: wrap !important;
+    gap: 0.65rem !important;
+  }
+  .price-value, #productPrice {
+    font-size: 1.45rem !important;
+    white-space: nowrap !important;
+  }
+
+  /* Make product.html / jackets.html / wallets.html gallery & details 100% responsive */
+  .product-main-section {
+    padding: 1.25rem 0 3.5rem !important;
+  }
+  .product-main-section .container {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  .product-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 1.75rem !important;
+  }
+  .gallery-column,
+  .details-column {
+    position: static !important;
+    top: auto !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  .gallery-column {
+    padding: 1rem !important;
+  }
+  .gallery-master-frame {
+    aspect-ratio: 4 / 4.2 !important;
+  }
+  .gallery-nav-arrow {
+    width: 2.4rem !important;
+    height: 2.4rem !important;
+    font-size: 1rem !important;
+  }
+  .thumbs-strip {
+    max-width: 100% !important;
+    gap: 0.6rem !important;
+    margin-top: 0.9rem !important;
+  }
+  .thumb-btn {
+    flex: 0 0 60px !important;
+    height: 60px !important;
+  }
+
+  /* Tablet catalog grid: clean 3 columns */
+  .products-grid,
+  .products-grid.cols-4,
+  .products-grid.cols-7 {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 24px 16px !important;
+    padding: 20px 20px 56px !important;
+  }
+}
+
+/* ==========================================================================
+   PHONES (<= 768px: iPhone 390px, Android 360px, Small Tablets)
+   ========================================================================== */
+@media (max-width: 768px) {
+  /* Catalog filter toolbar: hide center monogram & desktop 4/7-col icons so filters never overlap */
+  .catalog-header-bar {
+    padding: 10px 14px !important;
+  }
+  .catalog-toolbar-inner {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+    padding: 0 !important;
+    min-height: 40px !important;
+  }
+  .toolbar-center-brand,
+  .layout-grid-icons {
+    display: none !important;
+  }
+  .toolbar-left-col,
+  .toolbar-right-col {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    flex-wrap: nowrap !important;
+  }
+  .filter-dropdown-btn {
+    font-size: 0.8rem !important;
+    padding: 6px 2px !important;
+    white-space: nowrap !important;
+  }
+  .filter-popover-box {
+    max-width: calc(100vw - 28px) !important;
+  }
+  .item-count-label,
+  #catalog-item-count {
+    font-size: 0.78rem !important;
+    white-space: nowrap !important;
+  }
+
+  /* Clean 2-column luxury storefront grid on phones */
+  .products-grid,
+  .products-grid.cols-4,
+  .products-grid.cols-7 {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 20px 12px !important;
+    padding: 16px 14px 48px !important;
+  }
+  .product-card-info {
+    padding: 8px 2px 4px !important;
+  }
+  .product-title {
+    font-size: 0.84rem !important;
+    line-height: 1.3 !important;
+  }
+  .product-price {
+    font-size: 0.78rem !important;
+    white-space: nowrap !important;
+  }
+
+  /* URBAIN Homepage mobile hero & carousels */
+  .hero-wordmark-img {
+    width: min(82vw, 320px) !important;
+  }
+  .arrival-card-slide {
+    flex: 0 0 78% !important;
+    width: 78% !important;
+    min-width: 78% !important;
+    max-width: 78% !important;
+  }
+
+  /* Footer mobile spacing */
+  footer#site-footer,
+  footer.urbain-footer {
+    padding: 2.5rem 1.25rem 1.5rem !important;
+  }
+  .footer-giant-watermark {
+    font-size: clamp(2.4rem, 13vw, 4.5rem) !important;
+    letter-spacing: 0.14em !important;
+    margin: 1.75rem auto 1.25rem !important;
+  }
+}
+
+@media (max-width: 400px) {
+  #posh-header .urbain-wordmark-text,
+  #urbain-header .brand-wordmark {
+    font-size: 1.05rem !important;
+    letter-spacing: 0.15em !important;
+  }
+  #posh-header .header-utility-icons {
+    gap: 8px !important;
+  }
+  .product-price {
+    font-size: 0.74rem !important;
+  }
+}
+
+/* 7-item header nav comfortable spacing */
+@media (min-width: 1081px) and (max-width: 1380px) {
+  #posh-header .header-left-nav {
+    gap: 11px !important;
+  }
+  #posh-header .header-container-trio {
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+  }
+}

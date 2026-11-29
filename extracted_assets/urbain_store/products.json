@@ -1,0 +1,3095 @@
+{
+  "products": [
+    {
+      "id": 15189787869229,
+      "title": "\ud835\ude49\ud835\ude50\ud835\ude3d\ud835\ude50\ud835\ude3e\ud835\ude46 \ud835\ude3d\ud835\ude3c\ud835\ude3e\ud835\ude46\ud835\ude4b\ud835\ude3c\ud835\ude3e\ud835\ude46",
+      "handle": "\ud835\ude49\ud835\ude50\ud835\ude3d\ud835\ude50\ud835\ude3e\ud835\ude46-\ud835\ude3d\ud835\ude3c\ud835\ude3e\ud835\ude46\ud835\ude4b\ud835\ude3c\ud835\ude3e\ud835\ude46",
+      "body_html": "<p>\ud835\ude49\ud835\ude50\ud835\ude3d\ud835\ude50\ud835\ude3e\ud835\ude46 \ud835\ude3d\ud835\ude3c\ud835\ude3e\ud835\ude46\ud835\ude4b\ud835\ude3c\ud835\ude3e\ud835\ude46</p>\n<p>A<em><strong> premium</strong></em> evolution of one of Urbain\u2019s most loved and best-selling designs, the NUBUCK BACKPACK is made for a lifestyle that rarely stays in one place.</p>\n<p>Crafted from rich <em><strong>Nubuck leather</strong></em>, it brings a softer texture and more elevated finish to the familiar silhouette customers already trust. Its clean, versatile design pairs naturally with professional office wear, relaxed everyday outfits and travel looks, making it a backpack you can carry throughout the week without feeling limited to one setting.</p>\n<p>The spacious interior is thoughtfully arranged to accommodate a laptop, notebooks, daily accessories, and other essentials without appearing unnecessarily bulky. Interior compartments help keep smaller belongings organised, while the front zip pocket offers easy access to frequently used items. Side pockets add further convenience for the things you prefer to keep within reach.</p>\n<p>Whether you are commuting to work, attending classes, heading out for the day or packing for a short trip, its balanced size provides the space you need while remaining comfortable and easy to carry.</p>\n<p>One trusted design now with a <em><strong>premium</strong></em> character.</p>\n<p><span style=\"text-decoration: underline;\"><em><strong>Material</strong></em></span><em><strong>: </strong>Premium Nubuck Leather.</em><br><span style=\"text-decoration: underline;\"><em><strong>Width:</strong></em></span> <em>11 inches.</em><br><span style=\"text-decoration: underline;\"><em><strong>Height:</strong></em></span> <em>17 inches.</em><br><span style=\"text-decoration: underline;\"><strong><em>Available Colours:</em></strong></span> <em>Black and Brown.</em></p>",
+      "published_at": "2026-07-20T17:49:18+06:00",
+      "created_at": "2026-07-20T17:49:16+06:00",
+      "updated_at": "2026-11-16T13:39:33+06:00",
+      "vendor": "URBAIN",
+      "product_type": "Leather",
+      "tags": [
+        "bag",
+        "bagpack",
+        "carry",
+        "crafted",
+        "dailylife",
+        "fyp",
+        "job",
+        "labtop",
+        "leather",
+        "lifestyle",
+        "ootd",
+        "unisex",
+        "urbain"
+      ],
+      "variants": [
+        {
+          "id": 67080799322157,
+          "title": "Brown",
+          "option1": "Brown",
+          "option2": null,
+          "option3": null,
+          "sku": null,
+          "requires_shipping": true,
+          "taxable": true,
+          "featured_image": {
+            "id": 39922949292077,
+            "product_id": 15189787869229,
+            "position": 1,
+            "created_at": "2026-07-20T17:45:53+06:00",
+            "updated_at": "2026-07-20T17:45:55+06:00",
+            "alt": null,
+            "width": 2624,
+            "height": 3280,
+            "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/nubuck_bagpack_2.jpg?v=1784547955",
+            "variant_ids": [
+              67080799322157
+            ]
+          },
+          "available": false,
+          "price": "4490.00",
+          "grams": 0,
+          "compare_at_price": null,
+          "position": 1,
+          "product_id": 15189787869229,
+          "created_at": "2026-07-20T17:49:17+06:00",
+          "updated_at": "2026-11-16T13:39:33+06:00"
+        },
+        {
+          "id": 67080799354925,
+          "title": "Black",
+          "option1": "Black",
+          "option2": null,
+          "option3": null,
+          "sku": null,
+          "requires_shipping": true,
+          "taxable": true,
+          "featured_image": {
+            "id": 39922949423149,
+            "product_id": 15189787869229,
+            "position": 5,
+            "created_at": "2026-07-20T17:45:53+06:00",
+            "updated_at": "2026-07-20T17:45:56+06:00",
+            "alt": null,
+            "width": 4000,
+            "height": 5000,
+            "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/nubuck_bagpack_6.jpg?v=1784547956",
+            "variant_ids": [
+              67080799354925
+            ]
+          },
+          "available": true,
+          "price": "4490.00",
+          "grams": 0,
+          "compare_at_price": null,
+          "position": 2,
+          "product_id": 15189787869229,
+          "created_at": "2026-07-20T17:49:17+06:00",
+          "updated_at": "2026-11-16T13:39:33+06:00"
+        }
+      ],
+      "images": [
+        {
+          "id": 39922949292077,
+          "created_at": "2026-07-20T17:45:53+06:00",
+          "position": 1,
+          "updated_at": "2026-07-20T17:45:55+06:00",
+          "product_id": 15189787869229,
+          "variant_ids": [
+            67080799322157
+          ],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/nubuck_bagpack_2.jpg?v=1784547955",
+          "width": 2624,
+          "height": 3280
+        },
+        {
+          "id": 39922949324845,
+          "created_at": "2026-07-20T17:45:53+06:00",
+          "position": 2,
+          "updated_at": "2026-07-20T17:45:57+06:00",
+          "product_id": 15189787869229,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/nubuck_bagpack_3.jpg?v=1784547957",
+          "width": 4000,
+          "height": 5000
+        },
+        {
+          "id": 39922949357613,
+          "created_at": "2026-07-20T17:45:53+06:00",
+          "position": 3,
+          "updated_at": "2026-07-20T17:45:56+06:00",
+          "product_id": 15189787869229,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/nubuck_bagpack_4.jpg?v=1784547956",
+          "width": 2624,
+          "height": 3280
+        },
+        {
+          "id": 39922949390381,
+          "created_at": "2026-07-20T17:45:53+06:00",
+          "position": 4,
+          "updated_at": "2026-07-20T17:45:55+06:00",
+          "product_id": 15189787869229,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/nubuck_bagpack_5.jpg?v=1784547955",
+          "width": 2624,
+          "height": 3280
+        },
+        {
+          "id": 39922949423149,
+          "created_at": "2026-07-20T17:45:53+06:00",
+          "position": 5,
+          "updated_at": "2026-07-20T17:45:56+06:00",
+          "product_id": 15189787869229,
+          "variant_ids": [
+            67080799354925
+          ],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/nubuck_bagpack_6.jpg?v=1784547956",
+          "width": 4000,
+          "height": 5000
+        },
+        {
+          "id": 39922949455917,
+          "created_at": "2026-07-20T17:45:53+06:00",
+          "position": 6,
+          "updated_at": "2026-07-20T17:45:56+06:00",
+          "product_id": 15189787869229,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/nubuck_bagpack_9.jpg?v=1784547956",
+          "width": 4000,
+          "height": 5000
+        },
+        {
+          "id": 39922949488685,
+          "created_at": "2026-07-20T17:45:53+06:00",
+          "position": 7,
+          "updated_at": "2026-07-20T17:45:56+06:00",
+          "product_id": 15189787869229,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/nubuck_bagpack_12.jpg?v=1784547956",
+          "width": 4000,
+          "height": 5000
+        },
+        {
+          "id": 39922949521453,
+          "created_at": "2026-07-20T17:45:53+06:00",
+          "position": 8,
+          "updated_at": "2026-07-20T17:45:55+06:00",
+          "product_id": 15189787869229,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/nubuck_bagpack_13.jpg?v=1784547955",
+          "width": 2624,
+          "height": 2624
+        },
+        {
+          "id": 39922949554221,
+          "created_at": "2026-07-20T17:45:53+06:00",
+          "position": 9,
+          "updated_at": "2026-07-20T17:45:55+06:00",
+          "product_id": 15189787869229,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/nubuck_bagpack_14.jpg?v=1784547955",
+          "width": 2624,
+          "height": 2624
+        }
+      ],
+      "options": [
+        {
+          "name": "Color",
+          "position": 1,
+          "values": [
+            "Brown",
+            "Black"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 15189675704365,
+      "title": "\ud835\ude49\ud835\ude50\ud835\ude3d\ud835\ude50\ud835\ude3e\ud835\ude46 \ud835\ude50\ud835\ude4d\ud835\ude3d\ud835\ude3c\ud835\ude49 \ud835\ude40\ud835\ude53\ud835\ude3e\ud835\ude47\ud835\ude50\ud835\ude4e\ud835\ude44\ud835\ude51\ud835\ude40",
+      "handle": "\ud835\ude49\ud835\ude50\ud835\ude3d\ud835\ude50\ud835\ude3e\ud835\ude46-\ud835\ude50\ud835\ude4d\ud835\ude3d\ud835\ude3c\ud835\ude49-\ud835\ude40\ud835\ude53\ud835\ude3e\ud835\ude47\ud835\ude50\ud835\ude4e\ud835\ude44\ud835\ude51\ud835\ude40",
+      "body_html": "<p>A refined work bag designed to move effortlessly between office hours and casual plans. Crafted from premium Nubuck leather, its refined silhouette gives it a polished office-ready presence, while the soft, velvety surface adds depth and understated luxury to the design. The clean front detailing, subtle Urbain branding and high-quality metal accessories create a sophisticated finish that complements formal workwear without feeling overly rigid.</p>\n<p>The spacious 8-litre interior includes a padded compartment suitable for a 16-inch MacBook Pro, along with room for documents and everyday essentials. Finished with a durable lining made from 100% recycled polyester, it combines professional function with an elevated, modern look.\u00a0</p>\n<p>Built for a lifestyle that moves beyond the office, this bag transitions effortlessly from meetings and workdays to casual outings, business lunches and weekend plans. Carry it by the structured top handles for a classic professional look, or attach the additional shoulder strap for a more relaxed, hands-free style.</p>\n<p><br><em><span style=\"text-decoration: underline;\"><strong>Dimensions</strong></span></em>: 16.3\u2033 W \u00d7 11.6\u2033 H \u00d7 2.6\u2033 D<br><em><span style=\"text-decoration: underline;\"><strong>Laptop Fit</strong></span></em>: Up to 16\u2033 MacBook Pro<br><span style=\"text-decoration: underline;\"><em><strong>Material</strong></em></span>: <em>Nubuck Top-Grain Leather</em><br><span style=\"text-decoration: underline;\"><em><strong>Available Colours</strong></em></span>: <em>Brown.</em><br></p>",
+      "published_at": "2026-07-20T16:39:25+06:00",
+      "created_at": "2026-07-20T16:39:23+06:00",
+      "updated_at": "2026-11-16T13:39:33+06:00",
+      "vendor": "URBAIN",
+      "product_type": "Leather",
+      "tags": [
+        "bag",
+        "boss",
+        "corporate",
+        "corporated",
+        "crafted",
+        "dailylife",
+        "fyp",
+        "leather",
+        "lifestyle",
+        "ootd",
+        "urbain"
+      ],
+      "variants": [
+        {
+          "id": 67080549662765,
+          "title": "Brown",
+          "option1": "Brown",
+          "option2": null,
+          "option3": null,
+          "sku": null,
+          "requires_shipping": true,
+          "taxable": true,
+          "featured_image": null,
+          "available": true,
+          "price": "4690.00",
+          "grams": 0,
+          "compare_at_price": null,
+          "position": 1,
+          "product_id": 15189675704365,
+          "created_at": "2026-07-20T16:39:23+06:00",
+          "updated_at": "2026-11-16T13:39:33+06:00"
+        }
+      ],
+      "images": [
+        {
+          "id": 39922234064941,
+          "created_at": "2026-07-20T16:31:14+06:00",
+          "position": 1,
+          "updated_at": "2026-07-20T16:31:17+06:00",
+          "product_id": 15189675704365,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/3.jpg?v=1784543477",
+          "width": 4000,
+          "height": 5000
+        },
+        {
+          "id": 39922234163245,
+          "created_at": "2026-07-20T16:31:14+06:00",
+          "position": 2,
+          "updated_at": "2026-07-20T16:31:17+06:00",
+          "product_id": 15189675704365,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/68d10edc162719fc13be1b15b1261c6b.jpg?v=1784543477",
+          "width": 3868,
+          "height": 4835
+        },
+        {
+          "id": 39922234032173,
+          "created_at": "2026-07-20T16:31:14+06:00",
+          "position": 3,
+          "updated_at": "2026-07-20T16:31:18+06:00",
+          "product_id": 15189675704365,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/2.jpg?v=1784543478",
+          "width": 4000,
+          "height": 5000
+        },
+        {
+          "id": 39922234097709,
+          "created_at": "2026-07-20T16:31:14+06:00",
+          "position": 4,
+          "updated_at": "2026-07-20T16:31:17+06:00",
+          "product_id": 15189675704365,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/4.jpg?v=1784543477",
+          "width": 4000,
+          "height": 5000
+        },
+        {
+          "id": 39922234130477,
+          "created_at": "2026-07-20T16:31:14+06:00",
+          "position": 5,
+          "updated_at": "2026-07-20T16:31:16+06:00",
+          "product_id": 15189675704365,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/5.jpg?v=1784543476",
+          "width": 2624,
+          "height": 2624
+        }
+      ],
+      "options": [
+        {
+          "name": "Color",
+          "position": 1,
+          "values": [
+            "Brown"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 15185869537325,
+      "title": "\ud835\ude3e\ud835\ude67\ud835\ude5a\ud835\ude68\ud835\ude69 \ud835\ude4b\ud835\ude64\ud835\ude6a\ud835\ude58\ud835\ude5d",
+      "handle": "\ud835\ude3e\ud835\ude67\ud835\ude5a\ud835\ude68\ud835\ude69-\ud835\ude4b\ud835\ude64\ud835\ude6a\ud835\ude58\ud835\ude5d",
+      "body_html": "<p><strong>*Crest Pouch*</strong></p>\n<p>Designed as an everyday hand-carry essential, the <strong><em>*Crest Pouch*</em></strong> brings together a compact silhouette, practical space, and the refined texture of Nubuck top-grain leather.</p>\n<p>Its structured shape feels polished in hand, while the spacious interior comfortably holds your phone, wallet, keys, charger and other daily necessities. The wraparound zipper allows the pouch to open smoothly and gives you easy access to everything inside, while the exterior zip pocket keeps smaller essentials close at hand.</p>\n<p>Finished with premium metal hardware, subtle Urbain branding and a wrist strap, the Crest Pouch is made to move effortlessly from daily errands to casual meetings and evening plans.</p>\n<p>A refined everyday carry, compact, functional, and easy to hold.</p>\n<p>*<strong>Material</strong>:* <em>Nubuck Top-Grain Leather</em><br>*<strong>Dimensions</strong>:* <em>10\u2033 Width \u00d7 6.5\u2033 Height \u00d7 2\u2033 Depth</em><br>*<strong>Available Colours</strong>:* <em>Black and Brown</em></p>",
+      "published_at": "2026-07-19T15:49:09+06:00",
+      "created_at": "2026-07-19T15:49:06+06:00",
+      "updated_at": "2026-11-16T13:39:33+06:00",
+      "vendor": "URBAIN",
+      "product_type": "Leather",
+      "tags": [
+        "bag",
+        "carry",
+        "CLUTCH",
+        "crafted",
+        "leather",
+        "ootd",
+        "pouch",
+        "urbain"
+      ],
+      "variants": [
+        {
+          "id": 67065472417837,
+          "title": "Brown",
+          "option1": "Brown",
+          "option2": null,
+          "option3": null,
+          "sku": null,
+          "requires_shipping": true,
+          "taxable": true,
+          "featured_image": {
+            "id": 39899918467117,
+            "product_id": 15185869537325,
+            "position": 3,
+            "created_at": "2026-07-19T15:42:41+06:00",
+            "updated_at": "2026-07-19T15:42:44+06:00",
+            "alt": null,
+            "width": 2578,
+            "height": 3222,
+            "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/Crest_Pouch_4.jpg?v=1784454164",
+            "variant_ids": [
+              67065472417837
+            ]
+          },
+          "available": true,
+          "price": "1890.00",
+          "grams": 0,
+          "compare_at_price": null,
+          "position": 1,
+          "product_id": 15185869537325,
+          "created_at": "2026-07-19T15:49:07+06:00",
+          "updated_at": "2026-11-16T13:39:33+06:00"
+        },
+        {
+          "id": 67065472450605,
+          "title": "Black",
+          "option1": "Black",
+          "option2": null,
+          "option3": null,
+          "sku": null,
+          "requires_shipping": true,
+          "taxable": true,
+          "featured_image": {
+            "id": 39899918499885,
+            "product_id": 15185869537325,
+            "position": 4,
+            "created_at": "2026-07-19T15:42:41+06:00",
+            "updated_at": "2026-07-19T15:42:44+06:00",
+            "alt": null,
+            "width": 2624,
+            "height": 3280,
+            "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/Crest_Pouch_5.jpg?v=1784454164",
+            "variant_ids": [
+              67065472450605
+            ]
+          },
+          "available": false,
+          "price": "1890.00",
+          "grams": 0,
+          "compare_at_price": null,
+          "position": 2,
+          "product_id": 15185869537325,
+          "created_at": "2026-07-19T15:49:07+06:00",
+          "updated_at": "2026-11-16T13:39:33+06:00"
+        }
+      ],
+      "images": [
+        {
+          "id": 39899918663725,
+          "created_at": "2026-07-19T15:42:41+06:00",
+          "position": 1,
+          "updated_at": "2026-07-19T15:42:44+06:00",
+          "product_id": 15185869537325,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/Crest_Pouch.jpg?v=1784454164",
+          "width": 4000,
+          "height": 4000
+        },
+        {
+          "id": 39899918434349,
+          "created_at": "2026-07-19T15:42:41+06:00",
+          "position": 2,
+          "updated_at": "2026-07-19T15:42:44+06:00",
+          "product_id": 15185869537325,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/Crest_Pouch_3.jpg?v=1784454164",
+          "width": 2624,
+          "height": 2624
+        },
+        {
+          "id": 39899918467117,
+          "created_at": "2026-07-19T15:42:41+06:00",
+          "position": 3,
+          "updated_at": "2026-07-19T15:42:44+06:00",
+          "product_id": 15185869537325,
+          "variant_ids": [
+            67065472417837
+          ],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/Crest_Pouch_4.jpg?v=1784454164",
+          "width": 2578,
+          "height": 3222
+        },
+        {
+          "id": 39899918499885,
+          "created_at": "2026-07-19T15:42:41+06:00",
+          "position": 4,
+          "updated_at": "2026-07-19T15:42:44+06:00",
+          "product_id": 15185869537325,
+          "variant_ids": [
+            67065472450605
+          ],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/Crest_Pouch_5.jpg?v=1784454164",
+          "width": 2624,
+          "height": 3280
+        },
+        {
+          "id": 39899918532653,
+          "created_at": "2026-07-19T15:42:41+06:00",
+          "position": 5,
+          "updated_at": "2026-07-19T15:42:43+06:00",
+          "product_id": 15185869537325,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/Crest_Pouch_6.jpg?v=1784454163",
+          "width": 2294,
+          "height": 2867
+        },
+        {
+          "id": 39899918565421,
+          "created_at": "2026-07-19T15:42:41+06:00",
+          "position": 6,
+          "updated_at": "2026-07-19T15:42:44+06:00",
+          "product_id": 15185869537325,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/Crest_Pouch_7.jpg?v=1784454164",
+          "width": 2450,
+          "height": 3062
+        },
+        {
+          "id": 39899918598189,
+          "created_at": "2026-07-19T15:42:41+06:00",
+          "position": 7,
+          "updated_at": "2026-07-19T15:42:44+06:00",
+          "product_id": 15185869537325,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/Crest_Pouch_12.jpg?v=1784454164",
+          "width": 2624,
+          "height": 2624
+        },
+        {
+          "id": 39899918630957,
+          "created_at": "2026-07-19T15:42:41+06:00",
+          "position": 8,
+          "updated_at": "2026-07-19T15:42:44+06:00",
+          "product_id": 15185869537325,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/Crest_Pouch_13.jpg?v=1784454164",
+          "width": 2624,
+          "height": 2624
+        }
+      ],
+      "options": [
+        {
+          "name": "Color",
+          "position": 1,
+          "values": [
+            "Brown",
+            "Black"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 15185862066221,
+      "title": "\ud835\ude43\ud835\ude4a\ud835\ude4d\ud835\ude44\ud835\ude55\ud835\ude4a\ud835\ude49 \ud835\ude3e\ud835\ude61\ud835\ude6a\ud835\ude69\ud835\ude58\ud835\ude5d",
+      "handle": "\ud835\ude43\ud835\ude4a\ud835\ude4d\ud835\ude44\ud835\ude55\ud835\ude4a\ud835\ude49-\ud835\ude3e\ud835\ude61\ud835\ude6a\ud835\ude69\ud835\ude58\ud835\ude5d",
+      "body_html": "<p>\ud835\ude43\ud835\ude4a\ud835\ude4d\ud835\ude44\ud835\ude55\ud835\ude4a\ud835\ude49 \ud835\ude3e\ud835\ude61\ud835\ude6a\ud835\ude69\ud835\ude58\ud835\ude5d</p>\n<p>Designed for those who prefer refined style without compromising functionality, the HORIZON Clutch brings together a clean silhouette, generous space and the distinctive character of premium Nubuck leather.</p>\n<p>Its soft, velvety surface offers a rich hand-touch feel, while the structured shape keeps the clutch looking polished and elegant. With enough room to carry an iPad comfortably, it also accommodates your phone, wallet, charger, documents, and other everyday essentials.</p>\n<p>The spacious 2.5-inch depth provides practical storage without making the clutch appear bulky. Finished with a secure top zipper, subtle Urbain branding, and a detachable wrist strap, the HORIZON Clutch is ideal for meetings, workdays, travel, or everyday use.</p>\n<p>A sophisticated carry designed to hold more while maintaining a minimal, premium appearance.</p>\n<p><strong>Material</strong>: <em>Premium Nubuck Leather</em><br><strong>Dimensions</strong>: 1<em>2\u2033 Width \u00d7 8\u2033 Height \u00d7 2.5\u2033 Depth</em><br><strong>Available Colours</strong>: <em>Black and Brown</em></p>",
+      "published_at": "2026-07-19T14:43:36+06:00",
+      "created_at": "2026-07-19T14:43:34+06:00",
+      "updated_at": "2026-11-16T13:39:33+06:00",
+      "vendor": "URBAIN",
+      "product_type": "Leather",
+      "tags": [
+        "bag",
+        "CLUTCH",
+        "crafted",
+        "leather",
+        "lifestyle",
+        "ootd",
+        "pouch",
+        "urbain"
+      ],
+      "variants": [
+        {
+          "id": 67065438568493,
+          "title": "Black",
+          "option1": "Black",
+          "option2": null,
+          "option3": null,
+          "sku": "10",
+          "requires_shipping": true,
+          "taxable": true,
+          "featured_image": {
+            "id": 39899315241005,
+            "product_id": 15185862066221,
+            "position": 1,
+            "created_at": "2026-07-19T14:22:05+06:00",
+            "updated_at": "2026-07-19T14:22:07+06:00",
+            "alt": null,
+            "width": 2624,
+            "height": 3280,
+            "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/Horizon_Clutch_5.jpg?v=1784449327",
+            "variant_ids": [
+              67065438568493
+            ]
+          },
+          "available": true,
+          "price": "2490.00",
+          "grams": 0,
+          "compare_at_price": null,
+          "position": 1,
+          "product_id": 15185862066221,
+          "created_at": "2026-07-19T14:43:34+06:00",
+          "updated_at": "2026-11-16T13:39:33+06:00"
+        },
+        {
+          "id": 67065438601261,
+          "title": "Brown",
+          "option1": "Brown",
+          "option2": null,
+          "option3": null,
+          "sku": "11",
+          "requires_shipping": true,
+          "taxable": true,
+          "featured_image": {
+            "id": 39899315437613,
+            "product_id": 15185862066221,
+            "position": 2,
+            "created_at": "2026-07-19T14:22:05+06:00",
+            "updated_at": "2026-07-19T14:22:08+06:00",
+            "alt": null,
+            "width": 4000,
+            "height": 4000,
+            "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/Horizon-Clutch.jpg?v=1784449328",
+            "variant_ids": [
+              67065438601261
+            ]
+          },
+          "available": true,
+          "price": "2490.00",
+          "grams": 0,
+          "compare_at_price": null,
+          "position": 2,
+          "product_id": 15185862066221,
+          "created_at": "2026-07-19T14:43:34+06:00",
+          "updated_at": "2026-11-16T13:39:33+06:00"
+        }
+      ],
+      "images": [
+        {
+          "id": 39899315241005,
+          "created_at": "2026-07-19T14:22:05+06:00",
+          "position": 1,
+          "updated_at": "2026-07-19T14:22:07+06:00",
+          "product_id": 15185862066221,
+          "variant_ids": [
+            67065438568493
+          ],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/Horizon_Clutch_5.jpg?v=1784449327",
+          "width": 2624,
+          "height": 3280
+        },
+        {
+          "id": 39899315437613,
+          "created_at": "2026-07-19T14:22:05+06:00",
+          "position": 2,
+          "updated_at": "2026-07-19T14:22:08+06:00",
+          "product_id": 15185862066221,
+          "variant_ids": [
+            67065438601261
+          ],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/Horizon-Clutch.jpg?v=1784449328",
+          "width": 4000,
+          "height": 4000
+        },
+        {
+          "id": 39899315372077,
+          "created_at": "2026-07-19T14:22:05+06:00",
+          "position": 3,
+          "updated_at": "2026-07-19T14:22:07+06:00",
+          "product_id": 15185862066221,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/Horizon_Clutch_9.jpg?v=1784449327",
+          "width": 2364,
+          "height": 2364
+        },
+        {
+          "id": 39899315208237,
+          "created_at": "2026-07-19T14:22:05+06:00",
+          "position": 4,
+          "updated_at": "2026-07-19T14:22:08+06:00",
+          "product_id": 15185862066221,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/Horizon_Clutch_4.jpg?v=1784449328",
+          "width": 4000,
+          "height": 4000
+        },
+        {
+          "id": 39899315273773,
+          "created_at": "2026-07-19T14:22:05+06:00",
+          "position": 5,
+          "updated_at": "2026-07-19T14:22:07+06:00",
+          "product_id": 15185862066221,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/Horizon_Clutch_6.jpg?v=1784449327",
+          "width": 2332,
+          "height": 2915
+        },
+        {
+          "id": 39899315306541,
+          "created_at": "2026-07-19T14:22:05+06:00",
+          "position": 6,
+          "updated_at": "2026-07-19T14:22:07+06:00",
+          "product_id": 15185862066221,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/Horizon_Clutch_7.jpg?v=1784449327",
+          "width": 2624,
+          "height": 3280
+        },
+        {
+          "id": 39899315404845,
+          "created_at": "2026-07-19T14:22:05+06:00",
+          "position": 7,
+          "updated_at": "2026-07-19T14:22:07+06:00",
+          "product_id": 15185862066221,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/Horizon_Clutch_10.jpg?v=1784449327",
+          "width": 2624,
+          "height": 2624
+        }
+      ],
+      "options": [
+        {
+          "name": "Color",
+          "position": 1,
+          "values": [
+            "Black",
+            "Brown"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 8282361626669,
+      "title": "Stash",
+      "handle": "stash",
+      "body_html": "<p>Meet the <b>Stash</b>, the ultimate accessory designed to elevate your personal style. More than just a case, this piece is crafted to <b>create your personality</b>, adding a touch of refined distinction to every interaction.</p>\n<p>Made from rich, textured <b>milled leather</b>, the Stash features a supple feel that only improves with time, beautifully complementing the bold gleam of the polished metal clip.</p>\n<h3><b>Signature Style, Perfect Capacity</b></h3>\n<div class=\"horizontal-scroll-wrapper\">\n<div class=\"table-block-component\">\n<!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!---->\n<div class=\"table-block has-export-button\">\n<div class=\"table-content not-end-of-paragraph\" data-hveid=\"0\" data-ved=\"0CAAQ3ecQahgKEwj63Lr0lYaQAxUAAAAAHQAAAAAQ4QI\">\n<table>\n<thead>\n<tr>\n<td>Attribute</td>\n<td>Detail</td>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><b>Name</b></td>\n<td><b>Stash</b></td>\n</tr>\n<tr>\n<td><b>Material</b></td>\n<td><b>Milled Leather</b></td>\n</tr>\n<tr>\n<td><b>Capacity</b></td>\n<td>Carries up to <b>7 Cigarettes</b>\n</td>\n</tr>\n<tr>\n<td><b>Feature</b></td>\n<td>Polished metal accent clip</td>\n</tr>\n</tbody>\n</table>\n</div>\n<div class=\"table-footer hide-from-message-actions ng-star-inserted\"></div>\n<!---->\n</div>\n<!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!---->\n</div>\n</div>\n<ul>\n<li>\n<p><b>Distinctive Detail:</b> The prominent <b>polished metal clip</b> not only secures your items but acts as a powerful visual signature, ensuring you make an impression.</p>\n</li>\n<li>\n<p><b>Pocket Perfect:</b> Designed to be sleek and compact, the case slips easily into a jacket or trouser pocket, ready when you need it.</p>\n</li>\n<li>\n<p><b>The Leather Difference:</b> The <b>milled leather</b> texture and deep brown tone speak to a classic, enduring sense of luxury.</p>\n</li>\n</ul>\n<p>The <b>Stash</b> is the essential small accessory that makes a big statement about who you are.</p>",
+      "published_at": "2025-10-03T01:14:29+06:00",
+      "created_at": "2025-10-03T01:14:24+06:00",
+      "updated_at": "2026-11-16T13:39:33+06:00",
+      "vendor": "URBAIN",
+      "product_type": "",
+      "tags": [
+        "leather"
+      ],
+      "variants": [
+        {
+          "id": 44214029549613,
+          "title": "Black",
+          "option1": "Black",
+          "option2": null,
+          "option3": null,
+          "sku": null,
+          "requires_shipping": true,
+          "taxable": false,
+          "featured_image": {
+            "id": 36269133037613,
+            "product_id": 8282361626669,
+            "position": 1,
+            "created_at": "2025-10-03T01:11:26+06:00",
+            "updated_at": "2025-10-03T01:11:27+06:00",
+            "alt": null,
+            "width": 1522,
+            "height": 1902,
+            "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urbain8_0823c911-3e56-4f94-b72f-b68557ea4c9b.jpg?v=1759432287",
+            "variant_ids": [
+              44214029549613
+            ]
+          },
+          "available": true,
+          "price": "490.00",
+          "grams": 0,
+          "compare_at_price": null,
+          "position": 1,
+          "product_id": 8282361626669,
+          "created_at": "2025-10-03T01:14:25+06:00",
+          "updated_at": "2026-11-16T13:39:33+06:00"
+        },
+        {
+          "id": 44214029582381,
+          "title": "Brown",
+          "option1": "Brown",
+          "option2": null,
+          "option3": null,
+          "sku": null,
+          "requires_shipping": true,
+          "taxable": false,
+          "featured_image": {
+            "id": 36269133135917,
+            "product_id": 8282361626669,
+            "position": 2,
+            "created_at": "2025-10-03T01:11:26+06:00",
+            "updated_at": "2025-10-03T01:11:27+06:00",
+            "alt": null,
+            "width": 2286,
+            "height": 2857,
+            "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urbain_1c0fb138-8238-4254-a72d-c69b2ddc24d5.jpg?v=1759432287",
+            "variant_ids": [
+              44214029582381
+            ]
+          },
+          "available": true,
+          "price": "490.00",
+          "grams": 0,
+          "compare_at_price": null,
+          "position": 2,
+          "product_id": 8282361626669,
+          "created_at": "2025-10-03T01:14:25+06:00",
+          "updated_at": "2026-11-16T13:39:33+06:00"
+        }
+      ],
+      "images": [
+        {
+          "id": 36269133037613,
+          "created_at": "2025-10-03T01:11:26+06:00",
+          "position": 1,
+          "updated_at": "2025-10-03T01:11:27+06:00",
+          "product_id": 8282361626669,
+          "variant_ids": [
+            44214029549613
+          ],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urbain8_0823c911-3e56-4f94-b72f-b68557ea4c9b.jpg?v=1759432287",
+          "width": 1522,
+          "height": 1902
+        },
+        {
+          "id": 36269133135917,
+          "created_at": "2025-10-03T01:11:26+06:00",
+          "position": 2,
+          "updated_at": "2025-10-03T01:11:27+06:00",
+          "product_id": 8282361626669,
+          "variant_ids": [
+            44214029582381
+          ],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urbain_1c0fb138-8238-4254-a72d-c69b2ddc24d5.jpg?v=1759432287",
+          "width": 2286,
+          "height": 2857
+        },
+        {
+          "id": 36269132873773,
+          "created_at": "2025-10-03T01:11:26+06:00",
+          "position": 3,
+          "updated_at": "2025-10-03T01:11:27+06:00",
+          "product_id": 8282361626669,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urbain12_9c748e91-bdfa-4542-9cb4-2db248b93b16.jpg?v=1759432287",
+          "width": 2336,
+          "height": 2920
+        },
+        {
+          "id": 36269132906541,
+          "created_at": "2025-10-03T01:11:26+06:00",
+          "position": 4,
+          "updated_at": "2025-10-03T01:11:27+06:00",
+          "product_id": 8282361626669,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urbain2_93f3e1b8-6ce9-453a-9367-8d1d06735304.jpg?v=1759432287",
+          "width": 2336,
+          "height": 2920
+        },
+        {
+          "id": 36269132939309,
+          "created_at": "2025-10-03T01:11:26+06:00",
+          "position": 5,
+          "updated_at": "2025-10-03T01:11:27+06:00",
+          "product_id": 8282361626669,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urbain3_ab785dc9-389f-43d9-a09c-a7c59b37625d.jpg?v=1759432287",
+          "width": 1304,
+          "height": 1631
+        },
+        {
+          "id": 36269132972077,
+          "created_at": "2025-10-03T01:11:26+06:00",
+          "position": 6,
+          "updated_at": "2025-10-03T01:11:28+06:00",
+          "product_id": 8282361626669,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urbain5_be2209a1-5950-4901-91a0-67adb49c92a8.jpg?v=1759432288",
+          "width": 1588,
+          "height": 1985
+        },
+        {
+          "id": 36269133004845,
+          "created_at": "2025-10-03T01:11:26+06:00",
+          "position": 7,
+          "updated_at": "2025-10-03T01:11:27+06:00",
+          "product_id": 8282361626669,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urbain7_14e6a4b0-177d-4d5d-b858-4fb032f09a88.jpg?v=1759432287",
+          "width": 1911,
+          "height": 2389
+        },
+        {
+          "id": 36269133070381,
+          "created_at": "2025-10-03T01:11:26+06:00",
+          "position": 8,
+          "updated_at": "2025-10-03T01:11:27+06:00",
+          "product_id": 8282361626669,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urbain9_454bc7b2-6c04-4f91-ab31-d75e55a276f7.jpg?v=1759432287",
+          "width": 2302,
+          "height": 2877
+        },
+        {
+          "id": 36269133103149,
+          "created_at": "2025-10-03T01:11:26+06:00",
+          "position": 9,
+          "updated_at": "2025-10-03T01:11:27+06:00",
+          "product_id": 8282361626669,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urbain11_4229dc37-d03e-493f-87f7-eca6176de779.jpg?v=1759432287",
+          "width": 3330,
+          "height": 4162
+        }
+      ],
+      "options": [
+        {
+          "name": "color",
+          "position": 1,
+          "values": [
+            "Black",
+            "Brown"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 8282333544493,
+      "title": "Fanny Pack",
+      "handle": "fanny-pack",
+      "body_html": "<div id=\"chat-history\" class=\"chat-history-scroll-container\">\n<div class=\"conversation-container message-actions-hover-boundary ng-star-inserted\" id=\"093fea5b25f1b7d7\">\n<div>\n<div class=\"response-container ng-tns-c708918950-113 response-container-with-gpi ng-star-inserted\" data-hveid=\"1\">\n<div class=\"presented-response-container ng-tns-c708918950-113\">\n<div class=\"response-container-content ng-tns-c708918950-113\">\n<div class=\"response-content ng-tns-c708918950-113\">\n<div class=\"markdown markdown-main-panel stronger enable-updated-hr-color\" id=\"model-response-message-contentr_093fea5b25f1b7d7\" dir=\"ltr\">\n<p>Meet your new everyday essential: the <b>Fanny Pack</b>. This piece takes the ultimate utility bag and elevates it with premium style, making hands-free convenience look effortlessly chic.</p>\n<p>Crafted from soft, supple <b>milled leather</b>, this pack offers a luxurious, tactile feel and a natural grain that only gets richer with use. Its flexible, comfortable shape is designed to move with you through every part of your day.</p>\n<h3><b>Essential Utility, Elevated Style</b></h3>\n<div class=\"horizontal-scroll-wrapper\">\n<div class=\"table-block-component\">\n<!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!---->\n<div class=\"table-block has-export-button\">\n<div class=\"table-content not-end-of-paragraph\" data-hveid=\"0\" data-ved=\"0CAAQ3ecQahgKEwj63Lr0lYaQAxUAAAAAHQAAAAAQsAI\">\n<table>\n<thead>\n<tr>\n<td>Attribute</td>\n<td>Detail</td>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><b>Name</b></td>\n<td><b>Fanny Pack</b></td>\n</tr>\n<tr>\n<td><b>Material</b></td>\n<td><b>Milled Leather</b></td>\n</tr>\n<tr>\n<td><b>Use</b></td>\n<td>Everyday Essential</td>\n</tr>\n<tr>\n<td><b>Organization</b></td>\n<td>Main compartment +\u00a0 <b>Extra Internal Pocket</b>\n</td>\n</tr>\n</tbody>\n</table>\n</div>\n<div class=\"table-footer hide-from-message-actions ng-star-inserted\"></div>\n<!---->\n</div>\n<!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!---->\n</div>\n</div>\n<ul>\n<li>\n<p><b>Hands-Free Freedom:</b> The secure design allows you to keep your vital items close and your hands free, perfect for quick errands, travel, or light adventuring.</p>\n</li>\n<li>\n<p><b>Smart Storage:</b> The main compartment is roomy enough for your phone and wallet, and includes an <b>extra internal pocket</b> to keep smaller essentials secure and organized.</p>\n</li>\n<li>\n<p><b>Minimalist Chic:</b> The sleek, black leather and streamlined silhouette ensure this pack blends seamlessly with any style, from casual to contemporary.</p>\n</li>\n</ul>\n<p>The <b>Fanny Pack</b> is the essential, stylish way to carry less and live more.</p>\n</div>\n<!----><!----><!---->\n<div class=\"response-footer contains-extensions-response gap complete\">\n<!----><!----><!---->\n<div>\n<!----><!----><!----><!----><!---->\n</div>\n<!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!---->\n</div>\n</div>\n<!----><!----><!----><!----><!---->\n</div>\n</div>\n<!---->\n<div class=\"response-container-footer ng-tns-c708918950-113\">\n<div class=\"actions-container-v2 ng-tns-c3443075563-116\"></div>\n</div>\n</div>\n</div>\n</div>\n</div>\n<p><!----><!----><!----><!----><!----><!----><!----></p>\n<div class=\"input-area-container ng-tns-c997686593-2 ng-trigger ng-trigger-inputAreaAnimation ng-star-inserted\">\n<div class=\"contextual-actions-container ng-tns-c997686593-2 ng-star-inserted\">\n<div class=\"container hidden\"><!----></div>\n</div>\n<!----><!----><!----><!---->\n<div data-node-type=\"input-area\" class=\"input-area ng-tns-c3024326692-6 with-toolbox-drawer\">\n<!----><!---->\n<div class=\"text-input-field ng-tns-c3024326692-6 with-toolbox-drawer height-expanded-past-single-line\">\n<!----><!---->\n<div class=\"text-input-field_textarea-wrapper ng-tns-c3024326692-6\">\n<div class=\"text-input-field-main-area ng-tns-c3024326692-6\">\n<div class=\"text-input-field_textarea-inner ng-tns-c3024326692-6\">\n<!----><!---->\n</div>\n</div>\n</div>\n</div>\n</div>\n</div>",
+      "published_at": "2025-10-03T01:01:03+06:00",
+      "created_at": "2025-10-03T01:00:58+06:00",
+      "updated_at": "2026-11-16T13:39:33+06:00",
+      "vendor": "URBAIN",
+      "product_type": "Leather",
+      "tags": [
+        "leather"
+      ],
+      "variants": [
+        {
+          "id": 44213961457709,
+          "title": "Brown",
+          "option1": "Brown",
+          "option2": null,
+          "option3": null,
+          "sku": null,
+          "requires_shipping": true,
+          "taxable": true,
+          "featured_image": {
+            "id": 36268637061165,
+            "product_id": 8282333544493,
+            "position": 2,
+            "created_at": "2025-10-03T00:44:14+06:00",
+            "updated_at": "2025-10-03T00:44:16+06:00",
+            "alt": null,
+            "width": 5000,
+            "height": 4000,
+            "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/AI30044.jpg?v=1759430656",
+            "variant_ids": [
+              44213961457709
+            ]
+          },
+          "available": true,
+          "price": "1690.00",
+          "grams": 0,
+          "compare_at_price": null,
+          "position": 1,
+          "product_id": 8282333544493,
+          "created_at": "2025-10-03T01:00:58+06:00",
+          "updated_at": "2026-11-16T13:39:33+06:00"
+        },
+        {
+          "id": 44213961424941,
+          "title": "Black",
+          "option1": "Black",
+          "option2": null,
+          "option3": null,
+          "sku": null,
+          "requires_shipping": true,
+          "taxable": true,
+          "featured_image": {
+            "id": 36268637192237,
+            "product_id": 8282333544493,
+            "position": 1,
+            "created_at": "2025-10-03T00:44:14+06:00",
+            "updated_at": "2025-10-03T00:44:16+06:00",
+            "alt": null,
+            "width": 5000,
+            "height": 4000,
+            "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/AI30052.jpg?v=1759430656",
+            "variant_ids": [
+              44213961424941
+            ]
+          },
+          "available": false,
+          "price": "1690.00",
+          "grams": 0,
+          "compare_at_price": null,
+          "position": 2,
+          "product_id": 8282333544493,
+          "created_at": "2025-10-03T01:00:58+06:00",
+          "updated_at": "2026-11-16T13:39:33+06:00"
+        }
+      ],
+      "images": [
+        {
+          "id": 36268637192237,
+          "created_at": "2025-10-03T00:44:14+06:00",
+          "position": 1,
+          "updated_at": "2025-10-03T00:44:16+06:00",
+          "product_id": 8282333544493,
+          "variant_ids": [
+            44213961424941
+          ],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/AI30052.jpg?v=1759430656",
+          "width": 5000,
+          "height": 4000
+        },
+        {
+          "id": 36268637061165,
+          "created_at": "2025-10-03T00:44:14+06:00",
+          "position": 2,
+          "updated_at": "2025-10-03T00:44:16+06:00",
+          "product_id": 8282333544493,
+          "variant_ids": [
+            44213961457709
+          ],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/AI30044.jpg?v=1759430656",
+          "width": 5000,
+          "height": 4000
+        },
+        {
+          "id": 36268637257773,
+          "created_at": "2025-10-03T00:44:14+06:00",
+          "position": 3,
+          "updated_at": "2025-10-03T00:44:16+06:00",
+          "product_id": 8282333544493,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/AI30054.jpg?v=1759430656",
+          "width": 5000,
+          "height": 4000
+        },
+        {
+          "id": 36268637225005,
+          "created_at": "2025-10-03T00:44:14+06:00",
+          "position": 4,
+          "updated_at": "2025-10-03T00:44:16+06:00",
+          "product_id": 8282333544493,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/AI30053.jpg?v=1759430656",
+          "width": 5000,
+          "height": 4000
+        },
+        {
+          "id": 36268637126701,
+          "created_at": "2025-10-03T00:44:14+06:00",
+          "position": 5,
+          "updated_at": "2025-10-03T00:44:19+06:00",
+          "product_id": 8282333544493,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/AI30048.jpg?v=1759430659",
+          "width": 5000,
+          "height": 4000
+        },
+        {
+          "id": 36268637093933,
+          "created_at": "2025-10-03T00:44:14+06:00",
+          "position": 6,
+          "updated_at": "2025-10-03T00:44:16+06:00",
+          "product_id": 8282333544493,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/AI30046.jpg?v=1759430656",
+          "width": 5000,
+          "height": 4000
+        }
+      ],
+      "options": [
+        {
+          "name": "Color",
+          "position": 1,
+          "values": [
+            "Brown",
+            "Black"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 8282320928813,
+      "title": "Dopp Kit",
+      "handle": "dopp-kit",
+      "body_html": "<p><span class=\"citation-5\">That product is a </span><b><span class=\"citation-5\">Dopp Kit</span></b><span class=\"citation-5 citation-end-5\"> (also known as a toiletry bag, wash bag, or shaving kit).</span><!----><!----><!----><!----></p>\n<p><!----><!----><!----><!----><!----><!----><!----><!----></p>\n<ul>\n<li>\n<p><b>Product Name:</b> <b>Dopp Kit</b></p>\n</li>\n<li>\n<p><b>Dimensions:</b> Approximately <b>4.5 inches (Height) x 8 inches (Length)</b>. <span class=\"citation-4\"></span><i><span class=\"citation-4\">(This is a compact, medium size, perfect for holding travel-sized or daily essentials.)</span></i><span class=\"citation-4 citation-end-4\"><sup class=\"superscript\" data-turn-source-index=\"2\"><!----></sup></span><!----></p>\n</li>\n<li>\n<p><b>Capacity/Use:</b> Essential for carrying <b>all kinds of toiletries</b> for men's daily use especially for travel, gym use or general organization.</p>\n</li>\n</ul>\n<p><span class=\"citation-3 citation-end-3\">The Dopp Kit is a classic, durable accessory, originally made from leather, designed to keep all grooming and personal hygiene items neatly contained and separate from clothing in luggage.<sup class=\"superscript\" data-turn-source-index=\"3\"></sup></span></p>",
+      "published_at": "2025-10-03T00:55:21+06:00",
+      "created_at": "2025-10-03T00:55:17+06:00",
+      "updated_at": "2026-11-16T13:39:33+06:00",
+      "vendor": "URBAIN",
+      "product_type": "Leather",
+      "tags": [
+        "bag",
+        "carry",
+        "crafted",
+        "dailylife",
+        "fyp",
+        "leather",
+        "lifestyle",
+        "ootd",
+        "pouch",
+        "urbain"
+      ],
+      "variants": [
+        {
+          "id": 44213935079469,
+          "title": "Black",
+          "option1": "Black",
+          "option2": null,
+          "option3": null,
+          "sku": null,
+          "requires_shipping": true,
+          "taxable": true,
+          "featured_image": null,
+          "available": false,
+          "price": "1590.00",
+          "grams": 0,
+          "compare_at_price": null,
+          "position": 1,
+          "product_id": 8282320928813,
+          "created_at": "2025-10-03T00:55:17+06:00",
+          "updated_at": "2026-11-16T13:39:33+06:00"
+        }
+      ],
+      "images": [
+        {
+          "id": 36521575153709,
+          "created_at": "2025-11-20T02:26:32+06:00",
+          "position": 1,
+          "updated_at": "2025-11-20T02:27:45+06:00",
+          "product_id": 8282320928813,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urbain.leather.doppkit.pouch.jpg?v=1763584065",
+          "width": 2832,
+          "height": 3540
+        },
+        {
+          "id": 36521575055405,
+          "created_at": "2025-11-20T02:26:31+06:00",
+          "position": 2,
+          "updated_at": "2025-11-20T02:27:45+06:00",
+          "product_id": 8282320928813,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urbain.leather.doppkit.pouch_2.jpg?v=1763584065",
+          "width": 2832,
+          "height": 3540
+        },
+        {
+          "id": 36521575120941,
+          "created_at": "2025-11-20T02:26:32+06:00",
+          "position": 3,
+          "updated_at": "2025-11-20T02:27:45+06:00",
+          "product_id": 8282320928813,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urbain.leather.doppkit.pouch_5.jpg?v=1763584065",
+          "width": 2832,
+          "height": 3540
+        },
+        {
+          "id": 36521575088173,
+          "created_at": "2025-11-20T02:26:32+06:00",
+          "position": 4,
+          "updated_at": "2025-11-20T02:27:45+06:00",
+          "product_id": 8282320928813,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urbain.leather.doppkit.pouch_4.jpg?v=1763584065",
+          "width": 2832,
+          "height": 3540
+        },
+        {
+          "id": 36521575186477,
+          "created_at": "2025-11-20T02:26:32+06:00",
+          "position": 5,
+          "updated_at": "2025-11-20T02:27:45+06:00",
+          "product_id": 8282320928813,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urbain.leather.doppkit.pouch_3.jpg?v=1763584065",
+          "width": 2832,
+          "height": 3540
+        }
+      ],
+      "options": [
+        {
+          "name": "Color",
+          "position": 1,
+          "values": [
+            "Black"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 8282309066797,
+      "title": "Sunglass Holder",
+      "handle": "sunglass-holder",
+      "body_html": "<p>The product is a\u00a0<b>Sunglass Holder</b>\u00a0</p>\n<p>Its key feature is:</p>\n<ul>\n<li>\n<p><b>Material:</b> Made with <b>Leather</b>, which provides a durable and stylish way to protect eyewear.</p>\n</li>\n</ul>\n<p>This type of product comes in many variations, such as:</p>\n<ul>\n<li>\n<p><b>Soft Pouches or Sleeves</b></p>\n</li>\n<li>\n<p><b>Cases with Snap or Magnetic Closures</b></p>\n</li>\n</ul>\n<p>If you can tell me more about the holder\u2014like its color, what kind of closure it has (if any), or if you want to know about care for leather cases\u2014I can give you more specific information!</p>",
+      "published_at": "2025-10-03T00:49:22+06:00",
+      "created_at": "2025-10-03T00:49:17+06:00",
+      "updated_at": "2026-11-16T13:39:33+06:00",
+      "vendor": "URBAIN",
+      "product_type": "Leather",
+      "tags": [
+        "bag",
+        "crafted",
+        "leather",
+        "lifestyle",
+        "ootd",
+        "sunglass",
+        "unisex",
+        "urbain"
+      ],
+      "variants": [
+        {
+          "id": 44213907587117,
+          "title": "Default Title",
+          "option1": "Default Title",
+          "option2": null,
+          "option3": null,
+          "sku": null,
+          "requires_shipping": true,
+          "taxable": false,
+          "featured_image": null,
+          "available": true,
+          "price": "790.00",
+          "grams": 0,
+          "compare_at_price": null,
+          "position": 1,
+          "product_id": 8282309066797,
+          "created_at": "2025-10-03T00:49:17+06:00",
+          "updated_at": "2026-11-16T13:39:33+06:00"
+        }
+      ],
+      "images": [
+        {
+          "id": 40173469270061,
+          "created_at": "2026-07-30T16:00:01+06:00",
+          "position": 1,
+          "updated_at": "2026-07-30T16:00:08+06:00",
+          "product_id": 8282309066797,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/sunglass_holder_5.jpg?v=1785405608",
+          "width": 2624,
+          "height": 3280
+        },
+        {
+          "id": 40173469138989,
+          "created_at": "2026-07-30T16:00:00+06:00",
+          "position": 2,
+          "updated_at": "2026-07-30T16:00:04+06:00",
+          "product_id": 8282309066797,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/sunglass_holder_2.jpg?v=1785405604",
+          "width": 2624,
+          "height": 2624
+        },
+        {
+          "id": 40173469335597,
+          "created_at": "2026-07-30T16:00:02+06:00",
+          "position": 3,
+          "updated_at": "2026-07-30T16:00:08+06:00",
+          "product_id": 8282309066797,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/sunglass_holder_3_2e48239b-b946-4f9a-9fb3-19ee5030aa53.jpg?v=1785405608",
+          "width": 3478,
+          "height": 4347
+        },
+        {
+          "id": 40173469204525,
+          "created_at": "2026-07-30T16:00:01+06:00",
+          "position": 4,
+          "updated_at": "2026-07-30T16:00:05+06:00",
+          "product_id": 8282309066797,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/sunglass_holder_4.jpg?v=1785405605",
+          "width": 2624,
+          "height": 2624
+        },
+        {
+          "id": 40173469237293,
+          "created_at": "2026-07-30T16:00:01+06:00",
+          "position": 5,
+          "updated_at": "2026-07-30T16:00:07+06:00",
+          "product_id": 8282309066797,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/sunglass_holder_6.jpg?v=1785405607",
+          "width": 2624,
+          "height": 2624
+        },
+        {
+          "id": 40173469302829,
+          "created_at": "2026-07-30T16:00:01+06:00",
+          "position": 6,
+          "updated_at": "2026-07-30T16:00:07+06:00",
+          "product_id": 8282309066797,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/sunglass_holder_7.jpg?v=1785405607",
+          "width": 2624,
+          "height": 3280
+        },
+        {
+          "id": 40173469171757,
+          "created_at": "2026-07-30T16:00:01+06:00",
+          "position": 7,
+          "updated_at": "2026-07-30T16:00:05+06:00",
+          "product_id": 8282309066797,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/sunglass_holder.jpg?v=1785405605",
+          "width": 2624,
+          "height": 2624
+        }
+      ],
+      "options": [
+        {
+          "name": "Title",
+          "position": 1,
+          "values": [
+            "Default Title"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 8282171539501,
+      "title": "Belle",
+      "handle": "belle",
+      "body_html": "<p>Meet <b>Belle</b>, the perfect blend of modern sophistication and executive practicality. This structured handbag is designed specifically for the working woman who needs her style to be as serious as her career.</p>\n<p>Crafted from durable <b>Saffiano leather</b>, the Belle maintains a sharp, polished appearance all day. This premium material is celebrated for its distinctive texture and superior resistance to scratches and stains.</p>\n<h3><b>Professional Elegance, Seamless Utility</b></h3>\n<div class=\"horizontal-scroll-wrapper\">\n<div class=\"table-block-component\">\n<!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!---->\n<div class=\"table-block has-export-button\">\n<div class=\"table-content not-end-of-paragraph\" data-hveid=\"0\" data-ved=\"0CAAQ3ecQahgKEwjb9qnQ-4SQAxUAAAAAHQAAAAAQsQI\">\n<table>\n<thead>\n<tr>\n<td>Attribute</td>\n<td>Detail</td>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><b>Name</b></td>\n<td><b>Belle</b></td>\n</tr>\n<tr>\n<td><b>Material</b></td>\n<td><b>Saffiano Leather</b></td>\n</tr>\n<tr>\n<td><b>Dimensions</b></td>\n<td><b><span class=\"math-inline\"><span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\"></span><span class=\"mord\">1</span><span class=\"mord\">5<span class=\"msupsub\"><span class=\"vlist-t\"><span class=\"vlist-r\"><span class=\"vlist\"><span class=\"\"><span class=\"pstrut\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">\u2032\u2032</span></span></span></span></span></span></span></span></span></span></span></span> Height x <span class=\"math-inline\"><span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\"></span><span class=\"mord\">10.</span><span class=\"mord\">5<span class=\"msupsub\"><span class=\"vlist-t\"><span class=\"vlist-r\"><span class=\"vlist\"><span class=\"\"><span class=\"pstrut\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">\u2032\u2032</span></span></span></span></span></span></span></span></span></span></span></span> Length</b></td>\n</tr>\n<tr>\n<td><b>Capacity</b></td>\n<td>Easily carries a <b><span class=\"math-inline\"><span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\"></span><span class=\"mord\">1</span><span class=\"mord\">3<span class=\"msupsub\"><span class=\"vlist-t\"><span class=\"vlist-r\"><span class=\"vlist\"><span class=\"\"><span class=\"pstrut\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">\u2032\u2032</span></span></span></span></span></span></span></span></span></span></span></span> Laptop</b>\n</td>\n</tr>\n<tr>\n<td><b>Target</b></td>\n<td>Working Women</td>\n</tr>\n</tbody>\n</table>\n</div>\n<div class=\"table-footer hide-from-message-actions ng-star-inserted\"></div>\n<!---->\n</div>\n<!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!---->\n</div>\n</div>\n<ul>\n<li>\n<p><b>Dedicated Tech Protection:</b> Features an internal <b>laptop chamber</b> perfectly sized to easily carry your <b><span class=\"math-inline\"><span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\"></span><span class=\"mord\">1</span><span class=\"mord\">3<span class=\"msupsub\"><span class=\"vlist-t\"><span class=\"vlist-r\"><span class=\"vlist\"><span class=\"\"><span class=\"pstrut\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">\u2032\u2032</span></span></span></span></span></span></span></span></span></span></span></span> laptop</b>, keeping your technology secure and separate from your personal items.</p>\n</li>\n<li>\n<p><b>Structured Design:</b> The tall, structured profile ensures documents and files remain crisp, while the top zip closure provides secure, immediate access to the main compartment.</p>\n</li>\n<li>\n<p><b>All-Day Comfort:</b> Designed with sturdy, comfortable top handles that sit gracefully on the arm or shoulder, making your professional carry effortless.</p>\n</li>\n</ul>\n<p>The <b>Belle</b> is an essential piece for a refined wardrobe\u2014a beautiful and functional statement of confidence and preparedness.</p>",
+      "published_at": "2025-10-02T14:05:34+06:00",
+      "created_at": "2025-10-02T14:05:30+06:00",
+      "updated_at": "2026-11-16T13:39:33+06:00",
+      "vendor": "URBAIN",
+      "product_type": "",
+      "tags": [],
+      "variants": [
+        {
+          "id": 67521719533613,
+          "title": "Brown",
+          "option1": "Brown",
+          "option2": null,
+          "option3": null,
+          "sku": null,
+          "requires_shipping": true,
+          "taxable": false,
+          "featured_image": null,
+          "available": true,
+          "price": "3490.00",
+          "grams": 0,
+          "compare_at_price": null,
+          "position": 1,
+          "product_id": 8282171539501,
+          "created_at": "2026-09-13T03:21:23+06:00",
+          "updated_at": "2026-11-16T13:39:33+06:00"
+        },
+        {
+          "id": 67521719566381,
+          "title": "Black",
+          "option1": "Black",
+          "option2": null,
+          "option3": null,
+          "sku": null,
+          "requires_shipping": true,
+          "taxable": false,
+          "featured_image": null,
+          "available": true,
+          "price": "3490.00",
+          "grams": 0,
+          "compare_at_price": null,
+          "position": 2,
+          "product_id": 8282171539501,
+          "created_at": "2026-09-13T03:21:23+06:00",
+          "updated_at": "2026-11-16T13:39:33+06:00"
+        }
+      ],
+      "images": [
+        {
+          "id": 36265066594349,
+          "created_at": "2025-10-02T14:04:46+06:00",
+          "position": 1,
+          "updated_at": "2025-10-02T14:04:48+06:00",
+          "product_id": 8282171539501,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urbain14_a8504a89-591b-4ed3-91f4-a869a4774b9e.jpg?v=1759392288",
+          "width": 2000,
+          "height": 2500
+        },
+        {
+          "id": 36265066627117,
+          "created_at": "2025-10-02T14:04:46+06:00",
+          "position": 2,
+          "updated_at": "2025-10-02T14:04:49+06:00",
+          "product_id": 8282171539501,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urbain_d2ec9a2e-624c-4308-a0e8-0f90930e5f88.jpg?v=1759392289",
+          "width": 1705,
+          "height": 2131
+        },
+        {
+          "id": 36265066692653,
+          "created_at": "2025-10-02T14:04:46+06:00",
+          "position": 3,
+          "updated_at": "2025-10-02T14:04:48+06:00",
+          "product_id": 8282171539501,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urbain15_2ce321f3-10cc-4373-b6e2-f56a2e2816c6.jpg?v=1759392288",
+          "width": 1942,
+          "height": 2427
+        },
+        {
+          "id": 36265066659885,
+          "created_at": "2025-10-02T14:04:46+06:00",
+          "position": 4,
+          "updated_at": "2025-10-02T14:04:48+06:00",
+          "product_id": 8282171539501,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urbain1_0152acc0-5930-4925-9c79-d0f9444a22f2.jpg?v=1759392288",
+          "width": 1889,
+          "height": 2361
+        }
+      ],
+      "options": [
+        {
+          "name": "Color",
+          "position": 1,
+          "values": [
+            "Brown",
+            "Black"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 8282171211821,
+      "title": "Urban Exclusive",
+      "handle": "urban-exclusive",
+      "body_html": "<p>Meet the <b>Urban Exclusive</b>, a modern briefcase that captures the lively and distinctive vibes of New York City. This document case is designed to bring out the <b>individuality</b> and <b>boldness of the modern professional</b>, standing out with its sleek, boxy shape and vibrant accent.</p>\n<p>Beautifully crafted with <b>genuine Saffiano leather</b>, this bag is renowned for its cross-hatch texture, which provides a high level of scratch resistance and maintains a perpetually polished, structured look.</p>\n<h3><b>Executive Style, Intelligent Capacity</b></h3>\n<div class=\"horizontal-scroll-wrapper\">\n<div class=\"table-block-component\">\n<!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!---->\n<div class=\"table-block has-export-button\">\n<div class=\"table-content not-end-of-paragraph\" data-hveid=\"0\" data-ved=\"0CAAQ3ecQahcKEwjb9qnQ-4SQAxUAAAAAHQAAAAAQXA\">\n<table>\n<thead>\n<tr>\n<td>Attribute</td>\n<td>Detail</td>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><b>Name</b></td>\n<td><b>Urban Exclusive</b></td>\n</tr>\n<tr>\n<td><b>Material</b></td>\n<td><b>Genuine Saffiano Leather</b></td>\n</tr>\n<tr>\n<td><b>Capacity</b></td>\n<td>\n<b>8 L</b> (Weight: <span class=\"math-inline\"><span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\"></span><span class=\"mord\">1.0</span><span class=\"mord text\"><span class=\"mord\">\u00a0kg</span></span></span></span></span></span>)</td>\n</tr>\n<tr>\n<td><b>Dimensions</b></td>\n<td><span class=\"math-inline\"><span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\"></span><span class=\"mord\">16.</span><span class=\"mord\">3<span class=\"msupsub\"><span class=\"vlist-t\"><span class=\"vlist-r\"><span class=\"vlist\"><span class=\"\"><span class=\"pstrut\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">\u2032\u2032</span></span></span></span></span></span></span></span><span class=\"mord text\"><span class=\"mord\">\u00a0(L)\u00a0</span></span><span class=\"mspace\"></span><span class=\"mbin\">\u00d7</span><span class=\"mspace\"></span></span><span class=\"base\"><span class=\"strut\"></span><span class=\"mord\">11.</span><span class=\"mord\">6<span class=\"msupsub\"><span class=\"vlist-t\"><span class=\"vlist-r\"><span class=\"vlist\"><span class=\"\"><span class=\"pstrut\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">\u2032\u2032</span></span></span></span></span></span></span></span><span class=\"mord text\"><span class=\"mord\">\u00a0(H)\u00a0</span></span><span class=\"mspace\"></span><span class=\"mbin\">\u00d7</span><span class=\"mspace\"></span></span><span class=\"base\"><span class=\"strut\"></span><span class=\"mord\">2.</span><span class=\"mord\">6<span class=\"msupsub\"><span class=\"vlist-t\"><span class=\"vlist-r\"><span class=\"vlist\"><span class=\"\"><span class=\"pstrut\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">\u2032\u2032</span></span></span></span></span></span></span></span><span class=\"mord text\"><span class=\"mord\">\u00a0(D)</span></span></span></span></span></span></td>\n</tr>\n<tr>\n<td><b>Tech Fit</b></td>\n<td>Padded compartment for <b>MacBook Pro <span class=\"math-inline\"><span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\"></span><span class=\"mord\">1</span><span class=\"mord\">6<span class=\"msupsub\"><span class=\"vlist-t\"><span class=\"vlist-r\"><span class=\"vlist\"><span class=\"\"><span class=\"pstrut\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">\u2032\u2032</span></span></span></span></span></span></span></span></span></span></span></span></b>\n</td>\n</tr>\n<tr>\n<td><b>Hardware</b></td>\n<td>Polished silver hardware</td>\n</tr>\n<tr>\n<td><b>Lining</b></td>\n<td>Catchy lining, <span class=\"math-inline\"><span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\"></span><span class=\"mord\">100%</span></span></span></span></span> Recycled polyester</td>\n</tr>\n</tbody>\n</table>\n</div>\n<!---->\n</div>\n<!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!---->\n</div>\n</div>\n<p>\u00a0</p>\n<ul>\n<li>\n<p><b>Ultimate Organization:</b> Spacious compartments are <b>thoughtfully designed</b> to organize your business necessities effortlessly, including:</p>\n<ul>\n<li>\n<p>Dedicated <b>padded compartment for MacBook Pro <span class=\"math-inline\"><span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\"></span><span class=\"mord\">1</span><span class=\"mord\">6<span class=\"msupsub\"><span class=\"vlist-t\"><span class=\"vlist-r\"><span class=\"vlist\"><span class=\"\"><span class=\"pstrut\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">\u2032\u2032</span></span></span></span></span></span></span></span></span></span></span></span></b>.<br></p>\n</li>\n<li>\n<b>Comfort &amp; Versatility:</b> Includes an <b>adjustable shoulder strap</b> (in nylon and Saffiano leather), with an upgraded shoulder pad for added comfort on bags\u00a0</li>\n</ul>\n<p>\u00a0</p>\n</li>\n</ul>\n<p>The <b>Urban Exclusive</b> is the essential carry for those who want their professionalism to be as distinctive as their style.</p>",
+      "published_at": "2025-10-02T13:59:45+06:00",
+      "created_at": "2025-10-02T13:59:41+06:00",
+      "updated_at": "2026-11-16T13:39:33+06:00",
+      "vendor": "URBAIN",
+      "product_type": "Leather",
+      "tags": [
+        "bag",
+        "boss",
+        "ceo",
+        "corporate",
+        "corporated",
+        "crafted",
+        "dailylife",
+        "fyp",
+        "job",
+        "labtop",
+        "leather",
+        "lifestyle",
+        "office",
+        "ootd",
+        "urbain"
+      ],
+      "variants": [
+        {
+          "id": 44213251604525,
+          "title": "Black",
+          "option1": "Black",
+          "option2": null,
+          "option3": null,
+          "sku": "50",
+          "requires_shipping": true,
+          "taxable": false,
+          "featured_image": null,
+          "available": true,
+          "price": "3590.00",
+          "grams": 0,
+          "compare_at_price": null,
+          "position": 1,
+          "product_id": 8282171211821,
+          "created_at": "2025-10-02T17:13:49+06:00",
+          "updated_at": "2026-11-16T13:39:33+06:00"
+        }
+      ],
+      "images": [
+        {
+          "id": 36521603858477,
+          "created_at": "2025-11-20T02:32:58+06:00",
+          "position": 1,
+          "updated_at": "2025-11-20T02:34:47+06:00",
+          "product_id": 8282171211821,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urban.leatherExclusive.bag.office.jpg?v=1763584487",
+          "width": 4000,
+          "height": 5000
+        },
+        {
+          "id": 36521603924013,
+          "created_at": "2025-11-20T02:32:58+06:00",
+          "position": 2,
+          "updated_at": "2025-11-20T02:34:47+06:00",
+          "product_id": 8282171211821,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urban.leatherExclusive.bag.office_4.jpg?v=1763584487",
+          "width": 3934,
+          "height": 4918
+        },
+        {
+          "id": 36521603792941,
+          "created_at": "2025-11-20T02:32:58+06:00",
+          "position": 3,
+          "updated_at": "2025-11-20T02:34:47+06:00",
+          "product_id": 8282171211821,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urban.leatherExclusive.bag.office_3.jpg?v=1763584487",
+          "width": 3871,
+          "height": 4839
+        },
+        {
+          "id": 36521603989549,
+          "created_at": "2025-11-20T02:32:59+06:00",
+          "position": 4,
+          "updated_at": "2025-11-20T02:34:47+06:00",
+          "product_id": 8282171211821,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urban.leatherExclusive.bag.office_2.jpg?v=1763584487",
+          "width": 4000,
+          "height": 5000
+        },
+        {
+          "id": 36521603891245,
+          "created_at": "2025-11-20T02:32:58+06:00",
+          "position": 5,
+          "updated_at": "2025-11-20T02:34:47+06:00",
+          "product_id": 8282171211821,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urban.leatherExclusive.bag.office_5.jpg?v=1763584487",
+          "width": 4000,
+          "height": 5000
+        },
+        {
+          "id": 36521603956781,
+          "created_at": "2025-11-20T02:32:59+06:00",
+          "position": 6,
+          "updated_at": "2025-11-20T02:33:02+06:00",
+          "product_id": 8282171211821,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urban.leatherExclusive.bag.office_6.jpg?v=1763584382",
+          "width": 4000,
+          "height": 5000
+        }
+      ],
+      "options": [
+        {
+          "name": "Color",
+          "position": 1,
+          "values": [
+            "Black"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 8282170687533,
+      "title": "Executive",
+      "handle": "executive",
+      "body_html": "<p>Meet the <b>Executive Briefcase</b>, the ultimate statement piece designed for the modern professional. This bag features a sleek, minimalist profile that projects quiet confidence and ensures you always look polished. It is perfectly <b>unisex</b>, built to be the foundational carryall for both male and female executives.</p>\n<h3><b>Unisex Style, Uncompromising Capacity</b></h3>\n<div class=\"horizontal-scroll-wrapper\">\n<div class=\"table-block-component\">\n<!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!---->\n<div class=\"table-block has-export-button\">\n<div class=\"table-content not-end-of-paragraph\" data-hveid=\"0\" data-ved=\"0CAAQ3ecQahcKEwjb9qnQ-4SQAxUAAAAAHQAAAAAQKg\">\n<table style=\"width: 100.059%; height: 117.563px;\">\n<thead>\n<tr style=\"height: 19.5938px;\">\n<td style=\"width: 31.4672%; height: 19.5938px;\">Attribute</td>\n<td style=\"width: 65.9777%; height: 19.5938px;\">Detail</td>\n</tr>\n</thead>\n<tbody>\n<tr style=\"height: 19.5938px;\">\n<td style=\"width: 31.4672%; height: 19.5938px;\"><b>Name</b></td>\n<td style=\"width: 65.9777%; height: 19.5938px;\"><b>Executive</b></td>\n</tr>\n<tr style=\"height: 19.5938px;\">\n<td style=\"width: 31.4672%; height: 19.5938px;\"><b>Dimensions</b></td>\n<td style=\"width: 65.9777%; height: 19.5938px;\"><b><span class=\"math-inline\"><span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\"></span><span class=\"mord\">1</span><span class=\"mord\">7<span class=\"msupsub\"><span class=\"vlist-t\"><span class=\"vlist-r\"><span class=\"vlist\"><span class=\"\"><span class=\"pstrut\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">\u2032\u2032</span></span></span></span></span></span></span></span></span></span></span></span> Length x <span class=\"math-inline\"><span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\"></span><span class=\"mord\">1</span><span class=\"mord\">1<span class=\"msupsub\"><span class=\"vlist-t\"><span class=\"vlist-r\"><span class=\"vlist\"><span class=\"\"><span class=\"pstrut\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">\u2032\u2032</span></span></span></span></span></span></span></span></span></span></span></span> Height</b></td>\n</tr>\n<tr style=\"height: 19.5938px;\">\n<td style=\"width: 31.4672%; height: 19.5938px;\"><b>Material</b></td>\n<td style=\"width: 65.9777%; height: 19.5938px;\"><b>Saffiano Leather</b></td>\n</tr>\n<tr style=\"height: 19.5938px;\">\n<td style=\"width: 31.4672%; height: 19.5938px;\"><b>Capacity</b></td>\n<td style=\"width: 65.9777%; height: 19.5938px;\">Fits a Laptop up to <b><span class=\"math-inline\"><span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\"></span><span class=\"mord\">1</span><span class=\"mord\">6<span class=\"msupsub\"><span class=\"vlist-t\"><span class=\"vlist-r\"><span class=\"vlist\"><span class=\"\"><span class=\"pstrut\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">\u2032\u2032</span></span></span></span></span></span></span></span></span></span></span></span></b>\n</td>\n</tr>\n<tr style=\"height: 19.5938px;\">\n<td style=\"width: 31.4672%; height: 19.5938px;\"><b>Users</b></td>\n<td style=\"width: 65.9777%; height: 19.5938px;\">Unisex (Male and Female)</td>\n</tr>\n</tbody>\n</table>\n</div>\n<div class=\"table-footer hide-from-message-actions ng-star-inserted\"><br></div>\n<!---->\n</div>\n<!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!---->\n</div>\n</div>\n<ul>\n<li>\n<p><b>Maximum Tech Protection:</b> The generous <span class=\"math-inline\"><span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\"></span><span class=\"mord\">1</span><span class=\"mord\">7<span class=\"msupsub\"><span class=\"vlist-t\"><span class=\"vlist-r\"><span class=\"vlist\"><span class=\"\"><span class=\"pstrut\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">\u2032\u2032</span></span></span></span></span></span></span></span></span></span></span></span> length is engineered to securely and discreetly <b>carry your laptop up to <span class=\"math-inline\"><span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\"></span><span class=\"mord\">1</span><span class=\"mord\">6<span class=\"msupsub\"><span class=\"vlist-t\"><span class=\"vlist-r\"><span class=\"vlist\"><span class=\"\"><span class=\"pstrut\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">\u2032\u2032</span></span></span></span></span></span></span></span></span></span></span></span></b>, alongside all your essential papers and tech accessories.</p>\n</li>\n<li>\n<p><b>Dual Carry Options:</b> Designed for versatility, it features comfortable, reinforced <b>top handles</b> for a classic hand-carry and includes a <b>detachable shoulder strap</b> for relaxed, hands-free wear.</p>\n</li>\n<li>\n<p><b>Organized Utility:</b> The exterior includes a discreet <b>full-width slip pocket</b> for quick access to documents or transit essentials, while the main compartment offers ample space for all your other staff.</p>\n</li>\n<li>\n<p><b>Enduring Quality:</b> Crafted from premium leather with a refined texture, the Executive Briefcase is built for longevity and will maintain its structured, professional look through years of use.</p>\n</li>\n</ul>\n<p>The <b>Executive</b> is more than an accessory\u2014it's an investment in a seamless, sophisticated professional life.</p>",
+      "published_at": "2025-10-02T13:53:17+06:00",
+      "created_at": "2025-10-02T13:53:13+06:00",
+      "updated_at": "2026-11-16T13:39:33+06:00",
+      "vendor": "URBAIN",
+      "product_type": "Leather",
+      "tags": [
+        "bag",
+        "boss",
+        "corporate",
+        "corporated",
+        "crafted",
+        "fyp",
+        "job",
+        "leather",
+        "lifestyle",
+        "office",
+        "ootd",
+        "unisex",
+        "urbain"
+      ],
+      "variants": [
+        {
+          "id": 44213257994285,
+          "title": "Black",
+          "option1": "Black",
+          "option2": null,
+          "option3": null,
+          "sku": "50",
+          "requires_shipping": true,
+          "taxable": false,
+          "featured_image": {
+            "id": 36521618440237,
+            "product_id": 8282170687533,
+            "position": 8,
+            "created_at": "2025-11-20T02:41:21+06:00",
+            "updated_at": "2025-11-20T02:43:41+06:00",
+            "alt": null,
+            "width": 4000,
+            "height": 5000,
+            "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urban.leatherExecutive.bag.unisex_8.jpg?v=1763585021",
+            "variant_ids": [
+              44213257994285
+            ]
+          },
+          "available": true,
+          "price": "3490.00",
+          "grams": 0,
+          "compare_at_price": null,
+          "position": 1,
+          "product_id": 8282170687533,
+          "created_at": "2025-10-02T17:30:50+06:00",
+          "updated_at": "2026-11-16T13:39:33+06:00"
+        }
+      ],
+      "images": [
+        {
+          "id": 36521618374701,
+          "created_at": "2025-11-20T02:41:20+06:00",
+          "position": 1,
+          "updated_at": "2025-11-20T02:43:41+06:00",
+          "product_id": 8282170687533,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urban.leatherExecutive.bag.unisex.jpg?v=1763585021",
+          "width": 3675,
+          "height": 4595
+        },
+        {
+          "id": 36521618571309,
+          "created_at": "2025-11-20T02:41:21+06:00",
+          "position": 2,
+          "updated_at": "2025-11-20T02:43:41+06:00",
+          "product_id": 8282170687533,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urban.leatherExecutive.bag.unisex_2.jpg?v=1763585021",
+          "width": 3903,
+          "height": 4878
+        },
+        {
+          "id": 36521618309165,
+          "created_at": "2025-11-20T02:41:20+06:00",
+          "position": 3,
+          "updated_at": "2025-11-20T02:43:41+06:00",
+          "product_id": 8282170687533,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urban.leatherExecutive.bag.unisex_4.jpg?v=1763585021",
+          "width": 3914,
+          "height": 4892
+        },
+        {
+          "id": 36521618341933,
+          "created_at": "2025-11-20T02:41:20+06:00",
+          "position": 4,
+          "updated_at": "2025-11-20T02:43:41+06:00",
+          "product_id": 8282170687533,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urban.leatherExecutive.bag.unisex_5.jpg?v=1763585021",
+          "width": 4000,
+          "height": 5000
+        },
+        {
+          "id": 36521618505773,
+          "created_at": "2025-11-20T02:41:21+06:00",
+          "position": 5,
+          "updated_at": "2025-11-20T02:43:41+06:00",
+          "product_id": 8282170687533,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urban.leatherExecutive.bag.unisex_6.jpg?v=1763585021",
+          "width": 3918,
+          "height": 4898
+        },
+        {
+          "id": 36521618473005,
+          "created_at": "2025-11-20T02:41:21+06:00",
+          "position": 6,
+          "updated_at": "2025-11-20T02:43:41+06:00",
+          "product_id": 8282170687533,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urban.leatherExecutive.bag.unisex_3.jpg?v=1763585021",
+          "width": 3928,
+          "height": 4911
+        },
+        {
+          "id": 36521618538541,
+          "created_at": "2025-11-20T02:41:21+06:00",
+          "position": 7,
+          "updated_at": "2025-11-20T02:43:41+06:00",
+          "product_id": 8282170687533,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urban.leatherExecutive.bag.unisex_7.jpg?v=1763585021",
+          "width": 4000,
+          "height": 5000
+        },
+        {
+          "id": 36521618440237,
+          "created_at": "2025-11-20T02:41:21+06:00",
+          "position": 8,
+          "updated_at": "2025-11-20T02:43:41+06:00",
+          "product_id": 8282170687533,
+          "variant_ids": [
+            44213257994285
+          ],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urban.leatherExecutive.bag.unisex_8.jpg?v=1763585021",
+          "width": 4000,
+          "height": 5000
+        },
+        {
+          "id": 36265004630061,
+          "created_at": "2025-10-02T13:50:44+06:00",
+          "position": 9,
+          "updated_at": "2025-11-20T02:43:41+06:00",
+          "product_id": 8282170687533,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/DSC09860_1bb1dede-f7e2-46ec-be42-847690e3f2b1.jpg?v=1763585021",
+          "width": 1741,
+          "height": 2177
+        },
+        {
+          "id": 36265004433453,
+          "created_at": "2025-10-02T13:50:44+06:00",
+          "position": 10,
+          "updated_at": "2025-11-20T02:43:41+06:00",
+          "product_id": 8282170687533,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/DSC09822_f795a05b-b882-4562-811a-23e2275c3cd2.jpg?v=1763585021",
+          "width": 1873,
+          "height": 2342
+        }
+      ],
+      "options": [
+        {
+          "name": "Color",
+          "position": 1,
+          "values": [
+            "Black"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 8282163347501,
+      "title": "Ceo",
+      "handle": "ceo",
+      "body_html": "<div id=\"chat-history\" class=\"chat-history-scroll-container\">\n<div class=\"conversation-container message-actions-hover-boundary ng-star-inserted\" id=\"2841e393168a836e\">\n<div>\n<div class=\"response-container ng-tns-c2122333305-75 response-container-with-gpi ng-star-inserted response-container-has-multiple-responses\" data-hveid=\"1\">\n<div class=\"presented-response-container ng-tns-c2122333305-75\">\n<div class=\"response-container-content ng-tns-c2122333305-75\">\n<div class=\"response-content ng-tns-c2122333305-75\">\n<div class=\"markdown markdown-main-panel enable-updated-hr-color\" id=\"model-response-message-contentr_2841e393168a836e\" dir=\"ltr\">\n<p>Meet the <b>CEO\u00a0</b>\u2014a statement piece crafted for leaders. This bag embodies a <b>sleek design</b> and <b>modern style</b>, delivering understated luxury that commands attention without effort. It's the perfect companion for the executive who values both form and exceptional function.</p>\n<p>The rich, textured leather (likely a pebbled or milled finish, given the image) ensures durability and a sophisticated aesthetic that will only improve with time.</p>\n<h3><b>Executive Presence, Smart Organization</b></h3>\n<div class=\"horizontal-scroll-wrapper\">\n<div class=\"table-block-component\">\n<!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!---->\n<div class=\"table-block has-export-button\">\n<div class=\"table-content not-end-of-paragraph\" data-hveid=\"0\" data-ved=\"0CAAQ3ecQahgKEwiR_66s34SQAxUAAAAAHQAAAAAQ7wE\">\n<table>\n<thead>\n<tr>\n<td>Attribute</td>\n<td>Detail</td>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><b>Name</b></td>\n<td><b>CEO\u00a0</b></td>\n</tr>\n<tr>\n<td><b>Dimensions</b></td>\n<td><b><span class=\"math-inline\"><span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\"></span><span class=\"mord\">1</span><span class=\"mord\">6<span class=\"msupsub\"><span class=\"vlist-t\"><span class=\"vlist-r\"><span class=\"vlist\"><span class=\"\"><span class=\"pstrut\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">\u2032\u2032</span></span></span></span></span></span></span></span></span></span></span></span> Length x <span class=\"math-inline\"><span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\"></span><span class=\"mord\">1</span><span class=\"mord\">1<span class=\"msupsub\"><span class=\"vlist-t\"><span class=\"vlist-r\"><span class=\"vlist\"><span class=\"\"><span class=\"pstrut\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">\u2032\u2032</span></span></span></span></span></span></span></span></span></span></span></span> Height</b></td>\n</tr>\n<tr>\n<td><b>Material</b></td>\n<td><b>Milled 6Leather</b></td>\n</tr>\n<tr>\n<td><b>Capacity</b></td>\n<td>\n<b>Compact space to carry your laptop</b> (Fits up to a <span class=\"math-inline\"><span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\"></span><span class=\"mord\">15.</span><span class=\"mord\">6<span class=\"msupsub\"><span class=\"vlist-t\"><span class=\"vlist-r\"><span class=\"vlist\"><span class=\"\"><span class=\"pstrut\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">\u2032\u2032</span></span></span></span></span></span></span></span></span></span></span></span> or similar for <span class=\"math-inline\"><span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\"></span><span class=\"mord\">1</span><span class=\"mord\">6<span class=\"msupsub\"><span class=\"vlist-t\"><span class=\"vlist-r\"><span class=\"vlist\"><span class=\"\"><span class=\"pstrut\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">\u2032\u2032</span></span></span></span></span></span></span></span></span></span></span></span> length)</td>\n</tr>\n<tr>\n<td><b>Aesthetics</b></td>\n<td>Self-sleek design, modern, stylish</td>\n</tr>\n</tbody>\n</table>\n</div>\n<div class=\"table-footer hide-from-message-actions ng-star-inserted\"></div>\n<!---->\n</div>\n<!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!---->\n</div>\n</div>\n<ul>\n<li>\n<p><b>Effortless Laptop Carry:</b> Despite its compact profile, it offers surprisingly ample and <b>dedicated space to carry your laptop</b>, ensuring your essential tech is protected and easily accessible.</p>\n</li>\n<li>\n<p><b>Streamlined Access:</b> Features a discreet <b>front slip pocket</b> (visible below the handles) for quick access to documents or everyday necessities, maintaining the bag's clean lines.</p>\n</li>\n<li>\n<p><b>Comfortable &amp; Confident:</b> Equipped with sturdy, comfortable <b>top handles</b> and subtle hardware to complete its polished look, perfect for daily executive use.</p>\n</li>\n</ul>\n<p>The <b>CEO Bag</b> isn't just a bag; it's an extension of your professional identity, designed for impact and built to last.<!----></p>\n</div>\n<!----><!----><!---->\n<div class=\"response-footer gap complete\">\n<!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!---->\n</div>\n</div>\n<!----><!----><!----><!----><!---->\n</div>\n</div>\n<!---->\n</div>\n<!----><!----><!----><!----><!----><!----><!---->\n</div>\n<!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!---->\n</div>\n<!----><!----><!----><!----><!----><!----><!----><!----><!----><!---->\n</div>\n<p><!----></p>\n<p><!----><!----><!----><!----><!----><!----><!----></p>",
+      "published_at": "2025-10-02T12:45:44+06:00",
+      "created_at": "2025-10-02T12:45:39+06:00",
+      "updated_at": "2026-11-16T13:39:33+06:00",
+      "vendor": "URBAIN",
+      "product_type": "Leather",
+      "tags": [
+        "bag",
+        "ceo",
+        "fyp",
+        "labtop",
+        "leather",
+        "office",
+        "ootd",
+        "urbain"
+      ],
+      "variants": [
+        {
+          "id": 44213028716589,
+          "title": "Brown",
+          "option1": "Brown",
+          "option2": null,
+          "option3": null,
+          "sku": null,
+          "requires_shipping": true,
+          "taxable": true,
+          "featured_image": {
+            "id": 36521523314733,
+            "product_id": 8282163347501,
+            "position": 1,
+            "created_at": "2025-11-20T02:08:18+06:00",
+            "updated_at": "2025-11-20T02:12:13+06:00",
+            "alt": null,
+            "width": 4000,
+            "height": 5000,
+            "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urbain.leather.ceo.bag_7.jpg?v=1763583133",
+            "variant_ids": [
+              44213028716589
+            ]
+          },
+          "available": true,
+          "price": "2990.00",
+          "grams": 0,
+          "compare_at_price": null,
+          "position": 1,
+          "product_id": 8282163347501,
+          "created_at": "2025-10-02T12:45:39+06:00",
+          "updated_at": "2026-11-16T13:39:33+06:00"
+        },
+        {
+          "id": 44213028749357,
+          "title": "Black",
+          "option1": "Black",
+          "option2": null,
+          "option3": null,
+          "sku": null,
+          "requires_shipping": true,
+          "taxable": true,
+          "featured_image": {
+            "id": 36521523085357,
+            "product_id": 8282163347501,
+            "position": 2,
+            "created_at": "2025-11-20T02:08:17+06:00",
+            "updated_at": "2025-11-20T02:12:13+06:00",
+            "alt": null,
+            "width": 4000,
+            "height": 5000,
+            "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urbain.leather.ceo.bag_2.jpg?v=1763583133",
+            "variant_ids": [
+              44213028749357
+            ]
+          },
+          "available": true,
+          "price": "2990.00",
+          "grams": 0,
+          "compare_at_price": null,
+          "position": 2,
+          "product_id": 8282163347501,
+          "created_at": "2025-10-02T12:45:39+06:00",
+          "updated_at": "2026-11-16T13:39:33+06:00"
+        }
+      ],
+      "images": [
+        {
+          "id": 36521523314733,
+          "created_at": "2025-11-20T02:08:18+06:00",
+          "position": 1,
+          "updated_at": "2025-11-20T02:12:13+06:00",
+          "product_id": 8282163347501,
+          "variant_ids": [
+            44213028716589
+          ],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urbain.leather.ceo.bag_7.jpg?v=1763583133",
+          "width": 4000,
+          "height": 5000
+        },
+        {
+          "id": 36521523085357,
+          "created_at": "2025-11-20T02:08:17+06:00",
+          "position": 2,
+          "updated_at": "2025-11-20T02:12:13+06:00",
+          "product_id": 8282163347501,
+          "variant_ids": [
+            44213028749357
+          ],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urbain.leather.ceo.bag_2.jpg?v=1763583133",
+          "width": 4000,
+          "height": 5000
+        },
+        {
+          "id": 36521523118125,
+          "created_at": "2025-11-20T02:08:18+06:00",
+          "position": 3,
+          "updated_at": "2025-11-20T02:12:13+06:00",
+          "product_id": 8282163347501,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urbain.leather.ceo.bag_3.jpg?v=1763583133",
+          "width": 4000,
+          "height": 5000
+        },
+        {
+          "id": 36521523052589,
+          "created_at": "2025-11-20T02:08:17+06:00",
+          "position": 4,
+          "updated_at": "2025-11-20T02:12:13+06:00",
+          "product_id": 8282163347501,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urbain.leather.ceo.bag_9.jpg?v=1763583133",
+          "width": 3860,
+          "height": 4825
+        },
+        {
+          "id": 36521523249197,
+          "created_at": "2025-11-20T02:08:18+06:00",
+          "position": 5,
+          "updated_at": "2025-11-20T02:12:13+06:00",
+          "product_id": 8282163347501,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urbain.leather.ceo.bag_10.jpg?v=1763583133",
+          "width": 4000,
+          "height": 5000
+        },
+        {
+          "id": 36521523183661,
+          "created_at": "2025-11-20T02:08:18+06:00",
+          "position": 6,
+          "updated_at": "2025-11-20T02:12:13+06:00",
+          "product_id": 8282163347501,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urbain.leather.ceo.bag_4.jpg?v=1763583133",
+          "width": 4000,
+          "height": 5000
+        },
+        {
+          "id": 36264966684717,
+          "created_at": "2025-10-02T13:41:47+06:00",
+          "position": 7,
+          "updated_at": "2025-11-20T02:12:13+06:00",
+          "product_id": 8282163347501,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urbain_9.jpg?v=1763583133",
+          "width": 1288,
+          "height": 1610
+        },
+        {
+          "id": 36264961540141,
+          "created_at": "2025-10-02T13:40:43+06:00",
+          "position": 8,
+          "updated_at": "2025-11-20T02:12:13+06:00",
+          "product_id": 8282163347501,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/DSC09782.jpg?v=1763583133",
+          "width": 1615,
+          "height": 2019
+        },
+        {
+          "id": 36521523150893,
+          "created_at": "2025-11-20T02:08:18+06:00",
+          "position": 9,
+          "updated_at": "2025-11-20T02:12:13+06:00",
+          "product_id": 8282163347501,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urbain.leather.ceo.bag_5.jpg?v=1763583133",
+          "width": 4000,
+          "height": 5000
+        },
+        {
+          "id": 36521523216429,
+          "created_at": "2025-11-20T02:08:18+06:00",
+          "position": 10,
+          "updated_at": "2025-11-20T02:12:13+06:00",
+          "product_id": 8282163347501,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urbain.leather.ceo.bag_8.jpg?v=1763583133",
+          "width": 3830,
+          "height": 4788
+        },
+        {
+          "id": 36521523380269,
+          "created_at": "2025-11-20T02:08:18+06:00",
+          "position": 11,
+          "updated_at": "2025-11-20T02:12:13+06:00",
+          "product_id": 8282163347501,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urbain.leather.ceo.bag_6.jpg?v=1763583133",
+          "width": 4000,
+          "height": 5000
+        },
+        {
+          "id": 36521523281965,
+          "created_at": "2025-11-20T02:08:18+06:00",
+          "position": 12,
+          "updated_at": "2025-11-20T02:08:20+06:00",
+          "product_id": 8282163347501,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urbain.leather.ceo.bag.jpg?v=1763582900",
+          "width": 4000,
+          "height": 5000
+        }
+      ],
+      "options": [
+        {
+          "name": "Color",
+          "position": 1,
+          "values": [
+            "Brown",
+            "Black"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 8282162528301,
+      "title": "Metro Vault",
+      "handle": "metro-vault",
+      "body_html": "<p><span>Meet the </span><b class=\"\">Metro Vault</b><span>,</span><span> where professional functionality meets relaxed,</span><span> contemporary style.</span><span> This briefcase features a streamlined,</span><span> sophisticated profile that's perfect for the modern workspace.</span></p>\n<p><span>Crafted from soft,</span><span> supple </span><b class=\"\">milled leather</b><span>,</span><span> the bag boasts a beautiful,</span><span> natural grain that gives it a luxurious,</span><span> tactile feel and ensures it will only grow richer in character with every use.</span></p>\n<h3><b>Sleek Design, Secure Capacity</b></h3>\n<div class=\"horizontal-scroll-wrapper\">\n<div class=\"table-block-component\">\n<!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!---->\n<div class=\"table-block has-export-button\">\n<div class=\"table-content not-end-of-paragraph\" data-hveid=\"0\" data-ved=\"0CAAQ3ecQahgKEwiR_66s34SQAxUAAAAAHQAAAAAQvAE\">\n<table>\n<thead>\n<tr>\n<td>Attribute</td>\n<td>Detail</td>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><b>Name</b></td>\n<td><b>Metro Vault</b></td>\n</tr>\n<tr>\n<td><b>Dimensions</b></td>\n<td><b><span class=\"math-inline\"><span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\"></span><span class=\"mord\">1</span><span class=\"mord\">6<span class=\"msupsub\"><span class=\"vlist-t\"><span class=\"vlist-r\"><span class=\"vlist\"><span class=\"\"><span class=\"pstrut\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">\u2032\u2032</span></span></span></span></span></span></span></span></span></span></span></span> Length x <span class=\"math-inline\"><span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\"></span><span class=\"mord\">1</span><span class=\"mord\">1<span class=\"msupsub\"><span class=\"vlist-t\"><span class=\"vlist-r\"><span class=\"vlist\"><span class=\"\"><span class=\"pstrut\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">\u2032\u2032</span></span></span></span></span></span></span></span></span></span></span></span> Height</b></td>\n</tr>\n<tr>\n<td><b>Material</b></td>\n<td><b>Milled Leather</b></td>\n</tr>\n<tr>\n<td><b>Capacity</b></td>\n<td>Fits a Laptop up to <b><span class=\"math-inline\"><span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\"></span><span class=\"mord\">1</span><span class=\"mord\">6<span class=\"msupsub\"><span class=\"vlist-t\"><span class=\"vlist-r\"><span class=\"vlist\"><span class=\"\"><span class=\"pstrut\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">\u2032\u2032</span></span></span></span></span></span></span></span></span></span></span></span></b>\n</td>\n</tr>\n</tbody>\n</table>\n</div>\n<div class=\"table-footer hide-from-message-actions ng-star-inserted\"></div>\n<!---->\n</div>\n<!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!---->\n</div>\n</div>\n<ul>\n<li>\n<p><b>Dedicated Tech Space:</b><span> Designed to securely and discreetly carry up to a </span><b><span class=\"math-inline\"><span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\"></span><span class=\"mord\">1</span><span class=\"mord\">6<span class=\"msupsub\"><span class=\"vlist-t\"><span class=\"vlist-r\"><span class=\"vlist\"><span class=\"\"><span class=\"pstrut\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">\u2032\u2032</span></span></span></span></span></span></span></span></span></span></span></span> laptop</b><span> without compromising its sleek silhouette.</span></p>\n</li>\n<li>\n<p><b>Streamlined Access:</b><span> Features a neat </span><b>front zipper pocket</b><span> for quick,</span><span> easy access to your phone,</span><span> keys,</span><span> or transit card,</span><span> maintaining the bag's clean aesthetic.</span></p>\n</li>\n<li>\n<p><b>Comfortable Carry:</b><span> Equipped with sturdy,</span><span> reinforced </span><b>top handles</b><span> and hidden rings for attaching a shoulder strap (implied),</span><span> offering versatile and comfortable carry options.</span></p>\n</li>\n</ul>\n<p><span>The </span><b class=\"animating\">Metro Vault</b><span> is the essential,</span><span> elegant upgrade for your professional life\u2014a testament to style that performs.</span></p>",
+      "published_at": "2025-10-02T12:29:23+06:00",
+      "created_at": "2025-10-02T12:29:19+06:00",
+      "updated_at": "2026-11-16T13:39:33+06:00",
+      "vendor": "URBAIN",
+      "product_type": "",
+      "tags": [],
+      "variants": [
+        {
+          "id": 44213025898541,
+          "title": "Black",
+          "option1": "Black",
+          "option2": null,
+          "option3": null,
+          "sku": null,
+          "requires_shipping": true,
+          "taxable": false,
+          "featured_image": null,
+          "available": true,
+          "price": "3290.00",
+          "grams": 0,
+          "compare_at_price": null,
+          "position": 1,
+          "product_id": 8282162528301,
+          "created_at": "2025-10-02T12:29:19+06:00",
+          "updated_at": "2026-11-16T13:39:33+06:00"
+        }
+      ],
+      "images": [
+        {
+          "id": 36264691236909,
+          "created_at": "2025-10-02T12:28:16+06:00",
+          "position": 1,
+          "updated_at": "2025-10-02T12:28:17+06:00",
+          "product_id": 8282162528301,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/DSC08858.jpg?v=1759386497",
+          "width": 1536,
+          "height": 1920
+        },
+        {
+          "id": 36264691269677,
+          "created_at": "2025-10-02T12:28:16+06:00",
+          "position": 2,
+          "updated_at": "2025-10-02T12:28:18+06:00",
+          "product_id": 8282162528301,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/DSC08859.jpg?v=1759386498",
+          "width": 1536,
+          "height": 1920
+        },
+        {
+          "id": 36264691302445,
+          "created_at": "2025-10-02T12:28:16+06:00",
+          "position": 3,
+          "updated_at": "2025-10-02T12:28:18+06:00",
+          "product_id": 8282162528301,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/DSC08862.jpg?v=1759386498",
+          "width": 2336,
+          "height": 2920
+        },
+        {
+          "id": 36264691335213,
+          "created_at": "2025-10-02T12:28:16+06:00",
+          "position": 4,
+          "updated_at": "2025-10-02T12:28:17+06:00",
+          "product_id": 8282162528301,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/DSC08866.jpg?v=1759386497",
+          "width": 2336,
+          "height": 2920
+        }
+      ],
+      "options": [
+        {
+          "name": "Color",
+          "position": 1,
+          "values": [
+            "Black"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 8282160988205,
+      "title": "Metro",
+      "handle": "metro",
+      "body_html": "<p>Meet the <b>Metro</b>, the definitive <b>briefcase for the modern professional</b>. Designed for the daily office routine, this distinguished <b>leather bag</b> blends timeless executive style with the robust utility required for today's essential tech. The rich, durable Milled <b>Leather</b> and classic buckle details ensure a look that is both sophisticated and commanding.</p>\n<p>Looking for the best professional bag price in BD? The Metro represents superior value in our premium <b>bag collection</b>.</p>\n<h3><b>Executive Utility, Enduring Style</b></h3>\n<div class=\"horizontal-scroll-wrapper\">\n<div class=\"table-block-component\">\n<!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!---->\n<div class=\"table-block has-export-button\">\n<div class=\"table-content not-end-of-paragraph\" data-hveid=\"0\" data-ved=\"0CAAQ3ecQahgKEwiP1MPXopKQAxUAAAAAHQAAAAAQ9QE\">\n<table>\n<thead>\n<tr>\n<td>Attribute</td>\n<td>Detail</td>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><b>Name</b></td>\n<td><b>Metro</b></td>\n</tr>\n<tr>\n<td><b>Dimensions</b></td>\n<td>\n<span class=\"math-inline\"><span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\"></span><span class=\"mord\">1</span><span class=\"mord\">7<span class=\"msupsub\"><span class=\"vlist-t\"><span class=\"vlist-r\"><span class=\"vlist\"><span class=\"\"><span class=\"pstrut\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">\u2032\u2032</span></span></span></span></span></span></span></span></span></span></span></span> Length x <span class=\"math-inline\"><span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\"></span><span class=\"mord\">1</span><span class=\"mord\">1<span class=\"msupsub\"><span class=\"vlist-t\"><span class=\"vlist-r\"><span class=\"vlist\"><span class=\"\"><span class=\"pstrut\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">\u2032\u2032</span></span></span></span></span></span></span></span></span></span></span></span> Height</td>\n</tr>\n<tr>\n<td><b>Leather</b></td>\n<td>Premium Milled Leather</td>\n</tr>\n<tr>\n<td><b>Capacity</b></td>\n<td>Fits a <b>Laptop</b> up to <span class=\"math-inline\"><span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\"></span><span class=\"mord\">1</span><span class=\"mord\">6<span class=\"msupsub\"><span class=\"vlist-t\"><span class=\"vlist-r\"><span class=\"vlist\"><span class=\"\"><span class=\"pstrut\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">\u2032\u2032</span></span></span></span></span></span></span></span></span></span></span></span>\n</td>\n</tr>\n<tr>\n<td><b>Use</b></td>\n<td>Daily Office/Business</td>\n</tr>\n</tbody>\n</table>\n</div>\n<div class=\"table-footer hide-from-message-actions ng-star-inserted\"></div>\n<!---->\n</div>\n<!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!---->\n</div>\n</div>\n<ul>\n<li>\n<p><b>Maximum Capacity:</b> The generous <span class=\"math-inline\"><span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\"></span><span class=\"mord\">1</span><span class=\"mord\">7<span class=\"msupsub\"><span class=\"vlist-t\"><span class=\"vlist-r\"><span class=\"vlist\"><span class=\"\"><span class=\"pstrut\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">\u2032\u2032</span></span></span></span></span></span></span></span></span></span></span></span> length is designed to comfortably carry up to a <b><span class=\"math-inline\"><span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\"></span><span class=\"mord\">1</span><span class=\"mord\">6<span class=\"msupsub\"><span class=\"vlist-t\"><span class=\"vlist-r\"><span class=\"vlist\"><span class=\"\"><span class=\"pstrut\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">\u2032\u2032</span></span></span></span></span></span></span></span></span></span></span></span> laptop</b>, keeping your most critical technology secure and accessible. Finding a reliable <b>laptop bag</b> that combines style and capacity can be difficult\u2014we offer the ideal solution at the right <b>laptop bag price in Bangladesh</b>.</p>\n</li>\n<li>\n<p><b>Structured Organization:</b> Built to maintain its professional shape, the Metro features secure dual buckle straps and a large main compartment for documents, files, and daily essentials.</p>\n</li>\n<li>\n<p><b>Versatile Carry:</b><span class=\"citation-1 citation-end-1\"> Equipped with a sturdy top handle for a traditional grip and includes a comfortable shoulder strap for convenient cross-body or shoulder carry</span></p>\n<div class=\"source-inline-chip-container ng-star-inserted\">\n<!----><!----><!----><!---->\n</div>\n<!----><!----><!----><!----><!----><!----><!----><!---->\n</li>\n</ul>\n<p>The <b>Metro</b> is more than just an office <b>bag</b>\u2014it\u2019s an investment in your daily confidence and professional style. Explore the full <b>bag collection</b> today.</p>",
+      "published_at": "2025-10-02T12:20:28+06:00",
+      "created_at": "2025-10-02T12:20:23+06:00",
+      "updated_at": "2026-11-16T13:39:33+06:00",
+      "vendor": "URBAIN",
+      "product_type": "Leather",
+      "tags": [
+        "bag",
+        "dailylife",
+        "fyp",
+        "job",
+        "leather",
+        "lifestyle",
+        "office",
+        "ootd",
+        "urbain"
+      ],
+      "variants": [
+        {
+          "id": 44213017804845,
+          "title": "Brown",
+          "option1": "Brown",
+          "option2": null,
+          "option3": null,
+          "sku": null,
+          "requires_shipping": true,
+          "taxable": false,
+          "featured_image": {
+            "id": 36521557753901,
+            "product_id": 8282160988205,
+            "position": 9,
+            "created_at": "2025-11-20T02:19:22+06:00",
+            "updated_at": "2025-11-20T02:23:07+06:00",
+            "alt": null,
+            "width": 4000,
+            "height": 5000,
+            "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urbain.leather.metro.bag_12.jpg?v=1763583787",
+            "variant_ids": [
+              44213017804845
+            ]
+          },
+          "available": true,
+          "price": "3990.00",
+          "grams": 0,
+          "compare_at_price": null,
+          "position": 1,
+          "product_id": 8282160988205,
+          "created_at": "2025-10-02T12:20:23+06:00",
+          "updated_at": "2026-11-16T13:39:33+06:00"
+        },
+        {
+          "id": 44213017837613,
+          "title": "Black",
+          "option1": "Black",
+          "option2": null,
+          "option3": null,
+          "sku": null,
+          "requires_shipping": true,
+          "taxable": false,
+          "featured_image": {
+            "id": 36521557721133,
+            "product_id": 8282160988205,
+            "position": 2,
+            "created_at": "2025-11-20T02:19:22+06:00",
+            "updated_at": "2025-11-20T02:23:07+06:00",
+            "alt": null,
+            "width": 3901,
+            "height": 4876,
+            "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urbain.leather.metro.bag.jpg?v=1763583787",
+            "variant_ids": [
+              44213017837613
+            ]
+          },
+          "available": true,
+          "price": "3990.00",
+          "grams": 0,
+          "compare_at_price": null,
+          "position": 2,
+          "product_id": 8282160988205,
+          "created_at": "2025-10-02T12:20:23+06:00",
+          "updated_at": "2026-11-16T13:39:33+06:00"
+        }
+      ],
+      "images": [
+        {
+          "id": 36521557852205,
+          "created_at": "2025-11-20T02:19:23+06:00",
+          "position": 1,
+          "updated_at": "2025-11-20T02:23:07+06:00",
+          "product_id": 8282160988205,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urbain.leather.metro.bag_8.jpg?v=1763583787",
+          "width": 4000,
+          "height": 5000
+        },
+        {
+          "id": 36521557721133,
+          "created_at": "2025-11-20T02:19:22+06:00",
+          "position": 2,
+          "updated_at": "2025-11-20T02:23:07+06:00",
+          "product_id": 8282160988205,
+          "variant_ids": [
+            44213017837613
+          ],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urbain.leather.metro.bag.jpg?v=1763583787",
+          "width": 3901,
+          "height": 4876
+        },
+        {
+          "id": 36521557917741,
+          "created_at": "2025-11-20T02:19:24+06:00",
+          "position": 3,
+          "updated_at": "2025-11-20T02:23:07+06:00",
+          "product_id": 8282160988205,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urbain.leather.metro.bag_7.jpg?v=1763583787",
+          "width": 4000,
+          "height": 5000
+        },
+        {
+          "id": 36521557950509,
+          "created_at": "2025-11-20T02:19:24+06:00",
+          "position": 4,
+          "updated_at": "2025-11-20T02:23:07+06:00",
+          "product_id": 8282160988205,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urbain.leather.metro.bag_2.jpg?v=1763583787",
+          "width": 4000,
+          "height": 5000
+        },
+        {
+          "id": 36521557590061,
+          "created_at": "2025-11-20T02:19:21+06:00",
+          "position": 5,
+          "updated_at": "2025-11-20T02:23:07+06:00",
+          "product_id": 8282160988205,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urbain.leather.metro.bag_3.jpg?v=1763583787",
+          "width": 4000,
+          "height": 5000
+        },
+        {
+          "id": 36521557688365,
+          "created_at": "2025-11-20T02:19:22+06:00",
+          "position": 6,
+          "updated_at": "2025-11-20T02:23:07+06:00",
+          "product_id": 8282160988205,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urbain.leather.metro.bag_10.jpg?v=1763583787",
+          "width": 3941,
+          "height": 4927
+        },
+        {
+          "id": 36521557655597,
+          "created_at": "2025-11-20T02:19:21+06:00",
+          "position": 7,
+          "updated_at": "2025-11-20T02:23:07+06:00",
+          "product_id": 8282160988205,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urbain.leather.metro.bag_11.jpg?v=1763583787",
+          "width": 4000,
+          "height": 5000
+        },
+        {
+          "id": 36521557557293,
+          "created_at": "2025-11-20T02:19:20+06:00",
+          "position": 8,
+          "updated_at": "2025-11-20T02:23:07+06:00",
+          "product_id": 8282160988205,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urbain.leather.metro.bag_4.jpg?v=1763583787",
+          "width": 3647,
+          "height": 4559
+        },
+        {
+          "id": 36521557753901,
+          "created_at": "2025-11-20T02:19:22+06:00",
+          "position": 9,
+          "updated_at": "2025-11-20T02:23:07+06:00",
+          "product_id": 8282160988205,
+          "variant_ids": [
+            44213017804845
+          ],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urbain.leather.metro.bag_12.jpg?v=1763583787",
+          "width": 4000,
+          "height": 5000
+        },
+        {
+          "id": 36264967831597,
+          "created_at": "2025-10-02T13:41:56+06:00",
+          "position": 10,
+          "updated_at": "2025-11-20T02:23:07+06:00",
+          "product_id": 8282160988205,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/DSC09982.jpg?v=1763583787",
+          "width": 1875,
+          "height": 2343
+        },
+        {
+          "id": 36521557819437,
+          "created_at": "2025-11-20T02:19:22+06:00",
+          "position": 11,
+          "updated_at": "2025-11-20T02:23:07+06:00",
+          "product_id": 8282160988205,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urbain.leather.metro.bag_6.jpg?v=1763583787",
+          "width": 4000,
+          "height": 5000
+        }
+      ],
+      "options": [
+        {
+          "name": "Color",
+          "position": 1,
+          "values": [
+            "Brown",
+            "Black"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 8282160037933,
+      "title": "Velora",
+      "handle": "velora",
+      "body_html": "<p>Meet the <b>Velora</b>, the perfect fusion of elegant design and modern utility. This women's backpack features a smooth, refined silhouette in rich brown leather, making it an essential piece that will enhance your everyday style.</p>\n<h3><b>Sophisticated Style, Smart Function</b></h3>\n<div class=\"horizontal-scroll-wrapper\">\n<div class=\"table-block-component\">\n<!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!---->\n<div class=\"table-block has-export-button\">\n<div class=\"table-content not-end-of-paragraph\" data-hveid=\"0\" data-ved=\"0CAAQ3ecQahcKEwiR_66s34SQAxUAAAAAHQAAAAAQTw\">\n<table>\n<thead>\n<tr>\n<td>Attribute</td>\n<td>Detail</td>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><b>Name</b></td>\n<td><b>Velora</b></td>\n</tr>\n<tr>\n<td><b>Dimensions</b></td>\n<td><b><span class=\"math-inline\"><span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\"></span><span class=\"mord\">1</span><span class=\"mord\">4<span class=\"msupsub\"><span class=\"vlist-t\"><span class=\"vlist-r\"><span class=\"vlist\"><span class=\"\"><span class=\"pstrut\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">\u2032\u2032</span></span></span></span></span></span></span></span></span></span></span></span> Height x <span class=\"math-inline\"><span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\"></span><span class=\"mord\">1</span><span class=\"mord\">0<span class=\"msupsub\"><span class=\"vlist-t\"><span class=\"vlist-r\"><span class=\"vlist\"><span class=\"\"><span class=\"pstrut\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">\u2032\u2032</span></span></span></span></span></span></span></span></span></span></span></span> Length</b></td>\n</tr>\n<tr>\n<td><b>Material</b></td>\n<td><b>Milling Leather</b></td>\n</tr>\n<tr>\n<td><b>Capacity</b></td>\n<td>Fits a <span class=\"math-inline\"><span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\"></span><span class=\"mord\">1</span><span class=\"mord\">3<span class=\"msupsub\"><span class=\"vlist-t\"><span class=\"vlist-r\"><span class=\"vlist\"><span class=\"\"><span class=\"pstrut\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">\u2032\u2032</span></span></span></span></span></span></span></span></span></span></span></span> Laptop</td>\n</tr>\n</tbody>\n</table>\n</div>\n<div class=\"table-footer hide-from-message-actions ng-star-inserted\"><br></div>\n<!---->\n</div>\n<!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!---->\n</div>\n</div>\n<ul>\n<li>\n<p><b>Tech-Ready Design:</b> A dedicated, padded <b><span class=\"math-inline\"><span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\"></span><span class=\"mord\">1</span><span class=\"mord\">3<span class=\"msupsub\"><span class=\"vlist-t\"><span class=\"vlist-r\"><span class=\"vlist\"><span class=\"\"><span class=\"pstrut\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">\u2032\u2032</span></span></span></span></span></span></span></span></span></span></span></span> laptop compartment</b> keeps your essential tech secure, whether you're commuting or traveling.</p>\n</li>\n<li>\n<p><b>Perfectly Proportioned:</b> With a height of <span class=\"math-inline\"><span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\"></span><span class=\"mord\">1</span><span class=\"mord\">4<span class=\"msupsub\"><span class=\"vlist-t\"><span class=\"vlist-r\"><span class=\"vlist\"><span class=\"\"><span class=\"pstrut\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">\u2032\u2032</span></span></span></span></span></span></span></span></span></span></span></span> and a <span class=\"math-inline\"><span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\"></span><span class=\"mord\">1</span><span class=\"mord\">0<span class=\"msupsub\"><span class=\"vlist-t\"><span class=\"vlist-r\"><span class=\"vlist\"><span class=\"\"><span class=\"pstrut\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">\u2032\u2032</span></span></span></span></span></span></span></span></span></span></span></span> length, the Velora is sleek and comfortable for all-day wear, providing ample space without feeling bulky.</p>\n</li>\n<li>\n<p><b>Organized Access:</b> Features a large, easily accessible <b>exterior zip pocket</b> for quick retrieval of essentials, complemented by the smooth curve of the main compartment zipper.</p>\n</li>\n</ul>\n<p>The <b>Velora</b> is designed to accompany you effortlessly, proving that you never have to sacrifice elegance for practicality.</p>",
+      "published_at": "2025-10-02T12:05:34+06:00",
+      "created_at": "2025-10-02T12:05:29+06:00",
+      "updated_at": "2026-11-16T13:39:33+06:00",
+      "vendor": "URBAIN",
+      "product_type": "",
+      "tags": [],
+      "variants": [
+        {
+          "id": 44213015805997,
+          "title": "Brown",
+          "option1": "Brown",
+          "option2": null,
+          "option3": null,
+          "sku": null,
+          "requires_shipping": true,
+          "taxable": false,
+          "featured_image": {
+            "id": 36264579268653,
+            "product_id": 8282160037933,
+            "position": 2,
+            "created_at": "2025-10-02T12:01:20+06:00",
+            "updated_at": "2025-10-02T12:01:22+06:00",
+            "alt": null,
+            "width": 2336,
+            "height": 2920,
+            "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urbain9.jpg?v=1759384882",
+            "variant_ids": [
+              44213015805997
+            ]
+          },
+          "available": true,
+          "price": "3390.00",
+          "grams": 0,
+          "compare_at_price": null,
+          "position": 1,
+          "product_id": 8282160037933,
+          "created_at": "2025-10-02T12:05:30+06:00",
+          "updated_at": "2026-11-16T13:39:33+06:00"
+        },
+        {
+          "id": 44213015838765,
+          "title": "Black",
+          "option1": "Black",
+          "option2": null,
+          "option3": null,
+          "sku": null,
+          "requires_shipping": true,
+          "taxable": false,
+          "featured_image": {
+            "id": 36264579170349,
+            "product_id": 8282160037933,
+            "position": 1,
+            "created_at": "2025-10-02T12:01:20+06:00",
+            "updated_at": "2025-10-02T12:01:22+06:00",
+            "alt": null,
+            "width": 2336,
+            "height": 2855,
+            "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urbain62.jpg?v=1759384882",
+            "variant_ids": [
+              44213015838765
+            ]
+          },
+          "available": true,
+          "price": "3390.00",
+          "grams": 0,
+          "compare_at_price": null,
+          "position": 2,
+          "product_id": 8282160037933,
+          "created_at": "2025-10-02T12:05:30+06:00",
+          "updated_at": "2026-11-16T13:39:33+06:00"
+        }
+      ],
+      "images": [
+        {
+          "id": 36264579170349,
+          "created_at": "2025-10-02T12:01:20+06:00",
+          "position": 1,
+          "updated_at": "2025-10-02T12:01:22+06:00",
+          "product_id": 8282160037933,
+          "variant_ids": [
+            44213015838765
+          ],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urbain62.jpg?v=1759384882",
+          "width": 2336,
+          "height": 2855
+        },
+        {
+          "id": 36264579268653,
+          "created_at": "2025-10-02T12:01:20+06:00",
+          "position": 2,
+          "updated_at": "2025-10-02T12:01:22+06:00",
+          "product_id": 8282160037933,
+          "variant_ids": [
+            44213015805997
+          ],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urbain9.jpg?v=1759384882",
+          "width": 2336,
+          "height": 2920
+        },
+        {
+          "id": 36264579235885,
+          "created_at": "2025-10-02T12:01:20+06:00",
+          "position": 3,
+          "updated_at": "2025-10-02T12:01:22+06:00",
+          "product_id": 8282160037933,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urbain82.jpg?v=1759384882",
+          "width": 2336,
+          "height": 2920
+        },
+        {
+          "id": 36264582873133,
+          "created_at": "2025-10-02T12:02:07+06:00",
+          "position": 4,
+          "updated_at": "2025-10-02T12:02:09+06:00",
+          "product_id": 8282160037933,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urbain_5_006ade28-ddeb-4126-bf89-f748448ad256.jpg?v=1759384929",
+          "width": 1460,
+          "height": 1168
+        },
+        {
+          "id": 36264579104813,
+          "created_at": "2025-10-02T12:01:20+06:00",
+          "position": 5,
+          "updated_at": "2025-10-02T12:01:22+06:00",
+          "product_id": 8282160037933,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urbain1.png?v=1759384882",
+          "width": 2336,
+          "height": 2920
+        },
+        {
+          "id": 36264579137581,
+          "created_at": "2025-10-02T12:01:20+06:00",
+          "position": 6,
+          "updated_at": "2025-10-02T12:01:21+06:00",
+          "product_id": 8282160037933,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urbain22.jpg?v=1759384881",
+          "width": 2336,
+          "height": 2920
+        },
+        {
+          "id": 36264579203117,
+          "created_at": "2025-10-02T12:01:20+06:00",
+          "position": 7,
+          "updated_at": "2025-10-02T12:01:22+06:00",
+          "product_id": 8282160037933,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urbain7.jpg?v=1759384882",
+          "width": 2336,
+          "height": 2855
+        },
+        {
+          "id": 36264579301421,
+          "created_at": "2025-10-02T12:01:20+06:00",
+          "position": 8,
+          "updated_at": "2025-10-02T12:01:22+06:00",
+          "product_id": 8282160037933,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urbain_5f995b5c-df95-4f28-bc5a-242cc2249dea.jpg?v=1759384882",
+          "width": 2336,
+          "height": 2920
+        },
+        {
+          "id": 36264582840365,
+          "created_at": "2025-10-02T12:02:07+06:00",
+          "position": 9,
+          "updated_at": "2025-10-02T12:02:08+06:00",
+          "product_id": 8282160037933,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urbain_4_4054c727-efe8-450d-ba2a-fd4cb46ec02d.jpg?v=1759384928",
+          "width": 1752,
+          "height": 1402
+        }
+      ],
+      "options": [
+        {
+          "name": "Color",
+          "position": 1,
+          "values": [
+            "Brown",
+            "Black"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 8281816236077,
+      "title": "Victoria",
+      "handle": "victoria",
+      "body_html": "<p>Meet the <b>Victoria Handbag</b>\u00a0the embodiment of timeless elegance and structured luxury. Designed for the modern woman, this piece features a clean, graceful silhouette that transitions effortlessly from the office to an evening out.</p>\n<p>The Victoria is crafted from\u00a0<b>Saffiano leather</b>\u00a0renowned for its distinctive cross-hatch texture. This unique finish not only offers exceptional resistance to scratches and stains but also provides a refined, structured shape that always looks polished.</p>\n<h3><b>Features and Dimensions:</b></h3>\n<div class=\"horizontal-scroll-wrapper\">\n<div class=\"table-block-component\">\n<div class=\"table-block has-export-button\">\n<div class=\"table-content not-end-of-paragraph\" data-hveid=\"0\" data-ved=\"0CAAQ3ecQahgKEwjAw7KGloOQAxUAAAAAHQAAAAAQigM\">\n<table>\n<thead>\n<tr>\n<td>Attribute</td>\n<td>Detail</td>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><b>Name</b></td>\n<td><b>Victoria</b></td>\n</tr>\n<tr>\n<td><b>Dimensions</b></td>\n<td><b><span class=\"math-inline\"><span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\"></span><span class=\"mord\">8<span class=\"msupsub\"><span class=\"vlist-t\"><span class=\"vlist-r\"><span class=\"vlist\"><span class=\"\"><span class=\"pstrut\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">\u2032\u2032</span></span></span></span></span></span></span></span></span></span></span></span> Height x <span class=\"math-inline\"><span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\"></span><span class=\"mord\">1</span><span class=\"mord\">0<span class=\"msupsub\"><span class=\"vlist-t\"><span class=\"vlist-r\"><span class=\"vlist\"><span class=\"\"><span class=\"pstrut\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">\u2032\u2032</span></span></span></span></span></span></span></span></span></span></span></span> Width</b></td>\n</tr>\n<tr>\n<td><b>Material</b></td>\n<td><b>Saffiano Leather</b></td>\n</tr>\n<tr>\n<td><b>Carry</b></td>\n<td>Elegant, structured single top handle</td>\n</tr>\n<tr>\n<td><b>Aesthetics</b></td>\n<td>Polished, structured shape with subtle metallic logo detail</td>\n</tr>\n</tbody>\n</table>\n</div>\n<div class=\"table-footer hide-from-message-actions ng-star-inserted\"></div>\n<!---->\n</div>\n<!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!---->\n</div>\n</div>\n<ul>\n<li>\n<p><b>Structured Elegance:</b> The generous <span class=\"math-inline\"><span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\"></span><span class=\"mord\">1</span><span class=\"mord\">0<span class=\"msupsub\"><span class=\"vlist-t\"><span class=\"vlist-r\"><span class=\"vlist\"><span class=\"\"><span class=\"pstrut\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">\u2032\u2032</span></span></span></span></span></span></span></span></span></span></span></span> width offers ample space while the firm <span class=\"math-inline\"><span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\"></span><span class=\"mord\">8<span class=\"msupsub\"><span class=\"vlist-t\"><span class=\"vlist-r\"><span class=\"vlist\"><span class=\"\"><span class=\"pstrut\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">\u2032\u2032</span></span></span></span></span></span></span></span></span></span></span></span> height ensures a perpetually neat and sophisticated profile.</p>\n</li>\n<li>\n<p><b>Refined Detailing:</b> Completed with a single, comfortable <b>top handle</b> and a subtle metallic crest, the Victoria is the essential piece for a refined wardrobe.</p>\n</li>\n</ul>\n<p>The Victoria is more than a handbag\u2014it's a statement of enduring style and quiet confidence.</p>",
+      "published_at": "2025-10-02T01:48:04+06:00",
+      "created_at": "2025-10-02T01:47:59+06:00",
+      "updated_at": "2026-11-16T13:39:33+06:00",
+      "vendor": "URBAIN",
+      "product_type": "",
+      "tags": [],
+      "variants": [
+        {
+          "id": 44211747946541,
+          "title": "Black",
+          "option1": "Black",
+          "option2": null,
+          "option3": null,
+          "sku": null,
+          "requires_shipping": true,
+          "taxable": false,
+          "featured_image": {
+            "id": 36258342371373,
+            "product_id": 8281816236077,
+            "position": 2,
+            "created_at": "2025-10-02T01:42:41+06:00",
+            "updated_at": "2025-10-06T22:23:14+06:00",
+            "alt": null,
+            "width": 4318,
+            "height": 5398,
+            "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urbain42.jpg?v=1759767794",
+            "variant_ids": [
+              44211747946541
+            ]
+          },
+          "available": false,
+          "price": "2790.00",
+          "grams": 0,
+          "compare_at_price": null,
+          "position": 1,
+          "product_id": 8281816236077,
+          "created_at": "2025-10-02T01:47:59+06:00",
+          "updated_at": "2026-11-16T13:39:33+06:00"
+        }
+      ],
+      "images": [
+        {
+          "id": 36258342338605,
+          "created_at": "2025-10-02T01:42:41+06:00",
+          "position": 1,
+          "updated_at": "2025-10-06T22:23:14+06:00",
+          "product_id": 8281816236077,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urbain41.jpg?v=1759767794",
+          "width": 4045,
+          "height": 5056
+        },
+        {
+          "id": 36258342371373,
+          "created_at": "2025-10-02T01:42:41+06:00",
+          "position": 2,
+          "updated_at": "2025-10-06T22:23:14+06:00",
+          "product_id": 8281816236077,
+          "variant_ids": [
+            44211747946541
+          ],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urbain42.jpg?v=1759767794",
+          "width": 4318,
+          "height": 5398
+        },
+        {
+          "id": 36258342469677,
+          "created_at": "2025-10-02T01:42:41+06:00",
+          "position": 3,
+          "updated_at": "2025-10-06T22:23:14+06:00",
+          "product_id": 8281816236077,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urbain47.jpg?v=1759767794",
+          "width": 4240,
+          "height": 5300
+        },
+        {
+          "id": 36258346893357,
+          "created_at": "2025-10-02T01:43:18+06:00",
+          "position": 4,
+          "updated_at": "2025-10-06T22:23:14+06:00",
+          "product_id": 8281816236077,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urbain_48.jpg?v=1759767794",
+          "width": 4480,
+          "height": 5600
+        },
+        {
+          "id": 36258352529453,
+          "created_at": "2025-10-02T01:43:58+06:00",
+          "position": 5,
+          "updated_at": "2025-10-06T22:23:14+06:00",
+          "product_id": 8281816236077,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urbain_43.jpg?v=1759767794",
+          "width": 4485,
+          "height": 5606
+        },
+        {
+          "id": 36258355740717,
+          "created_at": "2025-10-02T01:44:24+06:00",
+          "position": 6,
+          "updated_at": "2025-10-06T22:23:14+06:00",
+          "product_id": 8281816236077,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urbain_46.jpg?v=1759767794",
+          "width": 4480,
+          "height": 5600
+        }
+      ],
+      "options": [
+        {
+          "name": "Color",
+          "position": 1,
+          "values": [
+            "Black"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 8281804505133,
+      "title": "Satchel",
+      "handle": "satchel",
+      "body_html": "<p>Meet the <b>Satchel</b>, the perfectly proportioned accessory designed for smart, on-the-go utility. Inspired by the dynamic energy and individuality of the modern urban professional, this satchel embodies <b>clever organization</b> in a sleek and compact form.</p>\n<p>Instead of traditional fibers, we craft this piece from sumptuous <strong>Saffiano</strong><b>\u00a0leather</b>. This material is celebrated for its soft, natural grain and beautiful drape, ensuring your satchel is not only durable but will also become uniquely beautiful as it ages.</p>\n<h3><b>Perfectly Proportioned &amp; Smartly Designed</b></h3>\n<div class=\"horizontal-scroll-wrapper\">\n<div class=\"table-block-component\">\n<!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!---->\n<div class=\"table-block has-export-button\">\n<div class=\"table-content not-end-of-paragraph\" data-hveid=\"0\" data-ved=\"0CAAQ3ecQahgKEwjAw7KGloOQAxUAAAAAHQAAAAAQ2QI\">\n<table>\n<thead>\n<tr>\n<td>Attribute</td>\n<td>Detail</td>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><b>Dimension</b></td>\n<td><b><span class=\"math-inline\"><span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\"></span><span class=\"mord\">4.</span><span class=\"mord\">5<span class=\"msupsub\"><span class=\"vlist-t\"><span class=\"vlist-r\"><span class=\"vlist\"><span class=\"\"><span class=\"pstrut\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">\u2032\u2032</span></span></span></span></span></span></span></span></span></span></span></span> H x <span class=\"math-inline\"><span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\"></span><span class=\"mord\">8<span class=\"msupsub\"><span class=\"vlist-t\"><span class=\"vlist-r\"><span class=\"vlist\"><span class=\"\"><span class=\"pstrut\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">\u2032\u2032</span></span></span></span></span></span></span></span></span></span></span></span> L</b></td>\n</tr>\n<tr>\n<td><b>Body Material</b></td>\n<td><b>Premium Saffiano Leather</b></td>\n</tr>\n<tr>\n<td><b>Design Feature</b></td>\n<td>\n<b>Contrasting Color Detail</b> on front panel (as shown in image)</td>\n</tr>\n</tbody>\n</table>\n</div>\n<!---->\n</div>\n<!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!---->\n</div>\n</div>\n<ul>\n<li>\n<b>Effortless Carry:</b> The long, comfortable shoulder strap allows for versatile cross-body or shoulder wear.</li>\n<li>\n<b>Essential Organization:</b> A surprisingly roomy main compartment features <b>one secure zip pocket</b>, offering effortless organization for your absolute essentials</li>\n<li>\n<b>The Mark of Quality:</b> Finished with high-quality, <b>polished hardware</b> for a refined touch that lasts.</li>\n</ul>\n<p>This sleek satchel is where the rich, tactile beauty of milled leather meets the bold utility of modern design.</p>",
+      "published_at": "2025-10-02T01:31:15+06:00",
+      "created_at": "2025-10-02T01:31:08+06:00",
+      "updated_at": "2026-11-16T13:39:33+06:00",
+      "vendor": "URBAIN",
+      "product_type": "",
+      "tags": [],
+      "variants": [
+        {
+          "id": 44211728777261,
+          "title": "Black",
+          "option1": "Black",
+          "option2": null,
+          "option3": null,
+          "sku": null,
+          "requires_shipping": true,
+          "taxable": true,
+          "featured_image": {
+            "id": 36258242691117,
+            "product_id": 8281804505133,
+            "position": 1,
+            "created_at": "2025-10-02T01:25:56+06:00",
+            "updated_at": "2025-10-02T01:33:02+06:00",
+            "alt": null,
+            "width": 4034,
+            "height": 5043,
+            "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urbain30.jpg?v=1759347182",
+            "variant_ids": [
+              44211728777261
+            ]
+          },
+          "available": true,
+          "price": "1890.00",
+          "grams": 0,
+          "compare_at_price": null,
+          "position": 1,
+          "product_id": 8281804505133,
+          "created_at": "2025-10-02T01:31:09+06:00",
+          "updated_at": "2026-11-16T13:39:33+06:00"
+        }
+      ],
+      "images": [
+        {
+          "id": 36258242691117,
+          "created_at": "2025-10-02T01:25:56+06:00",
+          "position": 1,
+          "updated_at": "2025-10-02T01:33:02+06:00",
+          "product_id": 8281804505133,
+          "variant_ids": [
+            44211728777261
+          ],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urbain30.jpg?v=1759347182",
+          "width": 4034,
+          "height": 5043
+        },
+        {
+          "id": 36258247245869,
+          "created_at": "2025-10-02T01:26:38+06:00",
+          "position": 2,
+          "updated_at": "2025-10-02T01:33:02+06:00",
+          "product_id": 8281804505133,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urbain_31.jpg?v=1759347182",
+          "width": 3668,
+          "height": 4585
+        },
+        {
+          "id": 36258247376941,
+          "created_at": "2025-10-02T01:26:41+06:00",
+          "position": 3,
+          "updated_at": "2025-10-02T01:33:02+06:00",
+          "product_id": 8281804505133,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urbain_33.jpg?v=1759347182",
+          "width": 4336,
+          "height": 5420
+        },
+        {
+          "id": 36258242723885,
+          "created_at": "2025-10-02T01:25:56+06:00",
+          "position": 4,
+          "updated_at": "2025-10-02T01:33:02+06:00",
+          "product_id": 8281804505133,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urbain32.jpg?v=1759347182",
+          "width": 3524,
+          "height": 4405
+        }
+      ],
+      "options": [
+        {
+          "name": "Color",
+          "position": 1,
+          "values": [
+            "Black"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 8281640828973,
+      "title": "Amara",
+      "handle": "amara",
+      "body_html": "<p>Introducing the <b>Amara Backpack</b>, a sophisticated essential perfectly scaled for your daily life. With its sleek dimensions of <span class=\"math-inline\"><span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\"></span><span class=\"mord\">1</span><span class=\"mord\">2<span class=\"msupsub\"><span class=\"vlist-t\"><span class=\"vlist-r\"><span class=\"vlist\"><span class=\"\"><span class=\"pstrut\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">\u2032\u2032</span></span></span></span></span></span></span></span></span></span></span></span> Height and <span class=\"math-inline\"><span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\"></span><span class=\"mord\">1</span><span class=\"mord\">0<span class=\"msupsub\"><span class=\"vlist-t\"><span class=\"vlist-r\"><span class=\"vlist\"><span class=\"\"><span class=\"pstrut\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">\u2032\u2032</span></span></span></span></span></span></span></span></span></span></span></span> Width, this beautiful <b>ladies bag</b> offers the utility of a daypack without the bulk, allowing for effortless, all-day carry.</p>\n<p>Crafted from exceptionally soft, premium <b>milled leather</b>, the Amara boasts a rich, natural grain and a supple hand-feel that will develop a unique, beautiful character over time. If you're searching for the best <b>leather bag</b> with excellent value, you've found it here.</p>\n<p>For those tracking the bag price in BD, the Amara offers premium style and enduring quality that makes it a smart investment in your wardrobe. Shop this exceptional piece in our curated <b>ladies bag collection</b>.</p>\n<h3><b>Intelligent Design &amp; Key Features:</b></h3>\n<ul>\n<li>\n<p><b>Compact Capacity:</b> Despite its elegant size, you get plenty of interior storage, cleverly maximizing space for your essentials\u2014from your tablet to your notebook. It's the ideal day-to-day <b>bag</b> for work, errands.</p>\n</li>\n<li>\n<p><b>Intuitive Access:</b> The main compartment is secured with an angled zipper, designed for the quickest, most graceful access to your contents while maintaining a streamlined look.</p>\n</li>\n<li>\n<p><b>Smart Exterior Pocket:</b> The convenient exterior pocket utilizes clever pleats to offer added, subtle depth, ensuring quick-access items like your phone or keys don't clutter the main compartment.</p>\n</li>\n<li>\n<p><b>Signature Comfort:</b> Complete with comfortably contoured shoulder straps and the iconic top loop handle for versatile grabbing and hanging.</p>\n</li>\n</ul>\n<p>The Amara is more than just a <b>bag</b>; it's a piece of smart architecture and enduring style, tailored for the woman on the move. Explore our entire <b>bag collection</b> and find your perfect fit today!</p>",
+      "published_at": "2025-10-01T22:03:28+06:00",
+      "created_at": "2025-10-01T22:03:22+06:00",
+      "updated_at": "2026-11-16T13:39:33+06:00",
+      "vendor": "URBAIN",
+      "product_type": "",
+      "tags": [],
+      "variants": [
+        {
+          "id": 44211345260589,
+          "title": "Black",
+          "option1": "Black",
+          "option2": null,
+          "option3": null,
+          "sku": null,
+          "requires_shipping": true,
+          "taxable": false,
+          "featured_image": {
+            "id": 36257048789037,
+            "product_id": 8281640828973,
+            "position": 1,
+            "created_at": "2025-10-01T22:09:22+06:00",
+            "updated_at": "2025-10-02T23:12:49+06:00",
+            "alt": null,
+            "width": 4480,
+            "height": 5600,
+            "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/Urbain_10.jpg?v=1759425169",
+            "variant_ids": [
+              44211345260589
+            ]
+          },
+          "available": true,
+          "price": "3390.00",
+          "grams": 800,
+          "compare_at_price": null,
+          "position": 1,
+          "product_id": 8281640828973,
+          "created_at": "2025-10-01T22:03:22+06:00",
+          "updated_at": "2026-11-16T13:39:33+06:00"
+        },
+        {
+          "id": 44211345293357,
+          "title": "Brown",
+          "option1": "Brown",
+          "option2": null,
+          "option3": null,
+          "sku": null,
+          "requires_shipping": true,
+          "taxable": false,
+          "featured_image": {
+            "id": 36256961200173,
+            "product_id": 8281640828973,
+            "position": 6,
+            "created_at": "2025-10-01T21:56:07+06:00",
+            "updated_at": "2025-10-02T23:12:49+06:00",
+            "alt": null,
+            "width": 3812,
+            "height": 4764,
+            "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/Urbain21.jpg?v=1759425169",
+            "variant_ids": [
+              44211345293357
+            ]
+          },
+          "available": true,
+          "price": "3390.00",
+          "grams": 800,
+          "compare_at_price": null,
+          "position": 2,
+          "product_id": 8281640828973,
+          "created_at": "2025-10-01T22:03:22+06:00",
+          "updated_at": "2026-11-16T13:39:33+06:00"
+        }
+      ],
+      "images": [
+        {
+          "id": 36257048789037,
+          "created_at": "2025-10-01T22:09:22+06:00",
+          "position": 1,
+          "updated_at": "2025-10-02T23:12:49+06:00",
+          "product_id": 8281640828973,
+          "variant_ids": [
+            44211345260589
+          ],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/Urbain_10.jpg?v=1759425169",
+          "width": 4480,
+          "height": 5600
+        },
+        {
+          "id": 36256969556013,
+          "created_at": "2025-10-01T21:57:21+06:00",
+          "position": 2,
+          "updated_at": "2025-10-02T23:12:49+06:00",
+          "product_id": 8281640828973,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/Urbai_17.jpg?v=1759425169",
+          "width": 4480,
+          "height": 5600
+        },
+        {
+          "id": 36256961101869,
+          "created_at": "2025-10-01T21:56:07+06:00",
+          "position": 3,
+          "updated_at": "2025-10-02T23:12:49+06:00",
+          "product_id": 8281640828973,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/URbain11.jpg?v=1759425169",
+          "width": 4264,
+          "height": 5330
+        },
+        {
+          "id": 36256961134637,
+          "created_at": "2025-10-01T21:56:07+06:00",
+          "position": 4,
+          "updated_at": "2025-10-02T23:12:49+06:00",
+          "product_id": 8281640828973,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/Urbain13.jpg?v=1759425169",
+          "width": 4144,
+          "height": 5180
+        },
+        {
+          "id": 36256961167405,
+          "created_at": "2025-10-01T21:56:07+06:00",
+          "position": 5,
+          "updated_at": "2025-10-02T23:12:49+06:00",
+          "product_id": 8281640828973,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/Urbain14.jpg?v=1759425169",
+          "width": 4248,
+          "height": 5310
+        },
+        {
+          "id": 36256961200173,
+          "created_at": "2025-10-01T21:56:07+06:00",
+          "position": 6,
+          "updated_at": "2025-10-02T23:12:49+06:00",
+          "product_id": 8281640828973,
+          "variant_ids": [
+            44211345293357
+          ],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/Urbain21.jpg?v=1759425169",
+          "width": 3812,
+          "height": 4764
+        },
+        {
+          "id": 36256961232941,
+          "created_at": "2025-10-01T21:56:07+06:00",
+          "position": 7,
+          "updated_at": "2025-10-02T23:12:49+06:00",
+          "product_id": 8281640828973,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/Urbain27.jpg?v=1759425169",
+          "width": 4069,
+          "height": 5086
+        },
+        {
+          "id": 36256966082605,
+          "created_at": "2025-10-01T21:56:55+06:00",
+          "position": 8,
+          "updated_at": "2025-10-02T23:12:49+06:00",
+          "product_id": 8281640828973,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/Urbain.jpg?v=1759425169",
+          "width": 4480,
+          "height": 5600
+        },
+        {
+          "id": 36256973946925,
+          "created_at": "2025-10-01T21:57:54+06:00",
+          "position": 9,
+          "updated_at": "2025-10-02T23:12:49+06:00",
+          "product_id": 8281640828973,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urbain_24.jpg?v=1759425169",
+          "width": 4480,
+          "height": 5600
+        },
+        {
+          "id": 36256979386413,
+          "created_at": "2025-10-01T21:58:55+06:00",
+          "position": 10,
+          "updated_at": "2025-10-02T23:12:49+06:00",
+          "product_id": 8281640828973,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/Urbain_19.jpg?v=1759425169",
+          "width": 4480,
+          "height": 5600
+        },
+        {
+          "id": 36256980795437,
+          "created_at": "2025-10-01T21:59:05+06:00",
+          "position": 11,
+          "updated_at": "2025-10-02T23:12:49+06:00",
+          "product_id": 8281640828973,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/Urbain_18.jpg?v=1759425169",
+          "width": 4480,
+          "height": 5600
+        }
+      ],
+      "options": [
+        {
+          "name": "Color",
+          "position": 1,
+          "values": [
+            "Black",
+            "Brown"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 8281627361325,
+      "title": "BackPack",
+      "handle": "backpack",
+      "body_html": "<p>Designed for days that move between work, study, and everything after, the <strong>Backpack</strong> offers generous storage in a clean, composed silhouette. Crafted from <strong>cow-milled</strong> leather, its naturally grained surface gives the bag a rich character while remaining durable enough for regular use.</p>\n<p>The roomy main section accommodates a laptop, notebooks, and daily necessities, while the front zipped compartment and side pockets keep frequently used items within easy reach. At the back, breathable mesh panels and padded adjustable straps provide added comfort during commutes, long working days or travel.</p>\n<p>Its understated shape pairs just as naturally with professional clothing as it does with relaxed weekend outfits, making it a dependable choice for the office, university, everyday errands and short journeys.</p>\n<p>A familiar everyday form, elevated through substantial leather, considered organisation and lasting versatility.</p>\n<p><span style=\"text-decoration: underline;\"><em><strong>Material:</strong></em></span> <em>Cow-Milled Leather.</em><br><span style=\"text-decoration: underline;\"><em><strong>Dimensions</strong></em></span><em><strong>: </strong>11\u2033 Width \u00d7 17\u2033 Height.</em><br><span style=\"text-decoration: underline;\"><em><strong>Available Colours:</strong></em></span> <em>Black and Brown.</em></p>",
+      "published_at": "2025-10-01T21:46:51+06:00",
+      "created_at": "2025-10-01T21:46:44+06:00",
+      "updated_at": "2026-11-16T13:39:33+06:00",
+      "vendor": "URBAIN",
+      "product_type": "Leather",
+      "tags": [
+        "bag",
+        "bagpack",
+        "carry",
+        "crafted",
+        "dailylife",
+        "fyp",
+        "leather",
+        "ootd",
+        "unisex",
+        "urbain"
+      ],
+      "variants": [
+        {
+          "id": 44211326976045,
+          "title": "Black",
+          "option1": "Black",
+          "option2": null,
+          "option3": null,
+          "sku": null,
+          "requires_shipping": true,
+          "taxable": false,
+          "featured_image": {
+            "id": 36256860831789,
+            "product_id": 8281627361325,
+            "position": 1,
+            "created_at": "2025-10-01T21:40:31+06:00",
+            "updated_at": "2025-10-06T22:22:55+06:00",
+            "alt": null,
+            "width": 4480,
+            "height": 5600,
+            "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urbain_backpack_9.jpg?v=1759767775",
+            "variant_ids": [
+              44211326976045
+            ]
+          },
+          "available": true,
+          "price": "3490.00",
+          "grams": 1000,
+          "compare_at_price": null,
+          "position": 1,
+          "product_id": 8281627361325,
+          "created_at": "2025-10-01T21:46:45+06:00",
+          "updated_at": "2026-11-16T13:39:33+06:00"
+        },
+        {
+          "id": 44211327008813,
+          "title": "Brown",
+          "option1": "Brown",
+          "option2": null,
+          "option3": null,
+          "sku": null,
+          "requires_shipping": true,
+          "taxable": false,
+          "featured_image": {
+            "id": 36256862240813,
+            "product_id": 8281627361325,
+            "position": 2,
+            "created_at": "2025-10-01T21:40:43+06:00",
+            "updated_at": "2025-10-06T22:22:55+06:00",
+            "alt": null,
+            "width": 4192,
+            "height": 5240,
+            "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/URBAIN_BACKPACK.jpg?v=1759767775",
+            "variant_ids": [
+              44211327008813
+            ]
+          },
+          "available": false,
+          "price": "3490.00",
+          "grams": 1000,
+          "compare_at_price": null,
+          "position": 2,
+          "product_id": 8281627361325,
+          "created_at": "2025-10-01T21:46:45+06:00",
+          "updated_at": "2026-11-16T13:39:33+06:00"
+        }
+      ],
+      "images": [
+        {
+          "id": 36256860831789,
+          "created_at": "2025-10-01T21:40:31+06:00",
+          "position": 1,
+          "updated_at": "2025-10-06T22:22:55+06:00",
+          "product_id": 8281627361325,
+          "variant_ids": [
+            44211326976045
+          ],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urbain_backpack_9.jpg?v=1759767775",
+          "width": 4480,
+          "height": 5600
+        },
+        {
+          "id": 36256862240813,
+          "created_at": "2025-10-01T21:40:43+06:00",
+          "position": 2,
+          "updated_at": "2025-10-06T22:22:55+06:00",
+          "product_id": 8281627361325,
+          "variant_ids": [
+            44211327008813
+          ],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/URBAIN_BACKPACK.jpg?v=1759767775",
+          "width": 4192,
+          "height": 5240
+        },
+        {
+          "id": 36256860897325,
+          "created_at": "2025-10-01T21:40:31+06:00",
+          "position": 3,
+          "updated_at": "2025-10-06T22:22:55+06:00",
+          "product_id": 8281627361325,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urbain_1.jpg?v=1759767775",
+          "width": 4016,
+          "height": 5020
+        },
+        {
+          "id": 36256860962861,
+          "created_at": "2025-10-01T21:40:32+06:00",
+          "position": 4,
+          "updated_at": "2025-10-06T22:22:55+06:00",
+          "product_id": 8281627361325,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urbain_3.jpg?v=1759767775",
+          "width": 4480,
+          "height": 5600
+        },
+        {
+          "id": 36256861028397,
+          "created_at": "2025-10-01T21:40:34+06:00",
+          "position": 5,
+          "updated_at": "2025-10-06T22:22:55+06:00",
+          "product_id": 8281627361325,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urbain_4.jpg?v=1759767775",
+          "width": 4480,
+          "height": 5600
+        },
+        {
+          "id": 36256860930093,
+          "created_at": "2025-10-01T21:40:32+06:00",
+          "position": 6,
+          "updated_at": "2025-10-06T22:22:55+06:00",
+          "product_id": 8281627361325,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urbain_5.jpg?v=1759767775",
+          "width": 3457,
+          "height": 4321
+        },
+        {
+          "id": 36256860995629,
+          "created_at": "2025-10-01T21:40:33+06:00",
+          "position": 7,
+          "updated_at": "2025-10-06T22:22:55+06:00",
+          "product_id": 8281627361325,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/urbain_backpack_6.jpg?v=1759767775",
+          "width": 4480,
+          "height": 5600
+        },
+        {
+          "id": 36256858144813,
+          "created_at": "2025-10-01T21:40:08+06:00",
+          "position": 8,
+          "updated_at": "2025-10-06T22:22:55+06:00",
+          "product_id": 8281627361325,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/Urbain_Backpack_3.jpg?v=1759767775",
+          "width": 1024,
+          "height": 1280
+        },
+        {
+          "id": 36256862076973,
+          "created_at": "2025-10-01T21:40:37+06:00",
+          "position": 9,
+          "updated_at": "2025-10-06T22:22:55+06:00",
+          "product_id": 8281627361325,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/0709/2741/7389/files/Urbain_Backpack_4.jpg?v=1759767775",
+          "width": 4480,
+          "height": 5600
+        }
+      ],
+      "options": [
+        {
+          "name": "Color",
+          "position": 1,
+          "values": [
+            "Black",
+            "Brown"
+          ]
+        }
+      ]
+    }
+  ]
+}
