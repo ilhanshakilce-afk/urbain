@@ -783,3 +783,9 @@ function resolveUrbainProduct(rawHandle) {
   if (mapped && URBAIN_PRODUCTS_REGISTRY[mapped]) return URBAIN_PRODUCTS_REGISTRY[mapped];
   return URBAIN_PRODUCTS_REGISTRY['ceo'];
 }
+
+if (typeof window !== 'undefined') {
+  window.URBAIN_PRODUCTS_REGISTRY = URBAIN_PRODUCTS_REGISTRY;
+  window.URBAIN_HANDLE_ALIASES = URBAIN_HANDLE_ALIASES;
+  window.resolveUrbainProduct = resolveUrbainProduct;
+}

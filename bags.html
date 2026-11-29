@@ -161,6 +161,10 @@
       height: 45px;
       background: transparent;
       z-index: 1002;
+      pointer-events: none;
+    }
+    .nav-dropdown-wrap:hover::after,
+    .nav-dropdown-wrap.is-open::after {
       pointer-events: auto;
     }
 
