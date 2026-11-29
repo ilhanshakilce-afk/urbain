@@ -1272,17 +1272,17 @@
       <!-- Right Navigation: Utility Icons pinned to far right -->
       <nav class="header-right-nav">
         <div class="header-utility-icons">
-          <a href="#search" class="util-icon-btn" title="Search" onclick="toggleSearchModal(true); return false;">
+          <a href="#search" class="util-icon-btn" title="Search" data-u-click="toggleSearchModal" data-u-arg="true" data-u-prevent="1">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
           </a>
-          <a href="#account" class="util-icon-btn" title="Account Concierge" onclick="toggleConciergeDrawer(true); return false;">
+          <a href="#account" class="util-icon-btn" title="Account Concierge" data-u-click="toggleConciergeDrawer" data-u-arg="true" data-u-prevent="1">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
           </a>
-          <a href="#cart" class="util-icon-btn util-cart-badge" title="Shopping Bag" onclick="toggleCartDrawer(true); return false;">
+          <a href="#cart" class="util-icon-btn util-cart-badge" title="Shopping Bag" data-u-click="toggleCartDrawer" data-u-arg="true" data-u-prevent="1">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
             <span class="cart-count">0</span>
           </a>
-          <button class="header-menu-hamburger" onclick="if(typeof toggleDrawer==='function')toggleDrawer(true); return false;" aria-label="Open Navigation Menu">
+          <button class="header-menu-hamburger" data-u-click="toggleDrawer" data-u-arg="true" data-u-prevent="1" aria-label="Open Navigation Menu">
             <span>☰</span>
           </button>
         </div>
@@ -1301,14 +1301,14 @@
       <!-- Left Side: Availability & Price -->
       <div class="toolbar-left-col">
         <div class="filter-popover-wrap">
-          <button class="filter-dropdown-btn" id="avail-filter-btn" type="button" onclick="toggleFilterPopover('avail-popover', this)">
+          <button class="filter-dropdown-btn" id="avail-filter-btn" type="button" data-u-click="toggleFilterPopover" data-u-arg="avail-popover">
             <span>Availability</span>
             <svg class="dropdown-chevron" width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1L5 5L9 1"/></svg>
           </button>
           
           <div id="avail-popover" class="filter-popover-box avail-popover">
             <label class="custom-checkbox-row">
-              <input type="checkbox" id="avail-in-stock" onchange="applyCatalogFilters()">
+              <input type="checkbox" id="avail-in-stock" data-u-change="applyCatalogFilters">
               <span class="custom-checkbox-box">
                 <svg class="check-svg" width="11" height="9" viewBox="0 0 11 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1.5 4.5 4 7 9.5 1.5"/></svg>
               </span>
@@ -1316,7 +1316,7 @@
             </label>
             
             <label class="custom-checkbox-row">
-              <input type="checkbox" id="avail-out-of-stock" onchange="applyCatalogFilters()">
+              <input type="checkbox" id="avail-out-of-stock" data-u-change="applyCatalogFilters">
               <span class="custom-checkbox-box">
                 <svg class="check-svg" width="11" height="9" viewBox="0 0 11 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1.5 4.5 4 7 9.5 1.5"/></svg>
               </span>
@@ -1326,7 +1326,7 @@
         </div>
 
         <div class="filter-popover-wrap">
-          <button class="filter-dropdown-btn" id="price-filter-btn" type="button" onclick="toggleFilterPopover('price-popover', this)">
+          <button class="filter-dropdown-btn" id="price-filter-btn" type="button" data-u-click="toggleFilterPopover" data-u-arg="price-popover">
             <span>Price</span>
             <svg class="dropdown-chevron" width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1L5 5L9 1"/></svg>
           </button>
@@ -1334,23 +1334,23 @@
           <div id="price-popover" class="filter-popover-box price-popover">
             <div class="price-popover-header">
               <span class="price-highest-hint">The highest price is <strong id="price-max-display">Tk 4,690.00</strong></span>
-              <button type="button" class="price-reset-btn" onclick="resetPriceFilter()">Reset</button>
+              <button type="button" class="price-reset-btn" data-u-click="resetPriceFilter">Reset</button>
             </div>
             
             <div class="price-inputs-row">
               <div class="price-input-field">
                 <span class="price-curr-label">Tk</span>
-                <input type="number" id="price-min-input" placeholder="From" min="0" max="4690" oninput="handlePriceInputChange()">
+                <input type="number" id="price-min-input" placeholder="From" min="0" max="4690" data-u-input="handlePriceInputChange">
               </div>
               <span class="price-sep">-</span>
               <div class="price-input-field">
                 <span class="price-curr-label">Tk</span>
-                <input type="number" id="price-max-input" placeholder="4,690.00" min="0" max="4690" value="4690" oninput="handlePriceInputChange()">
+                <input type="number" id="price-max-input" placeholder="4,690.00" min="0" max="4690" value="4690" data-u-input="handlePriceInputChange">
               </div>
             </div>
 
             <div class="price-slider-wrap">
-              <input type="range" id="price-slider" min="0" max="4690" step="50" value="4690" oninput="handlePriceSliderChange(this.value)">
+              <input type="range" id="price-slider" min="0" max="4690" step="50" value="4690" data-u-input="handlePriceSliderChange">
             </div>
           </div>
         </div>
@@ -1368,28 +1368,28 @@
         <span class="items-count-label" id="items-count-label">3 items</span>
 
         <div class="sort-popover-wrap">
-          <button class="sort-dropdown-btn" id="sort-filter-btn" type="button" onclick="toggleSortPopover(this)">
+          <button class="sort-dropdown-btn" id="sort-filter-btn" type="button" data-u-click="toggleSortPopover">
             <span id="sort-selected-label">Sort</span>
             <svg class="dropdown-chevron" width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1L5 5L9 1"/></svg>
           </button>
           
           <div id="sort-popover" class="filter-popover-box sort-popover-menu">
             <ul class="sort-options-list">
-              <li><button type="button" class="sort-opt-btn active" data-sort="featured" onclick="selectSortOption('featured', this)"><span class="sort-check">✓</span><span>Featured</span></button></li>
-              <li><button type="button" class="sort-opt-btn" data-sort="relevant" onclick="selectSortOption('relevant', this)"><span class="sort-check">✓</span><span>Most relevant</span></button></li>
-              <li><button type="button" class="sort-opt-btn" data-sort="bestselling" onclick="selectSortOption('bestselling', this)"><span class="sort-check">✓</span><span>Best selling</span></button></li>
-              <li><button type="button" class="sort-opt-btn" data-sort="az" onclick="selectSortOption('az', this)"><span class="sort-check">✓</span><span>Alphabetically, A-Z</span></button></li>
-              <li><button type="button" class="sort-opt-btn" data-sort="za" onclick="selectSortOption('za', this)"><span class="sort-check">✓</span><span>Alphabetically, Z-A</span></button></li>
-              <li><button type="button" class="sort-opt-btn" data-sort="price_asc" onclick="selectSortOption('price_asc', this)"><span class="sort-check">✓</span><span>Price, low to high</span></button></li>
-              <li><button type="button" class="sort-opt-btn" data-sort="price_desc" onclick="selectSortOption('price_desc', this)"><span class="sort-check">✓</span><span>Price, high to low</span></button></li>
-              <li><button type="button" class="sort-opt-btn" data-sort="date-asc" onclick="selectSortOption('date-asc', this)"><span class="sort-check">✓</span><span>Date, old to new</span></button></li>
-              <li><button type="button" class="sort-opt-btn" data-sort="date-desc" onclick="selectSortOption('date-desc', this)"><span class="sort-check">✓</span><span>Date, new to old</span></button></li>
+              <li><button type="button" class="sort-opt-btn active" data-sort="featured" data-u-click="selectSortOption" data-u-arg="featured"><span class="sort-check">✓</span><span>Featured</span></button></li>
+              <li><button type="button" class="sort-opt-btn" data-sort="relevant" data-u-click="selectSortOption" data-u-arg="relevant"><span class="sort-check">✓</span><span>Most relevant</span></button></li>
+              <li><button type="button" class="sort-opt-btn" data-sort="bestselling" data-u-click="selectSortOption" data-u-arg="bestselling"><span class="sort-check">✓</span><span>Best selling</span></button></li>
+              <li><button type="button" class="sort-opt-btn" data-sort="az" data-u-click="selectSortOption" data-u-arg="az"><span class="sort-check">✓</span><span>Alphabetically, A-Z</span></button></li>
+              <li><button type="button" class="sort-opt-btn" data-sort="za" data-u-click="selectSortOption" data-u-arg="za"><span class="sort-check">✓</span><span>Alphabetically, Z-A</span></button></li>
+              <li><button type="button" class="sort-opt-btn" data-sort="price_asc" data-u-click="selectSortOption" data-u-arg="price_asc"><span class="sort-check">✓</span><span>Price, low to high</span></button></li>
+              <li><button type="button" class="sort-opt-btn" data-sort="price_desc" data-u-click="selectSortOption" data-u-arg="price_desc"><span class="sort-check">✓</span><span>Price, high to low</span></button></li>
+              <li><button type="button" class="sort-opt-btn" data-sort="date-asc" data-u-click="selectSortOption" data-u-arg="date-asc"><span class="sort-check">✓</span><span>Date, old to new</span></button></li>
+              <li><button type="button" class="sort-opt-btn" data-sort="date-desc" data-u-click="selectSortOption" data-u-arg="date-desc"><span class="sort-check">✓</span><span>Date, new to old</span></button></li>
             </ul>
           </div>
         </div>
 
         <div class="layout-grid-icons">
-          <button type="button" class="grid-mode-btn active" id="grid-btn-4" onclick="setGridCols(4)" title="5 items per row" aria-label="5 items per row">
+          <button type="button" class="grid-mode-btn active" id="grid-btn-4" data-u-click="setGridCols" data-u-arg="4" title="5 items per row" aria-label="5 items per row">
             <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <rect x="2.5" y="2.5" width="5.5" height="5.5" rx="1.2"/>
               <rect x="10" y="2.5" width="5.5" height="5.5" rx="1.2"/>
@@ -1397,7 +1397,7 @@
               <rect x="10" y="10" width="5.5" height="5.5" rx="1.2"/>
             </svg>
           </button>
-          <button type="button" class="grid-mode-btn" id="grid-btn-7" onclick="setGridCols(7)" title="8 items per row" aria-label="8 items per row">
+          <button type="button" class="grid-mode-btn" id="grid-btn-7" data-u-click="setGridCols" data-u-arg="7" title="8 items per row" aria-label="8 items per row">
             <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor">
               <circle cx="3" cy="5" r="1.3"/>
               <circle cx="7" cy="5" r="1.3"/>
@@ -1497,7 +1497,7 @@
       <!-- Left Column: Master Brand Block (Centered crest + bio + icons) -->
       <div class="footer-brand-column">
         <div class="footer-brand-box">
-          <img src="urbain_crest_forest.svg" alt="URBAIN Crest Logo" style="height: 105px; width: auto; object-fit: contain;" decoding="async">
+          <img src="urbain_crest_forest.svg?v=2" alt="URBAIN Crest Logo" style="height: 105px; width: auto; object-fit: contain;" decoding="async">
         </div>
         <p style="color: rgba(24, 43, 31, 0.84); font-size: 0.96rem; line-height: 1.68; margin-bottom: 1.35rem; max-width: 44ch;">
           Urbain blends cutting-edge fashion with artisanal craftsmanship. Elevate your look with our meticulously crafted leather goods.
@@ -1556,11 +1556,11 @@
   <!-- =========================================================================
        6. MOBILE NAVIGATION DRAWER (Phone & Tablet Responsive Menu)
        ========================================================================= -->
-  <div id="mobile-drawer-overlay" class="overlay-backdrop left-drawer" onclick="if(event.target===this) toggleMobileDrawer(false)">
+  <div id="mobile-drawer-overlay" class="overlay-backdrop left-drawer" data-u-backdrop="toggleMobileDrawer">
     <div class="side-drawer-panel">
       <div class="drawer-header-bar">
         <span class="drawer-title">URBAIN Menu</span>
-        <button type="button" class="drawer-close-x" onclick="toggleMobileDrawer(false)" aria-label="Close menu">&times;</button>
+        <button type="button" class="drawer-close-x" data-u-click="toggleMobileDrawer" data-u-arg="false" aria-label="Close menu">&times;</button>
       </div>
       <nav class="mobile-nav-links">
         <a href="urbain.html">URBAIN Home</a>
@@ -1573,7 +1573,7 @@
         <a href="backpacks.html?gender=women">BAGPACK - For Muse</a>
         <a href="backpacks.html">ALL BAGPACKS</a>
         <a href="bestsellers.html">BESTSELLERS</a>
-        <a href="#track-order" onclick="if(window.toggleMobileDrawer)toggleMobileDrawer(false);">ORDER — Track My Order</a>
+        <a href="#track-order" data-u-click="toggleMobileDrawer" data-u-arg="false">ORDER — Track My Order</a>
       </nav>
     </div>
   </div>
@@ -1581,13 +1581,13 @@
   <!-- =========================================================================
        7. LIVE SEARCH MODAL (Safe DOM Rendering, Zero XSS)
        ========================================================================= -->
-  <div id="search-modal-overlay" class="overlay-backdrop" onclick="if(event.target===this) toggleSearchModal(false)">
+  <div id="search-modal-overlay" class="overlay-backdrop" data-u-backdrop="toggleSearchModal">
     <div class="side-drawer-panel">
       <div class="drawer-header-bar">
         <span class="drawer-title">Search URBAIN</span>
-        <button type="button" class="drawer-close-x" onclick="toggleSearchModal(false)" aria-label="Close search">&times;</button>
+        <button type="button" class="drawer-close-x" data-u-click="toggleSearchModal" data-u-arg="false" aria-label="Close search">&times;</button>
       </div>
-      <input type="search" id="live-search-input" class="search-input-box" placeholder="Search bags, bagpacks, pouches..." oninput="runLiveSearch(this.value)">
+      <input type="search" id="live-search-input" class="search-input-box" placeholder="Search bags, bagpacks, pouches..." data-u-input="runLiveSearch">
       <div id="live-search-results" class="search-results-list"></div>
     </div>
   </div>
@@ -1595,11 +1595,11 @@
   <!-- =========================================================================
        8. SHOPPING BAG DRAWER
        ========================================================================= -->
-  <div id="cart-drawer-overlay" class="overlay-backdrop" onclick="if(event.target===this) toggleCartDrawer(false)">
+  <div id="cart-drawer-overlay" class="overlay-backdrop" data-u-backdrop="toggleCartDrawer">
     <div class="side-drawer-panel">
       <div class="drawer-header-bar">
         <span class="drawer-title">Shopping Bag</span>
-        <button type="button" class="drawer-close-x" onclick="toggleCartDrawer(false)" aria-label="Close bag">&times;</button>
+        <button type="button" class="drawer-close-x" data-u-click="toggleCartDrawer" data-u-arg="false" aria-label="Close bag">&times;</button>
       </div>
       <div id="cart-items-container" style="flex:1; font-size:0.85rem; color:#555555;">
         Your shopping bag is currently empty. Click any product to explore details or inquire via WhatsApp Concierge.
@@ -1970,5 +1970,6 @@
   <script src="urbain_account.js?v=3"></script>
   <script src="urbain_cart.js?v=4"></script>
   <script src="urbain_gallery_scrub.js?v=8"></script>
+  <script defer src="urbain_csp_events.js?v=1"></script>
 </body>
 </html>

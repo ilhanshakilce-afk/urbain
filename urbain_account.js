@@ -657,9 +657,9 @@
       return;
     }
 
-    // Try real backend SMTP endpoint first (/api/auth/send-otp), seamlessly fallback to instant client OTP preview
+    // Call real backend OTP endpoint (/api/auth/send-otp); NEVER bypass server 400/403/429/503 rejections
     var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-    var timeoutId = controller ? setTimeout(function () { controller.abort(); }, 1800) : null;
+    var timeoutId = controller ? setTimeout(function () { controller.abort(); }, 10000) : null;
 
     fetch('/api/auth/send-otp', {
       method: 'POST',
@@ -668,10 +668,17 @@
       signal: controller ? controller.signal : undefined
     }).then(function (resp) {
       if (timeoutId) clearTimeout(timeoutId);
-      if (!resp.ok) throw new Error('Static server');
-      return resp.json();
-    }).then(function (data) {
-      if (data && data.ok) {
+      var ctype = (resp.headers && resp.headers.get && resp.headers.get('content-type')) || '';
+      var isJson = ctype.indexOf('application/json') !== -1;
+      if (!isJson && (resp.status === 404 || resp.status === 405 || resp.status === 501)) {
+        throw new Error('__STATIC_SERVER__');
+      }
+      return resp.json().catch(function () { return null; }).then(function (data) {
+        return { status: resp.status, ok: resp.ok, data: data };
+      });
+    }).then(function (res) {
+      var data = res && res.data;
+      if (res && res.ok && data && data.ok) {
         var expiresAt = Date.now() + OTP_TTL_MS;
         try {
           sessionStorage.setItem(OTP_STATE_KEY, JSON.stringify({
@@ -686,11 +693,18 @@
         }
         onResult({ ok: true, email: email, expiresAt: expiresAt, deliveredViaSMTP: !data.previewCode });
       } else {
-        throw new Error('Fallback');
+        onResult({
+          ok: false,
+          error: (data && data.error) || 'Unable to send verification code. Please wait a moment and try again.'
+        });
       }
-    }).catch(function () {
+    }).catch(function (err) {
       if (timeoutId) clearTimeout(timeoutId);
-      issueLocalOTP(email, onResult);
+      if (err && err.message === '__STATIC_SERVER__') {
+        issueLocalOTP(email, onResult);
+        return;
+      }
+      onResult({ ok: false, error: 'Verification service temporarily unreachable. Please try again.' });
     });
   }
 

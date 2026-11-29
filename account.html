@@ -959,17 +959,17 @@
 
       <nav class="header-right-nav">
         <div class="header-utility-icons">
-          <a href="#search" class="util-icon-btn" title="Search" onclick="toggleSearchModal(true); return false;">
+          <a href="#search" class="util-icon-btn" title="Search" data-u-click="toggleSearchModal" data-u-arg="true" data-u-prevent="1">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
           </a>
           <a href="#account" class="util-icon-btn" title="My Account">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
           </a>
-          <a href="#cart" class="util-icon-btn util-cart-badge" title="Shopping Bag" onclick="toggleCartDrawer(true); return false;">
+          <a href="#cart" class="util-icon-btn util-cart-badge" title="Shopping Bag" data-u-click="toggleCartDrawer" data-u-arg="true" data-u-prevent="1">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
             <span class="cart-count">0</span>
           </a>
-          <button class="header-menu-hamburger" onclick="toggleMobileDrawer(true); return false;" aria-label="Open Navigation Menu">
+          <button class="header-menu-hamburger" data-u-click="toggleMobileDrawer" data-u-arg="true" data-u-prevent="1" aria-label="Open Navigation Menu">
             <span>☰</span>
           </button>
         </div>
@@ -1229,7 +1229,7 @@
     <div class="container footer-grid-balanced">
       <div class="footer-brand-column">
         <div class="footer-brand-box">
-          <img src="urbain_crest_forest.svg" alt="URBAIN Crest Logo" style="height: 105px; width: auto; object-fit: contain;" decoding="async">
+          <img src="urbain_crest_forest.svg?v=2" alt="URBAIN Crest Logo" style="height: 105px; width: auto; object-fit: contain;" decoding="async">
         </div>
         <p style="color: rgba(24, 43, 31, 0.84); font-size: 0.96rem; line-height: 1.68; margin-bottom: 1.35rem; max-width: 44ch;">
           Urbain blends cutting-edge fashion with artisanal craftsmanship. Elevate your look with our meticulously crafted leather goods.
@@ -1282,11 +1282,11 @@
   </footer>
 
   <!-- Mobile Navigation Drawer -->
-  <div id="mobile-drawer-overlay" class="overlay-backdrop left-drawer" onclick="if(event.target===this) toggleMobileDrawer(false)">
+  <div id="mobile-drawer-overlay" class="overlay-backdrop left-drawer" data-u-backdrop="toggleMobileDrawer">
     <div class="side-drawer-panel">
       <div class="drawer-header-bar">
         <span class="drawer-title">URBAIN Menu</span>
-        <button type="button" class="drawer-close-x" onclick="toggleMobileDrawer(false)" aria-label="Close menu">&times;</button>
+        <button type="button" class="drawer-close-x" data-u-click="toggleMobileDrawer" data-u-arg="false" aria-label="Close menu">&times;</button>
       </div>
       <nav class="mobile-nav-links">
         <a href="urbain.html">URBAIN Home</a>
@@ -1299,7 +1299,7 @@
         <a href="backpacks.html?gender=women">BAGPACK - For Muse</a>
         <a href="backpacks.html">ALL BAGPACKS</a>
         <a href="bestsellers.html">BESTSELLERS</a>
-        <a href="#track-order" onclick="if(window.toggleMobileDrawer)toggleMobileDrawer(false);">ORDER — Track My Order</a>
+        <a href="#track-order" data-u-click="toggleMobileDrawer" data-u-arg="false">ORDER — Track My Order</a>
       </nav>
     </div>
   </div>
@@ -1794,5 +1794,6 @@
       refreshUserUI();
     })();
   </script>
+  <script defer src="urbain_csp_events.js?v=1"></script>
 </body>
 </html>

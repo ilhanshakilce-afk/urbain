@@ -3906,17 +3906,17 @@
       <!-- Right Navigation: Utility Icons pinned to far right -->
       <nav class="header-right-nav">
         <div class="header-utility-icons">
-          <a href="#search" class="util-icon-btn" title="Search" onclick="toggleSearchModal(true); return false;">
+          <a href="#search" class="util-icon-btn" title="Search" data-u-click="toggleSearchModal" data-u-arg="true" data-u-prevent="1">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
           </a>
-          <a href="#account" class="util-icon-btn" title="Account Concierge" onclick="toggleConciergeDrawer(true); return false;">
+          <a href="#account" class="util-icon-btn" title="Account Concierge" data-u-click="toggleConciergeDrawer" data-u-arg="true" data-u-prevent="1">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
           </a>
-          <a href="#cart" class="util-icon-btn util-cart-badge" title="Shopping Bag" onclick="toggleCartDrawer(true); return false;">
+          <a href="#cart" class="util-icon-btn util-cart-badge" title="Shopping Bag" data-u-click="toggleCartDrawer" data-u-arg="true" data-u-prevent="1">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
             <span class="cart-count">0</span>
           </a>
-          <button class="header-menu-hamburger" onclick="if(typeof toggleDrawer==='function')toggleDrawer(true); return false;" aria-label="Open Navigation Menu">
+          <button class="header-menu-hamburger" data-u-click="toggleDrawer" data-u-arg="true" data-u-prevent="1" aria-label="Open Navigation Menu">
             <span>☰</span>
           </button>
         </div>
@@ -4010,7 +4010,7 @@
           <!-- Card 2: BACKPACK -->
           <a href="backpacks.html" class="collection-card-item">
             <div class="collection-img-wrap">
-              <img src="extracted_assets/collections/col_backpack.png" alt="BAGPACK" class="collection-img" decoding="async">
+              <img src="extracted_assets/urbain_instagram/ig_photo_3_backpack.jpg" alt="BAGPACK" class="collection-img" decoding="async">
             </div>
             <span class="collection-badge-tag">BAGPACK</span>
           </a>
@@ -4054,7 +4054,7 @@
 
           <!-- 1. Amara -->
           <div class="arrival-card-slide" data-product="amara">
-            <div class="arrival-slide-img-frame" onclick="openProductModal('amara')">
+            <div class="arrival-slide-img-frame" data-u-click="openProductModal" data-u-arg="amara">
               <img src="extracted_assets/urbain_store/images/amara/img_02.jpg" 
                    id="img-amara" 
                    alt="Amara" 
@@ -4064,18 +4064,18 @@
                    width="360" height="450" loading="eager" decoding="async">
             </div>
             <div class="arrival-slide-info">
-              <h3 class="arrival-slide-title" onclick="openProductModal('amara')">Amara</h3>
+              <h3 class="arrival-slide-title" data-u-click="openProductModal" data-u-arg="amara">Amara</h3>
               <span class="arrival-slide-price">Tk 3,390.00 BDT</span>
               <div class="arrival-swatches-row">
-                <button type="button" class="swatch-dot-btn" style="background:#8B5A2B;" title="Cognac Brown" onclick="event.stopPropagation(); switchProductDualColor('amara', 1, this)"></button>
-                <button type="button" class="swatch-dot-btn active" style="background:#1C1D1F;" title="Raven Black" onclick="event.stopPropagation(); switchProductDualColor('amara', 2, this)"></button>
+                <button type="button" class="swatch-dot-btn" style="background:#8B5A2B;" title="Cognac Brown" data-u-click="switchProductDualColor" data-u-arg="amara" data-u-arg2="1" data-u-stop="1"></button>
+                <button type="button" class="swatch-dot-btn active" style="background:#1C1D1F;" title="Raven Black" data-u-click="switchProductDualColor" data-u-arg="amara" data-u-arg2="2" data-u-stop="1"></button>
               </div>
             </div>
           </div>
 
           <!-- 2. BackPack -->
           <div class="arrival-card-slide" data-product="backpack">
-            <div class="arrival-slide-img-frame" onclick="openProductModal('backpack')">
+            <div class="arrival-slide-img-frame" data-u-click="openProductModal" data-u-arg="backpack">
               <img src="extracted_assets/urbain_store/images/backpack/img_01.jpg" 
                    id="img-backpack" 
                    alt="Bagpack" 
@@ -4085,18 +4085,18 @@
                    width="360" height="450" loading="eager" decoding="async">
             </div>
             <div class="arrival-slide-info">
-              <h3 class="arrival-slide-title" onclick="openProductModal('backpack')">Bagpack</h3>
+              <h3 class="arrival-slide-title" data-u-click="openProductModal" data-u-arg="backpack">Bagpack</h3>
               <span class="arrival-slide-price">Tk 3,490.00 BDT</span>
               <div class="arrival-swatches-row">
-                <button type="button" class="swatch-dot-btn active" style="background:#8B5A2B;" title="Oxblood Brown" onclick="event.stopPropagation(); switchProductDualColor('backpack', 1, this)"></button>
-                <button type="button" class="swatch-dot-btn" style="background:#1C1D1F;" title="Obsidian Black" onclick="event.stopPropagation(); switchProductDualColor('backpack', 2, this)"></button>
+                <button type="button" class="swatch-dot-btn active" style="background:#8B5A2B;" title="Oxblood Brown" data-u-click="switchProductDualColor" data-u-arg="backpack" data-u-arg2="1" data-u-stop="1"></button>
+                <button type="button" class="swatch-dot-btn" style="background:#1C1D1F;" title="Obsidian Black" data-u-click="switchProductDualColor" data-u-arg="backpack" data-u-arg2="2" data-u-stop="1"></button>
               </div>
             </div>
           </div>
 
           <!-- 3. Belle -->
           <div class="arrival-card-slide" data-product="belle">
-            <div class="arrival-slide-img-frame" onclick="openProductModal('belle')">
+            <div class="arrival-slide-img-frame" data-u-click="openProductModal" data-u-arg="belle">
               <img src="extracted_assets/urbain_store/images/belle/img_01.jpg" 
                    id="img-belle" 
                    alt="Belle" 
@@ -4106,18 +4106,18 @@
                    width="360" height="450" loading="eager" decoding="async">
             </div>
             <div class="arrival-slide-info">
-              <h3 class="arrival-slide-title" onclick="openProductModal('belle')">Belle</h3>
+              <h3 class="arrival-slide-title" data-u-click="openProductModal" data-u-arg="belle">Belle</h3>
               <span class="arrival-slide-price">Tk 3,490.00 BDT</span>
               <div class="arrival-swatches-row">
-                <button type="button" class="swatch-dot-btn active" style="background:#9E6B47;" title="Tan Brown" onclick="event.stopPropagation(); switchProductDualColor('belle', 1, this)"></button>
-                <button type="button" class="swatch-dot-btn" style="background:#1C1D1F;" title="Onyx Black" onclick="event.stopPropagation(); switchProductDualColor('belle', 2, this)"></button>
+                <button type="button" class="swatch-dot-btn active" style="background:#9E6B47;" title="Tan Brown" data-u-click="switchProductDualColor" data-u-arg="belle" data-u-arg2="1" data-u-stop="1"></button>
+                <button type="button" class="swatch-dot-btn" style="background:#1C1D1F;" title="Onyx Black" data-u-click="switchProductDualColor" data-u-arg="belle" data-u-arg2="2" data-u-stop="1"></button>
               </div>
             </div>
           </div>
 
           <!-- 4. Ceo -->
           <div class="arrival-card-slide" data-product="ceo">
-            <div class="arrival-slide-img-frame" onclick="openProductModal('ceo')">
+            <div class="arrival-slide-img-frame" data-u-click="openProductModal" data-u-arg="ceo">
               <img src="extracted_assets/urbain_store/images/ceo/img_01.jpg" 
                    id="img-ceo" 
                    alt="Ceo" 
@@ -4127,18 +4127,18 @@
                    width="360" height="450" loading="eager" decoding="async">
             </div>
             <div class="arrival-slide-info">
-              <h3 class="arrival-slide-title" onclick="openProductModal('ceo')">Ceo</h3>
+              <h3 class="arrival-slide-title" data-u-click="openProductModal" data-u-arg="ceo">Ceo</h3>
               <span class="arrival-slide-price">Tk 2,990.00 BDT</span>
               <div class="arrival-swatches-row">
-                <button type="button" class="swatch-dot-btn active" style="background:#8A5232;" title="Cognac Tan" onclick="event.stopPropagation(); switchProductDualColor('ceo', 1, this)"></button>
-                <button type="button" class="swatch-dot-btn" style="background:#1C1D1F;" title="Charcoal Black" onclick="event.stopPropagation(); switchProductDualColor('ceo', 2, this)"></button>
+                <button type="button" class="swatch-dot-btn active" style="background:#8A5232;" title="Cognac Tan" data-u-click="switchProductDualColor" data-u-arg="ceo" data-u-arg2="1" data-u-stop="1"></button>
+                <button type="button" class="swatch-dot-btn" style="background:#1C1D1F;" title="Charcoal Black" data-u-click="switchProductDualColor" data-u-arg="ceo" data-u-arg2="2" data-u-stop="1"></button>
               </div>
             </div>
           </div>
 
           <!-- 5. Dopp Kit -->
           <div class="arrival-card-slide" data-product="doppkit">
-            <div class="arrival-slide-img-frame" onclick="openProductModal('doppkit')">
+            <div class="arrival-slide-img-frame" data-u-click="openProductModal" data-u-arg="doppkit">
               <span class="arrival-slide-badge badge-sold-out">SOLD OUT</span>
               <img src="extracted_assets/urbain_store/images/dopp-kit/img_01.jpg" 
                    id="img-doppkit" 
@@ -4149,18 +4149,18 @@
                    width="360" height="450" loading="eager" decoding="async">
             </div>
             <div class="arrival-slide-info">
-              <h3 class="arrival-slide-title" onclick="openProductModal('doppkit')">Dopp Kit</h3>
+              <h3 class="arrival-slide-title" data-u-click="openProductModal" data-u-arg="doppkit">Dopp Kit</h3>
               <span class="arrival-slide-price">Tk 1,590.00 BDT</span>
               <div class="arrival-swatches-row">
-                <button type="button" class="swatch-dot-btn active" style="background:#6E472E;" title="Vintage Saddle" onclick="event.stopPropagation(); switchProductDualColor('doppkit', 1, this)"></button>
-                <button type="button" class="swatch-dot-btn" style="background:#1C1D1F;" title="Jet Black" onclick="event.stopPropagation(); switchProductDualColor('doppkit', 2, this)"></button>
+                <button type="button" class="swatch-dot-btn active" style="background:#6E472E;" title="Vintage Saddle" data-u-click="switchProductDualColor" data-u-arg="doppkit" data-u-arg2="1" data-u-stop="1"></button>
+                <button type="button" class="swatch-dot-btn" style="background:#1C1D1F;" title="Jet Black" data-u-click="switchProductDualColor" data-u-arg="doppkit" data-u-arg2="2" data-u-stop="1"></button>
               </div>
             </div>
           </div>
 
           <!-- 6. Executive -->
           <div class="arrival-card-slide" data-product="executive">
-            <div class="arrival-slide-img-frame" onclick="openProductModal('executive')">
+            <div class="arrival-slide-img-frame" data-u-click="openProductModal" data-u-arg="executive">
               <img src="extracted_assets/urbain_store/images/executive/img_01.jpg" 
                    id="img-executive" 
                    alt="Executive" 
@@ -4170,18 +4170,18 @@
                    width="360" height="450" loading="eager" decoding="async">
             </div>
             <div class="arrival-slide-info">
-              <h3 class="arrival-slide-title" onclick="openProductModal('executive')">Executive</h3>
+              <h3 class="arrival-slide-title" data-u-click="openProductModal" data-u-arg="executive">Executive</h3>
               <span class="arrival-slide-price">Tk 3,490.00 BDT</span>
               <div class="arrival-swatches-row">
-                <button type="button" class="swatch-dot-btn active" style="background:#A3704C;" title="Royal Tan" onclick="event.stopPropagation(); switchProductDualColor('executive', 1, this)"></button>
-                <button type="button" class="swatch-dot-btn" style="background:#1C1D1F;" title="Midnight Black" onclick="event.stopPropagation(); switchProductDualColor('executive', 2, this)"></button>
+                <button type="button" class="swatch-dot-btn active" style="background:#A3704C;" title="Royal Tan" data-u-click="switchProductDualColor" data-u-arg="executive" data-u-arg2="1" data-u-stop="1"></button>
+                <button type="button" class="swatch-dot-btn" style="background:#1C1D1F;" title="Midnight Black" data-u-click="switchProductDualColor" data-u-arg="executive" data-u-arg2="2" data-u-stop="1"></button>
               </div>
             </div>
           </div>
 
           <!-- 7. Fanny Pack -->
           <div class="arrival-card-slide" data-product="fannypack">
-            <div class="arrival-slide-img-frame" onclick="openProductModal('fannypack')">
+            <div class="arrival-slide-img-frame" data-u-click="openProductModal" data-u-arg="fannypack">
               <img src="extracted_assets/urbain_store/images/fanny-pack/img_01.jpg" 
                    id="img-fannypack" 
                    alt="Fanny Pack" 
@@ -4191,18 +4191,18 @@
                    width="360" height="450" loading="eager" decoding="async">
             </div>
             <div class="arrival-slide-info">
-              <h3 class="arrival-slide-title" onclick="openProductModal('fannypack')">Fanny Pack</h3>
+              <h3 class="arrival-slide-title" data-u-click="openProductModal" data-u-arg="fannypack">Fanny Pack</h3>
               <span class="arrival-slide-price">Tk 1,690.00 BDT</span>
               <div class="arrival-swatches-row">
-                <button type="button" class="swatch-dot-btn active" style="background:#825134;" title="Saddle Brown" onclick="event.stopPropagation(); switchProductDualColor('fannypack', 1, this)"></button>
-                <button type="button" class="swatch-dot-btn" style="background:#1C1D1F;" title="Espresso" onclick="event.stopPropagation(); switchProductDualColor('fannypack', 2, this)"></button>
+                <button type="button" class="swatch-dot-btn active" style="background:#825134;" title="Saddle Brown" data-u-click="switchProductDualColor" data-u-arg="fannypack" data-u-arg2="1" data-u-stop="1"></button>
+                <button type="button" class="swatch-dot-btn" style="background:#1C1D1F;" title="Espresso" data-u-click="switchProductDualColor" data-u-arg="fannypack" data-u-arg2="2" data-u-stop="1"></button>
               </div>
             </div>
           </div>
 
           <!-- 8. Metro -->
           <div class="arrival-card-slide" data-product="metro">
-            <div class="arrival-slide-img-frame" onclick="openProductModal('metro')">
+            <div class="arrival-slide-img-frame" data-u-click="openProductModal" data-u-arg="metro">
               <img src="extracted_assets/urbain_store/images/metro/img_01.jpg" 
                    id="img-metro" 
                    alt="Metro" 
@@ -4212,18 +4212,18 @@
                    width="360" height="450" loading="eager" decoding="async">
             </div>
             <div class="arrival-slide-info">
-              <h3 class="arrival-slide-title" onclick="openProductModal('metro')">Metro</h3>
+              <h3 class="arrival-slide-title" data-u-click="openProductModal" data-u-arg="metro">Metro</h3>
               <span class="arrival-slide-price">Tk 3,990.00 BDT</span>
               <div class="arrival-swatches-row">
-                <button type="button" class="swatch-dot-btn active" style="background:#7D4E31;" title="Cognac" onclick="event.stopPropagation(); switchProductDualColor('metro', 1, this)"></button>
-                <button type="button" class="swatch-dot-btn" style="background:#1C1D1F;" title="Noir Black" onclick="event.stopPropagation(); switchProductDualColor('metro', 2, this)"></button>
+                <button type="button" class="swatch-dot-btn active" style="background:#7D4E31;" title="Cognac" data-u-click="switchProductDualColor" data-u-arg="metro" data-u-arg2="1" data-u-stop="1"></button>
+                <button type="button" class="swatch-dot-btn" style="background:#1C1D1F;" title="Noir Black" data-u-click="switchProductDualColor" data-u-arg="metro" data-u-arg2="2" data-u-stop="1"></button>
               </div>
             </div>
           </div>
 
           <!-- 9. Metro Vault -->
           <div class="arrival-card-slide" data-product="metrovault">
-            <div class="arrival-slide-img-frame" onclick="openProductModal('metrovault')">
+            <div class="arrival-slide-img-frame" data-u-click="openProductModal" data-u-arg="metrovault">
               <img src="extracted_assets/urbain_store/images/metro-vault/img_01.jpg" 
                    id="img-metrovault" 
                    alt="Metro Vault" 
@@ -4233,18 +4233,18 @@
                    width="360" height="450" loading="eager" decoding="async">
             </div>
             <div class="arrival-slide-info">
-              <h3 class="arrival-slide-title" onclick="openProductModal('metrovault')">Metro Vault</h3>
+              <h3 class="arrival-slide-title" data-u-click="openProductModal" data-u-arg="metrovault">Metro Vault</h3>
               <span class="arrival-slide-price">Tk 3,290.00 BDT</span>
               <div class="arrival-swatches-row">
-                <button type="button" class="swatch-dot-btn active" style="background:#844D2B;" title="Artisan Cognac" onclick="event.stopPropagation(); switchProductDualColor('metrovault', 1, this)"></button>
-                <button type="button" class="swatch-dot-btn" style="background:#1C1D1F;" title="Ebony Black" onclick="event.stopPropagation(); switchProductDualColor('metrovault', 2, this)"></button>
+                <button type="button" class="swatch-dot-btn active" style="background:#844D2B;" title="Artisan Cognac" data-u-click="switchProductDualColor" data-u-arg="metrovault" data-u-arg2="1" data-u-stop="1"></button>
+                <button type="button" class="swatch-dot-btn" style="background:#1C1D1F;" title="Ebony Black" data-u-click="switchProductDualColor" data-u-arg="metrovault" data-u-arg2="2" data-u-stop="1"></button>
               </div>
             </div>
           </div>
 
           <!-- 10. Satchel -->
           <div class="arrival-card-slide" data-product="satchel">
-            <div class="arrival-slide-img-frame" onclick="openProductModal('satchel')">
+            <div class="arrival-slide-img-frame" data-u-click="openProductModal" data-u-arg="satchel">
               <img src="extracted_assets/urbain_store/images/satchel/img_01.jpg" 
                    id="img-satchel" 
                    alt="Satchel" 
@@ -4254,17 +4254,17 @@
                    width="360" height="450" loading="eager" decoding="async">
             </div>
             <div class="arrival-slide-info">
-              <h3 class="arrival-slide-title" onclick="openProductModal('satchel')">Satchel</h3>
+              <h3 class="arrival-slide-title" data-u-click="openProductModal" data-u-arg="satchel">Satchel</h3>
               <span class="arrival-slide-price">Tk 1,890.00 BDT</span>
               <div class="arrival-swatches-row">
-                <button type="button" class="swatch-dot-btn active" style="background:#1C1D1F;" title="Pitch Black" onclick="event.stopPropagation(); switchProductDualColor('satchel', 1, this)"></button>
+                <button type="button" class="swatch-dot-btn active" style="background:#1C1D1F;" title="Pitch Black" data-u-click="switchProductDualColor" data-u-arg="satchel" data-u-arg2="1" data-u-stop="1"></button>
               </div>
             </div>
           </div>
 
           <!-- 11. Stash -->
           <div class="arrival-card-slide" data-product="stash">
-            <div class="arrival-slide-img-frame" onclick="openProductModal('stash')">
+            <div class="arrival-slide-img-frame" data-u-click="openProductModal" data-u-arg="stash">
               <img src="extracted_assets/urbain_store/images/stash/img_01.jpg" 
                    id="img-stash" 
                    alt="Stash" 
@@ -4274,18 +4274,18 @@
                    width="360" height="450" loading="eager" decoding="async">
             </div>
             <div class="arrival-slide-info">
-              <h3 class="arrival-slide-title" onclick="openProductModal('stash')">Stash</h3>
+              <h3 class="arrival-slide-title" data-u-click="openProductModal" data-u-arg="stash">Stash</h3>
               <span class="arrival-slide-price">Tk 490.00 BDT</span>
               <div class="arrival-swatches-row">
-                <button type="button" class="swatch-dot-btn active" style="background:#5A3825;" title="Cigar Brown" onclick="event.stopPropagation(); switchProductDualColor('stash', 1, this)"></button>
-                <button type="button" class="swatch-dot-btn" style="background:#1C1D1F;" title="Carbon Black" onclick="event.stopPropagation(); switchProductDualColor('stash', 2, this)"></button>
+                <button type="button" class="swatch-dot-btn active" style="background:#5A3825;" title="Cigar Brown" data-u-click="switchProductDualColor" data-u-arg="stash" data-u-arg2="1" data-u-stop="1"></button>
+                <button type="button" class="swatch-dot-btn" style="background:#1C1D1F;" title="Carbon Black" data-u-click="switchProductDualColor" data-u-arg="stash" data-u-arg2="2" data-u-stop="1"></button>
               </div>
             </div>
           </div>
 
           <!-- 12. Sunglass Holder -->
           <div class="arrival-card-slide" data-product="sunglass">
-            <div class="arrival-slide-img-frame" onclick="openProductModal('sunglass')">
+            <div class="arrival-slide-img-frame" data-u-click="openProductModal" data-u-arg="sunglass">
               <img src="extracted_assets/urbain_store/images/sunglass-holder/img_01.jpg" 
                    id="img-sunglass" 
                    alt="Sunglass Holder" 
@@ -4295,18 +4295,18 @@
                    width="360" height="450" loading="eager" decoding="async">
             </div>
             <div class="arrival-slide-info">
-              <h3 class="arrival-slide-title" onclick="openProductModal('sunglass')">Sunglass Holder</h3>
+              <h3 class="arrival-slide-title" data-u-click="openProductModal" data-u-arg="sunglass">Sunglass Holder</h3>
               <span class="arrival-slide-price">Tk 790.00 BDT</span>
               <div class="arrival-swatches-row">
-                <button type="button" class="swatch-dot-btn active" style="background:#B08259;" title="Camel Tan" onclick="event.stopPropagation(); switchProductDualColor('sunglass', 1, this)"></button>
-                <button type="button" class="swatch-dot-btn" style="background:#1C1D1F;" title="Onyx Black" onclick="event.stopPropagation(); switchProductDualColor('sunglass', 2, this)"></button>
+                <button type="button" class="swatch-dot-btn active" style="background:#B08259;" title="Camel Tan" data-u-click="switchProductDualColor" data-u-arg="sunglass" data-u-arg2="1" data-u-stop="1"></button>
+                <button type="button" class="swatch-dot-btn" style="background:#1C1D1F;" title="Onyx Black" data-u-click="switchProductDualColor" data-u-arg="sunglass" data-u-arg2="2" data-u-stop="1"></button>
               </div>
             </div>
           </div>
 
           <!-- 13. Urban Exclusive -->
           <div class="arrival-card-slide" data-product="urbanexclusive">
-            <div class="arrival-slide-img-frame" onclick="openProductModal('urbanexclusive')">
+            <div class="arrival-slide-img-frame" data-u-click="openProductModal" data-u-arg="urbanexclusive">
               <img src="extracted_assets/urbain_store/images/urban-exclusive/img_01.jpg" 
                    id="img-urbanexclusive" 
                    alt="Urban Exclusive" 
@@ -4316,18 +4316,18 @@
                    width="360" height="450" loading="eager" decoding="async">
             </div>
             <div class="arrival-slide-info">
-              <h3 class="arrival-slide-title" onclick="openProductModal('urbanexclusive')">Urban Exclusive</h3>
+              <h3 class="arrival-slide-title" data-u-click="openProductModal" data-u-arg="urbanexclusive">Urban Exclusive</h3>
               <span class="arrival-slide-price">Tk 3,590.00 BDT</span>
               <div class="arrival-swatches-row">
-                <button type="button" class="swatch-dot-btn active" style="background:#9C6843;" title="Milled Tan" onclick="event.stopPropagation(); switchProductDualColor('urbanexclusive', 1, this)"></button>
-                <button type="button" class="swatch-dot-btn" style="background:#1C1D1F;" title="Matte Black" onclick="event.stopPropagation(); switchProductDualColor('urbanexclusive', 2, this)"></button>
+                <button type="button" class="swatch-dot-btn active" style="background:#9C6843;" title="Milled Tan" data-u-click="switchProductDualColor" data-u-arg="urbanexclusive" data-u-arg2="1" data-u-stop="1"></button>
+                <button type="button" class="swatch-dot-btn" style="background:#1C1D1F;" title="Matte Black" data-u-click="switchProductDualColor" data-u-arg="urbanexclusive" data-u-arg2="2" data-u-stop="1"></button>
               </div>
             </div>
           </div>
 
           <!-- 14. Velora -->
           <div class="arrival-card-slide" data-product="velora">
-            <div class="arrival-slide-img-frame" onclick="openProductModal('velora')">
+            <div class="arrival-slide-img-frame" data-u-click="openProductModal" data-u-arg="velora">
               <img src="extracted_assets/urbain_store/images/velora/img_01.jpg" 
                    id="img-velora" 
                    alt="Velora" 
@@ -4337,18 +4337,18 @@
                    width="360" height="450" loading="eager" decoding="async">
             </div>
             <div class="arrival-slide-info">
-              <h3 class="arrival-slide-title" onclick="openProductModal('velora')">Velora</h3>
+              <h3 class="arrival-slide-title" data-u-click="openProductModal" data-u-arg="velora">Velora</h3>
               <span class="arrival-slide-price">Tk 3,390.00 BDT</span>
               <div class="arrival-swatches-row">
-                <button type="button" class="swatch-dot-btn active" style="background:#A8754F;" title="Tuscan Tan" onclick="event.stopPropagation(); switchProductDualColor('velora', 1, this)"></button>
-                <button type="button" class="swatch-dot-btn" style="background:#1C1D1F;" title="Blackout" onclick="event.stopPropagation(); switchProductDualColor('velora', 2, this)"></button>
+                <button type="button" class="swatch-dot-btn active" style="background:#A8754F;" title="Tuscan Tan" data-u-click="switchProductDualColor" data-u-arg="velora" data-u-arg2="1" data-u-stop="1"></button>
+                <button type="button" class="swatch-dot-btn" style="background:#1C1D1F;" title="Blackout" data-u-click="switchProductDualColor" data-u-arg="velora" data-u-arg2="2" data-u-stop="1"></button>
               </div>
             </div>
           </div>
 
           <!-- 15. Victoria -->
           <div class="arrival-card-slide" data-product="victoria">
-            <div class="arrival-slide-img-frame" onclick="openProductModal('victoria')">
+            <div class="arrival-slide-img-frame" data-u-click="openProductModal" data-u-arg="victoria">
               <span class="arrival-slide-badge badge-sold-out">SOLD OUT</span>
               <img src="extracted_assets/urbain_store/images/victoria/img_01.jpg" 
                    id="img-victoria" 
@@ -4359,18 +4359,18 @@
                    width="360" height="450" loading="eager" decoding="async">
             </div>
             <div class="arrival-slide-info">
-              <h3 class="arrival-slide-title" onclick="openProductModal('victoria')">Victoria</h3>
+              <h3 class="arrival-slide-title" data-u-click="openProductModal" data-u-arg="victoria">Victoria</h3>
               <span class="arrival-slide-price">Tk 2,790.00 BDT</span>
               <div class="arrival-swatches-row">
-                <button type="button" class="swatch-dot-btn active" style="background:#1C1D1F;" title="Pure Black" onclick="event.stopPropagation(); switchProductDualColor('victoria', 1, this)"></button>
-                <button type="button" class="swatch-dot-btn" style="background:#581825;" title="Burgundy Wine" onclick="event.stopPropagation(); switchProductDualColor('victoria', 2, this)"></button>
+                <button type="button" class="swatch-dot-btn active" style="background:#1C1D1F;" title="Pure Black" data-u-click="switchProductDualColor" data-u-arg="victoria" data-u-arg2="1" data-u-stop="1"></button>
+                <button type="button" class="swatch-dot-btn" style="background:#581825;" title="Burgundy Wine" data-u-click="switchProductDualColor" data-u-arg="victoria" data-u-arg2="2" data-u-stop="1"></button>
               </div>
             </div>
           </div>
 
           <!-- 16. Crest Pouch -->
           <div class="arrival-card-slide" data-product="crestpouch">
-            <div class="arrival-slide-img-frame" onclick="openProductModal('crestpouch')">
+            <div class="arrival-slide-img-frame" data-u-click="openProductModal" data-u-arg="crestpouch">
               <img src="extracted_assets/urbain_store/images/crest-pouch/img_01.jpg" 
                    id="img-crestpouch" 
                    alt="Crest Pouch" 
@@ -4380,11 +4380,11 @@
                    width="360" height="450" loading="eager" decoding="async">
             </div>
             <div class="arrival-slide-info">
-              <h3 class="arrival-slide-title" onclick="openProductModal('crestpouch')">Crest Pouch</h3>
+              <h3 class="arrival-slide-title" data-u-click="openProductModal" data-u-arg="crestpouch">Crest Pouch</h3>
               <span class="arrival-slide-price">Tk 1,890.00 BDT</span>
               <div class="arrival-swatches-row">
-                <button type="button" class="swatch-dot-btn active" style="background:#6B442A;" title="Milled Brown" onclick="event.stopPropagation(); switchProductDualColor('crestpouch', 1, this)"></button>
-                <button type="button" class="swatch-dot-btn" style="background:#1C1D1F;" title="Noir Black" onclick="event.stopPropagation(); switchProductDualColor('crestpouch', 2, this)"></button>
+                <button type="button" class="swatch-dot-btn active" style="background:#6B442A;" title="Milled Brown" data-u-click="switchProductDualColor" data-u-arg="crestpouch" data-u-arg2="1" data-u-stop="1"></button>
+                <button type="button" class="swatch-dot-btn" style="background:#1C1D1F;" title="Noir Black" data-u-click="switchProductDualColor" data-u-arg="crestpouch" data-u-arg2="2" data-u-stop="1"></button>
               </div>
             </div>
           </div>
@@ -4439,7 +4439,7 @@
 
           <!-- 1. Bagpack -->
           <div class="arrival-card-slide" data-product="backpack">
-            <div class="arrival-slide-img-frame" onclick="openProductModal('backpack')">
+            <div class="arrival-slide-img-frame" data-u-click="openProductModal" data-u-arg="backpack">
               <img src="extracted_assets/urbain_store/images/backpack/img_01.jpg"
                    id="img-bs-backpack"
                    alt="Bagpack"
@@ -4449,18 +4449,18 @@
                    width="360" height="450" loading="eager" decoding="async">
             </div>
             <div class="arrival-slide-info">
-              <h3 class="arrival-slide-title" onclick="openProductModal('backpack')">Bagpack</h3>
+              <h3 class="arrival-slide-title" data-u-click="openProductModal" data-u-arg="backpack">Bagpack</h3>
               <span class="arrival-slide-price">Tk 3,490.00 BDT</span>
               <div class="arrival-swatches-row">
-                <button type="button" class="swatch-dot-btn active" style="background:#8B5A2B;" title="Oxblood Brown" onclick="event.stopPropagation(); switchProductDualColor('bs-backpack', 1, this)"></button>
-                <button type="button" class="swatch-dot-btn" style="background:#1C1D1F;" title="Obsidian Black" onclick="event.stopPropagation(); switchProductDualColor('bs-backpack', 2, this)"></button>
+                <button type="button" class="swatch-dot-btn active" style="background:#8B5A2B;" title="Oxblood Brown" data-u-click="switchProductDualColor" data-u-arg="bs-backpack" data-u-arg2="1" data-u-stop="1"></button>
+                <button type="button" class="swatch-dot-btn" style="background:#1C1D1F;" title="Obsidian Black" data-u-click="switchProductDualColor" data-u-arg="bs-backpack" data-u-arg2="2" data-u-stop="1"></button>
               </div>
             </div>
           </div>
 
           <!-- 2. Urban Exclusive -->
           <div class="arrival-card-slide" data-product="urbanexclusive">
-            <div class="arrival-slide-img-frame" onclick="openProductModal('urbanexclusive')">
+            <div class="arrival-slide-img-frame" data-u-click="openProductModal" data-u-arg="urbanexclusive">
               <img src="extracted_assets/urbain_store/images/urban-exclusive/img_01.jpg"
                    id="img-bs-urbanexclusive"
                    alt="Urban Exclusive"
@@ -4470,18 +4470,18 @@
                    width="360" height="450" loading="eager" decoding="async">
             </div>
             <div class="arrival-slide-info">
-              <h3 class="arrival-slide-title" onclick="openProductModal('urbanexclusive')">Urban Exclusive</h3>
+              <h3 class="arrival-slide-title" data-u-click="openProductModal" data-u-arg="urbanexclusive">Urban Exclusive</h3>
               <span class="arrival-slide-price">Tk 3,590.00 BDT</span>
               <div class="arrival-swatches-row">
-                <button type="button" class="swatch-dot-btn active" style="background:#9C6843;" title="Milled Tan" onclick="event.stopPropagation(); switchProductDualColor('bs-urbanexclusive', 1, this)"></button>
-                <button type="button" class="swatch-dot-btn" style="background:#1C1D1F;" title="Matte Black" onclick="event.stopPropagation(); switchProductDualColor('bs-urbanexclusive', 2, this)"></button>
+                <button type="button" class="swatch-dot-btn active" style="background:#9C6843;" title="Milled Tan" data-u-click="switchProductDualColor" data-u-arg="bs-urbanexclusive" data-u-arg2="1" data-u-stop="1"></button>
+                <button type="button" class="swatch-dot-btn" style="background:#1C1D1F;" title="Matte Black" data-u-click="switchProductDualColor" data-u-arg="bs-urbanexclusive" data-u-arg2="2" data-u-stop="1"></button>
               </div>
             </div>
           </div>
 
           <!-- 3. Dopp Kit -->
           <div class="arrival-card-slide" data-product="doppkit">
-            <div class="arrival-slide-img-frame" onclick="openProductModal('doppkit')">
+            <div class="arrival-slide-img-frame" data-u-click="openProductModal" data-u-arg="doppkit">
               <img src="extracted_assets/urbain_store/images/dopp-kit/img_01.jpg"
                    id="img-bs-doppkit"
                    alt="Dopp Kit"
@@ -4491,18 +4491,18 @@
                    width="360" height="450" loading="eager" decoding="async">
             </div>
             <div class="arrival-slide-info">
-              <h3 class="arrival-slide-title" onclick="openProductModal('doppkit')">Dopp Kit</h3>
+              <h3 class="arrival-slide-title" data-u-click="openProductModal" data-u-arg="doppkit">Dopp Kit</h3>
               <span class="arrival-slide-price">Tk 1,590.00 BDT</span>
               <div class="arrival-swatches-row">
-                <button type="button" class="swatch-dot-btn active" style="background:#6E472E;" title="Vintage Saddle" onclick="event.stopPropagation(); switchProductDualColor('bs-doppkit', 1, this)"></button>
-                <button type="button" class="swatch-dot-btn" style="background:#1C1D1F;" title="Jet Black" onclick="event.stopPropagation(); switchProductDualColor('bs-doppkit', 2, this)"></button>
+                <button type="button" class="swatch-dot-btn active" style="background:#6E472E;" title="Vintage Saddle" data-u-click="switchProductDualColor" data-u-arg="bs-doppkit" data-u-arg2="1" data-u-stop="1"></button>
+                <button type="button" class="swatch-dot-btn" style="background:#1C1D1F;" title="Jet Black" data-u-click="switchProductDualColor" data-u-arg="bs-doppkit" data-u-arg2="2" data-u-stop="1"></button>
               </div>
             </div>
           </div>
 
           <!-- 4. Velora -->
           <div class="arrival-card-slide" data-product="velora">
-            <div class="arrival-slide-img-frame" onclick="openProductModal('velora')">
+            <div class="arrival-slide-img-frame" data-u-click="openProductModal" data-u-arg="velora">
               <img src="extracted_assets/urbain_store/images/velora/img_01.jpg"
                    id="img-bs-velora"
                    alt="Velora"
@@ -4512,18 +4512,18 @@
                    width="360" height="450" loading="eager" decoding="async">
             </div>
             <div class="arrival-slide-info">
-              <h3 class="arrival-slide-title" onclick="openProductModal('velora')">Velora</h3>
+              <h3 class="arrival-slide-title" data-u-click="openProductModal" data-u-arg="velora">Velora</h3>
               <span class="arrival-slide-price">Tk 3,390.00 BDT</span>
               <div class="arrival-swatches-row">
-                <button type="button" class="swatch-dot-btn active" style="background:#A8754F;" title="Tuscan Tan" onclick="event.stopPropagation(); switchProductDualColor('bs-velora', 1, this)"></button>
-                <button type="button" class="swatch-dot-btn" style="background:#1C1D1F;" title="Blackout" onclick="event.stopPropagation(); switchProductDualColor('bs-velora', 2, this)"></button>
+                <button type="button" class="swatch-dot-btn active" style="background:#A8754F;" title="Tuscan Tan" data-u-click="switchProductDualColor" data-u-arg="bs-velora" data-u-arg2="1" data-u-stop="1"></button>
+                <button type="button" class="swatch-dot-btn" style="background:#1C1D1F;" title="Blackout" data-u-click="switchProductDualColor" data-u-arg="bs-velora" data-u-arg2="2" data-u-stop="1"></button>
               </div>
             </div>
           </div>
 
           <!-- 5. Fanny Pack -->
           <div class="arrival-card-slide" data-product="fannypack">
-            <div class="arrival-slide-img-frame" onclick="openProductModal('fannypack')">
+            <div class="arrival-slide-img-frame" data-u-click="openProductModal" data-u-arg="fannypack">
               <img src="extracted_assets/urbain_store/images/fanny-pack/img_01.jpg"
                    id="img-bs-fannypack"
                    alt="Fanny Pack"
@@ -4533,11 +4533,11 @@
                    width="360" height="450" loading="eager" decoding="async">
             </div>
             <div class="arrival-slide-info">
-              <h3 class="arrival-slide-title" onclick="openProductModal('fannypack')">Fanny Pack</h3>
+              <h3 class="arrival-slide-title" data-u-click="openProductModal" data-u-arg="fannypack">Fanny Pack</h3>
               <span class="arrival-slide-price">Tk 1,690.00 BDT</span>
               <div class="arrival-swatches-row">
-                <button type="button" class="swatch-dot-btn active" style="background:#825134;" title="Saddle Brown" onclick="event.stopPropagation(); switchProductDualColor('bs-fannypack', 1, this)"></button>
-                <button type="button" class="swatch-dot-btn" style="background:#1C1D1F;" title="Espresso" onclick="event.stopPropagation(); switchProductDualColor('bs-fannypack', 2, this)"></button>
+                <button type="button" class="swatch-dot-btn active" style="background:#825134;" title="Saddle Brown" data-u-click="switchProductDualColor" data-u-arg="bs-fannypack" data-u-arg2="1" data-u-stop="1"></button>
+                <button type="button" class="swatch-dot-btn" style="background:#1C1D1F;" title="Espresso" data-u-click="switchProductDualColor" data-u-arg="bs-fannypack" data-u-arg2="2" data-u-stop="1"></button>
               </div>
             </div>
           </div>
@@ -4698,9 +4698,9 @@
   <!-- =======================================================================
        QUICK-VIEW PRODUCT MODAL (CLICK-TO-EXPAND INTERACTIVE SHOWCASE)
        ======================================================================= -->
-  <div id="quick-view-modal" onclick="if(event.target === this) closeProductModal()">
+  <div id="quick-view-modal" data-u-backdrop="closeProductModal">
     <div class="quick-modal-dialog">
-      <button class="quick-modal-close-btn" onclick="closeProductModal()" aria-label="Close modal">✕</button>
+      <button class="quick-modal-close-btn" data-u-click="closeProductModal" aria-label="Close modal">✕</button>
       <div class="quick-modal-media-col">
         <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" id="quick-modal-img" alt="Product Quick View" class="quick-modal-media-img" decoding="async">
       </div>
@@ -4724,7 +4724,7 @@
         </div>
 
         <div class="quick-modal-actions">
-          <button type="button" class="quick-add-to-bag-btn" onclick="addModalToBag()">
+          <button type="button" class="quick-add-to-bag-btn" data-u-click="addModalToBag">
             Add to Bag • Instant Dispatch
           </button>
           <a href="https://wa.me/8801774041984" target="_blank" rel="noopener noreferrer" class="quick-concierge-btn">
@@ -4744,7 +4744,7 @@
       <!-- Left Column: Master Brand Block (Centered crest + bio + icons) -->
       <div class="footer-brand-column">
         <div class="footer-brand-box">
-          <img src="urbain_crest_forest.svg" alt="URBAIN Crest Logo" style="height: 105px; width: auto; object-fit: contain;" decoding="async">
+          <img src="urbain_crest_forest.svg?v=2" alt="URBAIN Crest Logo" style="height: 105px; width: auto; object-fit: contain;" decoding="async">
         </div>
         <p style="color: rgba(24, 43, 31, 0.84); font-size: 0.96rem; line-height: 1.68; margin-bottom: 1.35rem; max-width: 44ch;">
           Urbain blends cutting-edge fashion with artisanal craftsmanship. Elevate your look with our meticulously crafted leather goods.
@@ -4802,40 +4802,40 @@
 
   <!-- Off-Canvas Slide Drawer -->
   <aside id="urbain-drawer">
-    <div class="drawer-backdrop" onclick="toggleDrawer(false)"></div>
+    <div class="drawer-backdrop" data-u-click="toggleDrawer" data-u-arg="false"></div>
     <div class="drawer-pane">
       <div>
         <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 1.5rem; border-bottom: 1px solid var(--line); margin-bottom: 1.5rem;">
           <span style="font-family: 'Cinzel', serif; font-size: 1.25rem; font-weight: 800; color: var(--forest); letter-spacing: 0.16em;">URBAIN MAISON</span>
-          <button class="drawer-close-btn" onclick="toggleDrawer(false)">✕</button>
+          <button class="drawer-close-btn" data-u-click="toggleDrawer" data-u-arg="false">✕</button>
         </div>
         
         <nav style="display: flex; flex-direction: column;">
-          <a href="bags.html?gender=men" class="drawer-nav-item" onclick="toggleDrawer(false)">
+          <a href="bags.html?gender=men" class="drawer-nav-item" data-u-click="toggleDrawer" data-u-arg="false">
             <span>01. GENT</span>
             <span>→</span>
           </a>
-          <a href="women.html" class="drawer-nav-item" onclick="toggleDrawer(false)">
+          <a href="women.html" class="drawer-nav-item" data-u-click="toggleDrawer" data-u-arg="false">
             <span>02. MUSE</span>
             <span>→</span>
           </a>
-          <a href="professionals.html" class="drawer-nav-item" onclick="toggleDrawer(false)">
+          <a href="professionals.html" class="drawer-nav-item" data-u-click="toggleDrawer" data-u-arg="false">
             <span>03. PROFESSIONALS</span>
             <span>→</span>
           </a>
-          <a href="accessories.html" class="drawer-nav-item" onclick="toggleDrawer(false)">
+          <a href="accessories.html" class="drawer-nav-item" data-u-click="toggleDrawer" data-u-arg="false">
             <span>04. ACCESSORIES</span>
             <span>→</span>
           </a>
-          <a href="backpacks.html" class="drawer-nav-item" onclick="toggleDrawer(false)">
+          <a href="backpacks.html" class="drawer-nav-item" data-u-click="toggleDrawer" data-u-arg="false">
             <span>05. BAGPACK</span>
             <span>→</span>
           </a>
-          <a href="bestsellers.html" class="drawer-nav-item" onclick="toggleDrawer(false)">
+          <a href="bestsellers.html" class="drawer-nav-item" data-u-click="toggleDrawer" data-u-arg="false">
             <span>06. BESTSELLERS</span>
             <span>→</span>
           </a>
-          <a href="https://ilhanshakilce-afk.github.io/raw-corporation/" target="_blank" rel="noopener noreferrer" class="drawer-nav-item" onclick="toggleDrawer(false)" style="color: var(--gold-dark);">
+          <a href="https://ilhanshakilce-afk.github.io/raw-corporation/" target="_blank" rel="noopener noreferrer" class="drawer-nav-item" data-u-click="toggleDrawer" data-u-arg="false" style="color: var(--gold-dark);">
             <span>07. RAW Corporation Atelier Home</span>
             <span>←</span>
           </a>
@@ -5791,5 +5791,6 @@
   <script src="urbain_account.js?v=3"></script>
   <script src="urbain_cart.js?v=4"></script>
   <script src="urbain_gallery_scrub.js?v=8"></script>
+  <script defer src="urbain_csp_events.js?v=1"></script>
 </body>
 </html>

@@ -3,6 +3,9 @@
 Thumbs.db
 __pycache__/
 *.pyc
+.venv/
+.pytest_cache/
+tests/__pycache__/
 
 # Private Customer/Order SQLite DB, Local Server & Internal POS (NEVER PUSH PUBLIC)
 .private_data/
