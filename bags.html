@@ -1118,7 +1118,7 @@
       }
     }
   </style>
-  <link rel="stylesheet" href="urbain_responsive.css?v=7">
+  <link rel="stylesheet" href="urbain_responsive.css?v=8">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="URBAIN">
   <meta property="og:title" content="Bags & Leather Goods | URBAIN Official">
@@ -1788,6 +1788,7 @@
       const el = document.getElementById('mobile-drawer-overlay');
       if (el) el.classList.toggle('open', !!open);
     }
+    window.toggleDrawer = toggleMobileDrawer;
 
     function toggleSearchModal(open) {
       const el = document.getElementById('search-modal-overlay');
