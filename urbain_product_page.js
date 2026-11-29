@@ -828,10 +828,14 @@
         var monoVal = monoIn && monoIn.value.trim() ? (' | Monogram: ' + monoIn.value.trim()) : '';
         var ordTag = '';
         if (window.urbainAccount && window.urbainAccount.isLoggedIn && window.urbainAccount.isLoggedIn()) {
+          var curU = window.urbainAccount.getCurrentUser ? window.urbainAccount.getCurrentUser() : null;
           var recOrd = window.urbainAccount.recordOrder({
             totalNum: product.price_num,
             status: 'Confirmed',
             paymentMethod: 'WhatsApp Direct Order',
+            phone: (curU && curU.phone10) ? ('0' + curU.phone10) : '',
+            city: (curU && curU.district) || '',
+            deliveryAddress: (curU && curU.address) || 'WhatsApp Direct Inquiry',
             items: [{
               handle: handle,
               title: product.title,

@@ -35,9 +35,11 @@
       }
 
       if (action === 'toggleDrawer') {
-        invokeGlobal('toggleDrawer', parseBool(arg));
+        if (typeof window.toggleDrawer === 'function') invokeGlobal('toggleDrawer', parseBool(arg));
+        else invokeGlobal('toggleMobileDrawer', parseBool(arg));
       } else if (action === 'toggleMobileDrawer') {
-        invokeGlobal('toggleMobileDrawer', parseBool(arg));
+        if (typeof window.toggleMobileDrawer === 'function') invokeGlobal('toggleMobileDrawer', parseBool(arg));
+        else invokeGlobal('toggleDrawer', parseBool(arg));
       } else if (action === 'toggleCartDrawer') {
         invokeGlobal('toggleCartDrawer', parseBool(arg));
       } else if (action === 'toggleSearchModal') {
@@ -97,9 +99,25 @@
     if (action === 'runLiveSearch') {
       invokeGlobal('runLiveSearch', el.value);
     } else if (action === 'handlePriceInputChange') {
-      invokeGlobal('handlePriceInputChange');
+      if (typeof window.handlePriceInputChange === 'function') {
+        invokeGlobal('handlePriceInputChange');
+      } else {
+        var maxInp = document.getElementById('price-max-input');
+        var slider = document.getElementById('price-slider');
+        if (slider && maxInp && maxInp.value !== '') {
+          var v = parseFloat(String(maxInp.value).replace(/[^0-9.]/g, ''));
+          if (!isNaN(v)) slider.value = String(v);
+        }
+        invokeGlobal('applyCatalogFilters');
+      }
     } else if (action === 'handlePriceSliderChange') {
-      invokeGlobal('handlePriceSliderChange', el.value);
+      if (typeof window.handlePriceSliderChange === 'function') {
+        invokeGlobal('handlePriceSliderChange', el.value);
+      } else {
+        var maxInp2 = document.getElementById('price-max-input');
+        if (maxInp2) maxInp2.value = String(el.value);
+        invokeGlobal('applyCatalogFilters');
+      }
     }
   });
 })();

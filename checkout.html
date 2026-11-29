@@ -1303,7 +1303,13 @@
           resend.onclick = function () {
             if (resend.disabled) return;
             window.urbainAccount.requestEmailOTP(targetEmail, function (r2) {
-              if (r2.ok) showOtpBoxes(r2.email, r2.expiresAt);
+              if (r2.ok) {
+                msgP.style.display = 'none';
+                showOtpBoxes(r2.email, r2.expiresAt);
+              } else {
+                msgP.style.display = 'block';
+                msgP.textContent = r2.error || 'Please wait before requesting another code.';
+              }
             });
           };
 
@@ -1342,12 +1348,13 @@
           sendBtn.textContent = 'Sending...';
           window.urbainAccount.requestEmailOTP(raw, function (res) {
             sendBtn.disabled = false;
-            sendBtn.textContent = 'Code Sent';
             if (!res.ok) {
+              sendBtn.textContent = 'Verify Email';
               msgP.style.display = 'block';
               msgP.textContent = res.error || 'Could not send code.';
               return;
             }
+            sendBtn.textContent = 'Code Sent';
             showOtpBoxes(res.email, res.expiresAt);
           });
         }
@@ -1486,8 +1493,15 @@
           address: street
         });
 
-        // Record Order with Unique Tracking Number!
-        var savedOrder = window.urbainAccount.recordOrder({
+        var submitBtn = orderForm.querySelector('button[type="submit"]');
+        var origBtnText = submitBtn ? submitBtn.textContent : 'Complete Order';
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Confirming Order...';
+        }
+
+        // Submit Order with server-authoritative pricing & session verification
+        window.urbainAccount.submitOrder({
           email: activeUser.email,
           customerName: fullName,
           phone: '0' + phone10,
@@ -1504,35 +1518,53 @@
           status: 'Order Confirmed',
           dispatchStage: 2,
           items: items
-        });
-
-        // Clear Shopping Bag
-        try {
-          localStorage.setItem('urbain_shopping_bag_v1', '[]');
-          if (window.urbainCart && window.urbainCart.syncBadges) window.urbainCart.syncBadges([]);
-        } catch (err) {}
-
-        // Show Luxury Confirmation & Unique Tracking Number View
-        document.getElementById('co-checkout-grid').style.display = 'none';
-        var succ = document.getElementById('co-success-wrap');
-        succ.style.display = 'block';
-        document.getElementById('co-confirmed-order-no').textContent = savedOrder.orderNo;
-        document.getElementById('co-confirmed-summary').textContent =
-          'Total: BDT ' + formatTk(savedOrder.totalNum) + ' · ' + shippingZoneName + ' (' + savedOrder.etaText + ') · Cash on Delivery';
-
-        var copyBtn = document.getElementById('co-copy-order-btn');
-        copyBtn.onclick = function () {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(savedOrder.orderNo);
+        }, function (orderRes) {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = origBtnText;
           }
-          copyBtn.textContent = 'Copied: ' + savedOrder.orderNo + ' ✓';
-        };
+          if (!orderRes || !orderRes.ok || !orderRes.order) {
+            if (orderRes && orderRes.status === 401) {
+              verifiedEmail = '';
+              window.urbainAccount.logout();
+              renderContactSection(activeUser.email);
+              contactCard.classList.add('needs-attention');
+              document.getElementById('co-contact-section').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+            showFormError((orderRes && orderRes.error) || 'Could not confirm your order. Please verify your details.');
+            return;
+          }
 
-        document.getElementById('co-track-now-btn').onclick = function () {
-          window.urbainAccount.openTrackOrderModal(savedOrder.orderNo);
-        };
+          var savedOrder = orderRes.order;
 
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+          // Clear Shopping Bag only after confirmed
+          try {
+            localStorage.setItem('urbain_shopping_bag_v1', '[]');
+            if (window.urbainCart && window.urbainCart.syncBadges) window.urbainCart.syncBadges([]);
+          } catch (err) {}
+
+          // Show Luxury Confirmation & Unique Tracking Number View
+          document.getElementById('co-checkout-grid').style.display = 'none';
+          var succ = document.getElementById('co-success-wrap');
+          succ.style.display = 'block';
+          document.getElementById('co-confirmed-order-no').textContent = savedOrder.orderNo;
+          document.getElementById('co-confirmed-summary').textContent =
+            'Total: BDT ' + formatTk(savedOrder.totalNum) + ' · ' + (savedOrder.shippingZone || shippingZoneName) + ' (' + savedOrder.etaText + ') · Cash on Delivery';
+
+          var copyBtn = document.getElementById('co-copy-order-btn');
+          copyBtn.onclick = function () {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(savedOrder.orderNo);
+            }
+            copyBtn.textContent = 'Copied: ' + savedOrder.orderNo + ' ✓';
+          };
+
+          document.getElementById('co-track-now-btn').onclick = function () {
+            window.urbainAccount.openTrackOrderModal(savedOrder.orderNo);
+          };
+
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
       });
 
       // Initialize Checkout View

@@ -464,6 +464,89 @@
     return list.slice(0, limit || 4);
   }
 
+  function buildOrderApiBody(payload, orderNoFallback, timestampFallback) {
+    var p10 = normalizeBDPhoneDigits(payload.phone || '');
+    var sess = getSession();
+    var targetEmail = normalizeEmail(payload.email || (sess ? sess.email : ''));
+    var user = targetEmail ? getOrCreateUserRecord(targetEmail) : null;
+    if (!p10 && user && user.phone10) p10 = user.phone10;
+    var channel = payload.channel === 'store' ? 'store' : 'online';
+    if (payload.paymentMethod && String(payload.paymentMethod).toLowerCase().indexOf('studio pickup') !== -1) {
+      channel = 'store';
+    }
+    var shippingFee = Math.max(0, Math.round(Number(payload.shippingFee) || 0));
+    var subtotalNum = Math.max(0, Math.round(Number(payload.subtotalNum) || (Number(payload.totalNum || 0) - shippingFee)));
+    var totalNum = Math.max(0, Math.round(Number(payload.totalNum) || (subtotalNum + shippingFee)));
+    var shippingZone = payload.shippingZone || (shippingFee === 130 ? 'Outside Dhaka' : 'Inside Dhaka');
+    var enrichedItems = (Array.isArray(payload.items) ? payload.items : []).map(function (it) {
+      return {
+        handle: it.handle || '',
+        title: it.title || 'URBAIN Piece',
+        color: it.color || 'Signature',
+        priceNum: Math.max(0, Math.round(Number(it.priceNum) || 0)),
+        qty: Math.max(1, Number(it.qty) || 1),
+        image: resolveExactColorImage(it.handle, it.color, it.image)
+      };
+    });
+    return {
+      orderNo: orderNoFallback,
+      timestamp: timestampFallback,
+      channel: channel,
+      status: payload.status || 'Order Confirmed',
+      dispatchStage: Number(payload.dispatchStage) || 2,
+      shippingZone: shippingZone,
+      shippingFee: shippingFee,
+      subtotalNum: subtotalNum,
+      totalNum: totalNum,
+      customerName: payload.customerName || (user ? user.fullName : '') || 'URBAIN Client',
+      phone: p10 ? ('0' + p10) : '',
+      email: targetEmail,
+      city: payload.city || (user ? user.district : '') || '',
+      area: payload.area || '',
+      streetAddress: payload.streetAddress || '',
+      deliveryAddress: payload.deliveryAddress || '',
+      billingAddress: payload.billingAddress || 'Same as shipping address',
+      paymentMethod: payload.paymentMethod || 'Cash on Delivery (COD)',
+      items: enrichedItems
+    };
+  }
+
+  function persistLocalOrderRecord(orderObj, payloadMeta) {
+    if (!orderObj || !orderObj.orderNo) return orderObj;
+    var gdb = loadGlobalOrdersDB();
+    gdb[orderObj.orderNo] = orderObj;
+    saveGlobalOrdersDB(gdb);
+
+    var targetEmail = normalizeEmail(orderObj.email || '');
+    var p10 = normalizeBDPhoneDigits(orderObj.phone10 || '');
+    if (targetEmail) {
+      var db = loadAccountsDB();
+      var rec = db[targetEmail] || getOrCreateUserRecord(targetEmail);
+      rec.orders = pruneThreeYearOrders([orderObj].concat(
+        (rec.orders || []).filter(function (o) { return o && o.orderNo !== orderObj.orderNo; })
+      ));
+      if (!rec.fullName && orderObj.customerName && orderObj.customerName !== 'URBAIN Client') rec.fullName = String(orderObj.customerName).trim();
+      if (!rec.phone10 && p10) rec.phone10 = p10;
+      if (!rec.district && orderObj.city) rec.district = String(orderObj.city).trim();
+      if (payloadMeta && !rec.area && payloadMeta.area) rec.area = String(payloadMeta.area).trim();
+      if (payloadMeta && !rec.address && payloadMeta.streetAddress) rec.address = String(payloadMeta.streetAddress).trim();
+      else if (!rec.address && orderObj.deliveryAddress) rec.address = String(orderObj.deliveryAddress).trim();
+      db[targetEmail] = rec;
+      saveAccountsDB(db);
+    }
+
+    if (p10) {
+      var pdb = loadPhoneOrdersDB();
+      pdb[p10] = pruneThreeYearOrders([orderObj].concat(
+        (pdb[p10] || []).filter(function (o) { return o && o.orderNo !== orderObj.orderNo; })
+      ));
+      savePhoneOrdersDB(pdb);
+    }
+
+    window.dispatchEvent(new CustomEvent('urbain:order-recorded', { detail: orderObj }));
+    return orderObj;
+  }
+
   // Record a new purchase (online or store) into Global Order Tracker, logged-in account & isolated phone database
   function recordOrder(payload) {
     if (!payload) return null;
@@ -478,146 +561,231 @@
       year: 'numeric'
     });
 
-    var p10 = normalizeBDPhoneDigits(payload.phone || '');
-    var sess = getSession();
-    var targetEmail = normalizeEmail(payload.email || (sess ? sess.email : ''));
-    var user = targetEmail ? getOrCreateUserRecord(targetEmail) : null;
-    if (!p10 && user && user.phone10) p10 = user.phone10;
-
-    var channel = payload.channel === 'store' ? 'store' : 'online';
-    if (payload.paymentMethod && String(payload.paymentMethod).toLowerCase().indexOf('studio pickup') !== -1) {
-      channel = 'store';
-    }
-
-    var shippingFee = Math.max(0, Math.round(Number(payload.shippingFee) || 0));
-    var subtotalNum = Math.max(0, Math.round(Number(payload.subtotalNum) || (Number(payload.totalNum || 0) - shippingFee)));
-    var totalNum = Math.max(0, Math.round(Number(payload.totalNum) || (subtotalNum + shippingFee)));
-    var shippingZone = payload.shippingZone || (shippingFee === 130 ? 'Outside Dhaka' : 'Inside Dhaka');
-    var etaText = shippingZone === 'Outside Dhaka' ? '3 to 4 business days' : '2 to 3 business days';
-
-    var enrichedItems = (Array.isArray(payload.items) ? payload.items : []).map(function (it) {
-      return {
-        handle: it.handle || '',
-        title: it.title || 'URBAIN Piece',
-        color: it.color || 'Signature',
-        priceNum: Math.max(0, Math.round(Number(it.priceNum) || 0)),
-        qty: Math.max(1, Number(it.qty) || 1),
-        image: resolveExactColorImage(it.handle, it.color, it.image)
-      };
-    });
+    var apiBody = buildOrderApiBody(payload, orderNo, now);
+    var p10 = normalizeBDPhoneDigits(apiBody.phone);
+    var etaText = apiBody.shippingZone === 'Outside Dhaka' ? '3 to 4 business days' : '2 to 3 business days';
 
     var orderObj = {
       orderNo: orderNo,
       timestamp: now,
       dateText: dateFormatted,
-      channel: channel, // 'online' | 'store'
-      status: payload.status || 'Order Confirmed',
-      dispatchStage: Number(payload.dispatchStage) || 2,
-      dispatched: Boolean(payload.dispatched || Number(payload.dispatchStage) >= 3),
-      shippingZone: shippingZone,
-      shippingFee: shippingFee,
-      subtotalNum: subtotalNum,
+      channel: apiBody.channel,
+      status: apiBody.status,
+      dispatchStage: apiBody.dispatchStage,
+      dispatched: Boolean(payload.dispatched || Number(apiBody.dispatchStage) >= 3),
+      shippingZone: apiBody.shippingZone,
+      shippingFee: apiBody.shippingFee,
+      subtotalNum: apiBody.subtotalNum,
       etaText: etaText,
-      totalNum: totalNum,
-      totalFormatted: formatBDT(totalNum),
-      customerName: payload.customerName || (user ? user.fullName : '') || 'URBAIN Client',
+      totalNum: apiBody.totalNum,
+      totalFormatted: formatBDT(apiBody.totalNum),
+      customerName: apiBody.customerName,
       phone10: p10,
-      email: targetEmail,
-      city: payload.city || (user ? user.district : '') || '',
-      deliveryAddress: payload.deliveryAddress || '',
-      billingAddress: payload.billingAddress || 'Same as shipping address',
-      paymentMethod: payload.paymentMethod || 'Cash on Delivery (COD)',
-      items: enrichedItems
+      email: apiBody.email,
+      city: apiBody.city,
+      deliveryAddress: apiBody.deliveryAddress,
+      billingAddress: apiBody.billingAddress,
+      paymentMethod: apiBody.paymentMethod,
+      items: apiBody.items
     };
 
-    // 1. Save in Global Order Tracking DB so Find My Order works by unique Order Number
-    gdb[orderNo] = orderObj;
-    saveGlobalOrdersDB(gdb);
+    persistLocalOrderRecord(orderObj, payload);
 
-    // 2. Save to user's account DB (if email verified / logged in)
-    if (targetEmail) {
-      var db = loadAccountsDB();
-      var rec = db[targetEmail] || getOrCreateUserRecord(targetEmail);
-      rec.orders = pruneThreeYearOrders([orderObj].concat(rec.orders || []));
-      if (!rec.fullName && payload.customerName) rec.fullName = String(payload.customerName).trim();
-      if (!rec.phone10 && p10) rec.phone10 = p10;
-      if (!rec.district && payload.city) rec.district = String(payload.city).trim();
-      if (!rec.area && payload.area) rec.area = String(payload.area).trim();
-      if (!rec.address && payload.streetAddress) rec.address = String(payload.streetAddress).trim();
-      else if (!rec.address && payload.deliveryAddress) rec.address = String(payload.deliveryAddress).trim();
-      db[targetEmail] = rec;
-      saveAccountsDB(db);
-    }
-
-    // 3. Also index in isolated per-phone database so phone-linked purchase history stays complete
-    if (p10) {
-      var pdb = loadPhoneOrdersDB();
-      pdb[p10] = pruneThreeYearOrders([orderObj].concat(pdb[p10] || []));
-      savePhoneOrdersDB(pdb);
-    }
-
-    // 4. Persist to Central SQLite Production Server (/api/orders) when dynamic backend is available
+    // Sync to backend when available
     if (hasDynamicBackend()) {
       fetch('/api/orders', {
         method: 'POST',
         headers: apiHeaders(),
-        body: JSON.stringify({
-          orderNo: orderObj.orderNo,
-          timestamp: orderObj.timestamp,
-          channel: orderObj.channel,
-          status: orderObj.status,
-          dispatchStage: orderObj.dispatchStage,
-          shippingZone: orderObj.shippingZone,
-          shippingFee: orderObj.shippingFee,
-          subtotalNum: orderObj.subtotalNum,
-          totalNum: orderObj.totalNum,
-          customerName: orderObj.customerName,
-          phone: p10 ? ('0' + p10) : '',
-          email: orderObj.email,
-          city: orderObj.city,
-          area: payload.area || '',
-          streetAddress: payload.streetAddress || '',
-          deliveryAddress: orderObj.deliveryAddress,
-          billingAddress: orderObj.billingAddress,
-          paymentMethod: orderObj.paymentMethod,
-          items: enrichedItems
-        })
+        body: JSON.stringify(apiBody),
+        keepalive: true
+      }).then(function (r) {
+        return r.ok ? r.json() : null;
+      }).then(function (res) {
+        if (res && res.ok && res.order) {
+          persistLocalOrderRecord(res.order, payload);
+        }
       }).catch(function () {});
     }
 
-    window.dispatchEvent(new CustomEvent('urbain:order-recorded', { detail: orderObj }));
     return orderObj;
+  }
+
+  // Strict server-first order submission for Checkout (rejects on HTTP 400/401/403/429 instead of faking success)
+  function submitOrder(payload, onResult) {
+    if (!payload) {
+      if (onResult) onResult({ ok: false, error: 'Invalid order payload.' });
+      return;
+    }
+    if (!hasDynamicBackend()) {
+      var localOnly = recordOrder(payload);
+      if (onResult) onResult({ ok: true, order: localOnly });
+      return;
+    }
+
+    var gdb = loadGlobalOrdersDB();
+    var now = payload.timestamp ? Number(payload.timestamp) : Date.now();
+    var orderNo = payload.orderNo ? String(payload.orderNo).toUpperCase() : generateUniqueOrderNo(gdb);
+    var apiBody = buildOrderApiBody(payload, orderNo, now);
+
+    var sendBody = Object.assign({}, apiBody);
+    getTurnstileTokenAsync().then(function (cfTok) {
+      if (cfTok) sendBody.cfTurnstileToken = cfTok;
+      return fetch('/api/orders', {
+        method: 'POST',
+        headers: apiHeaders(),
+        body: JSON.stringify(sendBody)
+      });
+    }).then(function (resp) {
+      var ctype = (resp.headers && resp.headers.get && resp.headers.get('content-type')) || '';
+      var isJson = ctype.indexOf('application/json') !== -1;
+      if (!isJson && (resp.status === 404 || resp.status === 405 || resp.status === 501)) {
+        throw new Error('__STATIC_SERVER__');
+      }
+      return resp.json().catch(function () { return null; }).then(function (data) {
+        return { status: resp.status, ok: resp.ok, data: data };
+      });
+    }).then(function (res) {
+      var data = res && res.data;
+      if (res && res.ok && data && data.ok && data.order) {
+        persistLocalOrderRecord(data.order, payload);
+        if (onResult) onResult({ ok: true, order: data.order });
+      } else {
+        if (onResult) {
+          onResult({
+            ok: false,
+            status: res ? res.status : 400,
+            error: (data && data.error) || 'Unable to confirm your order. Please verify your details and try again.'
+          });
+        }
+      }
+    }).catch(function (err) {
+      if (err && err.message === '__STATIC_SERVER__') {
+        var fallbackOrd = recordOrder(payload);
+        if (onResult) onResult({ ok: true, order: fallbackOrd });
+        return;
+      }
+      if (onResult) onResult({ ok: false, error: 'Order service temporarily unreachable. Please try again.' });
+    });
+  }
+
+  function clearLocalAuthStorage() {
+    try {
+      localStorage.removeItem(SESSION_KEY);
+      localStorage.removeItem(API_TOKEN_KEY);
+      sessionStorage.removeItem(API_TOKEN_KEY);
+      sessionStorage.removeItem(OTP_STATE_KEY);
+    } catch (e) {}
   }
 
   function logoutUser() {
     if (hasDynamicBackend()) {
-      fetch('/api/auth/logout', { method: 'POST', headers: apiHeaders() }).catch(function () {});
+      fetch('/api/auth/logout', {
+        method: 'POST',
+        headers: apiHeaders(),
+        body: '{}',
+        keepalive: true
+      }).catch(function () {});
     }
-    try {
-      localStorage.removeItem(SESSION_KEY);
-      localStorage.removeItem(API_TOKEN_KEY);
-      sessionStorage.removeItem(OTP_STATE_KEY);
-    } catch (e) {}
+    clearLocalAuthStorage();
     syncHeaderAccountIcons();
     window.dispatchEvent(new CustomEvent('urbain:account-logged-out'));
   }
 
   function deleteCurrentAccount() {
     if (hasDynamicBackend()) {
-      fetch('/api/account/me', { method: 'DELETE', headers: apiHeaders() }).catch(function () {});
+      fetch('/api/account/me', {
+        method: 'DELETE',
+        headers: apiHeaders(),
+        body: '{}',
+        keepalive: true
+      }).catch(function () {});
     }
     var sess = getSession();
-    if (!sess) return;
-    var db = loadAccountsDB();
-    var rec = db[sess.email];
-    if (rec && rec.phone10) {
-      var pdb = loadPhoneOrdersDB();
-      delete pdb[rec.phone10];
-      savePhoneOrdersDB(pdb);
+    if (sess) {
+      var db = loadAccountsDB();
+      var rec = db[sess.email];
+      if (rec && rec.phone10) {
+        var pdb = loadPhoneOrdersDB();
+        delete pdb[rec.phone10];
+        savePhoneOrdersDB(pdb);
+      }
+      delete db[sess.email];
+      saveAccountsDB(db);
     }
-    delete db[sess.email];
-    saveAccountsDB(db);
-    logoutUser();
+    clearLocalAuthStorage();
+    syncHeaderAccountIcons();
+    window.dispatchEvent(new CustomEvent('urbain:account-logged-out'));
+  }
+
+  // ---------- Optional Cloudflare Turnstile Token Loader (Active only when TURNSTILE_SITE_KEY is configured) ----------
+  var _turnstileSiteKeyPromise = null;
+  function fetchTurnstileSiteKey() {
+    if (!hasDynamicBackend()) return Promise.resolve('');
+    if (_turnstileSiteKeyPromise) return _turnstileSiteKeyPromise;
+    _turnstileSiteKeyPromise = fetch('/api/health')
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { return (d && d.turnstileSiteKey) ? String(d.turnstileSiteKey).trim() : ''; })
+      .catch(function () { return ''; });
+    return _turnstileSiteKeyPromise;
+  }
+
+  function getTurnstileTokenAsync() {
+    return fetchTurnstileSiteKey().then(function (siteKey) {
+      if (!siteKey) return '';
+      return new Promise(function (resolve) {
+        function executeWithApi() {
+          try {
+            var mountId = 'urbain-cf-turnstile-mount';
+            var mount = document.getElementById(mountId);
+            if (!mount) {
+              mount = document.createElement('div');
+              mount.id = mountId;
+              mount.style.position = 'fixed';
+              mount.style.bottom = '0';
+              mount.style.right = '0';
+              mount.style.zIndex = '-1';
+              mount.style.opacity = '0';
+              mount.style.pointerEvents = 'none';
+              document.body.appendChild(mount);
+            }
+            mount.textContent = '';
+            window.turnstile.render(mount, {
+              sitekey: siteKey,
+              size: 'invisible',
+              callback: function (tok) { resolve(tok || ''); },
+              'error-callback': function () { resolve(''); },
+              'expired-callback': function () { resolve(''); }
+            });
+          } catch (e) {
+            resolve('');
+          }
+        }
+        if (window.turnstile && typeof window.turnstile.render === 'function') {
+          executeWithApi();
+          return;
+        }
+        var existing = document.querySelector('script[data-u-turnstile="1"]');
+        if (!existing) {
+          existing = document.createElement('script');
+          existing.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+          existing.async = true;
+          existing.defer = true;
+          existing.setAttribute('data-u-turnstile', '1');
+          document.head.appendChild(existing);
+        }
+        var tries = 0;
+        var poll = setInterval(function () {
+          tries += 1;
+          if (window.turnstile && typeof window.turnstile.render === 'function') {
+            clearInterval(poll);
+            executeWithApi();
+          } else if (tries > 40) {
+            clearInterval(poll);
+            resolve('');
+          }
+        }, 100);
+      });
+    });
   }
 
   // ---------- 60-Second Cryptographic Email OTP Generator & Sender ----------
@@ -658,23 +826,30 @@
     }
 
     // Call real backend OTP endpoint (/api/auth/send-otp); NEVER bypass server 400/403/429/503 rejections
-    var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-    var timeoutId = controller ? setTimeout(function () { controller.abort(); }, 10000) : null;
+    getTurnstileTokenAsync().then(function (cfTok) {
+      var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      var timeoutId = controller ? setTimeout(function () { controller.abort(); }, 10000) : null;
+      var payload = { email: email };
+      if (cfTok) payload.cfTurnstileToken = cfTok;
 
-    fetch('/api/auth/send-otp', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email: email }),
-      signal: controller ? controller.signal : undefined
-    }).then(function (resp) {
-      if (timeoutId) clearTimeout(timeoutId);
-      var ctype = (resp.headers && resp.headers.get && resp.headers.get('content-type')) || '';
-      var isJson = ctype.indexOf('application/json') !== -1;
-      if (!isJson && (resp.status === 404 || resp.status === 405 || resp.status === 501)) {
-        throw new Error('__STATIC_SERVER__');
-      }
-      return resp.json().catch(function () { return null; }).then(function (data) {
-        return { status: resp.status, ok: resp.ok, data: data };
+      return fetch('/api/auth/send-otp', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+        signal: controller ? controller.signal : undefined
+      }).then(function (resp) {
+        if (timeoutId) clearTimeout(timeoutId);
+        var ctype = (resp.headers && resp.headers.get && resp.headers.get('content-type')) || '';
+        var isJson = ctype.indexOf('application/json') !== -1;
+        if (!isJson && (resp.status === 404 || resp.status === 405 || resp.status === 501)) {
+          throw new Error('__STATIC_SERVER__');
+        }
+        return resp.json().catch(function () { return null; }).then(function (data) {
+          return { status: resp.status, ok: resp.ok, data: data };
+        });
+      }).catch(function (err) {
+        if (timeoutId) clearTimeout(timeoutId);
+        throw err;
       });
     }).then(function (res) {
       var data = res && res.data;
@@ -699,7 +874,6 @@
         });
       }
     }).catch(function (err) {
-      if (timeoutId) clearTimeout(timeoutId);
       if (err && err.message === '__STATIC_SERVER__') {
         issueLocalOTP(email, onResult);
         return;
@@ -1917,6 +2091,7 @@
     getCombinedOrders: getUserCombinedOrders,
     updateProfile: updateProfile,
     recordOrder: recordOrder,
+    submitOrder: submitOrder,
     lookupOrder: lookupOrderByNumber,
     openTrackOrderModal: openTrackOrderModal,
     closeTrackOrderModal: closeTrackOrderModal,
