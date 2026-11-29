@@ -43,6 +43,26 @@
     return 'Tk ' + num.toLocaleString('en-US') + '.00 BDT';
   }
 
+  function sanitizeAssetUrl(url) {
+    var fallback = 'extracted_assets/urbain_store/images/backpack/img_01.jpg';
+    if (!url || typeof url !== 'string') return fallback;
+    var trimmed = url.trim();
+    if (/^(?:javascript|vbscript|data):/i.test(trimmed)) return fallback;
+    if (/^https:\/\//i.test(trimmed) || /^[a-z0-9._\/-]+$/i.test(trimmed)) return trimmed;
+    return fallback;
+  }
+
+  function resolveCanonicalUnitPrice(handle, fallbackPrice) {
+    var h = normalizeHandle(handle);
+    var reg = getRegistry();
+    var regItem = h ? reg[h] : null;
+    if (regItem) {
+      var cp = parsePriceNum(regItem.price_num || regItem.price);
+      if (cp > 0) return cp;
+    }
+    return Math.max(0, parsePriceNum(fallbackPrice));
+  }
+
   function loadBag() {
     try {
       var raw = localStorage.getItem(BAG_STORAGE_KEY);
@@ -51,6 +71,17 @@
       if (!Array.isArray(parsed)) return [];
       return parsed.filter(function (item) {
         return item && typeof item.title === 'string' && Number(item.qty) > 0;
+      }).map(function (item) {
+        var normHandle = normalizeHandle(item.handle);
+        return {
+          key: String(item.key || ''),
+          handle: normHandle || String(item.handle || ''),
+          title: item.title,
+          color: item.color || 'Signature',
+          priceNum: resolveCanonicalUnitPrice(normHandle || item.handle, item.priceNum),
+          image: sanitizeAssetUrl(item.image),
+          qty: Math.max(1, Math.min(20, parseInt(item.qty, 10) || 1))
+        };
       });
     } catch (e) {
       return [];
@@ -86,13 +117,14 @@
     var handle = normalizeHandle(payload && (payload.handle || payload.id));
     var regItem = handle ? reg[handle] : null;
 
-    var title = (payload && payload.title) || (regItem && regItem.title) || 'URBAIN Piece';
-    var priceNum = parsePriceNum((payload && (payload.priceNum || payload.price)) || (regItem && (regItem.price_num || regItem.price)));
+    var title = (regItem && regItem.title) || (payload && payload.title) || 'URBAIN Piece';
+    var priceNum = resolveCanonicalUnitPrice(handle, payload && (payload.priceNum || payload.price));
     var color = (payload && payload.color) || 'Signature';
     var rawImage = (payload && payload.image) || (regItem && regItem.images && regItem.images[0]) || '';
-    var image = (window.urbainAccount && typeof window.urbainAccount.resolveExactColorImage === 'function')
+    var resolvedImage = (window.urbainAccount && typeof window.urbainAccount.resolveExactColorImage === 'function')
       ? window.urbainAccount.resolveExactColorImage(handle, color, rawImage)
       : rawImage;
+    var image = sanitizeAssetUrl(resolvedImage);
     var qty = Math.max(1, Math.min(20, parseInt((payload && payload.qty) || 1, 10) || 1));
     var key = (handle || title.toLowerCase()) + '::' + color.toLowerCase();
 
@@ -429,7 +461,7 @@
 
         var img = document.createElement('img');
         img.className = 'ub-item-img';
-        img.src = it.image || 'extracted_assets/urbain_store/images/backpack/img_01.jpg';
+        img.src = sanitizeAssetUrl(it.image);
         img.alt = it.title;
 
         var info = document.createElement('div');

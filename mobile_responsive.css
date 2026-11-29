@@ -3,9 +3,9 @@
    ============================================================================= */
 #site-footer,
 .urbain-footer {
-  background: #182B1F !important;
-  color: #FFFFFF !important;
-  border-top: 1px solid rgba(202, 187, 159, 0.3) !important;
+  background: #F4F2EC !important;
+  color: #182B1F !important;
+  border-top: 1px solid rgba(24, 43, 31, 0.14) !important;
   padding: 5rem 1.5rem 3rem !important;
   position: relative !important;
   overflow: hidden !important;
@@ -37,14 +37,14 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(24, 43, 31, 0.05);
   border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(24, 43, 31, 0.16);
   transition: all 0.25s ease;
 }
 .footer-icon-link:hover {
-  background: rgba(202, 187, 159, 0.2);
-  border-color: #CABB9F;
+  background: rgba(24, 43, 31, 0.11);
+  border-color: #182B1F;
   transform: translateY(-2px);
 }
 .footer-links-columns {
@@ -56,7 +56,7 @@
   font-weight: 700;
   text-align: center;
   letter-spacing: 0.28em;
-  color: rgba(255, 255, 255, 0.035);
+  color: rgba(24, 43, 31, 0.06);
   user-select: none;
   pointer-events: none;
   margin: 3rem 0 1.5rem;

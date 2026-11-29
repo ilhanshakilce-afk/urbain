@@ -132,8 +132,9 @@ html, body {
    ========================================================================== */
 #site-footer,
 footer#site-footer.urbain-footer {
-  background: #182B1F !important;
-  color: #FFFFFF !important;
+  background: #F4F2EC !important;
+  color: #182B1F !important;
+  border-top: 1px solid rgba(24, 43, 31, 0.14) !important;
   padding: 50px 24px 28px !important;
   font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
   box-sizing: border-box !important;
@@ -174,7 +175,7 @@ footer#site-footer.urbain-footer {
 #site-footer .footer-brand-column p {
   font-size: 16px !important;
   line-height: 1.62 !important;
-  color: rgba(255, 255, 255, 0.78) !important;
+  color: rgba(24, 43, 31, 0.82) !important;
   max-width: 32ch !important;
   margin: 0 0 18px 0 !important;
 }
@@ -196,9 +197,9 @@ footer#site-footer.urbain-footer {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
-  background: rgba(255, 255, 255, 0.06) !important;
+  background: rgba(24, 43, 31, 0.05) !important;
   border-radius: 8px !important;
-  border: 1px solid rgba(202, 187, 159, 0.25) !important;
+  border: 1px solid rgba(24, 43, 31, 0.16) !important;
   transition: all 0.25s ease !important;
   text-decoration: none !important;
   padding: 0 !important;
@@ -206,8 +207,8 @@ footer#site-footer.urbain-footer {
 }
 
 #site-footer .footer-icon-link:hover {
-  background: rgba(202, 187, 159, 0.2) !important;
-  border-color: #CABB9F !important;
+  background: rgba(24, 43, 31, 0.11) !important;
+  border-color: #182B1F !important;
   transform: translateY(-2px) !important;
 }
 
@@ -238,7 +239,7 @@ footer#site-footer.urbain-footer {
   font-size: 14.5px !important;
   letter-spacing: 0.14em !important;
   margin: 0 0 14px 0 !important;
-  color: #CABB9F !important;
+  color: #182B1F !important;
   font-weight: 700 !important;
   text-transform: uppercase !important;
 }
@@ -256,6 +257,21 @@ footer#site-footer.urbain-footer {
 #site-footer .footer-links span {
   font-size: 15.5px !important;
   line-height: 1.42 !important;
+  color: rgba(24, 43, 31, 0.84) !important;
+}
+
+#site-footer .footer-links a:hover {
+  color: #182B1F !important;
+}
+
+#site-footer .footer-links a[href*="raw-corporation"],
+#site-footer .footer-links a[href^="tel:"] {
+  color: #7A5C38 !important;
+  font-weight: 600 !important;
+}
+
+#site-footer .footer-links li:first-child span {
+  color: #182B1F !important;
 }
 
 #site-footer .footer-address-nowrap {
@@ -268,8 +284,8 @@ footer#site-footer.urbain-footer {
   font-size: clamp(48px, 9.8vw, 154px) !important;
   font-weight: 800 !important;
   letter-spacing: 0.2em !important;
-  color: #FFFFFF !important;
-  opacity: 0.34 !important;
+  color: #182B1F !important;
+  opacity: 0.08 !important;
   text-align: center !important;
   margin: 34px auto 22px !important;
   line-height: 0.92 !important;
@@ -278,13 +294,13 @@ footer#site-footer.urbain-footer {
 }
 
 #site-footer > .container:last-child {
-  border-top: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-top: 1px solid rgba(24, 43, 31, 0.14) !important;
   padding-top: 20px !important;
 }
 
 #site-footer > .container:last-child p {
   font-size: 14px !important;
-  color: rgba(255, 255, 255, 0.72) !important;
+  color: rgba(24, 43, 31, 0.72) !important;
   margin: 0 !important;
 }
 
