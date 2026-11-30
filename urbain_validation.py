@@ -4,9 +4,13 @@ Enforces strict field allowlists, mass-assignment rejection, E.164/BD phone
 normalization, disposable-email blocking, 64-district checks, authoritative
 server-side pricing, and optional Cloudflare Turnstile verification.
 """
+import hashlib
+import hmac
+import ipaddress
 import json
 import os
 import re
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -33,9 +37,12 @@ FORBIDDEN_PRIVILEGED_KEYS = frozenset({
 
 DISPOSABLE_EMAIL_DOMAINS = frozenset({
     "mailinator.com", "10minutemail.com", "guerrillamail.com", "guerrillamail.info",
-    "tempmail.com", "temp-mail.org", "yopmail.com", "trashmail.com",
-    "sharklasers.com", "dispostable.com", "getnada.com", "fakeinbox.com",
-    "throwawaymail.com", "maildrop.cc", "mintemail.com",
+    "guerrillamailblock.com", "tempmail.com", "temp-mail.org", "tempmail.plus",
+    "tempail.com", "yopmail.com", "yopmail.fr", "yopmail.net", "trashmail.com",
+    "trashmail.net", "sharklasers.com", "dispostable.com", "getnada.com",
+    "fakeinbox.com", "throwawaymail.com", "maildrop.cc", "mintemail.com",
+    "emailondeck.com", "moakt.com", "burnermail.io", "mailnesia.com",
+    "mohmal.com", "inboxbear.com", "spambox.us",
 })
 
 ALLOWED_PAYMENT_METHODS = {
@@ -151,6 +158,11 @@ def normalize_bd_phone10(raw: Any, required: bool = False) -> str:
     elif digits.startswith("0") and len(digits) == 11:
         digits = digits[1:]
     if len(digits) == 10 and re.match(r"^1[3-9]\d{8}$", digits):
+        if len(set(digits[2:])) <= 1:
+            raise ValidationError(
+                "Please enter a real Bangladesh mobile number (repeating dummy numbers are not allowed).",
+                field="phone",
+            )
         return digits
     raise ValidationError(
         "Please enter a valid 11-digit Bangladesh mobile number (e.g. 017XXXXXXXX).",
@@ -181,13 +193,90 @@ def validate_bd_district(raw: Any, required: bool = False) -> str:
     raise ValidationError(f"Unrecognized delivery district: {city}", field="city")
 
 
-def verify_turnstile_if_configured(token: str, client_ip: str) -> None:
+_REPEAT_CHAR_RE = re.compile(r"(.)\1{4,}", re.I)
+_CONSONANT_SMASH_RE = re.compile(r"[bcdfghjklmnpqrstvwxyz]{15,}", re.I)
+_KB_SMASH_RE = re.compile(r"(asdf|qwerty|zxcvbn|qazwsx)", re.I)
+_DUMMY_PHRASES = frozenset({
+    "asdf", "asdfg", "asdfgh", "asdfghjkl", "qwerty", "qwert", "zxcv", "zxcvbn",
+    "test", "test order", "testing", "fake", "fake order", "dummy", "none", "n/a",
+    "na", "nothing", "xyz", "abcde", "abcdef", "12345", "123456",
+})
+
+
+def reject_gibberish_text(val: str, field_name: str, label: str = "Input", min_tokens: int = 1) -> None:
+    """Block spam/bot gibberish: repeated characters, keyboard smashes, or dummy phrases."""
+    txt = str(val or "").strip()
+    low = re.sub(r"\s+", " ", txt.lower())
+    if low in _DUMMY_PHRASES or _REPEAT_CHAR_RE.search(txt) or _KB_SMASH_RE.search(low):
+        raise ValidationError(f"Please enter a valid {label} instead of placeholder or repeated text.", field=field_name)
+    if _CONSONANT_SMASH_RE.search(txt):
+        raise ValidationError(f"Please enter a real readable {label}.", field=field_name)
+    if min_tokens > 1:
+        tokens = [t for t in re.split(r"[\s,./#-]+", txt) if len(t) >= 2]
+        if len(tokens) < min_tokens:
+            raise ValidationError(f"Please provide a complete {label} (e.g. House & Road/Area).", field=field_name)
+
+
+def _resolve_form_timing_policy() -> Tuple[int, bool]:
+    req = os.environ.get("URBAIN_REQUIRE_FORM_TOKEN") == "1" or os.environ.get("URBAIN_ENV", "development").strip().lower() == "production"
+    raw_ms = os.environ.get("URBAIN_MIN_FORM_MS", "").strip()
+    if raw_ms != "":
+        return max(0, int(raw_ms)), req
+    return (800 if req else 0), req
+
+
+def issue_form_timing_token(secret: str, issued_ms: Optional[int] = None) -> str:
+    """Create signed millisecond timestamp token for bot speed-trap validation."""
+    if not secret:
+        return ""
+    ts = int(issued_ms if issued_ms is not None else time.time() * 1000)
+    msg = str(ts).encode("utf-8")
+    sig = hmac.new(secret.encode("utf-8"), msg, hashlib.sha256).hexdigest()[:32]
+    return f"{ts}.{sig}"
+
+
+def verify_form_timing_token(
+    secret: str,
+    token: str,
+    min_wait_ms: int = 800,
+    max_age_sec: int = 3600,
+    required: bool = False,
+) -> None:
+    tok = clean_text(token, 128)
+    if not tok:
+        if required:
+            raise ValidationError("Security timing token required. Please refresh and try again.", status_code=400)
+        return
+    if not secret or "." not in tok:
+        raise ValidationError("Invalid form security token. Please refresh.", status_code=400)
+    ts_str, sig = tok.split(".", 1)
+    if not ts_str.isdigit() or not sig:
+        raise ValidationError("Invalid form security token.", status_code=400)
+    expected_sig = hmac.new(secret.encode("utf-8"), ts_str.encode("utf-8"), hashlib.sha256).hexdigest()[:32]
+    if not hmac.compare_digest(sig, expected_sig):
+        raise ValidationError("Invalid form security token signature.", status_code=400)
+    elapsed_ms = int(time.time() * 1000) - int(ts_str)
+    if elapsed_ms < 0 or elapsed_ms > max_age_sec * 1000:
+        raise ValidationError("Form session expired. Please refresh and submit again.", status_code=400)
+    if min_wait_ms > 0 and elapsed_ms < min_wait_ms:
+        raise ValidationError("Submission was unusually fast. Please wait a second and try again.", status_code=400)
+
+
+def verify_turnstile_if_configured(
+    token: str,
+    client_ip: str,
+    replay_check_fn: Optional[Callable[[str], bool]] = None,
+) -> None:
     secret = os.environ.get("TURNSTILE_SECRET_KEY", "").strip()
     if not secret:
         return
     clean_tok = clean_text(token, 2048)
     if not clean_tok:
         raise ValidationError("Bot verification challenge required.", status_code=403, field="cfTurnstileToken")
+    if replay_check_fn is not None:
+        tok_hash = hashlib.sha256(clean_tok.encode("utf-8")).hexdigest()
+        if not replay_check_fn(tok_hash):
+            raise ValidationError("Bot verification token already used. Please retry.", status_code=403, field="cfTurnstileToken")
 
     form = urllib.parse.urlencode({
         "secret": secret,
@@ -245,13 +334,24 @@ def _resolve_otp_target(body: dict) -> dict:
     }
 
 
-def validate_send_otp(body: dict, client_ip: str) -> dict:
-    allowed = frozenset({"channel", "identifier", "email", "phone", "purpose", "cfTurnstileToken", "website_hp"})
+def validate_send_otp(
+    body: dict,
+    client_ip: str,
+    form_secret: str = "",
+    replay_check_fn: Optional[Callable[[str], bool]] = None,
+) -> dict:
+    allowed = frozenset({"channel", "identifier", "email", "phone", "purpose", "cfTurnstileToken", "website_hp", "formToken"})
     reject_unexpected_keys(body, allowed)
     # Silent honeypot check
     if clean_text(body.get("website_hp", ""), 80):
         raise ValidationError("Invalid request.", status_code=400)
-    verify_turnstile_if_configured(body.get("cfTurnstileToken", ""), client_ip)
+    verify_form_timing_token(
+        form_secret,
+        body.get("formToken", ""),
+        min_wait_ms=_resolve_form_timing_policy()[0],
+        required=_resolve_form_timing_policy()[1],
+    )
+    verify_turnstile_if_configured(body.get("cfTurnstileToken", ""), client_ip, replay_check_fn=replay_check_fn)
     info = _resolve_otp_target(body)
     purpose = clean_text(body.get("purpose", "login"), 24).lower() or "login"
     if purpose not in ("login", "checkout", "link_phone", "link_email"):
@@ -309,6 +409,8 @@ def validate_create_order(
     session_email: str,
     client_ip: str,
     session_phone10: str = "",
+    form_secret: str = "",
+    replay_check_fn: Optional[Callable[[str], bool]] = None,
 ) -> dict:
     # Accept standard checkout keys while ignoring client-computed money/status fields
     allowed = frozenset({
@@ -317,6 +419,7 @@ def validate_create_order(
         "customerName", "phone", "phone10", "email", "city", "area",
         "streetAddress", "deliveryAddress", "billingAddress", "paymentMethod",
         "couponCode", "discountNum", "items", "cfTurnstileToken", "website_hp",
+        "formToken", "clientRequestId",
     })
     reject_unexpected_keys(body, allowed)
 
@@ -324,11 +427,19 @@ def validate_create_order(
         raise ValidationError("Invalid order submission.", status_code=400)
 
     if not is_pos:
-        verify_turnstile_if_configured(body.get("cfTurnstileToken", ""), client_ip)
+        verify_form_timing_token(
+            form_secret,
+            body.get("formToken", ""),
+            min_wait_ms=_resolve_form_timing_policy()[0],
+            required=_resolve_form_timing_policy()[1],
+        )
+        verify_turnstile_if_configured(body.get("cfTurnstileToken", ""), client_ip, replay_check_fn=replay_check_fn)
 
+    max_line_items = 25 if is_pos else 10
+    max_qty = 20 if is_pos else max(1, int(os.environ.get("URBAIN_MAX_QTY_PER_ITEM", "5")))
     items_in = body.get("items")
-    if not isinstance(items_in, list) or not (1 <= len(items_in) <= 25):
-        raise ValidationError("Invalid order items.", field="items")
+    if not isinstance(items_in, list) or not (1 <= len(items_in) <= max_line_items):
+        raise ValidationError(f"Order must include between 1 and {max_line_items} line items.", field="items")
 
     validated_items: List[dict] = []
     subtotal_num = 0
@@ -343,9 +454,9 @@ def validate_create_order(
             if isinstance(raw_qty, str) and raw_qty.isdigit():
                 raw_qty = int(raw_qty)
             else:
-                raise ValidationError("Quantity must be an integer between 1 and 20.", field="items")
-        if not (1 <= raw_qty <= 20):
-            raise ValidationError("Quantity must be between 1 and 20.", field="items")
+                raise ValidationError(f"Quantity must be an integer between 1 and {max_qty}.", field="items")
+        if not (1 <= raw_qty <= max_qty):
+            raise ValidationError(f"Maximum {max_qty} units per item allowed per order.", field="items")
 
         unit_price = int(prod["price_num"])
         if unit_price <= 0:
@@ -407,8 +518,11 @@ def validate_create_order(
     area = clean_text(body.get("area", ""), 80)
     street_addr = clean_text(body.get("streetAddress", ""), 200)
     deliv_raw = clean_text(body.get("deliveryAddress", ""), 240)
-    if channel == "online" and not is_pos and not is_whatsapp_direct and not (deliv_raw or street_addr):
-        raise ValidationError("Delivery address is required.", field="deliveryAddress")
+    if channel == "online" and not is_pos and not is_whatsapp_direct:
+        if not (deliv_raw or street_addr) or len(deliv_raw or street_addr) < 4:
+            raise ValidationError("Delivery address is required.", field="deliveryAddress")
+        reject_gibberish_text(cust_name, "customerName", label="recipient name")
+        reject_gibberish_text(deliv_raw or street_addr, "deliveryAddress", label="delivery address")
     delivery_address = deliv_raw or street_addr or (
         "Banani Flagship Studio" if channel == "store" else ("WhatsApp Concierge Inquiry" if is_whatsapp_direct else "")
     )
@@ -422,8 +536,11 @@ def validate_create_order(
     if raw_coupon and not COUPON_RE.match(raw_coupon):
         raise ValidationError("Invalid promo code format.", field="couponCode")
 
+    client_req_id = re.sub(r"[^A-Za-z0-9_-]", "", clean_text(body.get("clientRequestId", ""), 64))
+
     return {
         "order_no_candidate": req_no,
+        "client_request_id": client_req_id,
         "coupon_code": raw_coupon,
         "channel": channel,
         "status": "Completed" if is_pos else "Order Confirmed",
@@ -528,9 +645,24 @@ def validate_address_payload(body: dict) -> dict:
     }
 
 
-def validate_create_ticket(body: dict) -> dict:
-    allowed = frozenset({"orderNo", "category", "subject", "message"})
+def validate_create_ticket(
+    body: dict,
+    client_ip: str = "",
+    form_secret: str = "",
+    replay_check_fn: Optional[Callable[[str], bool]] = None,
+) -> dict:
+    allowed = frozenset({"orderNo", "category", "subject", "message", "website_hp", "cfTurnstileToken", "formToken"})
     reject_unexpected_keys(body, allowed)
+    if clean_text(body.get("website_hp", ""), 80):
+        raise ValidationError("Invalid ticket submission.", status_code=400)
+    if client_ip:
+        verify_form_timing_token(
+            form_secret,
+            body.get("formToken", ""),
+            min_wait_ms=_resolve_form_timing_policy()[0],
+            required=_resolve_form_timing_policy()[1],
+        )
+        verify_turnstile_if_configured(body.get("cfTurnstileToken", ""), client_ip, replay_check_fn=replay_check_fn)
     order_no = clean_text(body.get("orderNo", ""), 24).upper()
     if not ORDER_NO_RE.match(order_no):
         raise ValidationError("Please select a valid order number.", field="orderNo")
@@ -540,9 +672,11 @@ def validate_create_ticket(body: dict) -> dict:
     subject = clean_text(body.get("subject", ""), 120)
     if len(subject) < 3:
         raise ValidationError("Please provide a short subject.", field="subject")
+    reject_gibberish_text(subject, "subject", label="ticket subject")
     message = clean_text(body.get("message", ""), 800)
     if len(message) < 8:
         raise ValidationError("Please describe your request (at least 8 characters).", field="message")
+    reject_gibberish_text(message, "message", label="support description")
     return {"orderNo": order_no, "category": category, "subject": subject, "message": message}
 
 
@@ -630,9 +764,22 @@ def validate_admin_coupon_toggle(body: dict) -> dict:
     return {"code": code, "active": body["active"]}
 
 
-def validate_coupon_preview(body: dict, resolve_product_fn: Callable[[str, str], Optional[dict]]) -> dict:
-    allowed = frozenset({"code", "items"})
+def validate_coupon_preview(
+    body: dict,
+    resolve_product_fn: Callable[[str, str], Optional[dict]],
+    client_ip: str = "",
+    replay_check_fn: Optional[Callable[[str], bool]] = None,
+    form_secret: str = "",
+) -> dict:
+    allowed = frozenset({"code", "items", "website_hp", "cfTurnstileToken", "formToken"})
     reject_unexpected_keys(body, allowed)
+    if clean_text(body.get("website_hp", ""), 80):
+        raise ValidationError("Invalid promo request.", status_code=400)
+    if form_secret and clean_text(body.get("formToken", ""), 128):
+        min_ms, req_tok = _resolve_form_timing_policy()
+        verify_form_timing_token(form_secret, body.get("formToken", ""), min_wait_ms=min_ms, required=req_tok)
+    if client_ip:
+        verify_turnstile_if_configured(body.get("cfTurnstileToken", ""), client_ip, replay_check_fn=replay_check_fn)
     code = clean_text(body.get("code", ""), 24).upper()
     if not COUPON_RE.match(code):
         raise ValidationError("Invalid promo code format.", field="code")
@@ -675,3 +822,30 @@ def validate_admin_staff_create(body: dict) -> dict:
     if totp and len(totp) < 16:
         raise ValidationError("Optional TOTP Base32 secret must be at least 16 chars.", field="totpSecret")
     return {"staffId": sid, "displayName": dname, "role": role, "passcode": pw, "totpSecret": totp}
+
+
+def validate_blocklist_entry(body: dict) -> dict:
+    allowed = frozenset({"entityType", "entityValue", "reason"})
+    reject_unexpected_keys(body, allowed)
+    etype = clean_text(body.get("entityType", ""), 16).lower()
+    if etype not in ("phone", "email", "ip"):
+        raise ValidationError("Block type must be phone, email, or ip.", field="entityType")
+    raw_val = clean_text(body.get("entityValue", ""), 120)
+    if etype == "phone":
+        digits = re.sub(r"\D", "", raw_val)
+        if digits.startswith("880") and len(digits) == 13:
+            digits = digits[3:]
+        elif digits.startswith("0") and len(digits) == 11:
+            digits = digits[1:]
+        if not (len(digits) == 10 and re.match(r"^1[3-9]\d{8}$", digits)):
+            raise ValidationError("Please enter a valid 11-digit BD mobile number to block.", field="entityValue")
+        norm_val = digits
+    elif etype == "email":
+        norm_val = normalize_and_validate_email(raw_val, required=True)
+    else:
+        try:
+            norm_val = str(ipaddress.ip_address(raw_val))
+        except ValueError:
+            raise ValidationError("Please enter a valid IPv4 or IPv6 address.", field="entityValue")
+    reason = clean_text(body.get("reason", ""), 200) or "Fraud / Fake Order Abuse"
+    return {"entityType": etype, "entityValue": norm_val, "reason": reason}

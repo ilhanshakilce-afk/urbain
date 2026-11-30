@@ -105,6 +105,8 @@ CREATE TABLE IF NOT EXISTS orders (
     billing_address TEXT NOT NULL DEFAULT 'Same as shipping address',
     payment_method TEXT NOT NULL DEFAULT 'Cash on Delivery (COD)',
     payment_status TEXT NOT NULL DEFAULT 'COD_PENDING',
+    risk_score INTEGER NOT NULL DEFAULT 0,
+    risk_flags TEXT NOT NULL DEFAULT '',
     CONSTRAINT chk_orders_channel CHECK (channel IN ('online', 'store')),
     CONSTRAINT chk_orders_stage CHECK (dispatch_stage BETWEEN 1 AND 4),
     CONSTRAINT chk_orders_money CHECK (shipping_fee >= 0 AND subtotal_num >= 0 AND discount_num >= 0 AND total_num = GREATEST(0, subtotal_num - discount_num) + shipping_fee)
@@ -118,6 +120,19 @@ ALTER TABLE sessions ADD COLUMN IF NOT EXISTS admin_role TEXT NOT NULL DEFAULT '
 ALTER TABLE sessions ADD COLUMN IF NOT EXISTS actor_name TEXT NOT NULL DEFAULT '';
 ALTER TABLE orders ADD COLUMN IF NOT EXISTS coupon_code TEXT NOT NULL DEFAULT '';
 ALTER TABLE orders ADD COLUMN IF NOT EXISTS discount_num INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE orders ADD COLUMN IF NOT EXISTS risk_score INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE orders ADD COLUMN IF NOT EXISTS risk_flags TEXT NOT NULL DEFAULT '';
+
+CREATE TABLE IF NOT EXISTS blocked_entities (
+    id BIGSERIAL PRIMARY KEY,
+    entity_type TEXT NOT NULL,
+    entity_value TEXT NOT NULL,
+    reason TEXT NOT NULL DEFAULT '',
+    blocked_by TEXT NOT NULL DEFAULT '',
+    created_at DOUBLE PRECISION NOT NULL,
+    UNIQUE (entity_type, entity_value),
+    CONSTRAINT chk_blocked_type CHECK (entity_type IN ('phone', 'email', 'ip'))
+);
 
 CREATE TABLE IF NOT EXISTS order_items (
     id BIGSERIAL PRIMARY KEY,
@@ -375,6 +390,13 @@ CREATE POLICY audit_logs_insert_policy ON audit_logs
         current_setting('app.is_admin', true) = 'true'
         OR current_setting('app.auth_system', true) = 'true'
     );
+
+ALTER TABLE blocked_entities ENABLE ROW LEVEL SECURITY;
+ALTER TABLE blocked_entities FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS blocked_entities_policy ON blocked_entities;
+CREATE POLICY blocked_entities_policy ON blocked_entities
+    USING (current_setting('app.is_admin', true) = 'true' OR current_setting('app.auth_system', true) = 'true')
+    WITH CHECK (current_setting('app.is_admin', true) = 'true' OR current_setting('app.auth_system', true) = 'true');
 
 -- Optional hardened runtime role (non-superuser, no BYPASSRLS):
 -- Run as DB owner once, then set URBAIN_SKIP_SCHEMA_INIT=1 and use urbain_app in DATABASE_URL:

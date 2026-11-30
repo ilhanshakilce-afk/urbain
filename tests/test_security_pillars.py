@@ -1223,3 +1223,291 @@ def test_phone_otp_login_sms_webotp_and_unverified_phone_idor_block(live_server,
     assert s == 200
 
 
+# =============================================================================
+# 7. 20-PART ANTI-SPAM, ANTI-BOT & FAKE-ORDER DEFENSE SUITE (Parts 1-19)
+# =============================================================================
+def test_anti_spam_bot_layers_1_to_14(live_server, monkeypatch):
+    import time as _t
+
+    port, db, redis_store, _ = live_server
+    monkeypatch.setenv("URBAIN_OTP_COOLDOWN_SEC", "0")
+
+    # Part 1: Trusted Proxy IP extraction rejects spoofed garbage header values
+    assert urbain_server.UrbainProductionHandler._parse_valid_ip("203.0.113.45") == "203.0.113.45"
+    assert urbain_server.UrbainProductionHandler._parse_valid_ip("not-an-ip; drop table") == ""
+    assert urbain_server.UrbainProductionHandler._ip_subnet("203.0.113.45") == "203.0.113.0/24"
+    assert urbain_server.UrbainProductionHandler._ip_subnet("2001:db8:abcd::1") == "2001:db8:abcd::/48"
+
+    # Part 2: Vulnerability scanner UA gate + strict browser UA mode
+    for bad_ua in ("sqlmap/1.7.2", "Nikto/2.5.0", "nuclei/3.1"):
+        s, _, _ = _http_req(port, "GET", "/api/health", headers={"User-Agent": bad_ua})
+        assert s == 403, f"Scanner UA should be blocked: {bad_ua}"
+
+    monkeypatch.setenv("URBAIN_STRICT_BROWSER_UA", "1")
+    s, _, _ = _http_req(port, "POST", "/api/auth/send-otp", body={"email": "ua@example.com"}, headers={"User-Agent": "curl/8.4.0"})
+    assert s == 403
+    s, _, _ = _http_req(
+        port, "POST", "/api/auth/send-otp",
+        body={"email": "ua@example.com"},
+        headers={"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/126.0"},
+    )
+    assert s == 200
+    monkeypatch.delenv("URBAIN_STRICT_BROWSER_UA", raising=False)
+
+    # Part 3: Signed Form-Timing Speed-Trap Challenge (GET /api/security/challenge)
+    s, _, raw = _http_req(port, "GET", "/api/security/challenge")
+    assert s == 200
+    ch = json.loads(raw)
+    assert ch["ok"] is True and ch["formToken"] and ch["minWaitMs"] == 800
+
+    monkeypatch.setenv("URBAIN_REQUIRE_FORM_TOKEN", "1")
+    monkeypatch.setenv("URBAIN_MIN_FORM_MS", "250")
+    # Missing or tampered token blocked (400)
+    s, _, _ = _http_req(port, "POST", "/api/auth/send-otp", body={"email": "speed@example.com"})
+    assert s == 400
+    s, _, _ = _http_req(port, "POST", "/api/auth/send-otp", body={"email": "speed@example.com", "formToken": "0.bad"})
+    assert s == 400
+    # Too-fast instant submission (< 250ms) blocked (400)
+    fast_tok = urbain_validation.issue_form_timing_token(urbain_server.SESSION_SECRET, issued_ms=int(_t.time() * 1000))
+    s, _, _ = _http_req(port, "POST", "/api/auth/send-otp", body={"email": "speed@example.com", "formToken": fast_tok})
+    assert s == 400
+    # Human-paced (> min_ms) signed token accepted cleanly (200)
+    aged_tok = urbain_validation.issue_form_timing_token(urbain_server.SESSION_SECRET, issued_ms=int(_t.time() * 1000) - 2000)
+    s, _, _ = _http_req(port, "POST", "/api/auth/send-otp", body={"email": "speed@example.com", "formToken": aged_tok})
+    assert s == 200
+    monkeypatch.delenv("URBAIN_REQUIRE_FORM_TOKEN", raising=False)
+    monkeypatch.delenv("URBAIN_MIN_FORM_MS", raising=False)
+
+    # Part 4: Turnstile verification + 300s Redis single-use replay prevention
+    assert redis_store.claim_once("turnstile_tok", "cf_tok_unique_001", 300) is True
+    assert redis_store.claim_once("turnstile_tok", "cf_tok_unique_001", 300) is False
+
+    # Part 5: Multi-endpoint invisible honeypot trap (website_hp)
+    tok_cust = _login_customer_otp(port, "honeypot.user@example.com")
+    for path, method, extra_hdrs, payload in [
+        ("/api/auth/send-otp", "POST", {}, {"email": "bot@example.com", "website_hp": "https://spam.invalid"}),
+        ("/api/checkout/preview-coupon", "POST", {"Authorization": f"Bearer {tok_cust}"}, {"code": "SAVE10", "items": [{"handle": "backpack", "qty": 1}], "website_hp": "spam"}),
+        ("/api/account/tickets", "POST", {"Authorization": f"Bearer {tok_cust}"}, {"orderNo": "URB-000001", "category": "Delivery Inquiry", "subject": "Help", "message": "Need shipping help", "website_hp": "bot"}),
+        ("/api/orders", "POST", {"Authorization": f"Bearer {tok_cust}"}, {"customerName": "Bot User", "phone": "01712345678", "city": "Dhaka", "deliveryAddress": "House 12 Banani", "items": [{"handle": "backpack", "qty": 1}], "website_hp": "1"}),
+    ]:
+        s, _, _ = _http_req(port, method, path, body=payload, headers=extra_hdrs)
+        assert s == 400, f"Honeypot should reject {path}"
+
+    # Part 6: /24 Subnet rate-limit burst control (25 req/10m across distinct IPs in same /24 -> 26th 429)
+    monkeypatch.setenv("URBAIN_TRUST_PROXY", "1")
+    for idx in range(25):
+        s, _, _ = _http_req(
+            port, "POST", "/api/auth/send-otp",
+            body={"email": f"sub{idx}@example.com"},
+            headers={"CF-Connecting-IP": f"198.51.100.{idx + 10}"},
+        )
+        assert s == 200
+    s, _, _ = _http_req(
+        port, "POST", "/api/auth/send-otp",
+        body={"email": "sub99@example.com"},
+        headers={"CF-Connecting-IP": "198.51.100.99"},  # Same /24 subnet -> blocked!
+    )
+    assert s == 429
+
+    # Part 7: SMS-spraying multi-phone diversity cap per IP
+    monkeypatch.setenv("URBAIN_MAX_PHONES_PER_IP_HR", "2")
+    spray_hdr = {"CF-Connecting-IP": "192.0.2.55"}
+    for ph in ("01712340001", "01712340002"):
+        s, _, _ = _http_req(port, "POST", "/api/auth/send-otp", body={"channel": "phone", "phone": ph}, headers=spray_hdr)
+        assert s == 200
+    s, _, _ = _http_req(port, "POST", "/api/auth/send-otp", body={"channel": "phone", "phone": "01712340003"}, headers=spray_hdr)
+    assert s == 429
+    monkeypatch.delenv("URBAIN_MAX_PHONES_PER_IP_HR", raising=False)
+    monkeypatch.delenv("URBAIN_TRUST_PROXY", raising=False)
+
+    # Part 8: Uniform zero-enumeration responses on public order tracker
+    s1, _, r1 = _http_req(port, "GET", "/api/orders/track?orderNo=URB-000001")
+    s2, _, r2 = _http_req(port, "GET", "/api/orders/track?orderNo=URB-999999")
+    assert s1 == s2 == 404 and json.loads(r1)["error"] == json.loads(r2)["error"]
+
+    # Part 9: Order Idempotency-Key + 20s rapid double-click fingerprint guard
+    idem_body = {
+        "customerName": "Rafiq Ahmed",
+        "phone": "01722334455",
+        "city": "Dhaka",
+        "deliveryAddress": "House 18, Road 4, Dhanmondi",
+        "paymentMethod": "Cash on Delivery (COD)",
+        "clientRequestId": "idem-key-check-001",
+        "items": [{"handle": "backpack", "color": "Obsidian Black", "qty": 1}],
+    }
+    s, _, raw = _http_req(port, "POST", "/api/orders", body=idem_body, headers={"Authorization": f"Bearer {tok_cust}", "Idempotency-Key": "idem-key-check-001"})
+    assert s == 201, raw
+    s, _, _ = _http_req(port, "POST", "/api/orders", body=idem_body, headers={"Authorization": f"Bearer {tok_cust}", "Idempotency-Key": "idem-key-check-001"})
+    assert s == 409
+
+    # Different clientRequestId + identical order content within dedup window -> also 409!
+    idem_body2 = dict(idem_body, clientRequestId="idem-key-check-002")
+    s, _, _ = _http_req(port, "POST", "/api/orders", body=idem_body2, headers={"Authorization": f"Bearer {tok_cust}"})
+    assert s == 409
+
+    # Part 10-13: Disposable domains, gibberish text filter, repeating synthetic phones & qty hoarding cap
+    monkeypatch.setenv("URBAIN_TRUST_PROXY", "1")
+    for idx, bad_mail in enumerate(("bot@yopmail.com", "spam@maildrop.cc", "test@sharklasers.com")):
+        s, _, _ = _http_req(
+            port, "POST", "/api/auth/send-otp",
+            body={"channel": "email", "email": bad_mail},
+            headers={"CF-Connecting-IP": f"203.0.113.{10 + idx}"},
+        )
+        assert s == 400
+
+    for idx, bad_phone in enumerate(("01700000000", "01811111111", "01999999999")):
+        s, _, _ = _http_req(
+            port, "POST", "/api/auth/send-otp",
+            body={"channel": "phone", "phone": bad_phone},
+            headers={"CF-Connecting-IP": f"203.0.113.{20 + idx}"},
+        )
+        assert s == 400
+
+    for idx, bad_name in enumerate(("asdfasdf", "Test Order", "qqqqq")):
+        s, _, _ = _http_req(
+            port, "POST", "/api/orders",
+            body={
+                "customerName": bad_name,
+                "phone": "01722334466",
+                "city": "Dhaka",
+                "deliveryAddress": "House 18, Road 4, Banani",
+                "items": [{"handle": "backpack", "qty": 1}],
+            },
+            headers={"Authorization": f"Bearer {tok_cust}", "CF-Connecting-IP": f"203.0.113.{30 + idx}"},
+        )
+        assert s == 400, f"Gibberish name should fail: {bad_name}"
+
+    s, _, _ = _http_req(
+        port, "POST", "/api/orders",
+        body={
+            "customerName": "Hoarder Buyer",
+            "phone": "01722334477",
+            "city": "Dhaka",
+            "deliveryAddress": "House 19, Road 4, Banani",
+            "items": [{"handle": "backpack", "qty": 6}],  # Exceeds URBAIN_MAX_QTY_PER_ITEM=5 online
+        },
+        headers={"Authorization": f"Bearer {tok_cust}", "CF-Connecting-IP": "203.0.113.40"},
+    )
+    assert s == 400
+
+    # Part 14: Oversize JSON body (413) & Deep nesting DoS check (400)
+    huge_payload = {"email": "x@example.com", "pad": "A" * 40000}
+    s, _, _ = _http_req(port, "POST", "/api/auth/send-otp", body=huge_payload, headers={"CF-Connecting-IP": "203.0.113.50"})
+    assert s == 413
+
+    nested: dict = {"email": "x@example.com"}
+    cur = nested
+    for _ in range(18):
+        cur["sub"] = {}
+        cur = cur["sub"]
+    s, _, _ = _http_req(port, "POST", "/api/auth/send-otp", body=nested, headers={"CF-Connecting-IP": "203.0.113.51"})
+    assert s == 400
+    monkeypatch.delenv("URBAIN_TRUST_PROXY", raising=False)
+
+    # Part 18: Safe edge crawler/security discovery files vs dotfile blocks
+    s, hdrs, robots = _http_req(port, "GET", "/robots.txt")
+    assert s == 200 and b"Disallow: /admin.html" in robots
+    s, hdrs, sec_txt = _http_req(port, "GET", "/.well-known/security.txt")
+    assert s == 200 and b"mailto:security@urbain-bd.com" in sec_txt
+    s, _, _ = _http_req(port, "GET", "/.env")
+    assert s in (403, 404)
+
+
+def test_cod_fraud_risk_rto_and_blocklist_layers_15_to_19(live_server, monkeypatch):
+    port, _, _, _ = live_server
+    monkeypatch.setenv("URBAIN_OTP_COOLDOWN_SEC", "0")
+    monkeypatch.setenv("URBAIN_ORDER_DEDUP_SEC", "0")
+
+    # Buyer creates unlinked email-only session and places high-value COD order (>= 10,000 Tk -> score 60)
+    tok_buyer = _login_customer_otp(port, "riskbuyer@example.com")
+    s, _, raw = _http_req(
+        port, "POST", "/api/orders",
+        body={
+            "customerName": "High Value Buyer",
+            "phone": "01812349988",
+            "city": "Dhaka",
+            "deliveryAddress": "House 90, Road 11, Banani",
+            "paymentMethod": "Cash on Delivery (COD)",
+            "items": [{"handle": "backpack", "qty": 3}],  # 10470 Tk + 60 shipping >= 10000
+        },
+        headers={"Authorization": f"Bearer {tok_buyer}"},
+    )
+    assert s == 201, raw
+    ord1 = json.loads(raw)["order"]
+    assert ord1["riskScore"] >= 60
+    assert "HIGH_VALUE_COD" in ord1["riskFlags"]
+    assert "UNVERIFIED_PHONE_COD" in ord1["riskFlags"]
+
+    # Place 2nd COD order and Admin marks both orders as CANCELLED (RTO)
+    s, _, raw = _http_req(
+        port, "POST", "/api/orders",
+        body={
+            "customerName": "High Value Buyer",
+            "phone": "01812349988",
+            "city": "Dhaka",
+            "deliveryAddress": "House 90, Road 11, Banani",
+            "paymentMethod": "Cash on Delivery (COD)",
+            "items": [{"handle": "crest-pouch", "qty": 1}],
+        },
+        headers={"Authorization": f"Bearer {tok_buyer}"},
+    )
+    assert s == 201, raw
+    ord2 = json.loads(raw)["order"]
+
+    s, _, raw = _http_req(port, "POST", "/api/admin/login", body={"passcode": "urbain2026"})
+    assert s == 200
+    adm_tok = json.loads(raw)["token"]
+    for ono in (ord1["orderNo"], ord2["orderNo"]):
+        s, _, _ = _http_req(
+            port, "PATCH", "/api/admin/orders",
+            body={"orderNo": ono, "dispatchStage": 1, "courierNote": "Cancelled RTO", "paymentStatus": "CANCELLED"},
+            headers={"Authorization": f"Bearer {adm_tok}"},
+        )
+        assert s == 200
+
+    # Part 16: 3rd COD order triggers automated RTO block (403)
+    s, _, raw = _http_req(
+        port, "POST", "/api/orders",
+        body={
+            "customerName": "High Value Buyer",
+            "phone": "01812349988",
+            "city": "Dhaka",
+            "deliveryAddress": "House 90, Road 11, Banani",
+            "paymentMethod": "Cash on Delivery (COD)",
+            "items": [{"handle": "backpack", "qty": 1}],
+        },
+        headers={"Authorization": f"Bearer {tok_buyer}"},
+    )
+    assert s == 403, f"Expected RTO auto-block 403, got {s}: {raw}"
+
+    # Part 17 & 19: Persistent Admin Blocklist CRUD + Enforcement + Unblock
+    s, _, raw = _http_req(
+        port, "POST", "/api/admin/blocklist",
+        body={"entityType": "phone", "entityValue": "01911223344", "reason": "Confirmed fake COD abuser"},
+        headers={"Authorization": f"Bearer {adm_tok}"},
+    )
+    assert s == 201, raw
+    entry = json.loads(raw)["entry"]
+    assert entry["entityType"] == "phone" and entry["entityValue"] == "1911223344"
+
+    # Blocked phone rejected on OTP send (403)
+    s, _, _ = _http_req(port, "POST", "/api/auth/send-otp", body={"channel": "phone", "phone": "01911223344"})
+    assert s == 403
+
+    # List blocklist & remove entry -> OTP allowed again + audit trail recorded
+    s, _, raw = _http_req(port, "GET", "/api/admin/blocklist", headers={"Authorization": f"Bearer {adm_tok}"})
+    assert s == 200 and any(e["id"] == entry["id"] for e in json.loads(raw)["entries"])
+
+    s, _, _ = _http_req(port, "DELETE", f"/api/admin/blocklist?id={entry['id']}", body={}, headers={"Authorization": f"Bearer {adm_tok}"})
+    assert s == 200
+
+    s, _, _ = _http_req(port, "POST", "/api/auth/send-otp", body={"channel": "phone", "phone": "01911223344"})
+    assert s == 200
+
+    s, _, raw = _http_req(port, "GET", "/api/admin/audit-logs", headers={"Authorization": f"Bearer {adm_tok}"})
+    assert s == 200
+    actions = {lg["action"] for lg in json.loads(raw)["logs"]}
+    assert "admin_blocklist_added" in actions and "admin_blocklist_removed" in actions
+
+
+

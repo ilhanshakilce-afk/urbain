@@ -706,12 +706,17 @@
     var orderNo = payload.orderNo ? String(payload.orderNo).toUpperCase() : generateUniqueOrderNo(gdb);
     var apiBody = buildOrderApiBody(payload, orderNo, now);
 
-    var sendBody = Object.assign({}, apiBody);
-    getTurnstileTokenAsync().then(function (cfTok) {
+    var reqId = payload.clientRequestId || generateClientRequestId();
+    var sendBody = Object.assign({}, apiBody, { clientRequestId: reqId });
+    if (payload.website_hp !== undefined) sendBody.website_hp = String(payload.website_hp || '');
+    Promise.all([getTurnstileTokenAsync(), fetchFormChallengeToken()]).then(function (tokens) {
+      var cfTok = tokens[0];
+      var fTok = payload.formToken || tokens[1];
       if (cfTok) sendBody.cfTurnstileToken = cfTok;
+      if (fTok) sendBody.formToken = fTok;
       return fetch('/api/orders', {
         method: 'POST',
-        headers: apiHeaders(),
+        headers: Object.assign({}, apiHeaders(), { 'Idempotency-Key': reqId }),
         body: JSON.stringify(sendBody)
       });
     }).then(function (resp) {
@@ -794,6 +799,33 @@
     clearLocalAuthStorage();
     syncHeaderAccountIcons();
     window.dispatchEvent(new CustomEvent('urbain:account-logged-out'));
+  }
+
+  // ---------- Signed Form-Timing Challenge & Idempotency Tokens ----------
+  var _formTokenPromise = null;
+  function fetchFormChallengeToken(forceRefresh) {
+    if (!hasDynamicBackend()) return Promise.resolve('');
+    if (!forceRefresh && _formTokenPromise) return _formTokenPromise;
+    _formTokenPromise = fetch('/api/security/challenge')
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { return (d && d.formToken) ? String(d.formToken).trim() : ''; })
+      .catch(function () { return ''; });
+    return _formTokenPromise;
+  }
+
+  function generateClientRequestId() {
+    try {
+      if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+        return window.crypto.randomUUID();
+      }
+    } catch (e) {}
+    return 'req_' + Date.now() + '_' + Math.random().toString(36).slice(2, 10);
+  }
+
+  function getSecurityTokensAsync() {
+    return Promise.all([getTurnstileTokenAsync(), fetchFormChallengeToken()]).then(function (res) {
+      return { cfTurnstileToken: res[0] || '', formToken: res[1] || '' };
+    });
   }
 
   // ---------- Optional Cloudflare Turnstile Token Loader (Active only when TURNSTILE_SITE_KEY is configured) ----------
@@ -971,7 +1003,10 @@
   }
 
   function requestAuthOTP(channel, rawIdentifier, purposeOrCb, maybeCb) {
-    var purpose = typeof purposeOrCb === 'string' ? purposeOrCb : 'login';
+    var extraOpts = (purposeOrCb && typeof purposeOrCb === 'object') ? purposeOrCb : {};
+    var purpose = typeof purposeOrCb === 'string'
+      ? purposeOrCb
+      : (extraOpts.purpose || 'login');
     var onResult = typeof purposeOrCb === 'function' ? purposeOrCb : maybeCb;
     if (typeof onResult !== 'function') onResult = function () {};
 
@@ -986,7 +1021,9 @@
       return;
     }
 
-    getTurnstileTokenAsync().then(function (cfTok) {
+    Promise.all([getTurnstileTokenAsync(), fetchFormChallengeToken()]).then(function (tokens) {
+      var cfTok = tokens[0];
+      var fTok = extraOpts.formToken || tokens[1];
       var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
       var timeoutId = controller ? setTimeout(function () { controller.abort(); }, 10000) : null;
       var payload = {
@@ -997,6 +1034,8 @@
       if (resolved.channel === 'phone') payload.phone = '0' + resolved.phone10;
       else payload.email = resolved.email;
       if (cfTok) payload.cfTurnstileToken = cfTok;
+      if (fTok) payload.formToken = fTok;
+      if (extraOpts.website_hp !== undefined) payload.website_hp = String(extraOpts.website_hp || '');
 
       return fetch('/api/auth/send-otp', {
         method: 'POST',
@@ -1668,7 +1707,6 @@
 
       form.addEventListener('submit', function (e) {
         e.preventDefault();
-        if (hpInput.value) return;
         var raw = (activeChannel === 'phone' ? phoneInput.value : emailInput.value).trim();
         if (!raw) {
           errP.textContent = activeChannel === 'phone'
@@ -1686,7 +1724,7 @@
         btn.disabled = true;
         btn.textContent = 'SENDING CODE...';
 
-        requestAuthOTP(activeChannel, raw, 'login', function (res) {
+        requestAuthOTP(activeChannel, raw, { purpose: 'login', website_hp: hpInput.value || '' }, function (res) {
           btn.disabled = false;
           btn.textContent = 'SEND VERIFICATION CODE';
           if (!res.ok) {
@@ -2445,6 +2483,11 @@
         setTimeout(function () { openTrackOrderModal(trk); }, 120);
       }
     } catch (e) {}
+
+    // Pre-warm signed timing challenge on page load
+    if (hasDynamicBackend()) {
+      fetchFormChallengeToken();
+    }
   }
 
   window.urbainAccount = {
@@ -2474,6 +2517,9 @@
     mountSplitAuthWidget: mountSplitAuthWidget,
     districtsMap: BD_DISTRICTS_AREAS,
     apiFetch: apiFetch,
+    fetchFormChallengeToken: fetchFormChallengeToken,
+    generateClientRequestId: generateClientRequestId,
+    getSecurityTokensAsync: getSecurityTokensAsync,
     normalizeBDPhoneDigits: normalizeBDPhoneDigits,
     formatDisplayPhone: formatDisplayPhone,
     formatBDT: formatBDT,

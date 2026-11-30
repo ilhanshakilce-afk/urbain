@@ -96,6 +96,8 @@ def test_e2e_storefront_nonce_csp_search_and_collection_filters(e2e_server, chro
     assert csp_violations == []
     assert page_errors == []
 
+
+
     # Open search drawer via CSP-delegated header icon click
     page.click('.header-utility-icons a[title="Search"]')
     page.wait_for_selector("#urbain-search-drawer.open, #urbain-search-input")
@@ -226,6 +228,8 @@ def test_e2e_pdp_checkout_otp_tamper_resistance_and_track(e2e_server, chrome_pag
     assert page_errors == []
 
 
+
+
 def test_e2e_admin_dashboard_pos_and_mobile_viewport(e2e_server, chrome_page):
     base_url, db, _ = e2e_server
     context, page, page_errors, csp_violations = chrome_page
@@ -303,6 +307,8 @@ def test_e2e_admin_dashboard_pos_and_mobile_viewport(e2e_server, chrome_page):
     assert mob_errors == []
     assert csp_violations == []
     assert page_errors == []
+
+
 
 
 def test_e2e_customer_and_admin_dashboards_full_flow(e2e_server, chrome_page):
@@ -512,6 +518,8 @@ def test_e2e_customer_and_admin_dashboards_full_flow(e2e_server, chrome_page):
     assert page_errors == []
 
 
+
+
 def test_e2e_preorder_phone_otp_checkout_and_bag_gate(e2e_server, chrome_page):
     base_url, _, _ = e2e_server
     _, page, page_errors, csp_violations = chrome_page
@@ -598,5 +606,103 @@ def test_e2e_preorder_phone_otp_checkout_and_bag_gate(e2e_server, chrome_page):
 
     assert csp_violations == []
     assert page_errors == []
+
+
+def test_e2e_anti_spam_honeypot_fraud_score_and_admin_blocklist(e2e_server, chrome_page):
+    base_url, _, _ = e2e_server
+    _, page, page_errors, csp_violations = chrome_page
+
+    # 1. Verify robots.txt served safely & add backpack to cart
+    page.goto(f"{base_url}/robots.txt", wait_until="domcontentloaded")
+    assert "Disallow: /admin.html" in page.locator("body").text_content()
+
+    page.goto(f"{base_url}/product.html?handle=backpack", wait_until="domcontentloaded")
+    page.wait_for_load_state("load")
+    page.wait_for_selector("#pdp-add-to-cart-btn")
+    page.click("#pdp-add-to-cart-btn")
+    page.wait_for_timeout(150)
+
+    # Set qty=3 (10,470 Tk COD -> triggers HIGH_VALUE_COD + UNVERIFIED_PHONE_COD risk score)
+    page.evaluate(
+        """() => {
+          const bag = JSON.parse(localStorage.getItem('urbain_shopping_bag_v1') || '[]');
+          if (bag.length) { bag[0].qty = 3; localStorage.setItem('urbain_shopping_bag_v1', JSON.stringify(bag)); }
+        }"""
+    )
+
+    page.goto(f"{base_url}/checkout.html", wait_until="domcontentloaded")
+    page.wait_for_load_state("load")
+
+    # Confirm invisible checkout honeypot exists and sits off-screen
+    hp_box = page.locator("#co-website-hp").bounding_box()
+    assert hp_box is not None and hp_box["x"] < -1000
+
+    # Sign in with Email OTP inside checkout
+    page.click("#co-auth-tab-email")
+    page.fill("#co-contact-email-input", "fraud.check@example.com")
+    page.click("#co-send-otp-btn")
+    page.wait_for_selector(".ua-mail-toast-digits", state="visible", timeout=5000)
+    code = page.locator(".ua-mail-toast-digits").text_content().strip()
+    boxes = page.locator(".co-otp-box")
+    for idx, ch in enumerate(code):
+        boxes.nth(idx).fill(ch)
+    page.wait_for_selector(".co-verified-tag", state="visible", timeout=8000)
+
+    # Submit high-value COD order with unverified phone
+    page.fill("#co-fname", "Jamil")
+    page.fill("#co-lname", "Chowdhury")
+    page.fill("#co-address", "House 44, Road 10, Gulshan")
+    page.select_option("#co-city", "Dhaka")
+    page.fill("#co-phone", "01988776655")
+    page.click("#co-complete-btn")
+    page.wait_for_selector("#co-success-wrap", state="visible", timeout=8000)
+    order_no = page.locator("#co-confirmed-order-no").text_content().strip()
+
+    # 2. Admin logs in, sees Risk Score chip on order card, blocks Phone, verifies 403 block, then unblocks
+    page.goto(f"{base_url}/admin.html", wait_until="domcontentloaded")
+    page.wait_for_load_state("load")
+    page.wait_for_selector("#ad-passcode-input", state="visible", timeout=5000)
+    page.fill("#ad-passcode-input", "urbain2026")
+    page.click('#ad-login-form button[type="submit"]')
+    page.wait_for_selector("#ad-main-panel", state="visible", timeout=5000)
+    page.wait_for_selector(".ad-order-card", state="visible", timeout=5000)
+
+    cards_text = page.locator("#ad-orders-list").text_content()
+    assert order_no in cards_text
+    assert "Risk: 60/100" in cards_text or "HIGH_VALUE_COD" in cards_text
+
+    # Block Phone via one-click button on order card and confirm in Blocklist & Fraud tab
+    page.locator(".ad-order-card", has_text=order_no).locator('button:has-text("Block Phone")').click()
+    page.wait_for_timeout(250)
+    page.click("#ad-tab-blocklist-btn")
+    page.wait_for_selector("#ad-blocklist-tbody tr", state="visible", timeout=5000)
+    assert "1988776655" in page.locator("#ad-blocklist-tbody").text_content()
+
+    # Blocked buyer phone receives security restriction error on OTP send
+    page.goto(f"{base_url}/checkout.html", wait_until="domcontentloaded")
+    page.wait_for_load_state("load")
+    page.evaluate("() => window.urbainAccount && window.urbainAccount.logout()")
+    page.wait_for_timeout(150)
+    page.click("#co-auth-tab-phone")
+    page.fill("#co-contact-phone-input", "01988776655")
+    page.click("#co-send-otp-btn")
+    page.wait_for_timeout(300)
+    assert "restricted" in page.locator("#co-contact-card").text_content().lower()
+
+    # Unblock inside Admin Portal cleanly
+    page.goto(f"{base_url}/admin.html", wait_until="domcontentloaded")
+    page.wait_for_load_state("load")
+    page.wait_for_selector("#ad-main-panel", state="visible", timeout=5000)
+    page.click("#ad-tab-blocklist-btn")
+    page.wait_for_selector('#ad-blocklist-tbody button:has-text("Unblock")', state="visible", timeout=5000)
+    page.locator("#ad-blocklist-tbody tr", has_text="1988776655").locator('button:has-text("Unblock")').click()
+    page.wait_for_timeout(250)
+    assert "Unblocked" in page.locator("#ad-blocklist-feedback").text_content()
+
+    assert csp_violations == []
+    assert page_errors == []
+
+
+
 
 

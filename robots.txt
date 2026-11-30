@@ -1,2 +1,23 @@
 User-agent: *
 Allow: /
+Allow: /index.html
+Allow: /shop.html
+Allow: /product.html
+Disallow: /admin.html
+Disallow: /checkout.html
+Disallow: /account.html
+Disallow: /api/
+Disallow: /data/
+Disallow: /.git/
+Disallow: /*.py$
+Disallow: /*.sql$
+Disallow: /*.db$
+
+User-agent: GPTBot
+Disallow: /admin.html
+Disallow: /account.html
+Disallow: /checkout.html
+Disallow: /api/
+
+User-agent: CCBot
+Disallow: /

@@ -1339,6 +1339,10 @@
           <div class="acc-settings-wrap">
             <h2 class="acc-pane-title" style="margin-bottom: 18px;">Returns &amp; Concierge Support</h2>
             <form id="acc-ticket-form" style="margin-bottom:26px;" noValidate>
+              <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;opacity:0;" aria-hidden="true">
+                <label for="acc-tkt-hp">Leave this field empty</label>
+                <input type="text" id="acc-tkt-hp" name="website_hp" tabindex="-1" autocomplete="off">
+              </div>
               <div class="acc-row-2">
                 <div>
                   <label class="acc-label" for="acc-tkt-order">Verified Order Number*</label>
@@ -2333,14 +2337,21 @@
           e.preventDefault();
           tktFb.className = 'acc-feedback-msg';
           tktFb.textContent = 'Submitting...';
-          window.urbainAccount.apiFetch('/api/account/tickets', {
-            method: 'POST',
-            body: JSON.stringify({
-              orderNo: document.getElementById('acc-tkt-order').value,
-              category: document.getElementById('acc-tkt-category').value,
-              subject: document.getElementById('acc-tkt-subject').value.trim(),
-              message: document.getElementById('acc-tkt-message').value.trim()
-            })
+          var hpEl = document.getElementById('acc-tkt-hp');
+          var tktPayload = {
+            orderNo: document.getElementById('acc-tkt-order').value,
+            category: document.getElementById('acc-tkt-category').value,
+            subject: document.getElementById('acc-tkt-subject').value.trim(),
+            message: document.getElementById('acc-tkt-message').value.trim(),
+            website_hp: hpEl ? hpEl.value : ''
+          };
+          window.urbainAccount.getSecurityTokensAsync().then(function (sec) {
+            if (sec && sec.cfTurnstileToken) tktPayload.cfTurnstileToken = sec.cfTurnstileToken;
+            if (sec && sec.formToken) tktPayload.formToken = sec.formToken;
+            return window.urbainAccount.apiFetch('/api/account/tickets', {
+              method: 'POST',
+              body: JSON.stringify(tktPayload)
+            });
           }).then(function (r) {
             return r.json().then(function (d) { return { ok: r.ok, data: d }; });
           }).then(function (res) {

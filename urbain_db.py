@@ -328,7 +328,9 @@ class UrbainDB:
                         delivery_address TEXT NOT NULL DEFAULT '',
                         billing_address TEXT NOT NULL DEFAULT 'Same as shipping address',
                         payment_method TEXT NOT NULL DEFAULT 'Cash on Delivery (COD)',
-                        payment_status TEXT NOT NULL DEFAULT 'COD_PENDING'
+                        payment_status TEXT NOT NULL DEFAULT 'COD_PENDING',
+                        risk_score INTEGER NOT NULL DEFAULT 0,
+                        risk_flags TEXT NOT NULL DEFAULT ''
                     );
 
                     CREATE TABLE IF NOT EXISTS order_items (
@@ -392,6 +394,16 @@ class UrbainDB:
                         created_at REAL NOT NULL
                     );
 
+                    CREATE TABLE IF NOT EXISTS blocked_entities (
+                        id INTEGER PRIMARY KEY AUTOINCREMENT,
+                        entity_type TEXT NOT NULL,
+                        entity_value TEXT NOT NULL,
+                        reason TEXT NOT NULL DEFAULT '',
+                        blocked_by TEXT NOT NULL DEFAULT '',
+                        created_at REAL NOT NULL,
+                        UNIQUE (entity_type, entity_value)
+                    );
+
                     CREATE INDEX IF NOT EXISTS idx_orders_email ON orders(email);
                     CREATE INDEX IF NOT EXISTS idx_orders_phone10 ON orders(phone10);
                     CREATE INDEX IF NOT EXISTS idx_orders_ts ON orders(timestamp DESC);
@@ -402,6 +414,7 @@ class UrbainDB:
                     CREATE INDEX IF NOT EXISTS idx_tickets_order ON support_tickets(order_no);
                     CREATE INDEX IF NOT EXISTS idx_redemptions_code_email ON coupon_redemptions(coupon_code, email);
                     CREATE INDEX IF NOT EXISTS idx_audit_ts ON audit_logs(created_at DESC);
+                    CREATE INDEX IF NOT EXISTS idx_blocked_lookup ON blocked_entities(entity_type, entity_value);
                     """
                 )
                 # Graceful column migrations for pre-existing local SQLite databases
@@ -419,6 +432,10 @@ class UrbainDB:
                     conn.execute("ALTER TABLE orders ADD COLUMN coupon_code TEXT NOT NULL DEFAULT ''")
                 if "discount_num" not in cols_orders:
                     conn.execute("ALTER TABLE orders ADD COLUMN discount_num INTEGER NOT NULL DEFAULT 0")
+                if "risk_score" not in cols_orders:
+                    conn.execute("ALTER TABLE orders ADD COLUMN risk_score INTEGER NOT NULL DEFAULT 0")
+                if "risk_flags" not in cols_orders:
+                    conn.execute("ALTER TABLE orders ADD COLUMN risk_flags TEXT NOT NULL DEFAULT ''")
                 cols_sess = {r["name"] for r in conn.execute("PRAGMA table_info(sessions)").fetchall()}
                 if "token_hash" not in cols_sess and "token" in cols_sess:
                     conn.execute("DROP TABLE sessions")
@@ -1149,6 +1166,78 @@ class UrbainDB:
             row = cur.fetchone()
         return self._format_ticket(dict(row))
 
+    # ---------------- Security Blocklist (Phone / Email / IP) ----------------
+    def is_blocked(self, email: str = "", phone10: str = "", ip_addr: str = "") -> Optional[dict]:
+        pairs: List[tuple] = []
+        em = str(email or "").strip().lower()
+        if em and "@" in em:
+            pairs.append(("email", em))
+        p10 = str(phone10 or "").strip()
+        if p10:
+            pairs.append(("phone", p10))
+        ip_s = str(ip_addr or "").strip()
+        if ip_s:
+            pairs.append(("ip", ip_s))
+        if not pairs:
+            return None
+        conds = " OR ".join("(entity_type = %s AND entity_value = %s)" for _ in pairs)
+        params: List[str] = []
+        for et, ev in pairs:
+            params.extend((et, ev))
+        with self._conn(auth_system=True) as cur:
+            cur.execute(f"SELECT id, entity_type, entity_value, reason FROM blocked_entities WHERE {conds} LIMIT 1", tuple(params))
+            r = cur.fetchone()
+            return dict(r) if r else None
+
+    def list_blocked_entities(self) -> List[dict]:
+        with self._conn(is_admin=True) as cur:
+            cur.execute("SELECT id, entity_type, entity_value, reason, blocked_by, created_at FROM blocked_entities ORDER BY created_at DESC LIMIT 200")
+            rows = cur.fetchall()
+        return [
+            {
+                "id": int(r["id"]),
+                "entityType": r["entity_type"],
+                "entityValue": r["entity_value"],
+                "reason": r["reason"],
+                "blockedBy": r["blocked_by"],
+                "createdAt": float(r["created_at"]),
+            }
+            for r in rows
+        ]
+
+    def add_blocked_entity(self, entity_type: str, entity_value: str, reason: str, blocked_by: str) -> dict:
+        now_s = time.time()
+        with self._conn(is_admin=True) as cur:
+            cur.execute(
+                """
+                INSERT INTO blocked_entities (entity_type, entity_value, reason, blocked_by, created_at)
+                VALUES (%s, %s, %s, %s, %s)
+                ON CONFLICT (entity_type, entity_value) DO UPDATE SET
+                    reason = EXCLUDED.reason,
+                    blocked_by = EXCLUDED.blocked_by,
+                    created_at = EXCLUDED.created_at
+                """,
+                (entity_type, entity_value, reason, blocked_by, now_s),
+            )
+            cur.execute(
+                "SELECT id, entity_type, entity_value, reason, blocked_by, created_at FROM blocked_entities WHERE entity_type = %s AND entity_value = %s",
+                (entity_type, entity_value),
+            )
+            r = cur.fetchone()
+        return {
+            "id": int(r["id"]),
+            "entityType": r["entity_type"],
+            "entityValue": r["entity_value"],
+            "reason": r["reason"],
+            "blockedBy": r["blocked_by"],
+            "createdAt": float(r["created_at"]),
+        }
+
+    def remove_blocked_entity(self, entity_id: int) -> bool:
+        with self._conn(is_admin=True) as cur:
+            cur.execute("DELETE FROM blocked_entities WHERE id = %s", (entity_id,))
+            return cur.rowcount > 0
+
     # ---------------- Orders ----------------
     def create_order(self, order_data: dict, is_pos: bool) -> dict:
         now_s = time.time()
@@ -1160,17 +1249,73 @@ class UrbainDB:
         redemption_actor = account_key or email_val or "pos@urbain"
 
         with self._conn(user_email=account_key or email_val, user_phone10=p10, is_admin=is_pos, auth_system=True) as cur:
-            # 0. Anti-Fake COD Abuse Cap per phone
-            if not is_pos and order_data["payment_method"] == "Cash on Delivery (COD)" and p10:
-                max_active_cod = max(1, int(os.environ.get("URBAIN_MAX_ACTIVE_COD", "5")))
-                cur.execute(
-                    "SELECT COUNT(*) AS cnt FROM orders WHERE phone10 = %s AND payment_method = 'Cash on Delivery (COD)' AND dispatch_stage < 4",
-                    (p10,),
-                )
-                if int(cur.fetchone()["cnt"]) >= max_active_cod:
+            # 0. Anti-Fake COD Abuse Cap, RTO Blocklist & Deterministic Risk Scoring
+            risk_score = 0
+            risk_flags: List[str] = []
+            if not is_pos and order_data["payment_method"] == "Cash on Delivery (COD)":
+                if p10:
+                    max_active_cod = max(1, int(os.environ.get("URBAIN_MAX_ACTIVE_COD", "5")))
+                    cur.execute(
+                        "SELECT COUNT(*) AS cnt FROM orders WHERE phone10 = %s AND payment_method = 'Cash on Delivery (COD)' AND dispatch_stage < 4 AND payment_status NOT IN ('CANCELLED', 'REFUNDED')",
+                        (p10,),
+                    )
+                    active_cod_cnt = int(cur.fetchone()["cnt"])
+                    if active_cod_cnt >= max_active_cod:
+                        raise DomainError(
+                            "Maximum active Cash-on-Delivery orders reached for this mobile number. Please complete existing deliveries or pay online.",
+                            429,
+                        )
+                    day_ago_ms = now_ms - 86_400_000
+                    cur.execute(
+                        "SELECT COUNT(*) AS cnt FROM orders WHERE phone10 = %s AND payment_method = 'Cash on Delivery (COD)' AND timestamp >= %s AND dispatch_stage < 4",
+                        (p10, day_ago_ms),
+                    )
+                    if int(cur.fetchone()["cnt"]) >= 1:
+                        risk_score += 35
+                        risk_flags.append("REPEAT_COD_24H")
+
+                # Prior RTO / Cancelled History check across phone or email
+                rto_clauses: List[str] = []
+                rto_params: List[Any] = []
+                if p10:
+                    rto_clauses.append("phone10 = %s")
+                    rto_params.append(p10)
+                if email_val:
+                    rto_clauses.append("email = %s")
+                    rto_params.append(email_val)
+                if rto_clauses:
+                    cur.execute(
+                        f"SELECT COUNT(*) AS cnt FROM orders WHERE ({' OR '.join(rto_clauses)}) AND payment_status IN ('CANCELLED', 'REFUNDED')",
+                        tuple(rto_params),
+                    )
+                    prior_rto = int(cur.fetchone()["cnt"])
+                    rto_block = max(1, int(os.environ.get("URBAIN_RTO_BLOCK_COUNT", "2")))
+                    if prior_rto >= rto_block:
+                        raise DomainError(
+                            "Cash on Delivery is unavailable for this account due to prior cancelled/unfulfilled orders. Please pay online or choose Store Pickup.",
+                            403,
+                        )
+                    if prior_rto >= 1:
+                        risk_score += 45
+                        risk_flags.append("PRIOR_RTO_HISTORY")
+
+                est_total = int(order_data["subtotal_num"]) + int(order_data["shipping_fee"])
+                if est_total >= 10000:
+                    risk_score += 40
+                    risk_flags.append("HIGH_VALUE_COD")
+                if est_total >= 8000 and not account_key.startswith("phone:"):
+                    cur.execute("SELECT phone_verified FROM users WHERE email = %s", (account_key,))
+                    urow = cur.fetchone()
+                    if not (urow and bool(urow["phone_verified"])):
+                        risk_score += 20
+                        risk_flags.append("UNVERIFIED_PHONE_COD")
+
+                risk_score = min(100, risk_score)
+                cod_block_score = max(50, int(os.environ.get("URBAIN_COD_BLOCK_SCORE", "90")))
+                if risk_score >= cod_block_score:
                     raise DomainError(
-                        "Maximum active Cash-on-Delivery orders reached for this mobile number. Please complete existing deliveries or pay online.",
-                        429,
+                        "High-risk Cash on Delivery order rejected. Please verify your phone number or pay via SSLCommerz / Studio Pickup.",
+                        403,
                     )
 
             # 1. Atomic stock check & decrement (prevents race overselling)
@@ -1213,8 +1358,8 @@ class UrbainDB:
                 INSERT INTO orders (
                     order_no, timestamp, date_text, channel, status, dispatch_stage, dispatched,
                     courier_note, shipping_zone, shipping_fee, subtotal_num, coupon_code, discount_num, total_num, eta_text,
-                    customer_name, phone10, email, city, delivery_address, billing_address, payment_method, payment_status
-                ) VALUES (%s, %s, %s, %s, %s, %s, %s, '', %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                    customer_name, phone10, email, city, delivery_address, billing_address, payment_method, payment_status, risk_score, risk_flags
+                ) VALUES (%s, %s, %s, %s, %s, %s, %s, '', %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
                 """,
                 (
                     order_no, now_ms, date_text, order_data["channel"], order_data["status"],
@@ -1222,7 +1367,7 @@ class UrbainDB:
                     shipping_fee, subtotal_num, coupon_code, discount_num, total_num,
                     order_data["eta_text"], order_data["customer_name"], p10, email_val,
                     order_data["city"], order_data["delivery_address"], order_data["billing_address"],
-                    order_data["payment_method"], order_data["payment_status"],
+                    order_data["payment_method"], order_data["payment_status"], risk_score, ",".join(risk_flags),
                 ),
             )
             for vit in order_data["items"]:
@@ -1393,16 +1538,19 @@ class UrbainDB:
                 if em:
                     cod_email_counts[em] = cod_email_counts.get(em, 0) + 1
         for o in orders:
-            flags: List[str] = []
+            flags: List[str] = list(o.get("riskFlags") or [])
             is_cod = "COD" in str(o.get("paymentStatus", "")) or "cash on delivery" in str(o.get("paymentMethod", "")).lower()
-            if is_cod and int(o.get("totalNum", 0)) >= 10000:
+            if is_cod and int(o.get("totalNum", 0)) >= 10000 and "HIGH_VALUE_COD" not in flags:
                 flags.append("HIGH_VALUE_COD")
             p = str(o.get("phone10") or "").strip()
             em = str(o.get("email") or "").strip().lower()
             if is_cod and ((p and cod_phone_counts.get(p, 0) >= 2) or (em and cod_email_counts.get(em, 0) >= 2)):
-                flags.append("REPEAT_COD_24H")
+                if "REPEAT_COD_24H" not in flags:
+                    flags.append("REPEAT_COD_24H")
             o["riskFlags"] = flags
-            o["riskLevel"] = "HIGH" if len(flags) >= 2 else ("MEDIUM" if flags else "LOW")
+            r_score = max(int(o.get("riskScore") or 0), len(flags) * 35)
+            o["riskScore"] = min(100, r_score)
+            o["riskLevel"] = "HIGH" if (len(flags) >= 2 or o["riskScore"] >= 70) else ("MEDIUM" if flags else "LOW")
 
     @staticmethod
     def _mask_ip(ip: str) -> str:
@@ -1531,6 +1679,8 @@ class UrbainDB:
             "city": row["city"],
             "paymentMethod": row["payment_method"],
             "paymentStatus": row.get("payment_status") or "COD_PENDING",
+            "riskScore": int(row.get("risk_score") or 0),
+            "riskFlags": [f for f in str(row.get("risk_flags") or "").split(",") if f],
             "items": items,
         }
         if not mask_pii:

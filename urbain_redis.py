@@ -297,3 +297,44 @@ class UrbainRedisStore:
 
     def revoke_session(self, token_hash: str) -> None:
         self._delete(f"urbain:sess:{token_hash}")
+
+    def claim_once(self, namespace: str, key: str, ttl_sec: int, fail_closed: bool = True) -> bool:
+        """Atomic single-use claim (SET NX EX); returns True on first claim, False on replay."""
+        full_key = f"urbain:once:{namespace}:{key}"
+        ttl = max(1, int(ttl_sec))
+        try:
+            if self._mode == "upstash-rest" and self._upstash:
+                res = self._upstash.command("SET", full_key, "1", "EX", ttl, "NX")
+                return str(res).upper() == "OK"
+            if self._mode == "redis-tcp" and self._redis_cli:
+                return bool(self._redis_cli.set(full_key, "1", ex=ttl, nx=True))
+        except Exception:
+            if fail_closed and self.env == "production":
+                return False
+        now = time.time()
+        with self._lock:
+            entry = self._mem_kv.get(full_key)
+            if entry and now <= entry[1]:
+                return False
+            self._mem_kv[full_key] = ("1", now + ttl)
+            return True
+
+    def track_distinct_in_window(self, actor_key: str, member: str, max_unique: int, window_sec: int) -> bool:
+        """Track distinct targets per actor within a sliding/rolling window to stop SMS spraying."""
+        full_key = f"urbain:distinct:{actor_key}"
+        cur = self._get_json(full_key) or {"items": [], "expires_at": time.time() + window_sec}
+        now = time.time()
+        if now > float(cur.get("expires_at", 0)):
+            items = []
+            exp = now + window_sec
+        else:
+            items = list(cur.get("items") or [])
+            exp = float(cur.get("expires_at"))
+        if member in items:
+            return True
+        if len(items) >= max_unique:
+            return False
+        items.append(member)
+        rem_ttl = max(1, int(exp - now))
+        self._set_json(full_key, {"items": items, "expires_at": exp}, rem_ttl)
+        return True
