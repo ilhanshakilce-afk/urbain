@@ -1,5 +1,7 @@
+Contact: mailto:security@urbain.com.bd
 Contact: mailto:security@urbain-bd.com
 Expires: 2027-12-31T23:59:59Z
 Preferred-Languages: en, bn
-Canonical: https://urbain-bd.com/.well-known/security.txt
-Policy: https://urbain-bd.com/#security
+Canonical: https://urbain.com.bd/.well-known/security.txt
+Policy: https://urbain.com.bd/#security
+Hiring: https://urbain.com.bd/

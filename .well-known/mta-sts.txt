@@ -1,0 +1,7 @@
+version: STSv1
+mode: enforce
+mx: feedback-smtp.ap-south-1.amazonses.com
+mx: *.resend.com
+mx: aspmx.l.google.com
+mx: *.aspmx.l.google.com
+max_age: 604800

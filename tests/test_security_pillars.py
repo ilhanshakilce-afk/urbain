@@ -1708,5 +1708,118 @@ def test_ai_chatbot_phishing_injection_xss_idor_and_rate_limits(live_server, mon
     assert "chat_security_phishing_output" in audit_actions
 
 
+# =============================================================================
+# 9. OWASP TOP 10, EDGE HEADERS, SSRF, SVG SANDBOX, HOST GUARD & DNS SHIELD
+# =============================================================================
+def test_owasp_top10_headers_ssrf_svg_csp_host_and_dns_shield(live_server, monkeypatch):
+    import urbain_security_audit
+
+    port, _, _, _ = live_server
+
+    # 1. Strict OWASP HTTP headers on /checkout.html & /api/*
+    s, hdrs, _ = _http_req(port, "GET", "/checkout.html")
+    assert s == 200
+    assert hdrs.get("x-frame-options") == "DENY"
+    assert hdrs.get("x-permitted-cross-domain-policies") == "none"
+    assert hdrs.get("cross-origin-resource-policy") == "same-site"
+    assert hdrs.get("origin-agent-cluster") == "?1"
+    assert hdrs.get("x-robots-tag") == "noindex, nofollow"
+    csp = hdrs.get("content-security-policy", "")
+    assert "frame-ancestors 'none'" in csp
+    assert "form-action 'self' https://securepay.sslcommerz.com" in csp
+
+    # Under HTTPS proxy: HSTS + upgrade-insecure-requests emitted
+    s, https_hdrs, _ = _http_req(port, "GET", "/urbain.html", headers={"X-Forwarded-Proto": "https"})
+    assert s == 200
+    assert "max-age=63072000" in https_hdrs.get("strict-transport-security", "")
+    assert "upgrade-insecure-requests" in https_hdrs.get("content-security-policy", "")
+
+    # 2. Standalone SVG sandbox CSP (blocks script execution inside SVG assets)
+    s, svg_hdrs, _ = _http_req(port, "GET", "/urbain_crest_forest.svg")
+    assert s == 200
+    assert "sandbox;" in svg_hdrs.get("content-security-policy", "")
+    assert "default-src 'none'" in svg_hdrs.get("content-security-policy", "")
+
+    # 3. Dangerous HTTP methods blocked (TRACE -> 405, cross-origin OPTIONS -> 403)
+    s, _, _ = _http_req(port, "TRACE", "/api/health")
+    assert s == 405
+    s, _, _ = _http_req(port, "OPTIONS", "/api/orders", headers={"Origin": "https://evil.example"})
+    assert s == 403
+
+    # 4. SSRF firewall blocks metadata endpoints, private IPs, localhost & non-HTTPS
+    for bad_hook in (
+        "http://169.254.169.254/latest/meta-data/",
+        "https://127.0.0.1/internal",
+        "http://localhost:8080/hook",
+        "https://10.0.0.5/hook",
+        "https://192.168.1.1/admin",
+        "https://metadata.google.internal/computeMetadata/v1/",
+        "https://user:pass@hooks.example.com/sms",
+    ):
+        with pytest.raises(ValueError):
+            urbain_security_audit.validate_outbound_https_url(bad_hook)
+
+    assert urbain_security_audit.validate_outbound_https_url("https://hooks.urbain-gateway.example/sms") == "https://hooks.urbain-gateway.example/sms"
+
+    # 5. Host-header poisoning rejected in production when allowlist configured
+    monkeypatch.setattr(urbain_server, "URBAIN_ENV", "production")
+    monkeypatch.setenv("URBAIN_ALLOWED_ORIGINS", "https://urbain.com.bd,https://www.urbain.com.bd")
+    s, _, _ = _http_req(port, "GET", "/api/health", headers={"Host": "phishing-attacker.com"})
+    assert s == 400
+    s, _, _ = _http_req(port, "GET", "/api/health", headers={"Host": "urbain.com.bd"})
+    assert s == 200
+    monkeypatch.setattr(urbain_server, "URBAIN_ENV", "development")
+    monkeypatch.delenv("URBAIN_ALLOWED_ORIGINS", raising=False)
+
+    # 6. Well-Known DNS Anti-Phishing discovery files served & private sources blocked
+    s, _, sec = _http_req(port, "GET", "/.well-known/security.txt")
+    assert s == 200 and b"urbain.com.bd" in sec
+    s, _, sts = _http_req(port, "GET", "/.well-known/mta-sts.txt")
+    assert s == 200 and b"mode: enforce" in sts
+    s, _, br = _http_req(port, "GET", "/.well-known/brand-origins.json")
+    assert s == 200 and b"securepay.sslcommerz.com" in br
+
+    for priv in ("/.env", "/schema_postgres.sql", "/urbain_server.py", "/tests/test_security_pillars.py"):
+        s, _, _ = _http_req(port, "GET", priv)
+        assert s in (403, 404), f"Private file leaked: {priv}"
+
+    # 7. Edge hosting files (_headers & vercel.json) + DNS Record Validator
+    edge_hdr = open(os.path.join(URBAIN_DIR, "_headers"), "r", encoding="utf-8").read()
+    vcfg = json.loads(open(os.path.join(URBAIN_DIR, "vercel.json"), "r", encoding="utf-8").read())
+    assert "Cross-Origin-Resource-Policy: same-site" in edge_hdr
+    assert "frame-ancestors 'none'" in edge_hdr
+    assert "https://securepay.sslcommerz.com" in edge_hdr
+    assert any(h.get("source") == "/api/(.*)" for h in vcfg.get("headers", []))
+
+    good_dns = urbain_security_audit.validate_dns_record_set({
+        "spf": ["v=spf1 include:_spf.resend.com -all"],
+        "dmarc": ["v=DMARC1; p=reject; sp=reject; adkim=s; aspf=s;"],
+        "caa": ['0 issue "letsencrypt.org"', '0 issuewild ";"'],
+        "mta_sts": ["v=STSv1; id=20261130T01;"],
+    })
+    assert all(good_dns[k]["ok"] for k in ("spf", "dmarc", "caa", "mtaSts"))
+    assert good_dns["dmarc"]["rejectPolicy"] is True
+
+    weak_dns = urbain_security_audit.validate_dns_record_set({
+        "spf": ["v=spf1 +all"],
+        "dmarc": ["v=DMARC1; p=none;"],
+        "caa": [],
+        "mta_sts": [],
+    })
+    assert weak_dns["spf"]["ok"] is False and weak_dns["dmarc"]["ok"] is False
+
+    # 8. Admin Security Posture Endpoint requires Admin auth & returns OWASP + DNS state
+    assert _http_req(port, "GET", "/api/admin/security-posture")[0] == 401
+    _, _, raw = _http_req(port, "POST", "/api/admin/login", body={"passcode": "urbain2026"})
+    adm_tok = json.loads(raw)["token"]
+    s, _, raw = _http_req(port, "GET", "/api/admin/security-posture", headers={"Authorization": f"Bearer {adm_tok}"})
+    assert s == 200
+    posture = json.loads(raw)["posture"]
+    assert posture["wellKnown"]["mtaStsTxt"] is True
+    assert posture["wellKnown"]["brandOrigins"] is True
+    assert "p=reject" in posture["dnsRecommended"]["dmarc"]
+
+
+
 
 

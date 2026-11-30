@@ -1,0 +1,19 @@
+{
+  "brand": "URBAIN / RAW Corporation Atelier",
+  "officialOrigins": [
+    "https://urbain.com.bd",
+    "https://www.urbain.com.bd",
+    "https://urbain-bd.com",
+    "https://www.urbain-bd.com"
+  ],
+  "officialPaymentGateways": [
+    "https://securepay.sslcommerz.com"
+  ],
+  "officialSupportChannels": {
+    "whatsapp": "https://wa.me/8801774041984",
+    "phone": "+8801774041984",
+    "email": "urbaindhaka@gmail.com",
+    "instagram": "https://instagram.com/urbain_dhaka"
+  },
+  "securityWarning": "URBAIN will never request OTP codes, bKash/Nagad PINs, or payments via third-party shortened links."
+}

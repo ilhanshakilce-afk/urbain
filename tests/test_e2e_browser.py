@@ -752,6 +752,37 @@ def test_e2e_ai_chatbot_concierge_xss_safety_and_auth_order_lookup(e2e_server, c
     assert page_errors == []
 
 
+def test_e2e_owasp_dns_admin_posture_and_well_known(e2e_server, chrome_page):
+    base_url, _, _ = e2e_server
+    _, page, page_errors, csp_violations = chrome_page
+
+    # 1. Verify well-known anti-phishing files in live browser
+    page.goto(f"{base_url}/.well-known/mta-sts.txt", wait_until="domcontentloaded")
+    assert "mode: enforce" in page.locator("body").text_content()
+
+    page.goto(f"{base_url}/.well-known/brand-origins.json", wait_until="domcontentloaded")
+    assert "https://securepay.sslcommerz.com" in page.locator("body").text_content()
+
+    # 2. Admin Audit & Security Posture view displays OWASP Top 10 + DNS Shield cards cleanly
+    page.goto(f"{base_url}/admin.html", wait_until="domcontentloaded")
+    page.wait_for_load_state("load")
+    page.wait_for_selector("#ad-passcode-input", state="visible", timeout=5000)
+    page.fill("#ad-passcode-input", "urbain2026")
+    page.click('#ad-login-form button[type="submit"]')
+    page.wait_for_selector("#ad-main-panel", state="visible", timeout=5000)
+
+    page.click('.ad-tab-btn[data-ad-tab="audit"]')
+    page.wait_for_selector("#ad-posture-grid div", state="visible", timeout=5000)
+    posture_txt = page.locator("#ad-posture-box").text_content()
+    assert "Cryptographic Nonce CSP" in posture_txt
+    assert "SSRF Outbound" in posture_txt
+    assert "v=DMARC1; p=reject" in posture_txt
+
+    assert csp_violations == []
+    assert page_errors == []
+
+
+
 
 
 
