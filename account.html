@@ -1201,7 +1201,7 @@
 
               <div class="acc-row-2">
                 <div>
-                  <label class="acc-label" for="acc-in-phone">Phone Number<span class="acc-req">*</span></label>
+                  <label class="acc-label" for="acc-in-phone">Phone Number<span class="acc-req">*</span><span class="acc-verified-pill" id="acc-phone-verified-pill" style="display:none;">✓ Verified</span><button type="button" id="acc-verify-phone-btn" class="acc-mini-btn" style="margin-left:8px; padding:2px 8px; font-size:0.7rem; display:none;">Verify SMS OTP</button></label>
                   <div class="acc-phone-box">
                     <span class="acc-phone-prefix">+880</span>
                     <input type="tel" id="acc-in-phone" placeholder="1XXXXXXXXX" maxlength="14" required>
@@ -1209,8 +1209,17 @@
                 </div>
 
                 <div>
-                  <label class="acc-label" for="acc-in-email">Email<span class="acc-req">*</span><span class="acc-verified-pill">✓ Verified</span></label>
+                  <label class="acc-label" for="acc-in-email">Email<span class="acc-req" id="acc-email-req">*</span><span class="acc-verified-pill" id="acc-email-verified-pill">✓ Verified</span><button type="button" id="acc-verify-email-btn" class="acc-mini-btn" style="margin-left:8px; padding:2px 8px; font-size:0.7rem; display:none;">Verify Email OTP</button></label>
                   <input type="email" id="acc-in-email" class="acc-input" placeholder="name@example.com" readonly style="background:#F4F4F0; color:#555;" required>
+                </div>
+              </div>
+
+              <div id="acc-stepup-box" style="display:none; margin-bottom:14px; padding:12px 14px; background:#FAF8F3; border:1px solid #E5DFD0; border-radius:4px;">
+                <p id="acc-stepup-prompt" style="margin:0 0 8px 0; font-size:0.82rem; font-weight:600; color:#182B1F;"></p>
+                <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                  <input type="text" id="acc-stepup-code" class="acc-input" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6-digit OTP code" style="width:180px; letter-spacing:0.14em; font-weight:700;">
+                  <button type="button" id="acc-stepup-confirm-btn" class="acc-mini-btn primary" style="height:40px; padding:0 16px;">Confirm Code</button>
+                  <span class="acc-feedback-msg" id="acc-stepup-feedback"></span>
                 </div>
               </div>
 
@@ -1887,10 +1896,37 @@
           tierFill.style.width = Math.min(100, Math.round((yrSpend / 20000) * 100)) + '%';
         }
 
-        // Pre-populate Account Settings Form
+        // Pre-populate Account Settings Form & Verified Identifiers
         document.getElementById('acc-in-name').value = user.fullName || '';
         document.getElementById('acc-in-phone').value = user.phone10 || '';
-        document.getElementById('acc-in-email').value = user.email || '';
+        var emInput = document.getElementById('acc-in-email');
+        var phInput = document.getElementById('acc-in-phone');
+        emInput.value = user.email || '';
+
+        var emailVerified = !!user.emailVerified && !!user.email;
+        var phoneVerified = !!user.phoneVerified && !!user.phone10;
+        var isPhoneKeyed = !!(user.accountKey && user.accountKey.indexOf('phone:') === 0);
+
+        emInput.readOnly = emailVerified;
+        emInput.style.background = emailVerified ? '#F4F4F0' : '#FFFFFF';
+        emInput.style.color = emailVerified ? '#555' : '#161718';
+        emInput.required = !isPhoneKeyed;
+
+        phInput.readOnly = isPhoneKeyed && phoneVerified;
+        phInput.style.background = (isPhoneKeyed && phoneVerified) ? '#F4F4F0' : '#FFFFFF';
+
+        var emReq = document.getElementById('acc-email-req');
+        var emPill = document.getElementById('acc-email-verified-pill');
+        var emVBtn = document.getElementById('acc-verify-email-btn');
+        if (emReq) emReq.style.display = isPhoneKeyed ? 'none' : 'inline';
+        if (emPill) emPill.style.display = emailVerified ? 'inline-block' : 'none';
+        if (emVBtn) emVBtn.style.display = emailVerified ? 'none' : 'inline-block';
+
+        var phPill = document.getElementById('acc-phone-verified-pill');
+        var phVBtn = document.getElementById('acc-verify-phone-btn');
+        if (phPill) phPill.style.display = phoneVerified ? 'inline-block' : 'none';
+        if (phVBtn) phVBtn.style.display = (isPhoneKeyed && phoneVerified) ? 'none' : 'inline-block';
+
         document.getElementById('acc-in-address').value = user.address || '';
         populateDistrictDropdown(user.district || '', user.area || '');
 
@@ -2141,6 +2177,8 @@
           var areaColVisible = document.getElementById('acc-area-col').style.display !== 'none';
           var area = document.getElementById('acc-in-area').value;
           var addr = document.getElementById('acc-in-address').value.trim();
+          var curUser = window.urbainAccount.getCurrentUser() || {};
+          var isPhonePrimary = !!(curUser.accountKey && curUser.accountKey.indexOf('phone:') === 0);
 
           feedbackEl.className = 'acc-feedback-msg err';
           if (nm.length < 2) {
@@ -2153,7 +2191,7 @@
             document.getElementById('acc-in-phone').focus();
             return;
           }
-          if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) {
+          if ((!isPhonePrimary || em) && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) {
             feedbackEl.textContent = 'Please enter a valid email address.';
             document.getElementById('acc-in-email').focus();
             return;
@@ -2321,7 +2359,78 @@
         });
       }
 
+      // Step-Up Phone / Email Linking Verification
+      var stepUpBox = document.getElementById('acc-stepup-box');
+      var stepUpPrompt = document.getElementById('acc-stepup-prompt');
+      var stepUpCodeIn = document.getElementById('acc-stepup-code');
+      var stepUpConfirmBtn = document.getElementById('acc-stepup-confirm-btn');
+      var stepUpFb = document.getElementById('acc-stepup-feedback');
+      var activeStepUpPurpose = '';
+
+      function triggerStepUpOtp(channel, rawVal, purpose) {
+        if (!stepUpBox) return;
+        stepUpFb.className = 'acc-feedback-msg';
+        stepUpFb.textContent = 'Sending code...';
+        window.urbainAccount.requestAuthOTP(channel, rawVal, purpose, function (res) {
+          if (!res.ok) {
+            stepUpBox.style.display = 'block';
+            stepUpPrompt.textContent = channel === 'phone' ? 'Verify Phone Number' : 'Verify Email Address';
+            stepUpFb.className = 'acc-feedback-msg err';
+            stepUpFb.textContent = res.error || 'Could not send OTP.';
+            return;
+          }
+          activeStepUpPurpose = purpose;
+          stepUpBox.style.display = 'block';
+          stepUpPrompt.textContent = 'Enter ' + (res.digits || 6) + '-digit code sent to ' + (res.displayTarget || rawVal) + ':';
+          stepUpCodeIn.value = '';
+          stepUpCodeIn.maxLength = Number(res.digits || 6);
+          stepUpFb.className = 'acc-feedback-msg';
+          stepUpFb.textContent = 'Code sent!';
+          setTimeout(function () { stepUpCodeIn.focus(); }, 40);
+        });
+      }
+
+      var vPhoneBtn = document.getElementById('acc-verify-phone-btn');
+      if (vPhoneBtn) {
+        vPhoneBtn.addEventListener('click', function () {
+          var p = document.getElementById('acc-in-phone').value.trim();
+          triggerStepUpOtp('phone', p, 'link_phone');
+        });
+      }
+      var vEmailBtn = document.getElementById('acc-verify-email-btn');
+      if (vEmailBtn) {
+        vEmailBtn.addEventListener('click', function () {
+          var eVal = document.getElementById('acc-in-email').value.trim();
+          triggerStepUpOtp('email', eVal, 'link_email');
+        });
+      }
+      if (stepUpConfirmBtn) {
+        stepUpConfirmBtn.addEventListener('click', function () {
+          var codeVal = stepUpCodeIn.value.trim();
+          stepUpFb.className = 'acc-feedback-msg';
+          stepUpFb.textContent = 'Verifying...';
+          window.urbainAccount.verifyAuthOTP(codeVal, activeStepUpPurpose, function (res) {
+            if (!res.ok) {
+              stepUpFb.className = 'acc-feedback-msg err';
+              stepUpFb.textContent = res.error || 'Invalid code.';
+              return;
+            }
+            stepUpBox.style.display = 'none';
+            feedbackEl.className = 'acc-feedback-msg';
+            feedbackEl.textContent = 'Contact verified and linked to your account!';
+            refreshUserUI();
+          });
+        });
+      }
+      window.addEventListener('urbain:autofill-otp', function (ev) {
+        if (stepUpBox && stepUpBox.style.display !== 'none' && ev.detail && ev.detail.code) {
+          stepUpCodeIn.value = String(ev.detail.code);
+        }
+      });
+
       window.addEventListener('urbain:order-recorded', renderPurchaseHistory);
+      window.addEventListener('urbain:account-updated', refreshUserUI);
+      window.addEventListener('urbain:account-logged-out', refreshUserUI);
       refreshUserUI();
       try {
         var tParam = new URLSearchParams(window.location.search).get('tab');

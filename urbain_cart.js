@@ -568,6 +568,39 @@
         ? window.urbainAccount.getCurrentUser()
         : null;
 
+      if (!loggedUser) {
+        var authGate = document.createElement('div');
+        authGate.style.padding = '10px 12px';
+        authGate.style.borderRadius = '4px';
+        authGate.style.border = '1px solid #E5DFD0';
+        authGate.style.background = '#FAF8F3';
+        authGate.style.marginBottom = '10px';
+        var gateMsg = document.createElement('p');
+        gateMsg.style.margin = '0 0 8px 0';
+        gateMsg.style.fontSize = '0.82rem';
+        gateMsg.style.color = '#122118';
+        gateMsg.style.fontWeight = '600';
+        gateMsg.textContent = 'Sign in with Phone (+880) or Email OTP before completing your order.';
+        var gateBtn = document.createElement('button');
+        gateBtn.type = 'button';
+        gateBtn.className = 'ub-primary-btn';
+        gateBtn.textContent = 'Sign In / Verify Code';
+        gateBtn.addEventListener('click', function () {
+          closeBagDrawer();
+          if (window.urbainAccount && typeof window.urbainAccount.openLoginModal === 'function') {
+            window.urbainAccount.openLoginModal({
+              onSuccess: function () { openBagDrawer(true); }
+            });
+          } else {
+            window.location.href = 'checkout.html';
+          }
+        });
+        authGate.appendChild(gateMsg);
+        authGate.appendChild(gateBtn);
+        bagFooter.appendChild(authGate);
+        return;
+      }
+
       var nameIn = document.createElement('input');
       nameIn.className = 'ub-field';
       nameIn.type = 'text';
@@ -616,6 +649,13 @@
 
       form.addEventListener('submit', function (e) {
         e.preventDefault();
+        if (!window.urbainAccount || !window.urbainAccount.isLoggedIn || !window.urbainAccount.isLoggedIn()) {
+          errP.textContent = 'Please sign in with Phone or Email OTP before placing an order.';
+          if (window.urbainAccount && typeof window.urbainAccount.openLoginModal === 'function') {
+            window.urbainAccount.openLoginModal({ onSuccess: function () { openBagDrawer(true); } });
+          }
+          return;
+        }
         var nm = nameIn.value.trim();
         var ph = phoneIn.value.trim().replace(/[\s\-]/g, '');
         var ad = addrIn.value.trim();
@@ -690,9 +730,10 @@
     }
   }
 
-  function openBagDrawer() {
+  function openBagDrawer(showCheckout) {
     ensureBagDOM();
     closeConciergeDrawer();
+    checkoutStep = !!showCheckout;
     renderBagBody();
     bagBackdrop.classList.add('open');
     bagBackdrop.setAttribute('aria-hidden', 'false');

@@ -214,32 +214,74 @@ def verify_turnstile_if_configured(token: str, client_ip: str) -> None:
         raise ValidationError("Invalid verification origin.", status_code=403)
 
 
+def _resolve_otp_target(body: dict) -> dict:
+    raw_chan = clean_text(body.get("channel", ""), 16).lower()
+    raw_ident = body.get("identifier", "")
+    raw_email = body.get("email", "")
+    raw_phone = body.get("phone", "")
+
+    if raw_chan and raw_chan not in ("email", "phone"):
+        raise ValidationError("Verification channel must be email or phone.", field="channel")
+
+    if raw_chan == "phone" or (not raw_chan and raw_phone not in (None, "") and not raw_email):
+        src_phone = raw_phone if raw_phone not in (None, "") else raw_ident
+        p10 = normalize_bd_phone10(src_phone, required=True)
+        return {
+            "channel": "phone",
+            "target": f"phone:+880{p10}",
+            "displayTarget": f"+880{p10}",
+            "phone10": p10,
+            "email": "",
+        }
+
+    src_email = raw_email if raw_email not in (None, "") else raw_ident
+    em = normalize_and_validate_email(src_email, required=True)
+    return {
+        "channel": "email",
+        "target": em,
+        "displayTarget": em,
+        "phone10": "",
+        "email": em,
+    }
+
+
 def validate_send_otp(body: dict, client_ip: str) -> dict:
-    allowed = frozenset({"email", "purpose", "cfTurnstileToken", "website_hp"})
+    allowed = frozenset({"channel", "identifier", "email", "phone", "purpose", "cfTurnstileToken", "website_hp"})
     reject_unexpected_keys(body, allowed)
     # Silent honeypot check
     if clean_text(body.get("website_hp", ""), 80):
         raise ValidationError("Invalid request.", status_code=400)
     verify_turnstile_if_configured(body.get("cfTurnstileToken", ""), client_ip)
-    email = normalize_and_validate_email(body.get("email"), required=True)
+    info = _resolve_otp_target(body)
     purpose = clean_text(body.get("purpose", "login"), 24).lower() or "login"
-    if purpose not in ("login", "checkout"):
+    if purpose not in ("login", "checkout", "link_phone", "link_email"):
         raise ValidationError("Invalid OTP purpose.", field="purpose")
-    return {"email": email, "purpose": purpose}
+    if purpose == "link_phone" and info["channel"] != "phone":
+        raise ValidationError("Please enter a valid mobile number to verify.", field="phone")
+    if purpose == "link_email" and info["channel"] != "email":
+        raise ValidationError("Please enter a valid email address to verify.", field="email")
+    info["purpose"] = purpose
+    return info
 
 
 def validate_verify_otp(body: dict) -> dict:
-    allowed = frozenset({"email", "code", "purpose"})
+    allowed = frozenset({"channel", "identifier", "email", "phone", "code", "purpose"})
     reject_unexpected_keys(body, allowed)
-    email = normalize_and_validate_email(body.get("email"), required=True)
+    info = _resolve_otp_target(body)
     raw_code = str(body.get("code", "")).strip()
     digits = re.sub(r"\D", "", raw_code)
     if not (OTP_4_RE.match(digits) or OTP_6_RE.match(digits)):
         raise ValidationError("Please enter a valid verification code.", field="code")
     purpose = clean_text(body.get("purpose", "login"), 24).lower() or "login"
-    if purpose not in ("login", "checkout"):
+    if purpose not in ("login", "checkout", "link_phone", "link_email"):
         raise ValidationError("Invalid OTP purpose.", field="purpose")
-    return {"email": email, "code": digits, "purpose": purpose}
+    if purpose == "link_phone" and info["channel"] != "phone":
+        raise ValidationError("Phone verification channel mismatch.", field="phone")
+    if purpose == "link_email" and info["channel"] != "email":
+        raise ValidationError("Email verification channel mismatch.", field="email")
+    info["code"] = digits
+    info["purpose"] = purpose
+    return info
 
 
 def validate_profile_update(body: dict) -> dict:
@@ -266,6 +308,7 @@ def validate_create_order(
     is_pos: bool,
     session_email: str,
     client_ip: str,
+    session_phone10: str = "",
 ) -> dict:
     # Accept standard checkout keys while ignoring client-computed money/status fields
     allowed = frozenset({
@@ -322,11 +365,18 @@ def validate_create_order(
     if not validated_items:
         raise ValidationError("No valid items in order.", field="items")
 
-    # Authoritative email binding
+    # Authoritative session binding (Email-verified or Phone-verified customer)
+    account_key = ""
+    verified_p10 = ""
     if is_pos:
+        email_val = normalize_and_validate_email(body.get("email", ""), required=False)
+    elif str(session_email or "").lower().startswith("phone:"):
+        account_key = str(session_email).lower()
+        verified_p10 = normalize_bd_phone10(session_phone10 or account_key.replace("phone:", ""), required=True)
         email_val = normalize_and_validate_email(body.get("email", ""), required=False)
     else:
         email_val = normalize_and_validate_email(session_email, required=True)
+        account_key = email_val
 
     pay_raw = clean_text(body.get("paymentMethod", ""), 80) or ("In-Store POS" if is_pos else "Cash on Delivery (COD)")
     payment_method = ALLOWED_PAYMENT_METHODS.get(pay_raw.lower())
@@ -335,7 +385,7 @@ def validate_create_order(
 
     is_whatsapp_direct = payment_method == "WhatsApp Direct Order"
     raw_phone = body.get("phone") if body.get("phone") not in (None, "") else body.get("phone10", "")
-    phone10 = normalize_bd_phone10(raw_phone, required=(not is_pos and not is_whatsapp_direct))
+    phone10 = verified_p10 or normalize_bd_phone10(raw_phone, required=(not is_pos and not is_whatsapp_direct))
 
     channel = "store" if (is_pos or payment_method == "Studio Pickup") else "online"
     city_raw = clean_text(body.get("city", ""), 60)
@@ -387,6 +437,7 @@ def validate_create_order(
         "customer_name": cust_name,
         "phone10": phone10,
         "email": email_val,
+        "account_key": account_key,
         "city": city,
         "area": area,
         "street_address": street_addr,

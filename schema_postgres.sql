@@ -5,8 +5,11 @@
 
 CREATE TABLE IF NOT EXISTS users (
     email TEXT PRIMARY KEY,
+    contact_email TEXT NOT NULL DEFAULT '',
     full_name TEXT NOT NULL DEFAULT '',
     phone10 TEXT NOT NULL DEFAULT '',
+    email_verified BOOLEAN NOT NULL DEFAULT FALSE,
+    phone_verified BOOLEAN NOT NULL DEFAULT FALSE,
     district TEXT NOT NULL DEFAULT '',
     area TEXT NOT NULL DEFAULT '',
     address TEXT NOT NULL DEFAULT '',
@@ -108,6 +111,9 @@ CREATE TABLE IF NOT EXISTS orders (
 );
 
 -- Non-destructive column additions if upgrading an existing PostgreSQL instance
+ALTER TABLE users ADD COLUMN IF NOT EXISTS contact_email TEXT NOT NULL DEFAULT '';
+ALTER TABLE users ADD COLUMN IF NOT EXISTS email_verified BOOLEAN NOT NULL DEFAULT FALSE;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS phone_verified BOOLEAN NOT NULL DEFAULT FALSE;
 ALTER TABLE sessions ADD COLUMN IF NOT EXISTS admin_role TEXT NOT NULL DEFAULT '';
 ALTER TABLE sessions ADD COLUMN IF NOT EXISTS actor_name TEXT NOT NULL DEFAULT '';
 ALTER TABLE orders ADD COLUMN IF NOT EXISTS coupon_code TEXT NOT NULL DEFAULT '';

@@ -238,8 +238,11 @@ class UrbainDB:
                     """
                     CREATE TABLE IF NOT EXISTS users (
                         email TEXT PRIMARY KEY,
+                        contact_email TEXT NOT NULL DEFAULT '',
                         full_name TEXT NOT NULL DEFAULT '',
                         phone10 TEXT NOT NULL DEFAULT '',
+                        email_verified INTEGER NOT NULL DEFAULT 0,
+                        phone_verified INTEGER NOT NULL DEFAULT 0,
                         district TEXT NOT NULL DEFAULT '',
                         area TEXT NOT NULL DEFAULT '',
                         address TEXT NOT NULL DEFAULT '',
@@ -402,6 +405,13 @@ class UrbainDB:
                     """
                 )
                 # Graceful column migrations for pre-existing local SQLite databases
+                cols_users = {r["name"] for r in conn.execute("PRAGMA table_info(users)").fetchall()}
+                if "contact_email" not in cols_users:
+                    conn.execute("ALTER TABLE users ADD COLUMN contact_email TEXT NOT NULL DEFAULT ''")
+                if "email_verified" not in cols_users:
+                    conn.execute("ALTER TABLE users ADD COLUMN email_verified INTEGER NOT NULL DEFAULT 0")
+                if "phone_verified" not in cols_users:
+                    conn.execute("ALTER TABLE users ADD COLUMN phone_verified INTEGER NOT NULL DEFAULT 0")
                 cols_orders = {r["name"] for r in conn.execute("PRAGMA table_info(orders)").fetchall()}
                 if "payment_status" not in cols_orders:
                     conn.execute("ALTER TABLE orders ADD COLUMN payment_status TEXT NOT NULL DEFAULT 'COD_PENDING'")
@@ -478,7 +488,7 @@ class UrbainDB:
                 return {"ok": False, "expired": True, "error": "Please request a verification code first."}
             if now_s > float(row["expires_at"]):
                 cur.execute("DELETE FROM otp_challenges WHERE purpose = %s AND email = %s", (purpose, email))
-                return {"ok": False, "expired": True, "error": "Verification code expired (1-minute limit). Click Resend."}
+                return {"ok": False, "expired": True, "error": "Verification code expired. Click Resend."}
             if int(row["attempts"]) >= 5:
                 cur.execute("DELETE FROM otp_challenges WHERE purpose = %s AND email = %s", (purpose, email))
                 return {"ok": False, "expired": True, "error": "Too many incorrect attempts. Please click Resend."}
@@ -750,14 +760,17 @@ class UrbainDB:
     ) -> dict:
         now_s = time.time()
         now_ms = int(now_s * 1000)
-        with self._conn(user_email=email, auth_system=True) as cur:
+        is_phone = email.startswith("phone:")
+        p10 = email.replace("phone:", "").replace("+880", "") if is_phone else ""
+        contact_em = "" if is_phone else email
+        with self._conn(user_email=email, user_phone10=p10, auth_system=True) as cur:
             cur.execute(
                 """
-                INSERT INTO users (email, created_at, updated_at)
-                VALUES (%s, %s, %s)
+                INSERT INTO users (email, contact_email, phone10, email_verified, phone_verified, created_at, updated_at)
+                VALUES (%s, %s, %s, %s, %s, %s, %s)
                 ON CONFLICT (email) DO NOTHING
                 """,
-                (email, now_ms, now_ms),
+                (email, contact_em, p10, self._bool(not is_phone), self._bool(is_phone), now_ms, now_ms),
             )
             cur.execute(
                 """
@@ -769,6 +782,110 @@ class UrbainDB:
             cur.execute("SELECT * FROM users WHERE email = %s", (email,))
             u = dict(cur.fetchone())
         return self._format_user(u)
+
+    def create_or_login_otp_session(
+        self,
+        channel: str,
+        target_key: str,
+        phone10: str,
+        token_hash: str,
+        ttl_sec: int,
+        ip_addr: str,
+        user_agent: str,
+    ) -> dict:
+        now_s = time.time()
+        now_ms = int(now_s * 1000)
+        with self._conn(user_email=target_key, user_phone10=phone10, auth_system=True) as cur:
+            if channel == "phone":
+                cur.execute(
+                    "SELECT * FROM users WHERE phone10 = %s AND phone_verified = %s ORDER BY created_at ASC LIMIT 1",
+                    (phone10, self._bool(True)),
+                )
+                existing = cur.fetchone()
+                if existing:
+                    account_key = existing["email"]
+                else:
+                    account_key = target_key
+                    cur.execute(
+                        """
+                        INSERT INTO users (email, contact_email, phone10, email_verified, phone_verified, created_at, updated_at)
+                        VALUES (%s, '', %s, %s, %s, %s, %s)
+                        ON CONFLICT (email) DO UPDATE SET
+                            phone10 = EXCLUDED.phone10,
+                            phone_verified = EXCLUDED.phone_verified,
+                            updated_at = EXCLUDED.updated_at
+                        """,
+                        (account_key, phone10, self._bool(False), self._bool(True), now_ms, now_ms),
+                    )
+            else:
+                em = target_key.lower()
+                cur.execute(
+                    "SELECT * FROM users WHERE (email = %s OR (contact_email = %s AND email_verified = %s)) ORDER BY created_at ASC LIMIT 1",
+                    (em, em, self._bool(True)),
+                )
+                existing = cur.fetchone()
+                if existing:
+                    account_key = existing["email"]
+                    cur.execute(
+                        "UPDATE users SET contact_email = %s, email_verified = %s, updated_at = %s WHERE email = %s",
+                        (em, self._bool(True), now_ms, account_key),
+                    )
+                else:
+                    account_key = em
+                    cur.execute(
+                        """
+                        INSERT INTO users (email, contact_email, phone10, email_verified, phone_verified, created_at, updated_at)
+                        VALUES (%s, %s, '', %s, %s, %s, %s)
+                        ON CONFLICT (email) DO UPDATE SET
+                            contact_email = EXCLUDED.contact_email,
+                            email_verified = EXCLUDED.email_verified,
+                            updated_at = EXCLUDED.updated_at
+                        """,
+                        (account_key, em, self._bool(True), self._bool(False), now_ms, now_ms),
+                    )
+
+            cur.execute(
+                """
+                INSERT INTO sessions (token_hash, email, is_admin, admin_role, actor_name, ip_addr, user_agent, created_at, expires_at)
+                VALUES (%s, %s, %s, '', %s, %s, %s, %s, %s)
+                """,
+                (token_hash, account_key, self._bool(False), account_key, ip_addr[:64], user_agent[:200], now_s, now_s + ttl_sec),
+            )
+            cur.execute("SELECT * FROM users WHERE email = %s", (account_key,))
+            u = dict(cur.fetchone())
+        return self._format_user(u)
+
+    def link_verified_identifier(self, account_key: str, channel: str, value: str) -> dict:
+        now_ms = int(time.time() * 1000)
+        with self._conn(user_email=account_key, auth_system=True) as cur:
+            if channel == "phone":
+                cur.execute(
+                    "SELECT email FROM users WHERE phone10 = %s AND phone_verified = %s AND email <> %s LIMIT 1",
+                    (value, self._bool(True), account_key),
+                )
+                if cur.fetchone():
+                    raise DomainError("This phone number is already verified on another URBAIN account.", 409)
+                cur.execute(
+                    "UPDATE users SET phone10 = %s, phone_verified = %s, updated_at = %s WHERE email = %s",
+                    (value, self._bool(True), now_ms, account_key),
+                )
+            else:
+                em = value.lower()
+                cur.execute(
+                    "SELECT email FROM users WHERE (email = %s OR (contact_email = %s AND email_verified = %s)) AND email <> %s LIMIT 1",
+                    (em, em, self._bool(True), account_key),
+                )
+                if cur.fetchone():
+                    raise DomainError("This email address is already verified on another URBAIN account.", 409)
+                cur.execute(
+                    "UPDATE users SET contact_email = %s, email_verified = %s, updated_at = %s WHERE email = %s",
+                    (em, self._bool(True), now_ms, account_key),
+                )
+            cur.execute("SELECT * FROM users WHERE email = %s", (account_key,))
+            row = cur.fetchone()
+            if not row:
+                raise DomainError("Account not found.", 404)
+            return self._format_user(dict(row))
 
     def create_admin_session(
         self, token_hash: str, ttl_sec: int, ip_addr: str, user_agent: str, role: str = "SUPER_ADMIN", actor_name: str = "admin@urbain"
@@ -855,15 +972,26 @@ class UrbainDB:
     def update_user_profile(self, email: str, fields: dict) -> Optional[dict]:
         now_ms = int(time.time() * 1000)
         with self._conn(user_email=email) as cur:
+            cur.execute("SELECT * FROM users WHERE email = %s", (email,))
+            existing = cur.fetchone()
+            if not existing:
+                return None
+            cur_p10 = str(existing["phone10"] or "")
+            cur_pv = bool(existing["phone_verified"])
+            new_p10 = fields["phone10"]
+            if email.startswith("phone:") and new_p10 != cur_p10:
+                raise DomainError("Changing your primary verified mobile number requires OTP verification.", 400)
+            keep_pv = cur_pv and (new_p10 == cur_p10) and bool(new_p10)
             cur.execute(
                 """
                 UPDATE users SET
-                    full_name = %s, phone10 = %s, district = %s, area = %s, address = %s, updated_at = %s
+                    full_name = %s, phone10 = %s, phone_verified = %s, district = %s, area = %s, address = %s, updated_at = %s
                 WHERE email = %s
                 """,
                 (
                     fields["fullName"],
-                    fields["phone10"],
+                    new_p10,
+                    self._bool(keep_pv),
                     fields["district"],
                     fields["area"],
                     fields["address"],
@@ -958,17 +1086,28 @@ class UrbainDB:
                     cur.execute("UPDATE user_addresses SET is_default = %s WHERE id = %s", (self._bool(True), nxt["id"]))
         return deleted
 
+    def _user_order_scope(self, account_key: str) -> tuple:
+        """Build zero-IDOR SQL predicate matching only session-verified identifiers."""
+        user = self.get_user(account_key)
+        verified_p10 = user["phone10"] if (user and user.get("phoneVerified") and user.get("phone10")) else ""
+        verified_em = user["email"] if (user and user.get("emailVerified") and user.get("email")) else ""
+        clauses = ["email = %s"]
+        params: List[Any] = [account_key]
+        if verified_em and verified_em != account_key:
+            clauses.append("email = %s")
+            params.append(verified_em)
+        if verified_p10:
+            clauses.append("phone10 = %s")
+            params.append(verified_p10)
+        return account_key, verified_p10, "(" + " OR ".join(clauses) + ")", tuple(params)
+
     # ---------------- Support & Return Tickets ----------------
     def create_user_ticket(self, email: str, data: dict) -> dict:
         now_s = time.time()
-        user = self.get_user(email)
-        p10 = user["phone10"] if user else ""
+        account_key, verified_p10, scope_sql, scope_params = self._user_order_scope(email)
         order_no = data["orderNo"]
-        with self._conn(user_email=email, user_phone10=p10) as cur:
-            if p10:
-                cur.execute("SELECT order_no FROM orders WHERE order_no = %s AND (email = %s OR phone10 = %s)", (order_no, email, p10))
-            else:
-                cur.execute("SELECT order_no FROM orders WHERE order_no = %s AND email = %s", (order_no, email))
+        with self._conn(user_email=account_key, user_phone10=verified_p10) as cur:
+            cur.execute(f"SELECT order_no FROM orders WHERE UPPER(order_no) = %s AND {scope_sql}", (order_no.upper(),) + scope_params)
             if not cur.fetchone():
                 raise DomainError("Order not found in your account.", 404)
             ticket_no = f"TKT-{100000 + secrets.randbelow(900000)}"
@@ -977,7 +1116,7 @@ class UrbainDB:
                 INSERT INTO support_tickets (ticket_no, order_no, email, category, subject, message, status, admin_reply, created_at, updated_at)
                 VALUES (%s, %s, %s, %s, %s, %s, 'Open', '', %s, %s)
                 """,
-                (ticket_no, order_no, email, data["category"], data["subject"], data["message"], now_s, now_s),
+                (ticket_no, order_no, account_key, data["category"], data["subject"], data["message"], now_s, now_s),
             )
             cur.execute("SELECT * FROM support_tickets WHERE ticket_no = %s", (ticket_no,))
             row = cur.fetchone()
@@ -1017,8 +1156,23 @@ class UrbainDB:
         date_text = time.strftime("%d %b %Y", time.localtime(now_s))
         email_val = order_data["email"]
         p10 = order_data["phone10"]
+        account_key = str(order_data.get("account_key") or email_val or (f"phone:+880{p10}" if p10 else "")).strip().lower()
+        redemption_actor = account_key or email_val or "pos@urbain"
 
-        with self._conn(user_email=email_val, is_admin=is_pos, auth_system=True) as cur:
+        with self._conn(user_email=account_key or email_val, user_phone10=p10, is_admin=is_pos, auth_system=True) as cur:
+            # 0. Anti-Fake COD Abuse Cap per phone
+            if not is_pos and order_data["payment_method"] == "Cash on Delivery (COD)" and p10:
+                max_active_cod = max(1, int(os.environ.get("URBAIN_MAX_ACTIVE_COD", "5")))
+                cur.execute(
+                    "SELECT COUNT(*) AS cnt FROM orders WHERE phone10 = %s AND payment_method = 'Cash on Delivery (COD)' AND dispatch_stage < 4",
+                    (p10,),
+                )
+                if int(cur.fetchone()["cnt"]) >= max_active_cod:
+                    raise DomainError(
+                        "Maximum active Cash-on-Delivery orders reached for this mobile number. Please complete existing deliveries or pay online.",
+                        429,
+                    )
+
             # 1. Atomic stock check & decrement (prevents race overselling)
             for vit in order_data["items"]:
                 cur.execute("SELECT stock_qty, is_active FROM product_inventory WHERE handle = %s", (vit["handle"],))
@@ -1038,7 +1192,7 @@ class UrbainDB:
             discount_num = 0
             req_coupon = str(order_data.get("coupon_code") or "").strip().upper()
             if req_coupon:
-                eval_res = self._evaluate_coupon_row(cur, req_coupon, int(order_data["subtotal_num"]), email_val, lock=True)
+                eval_res = self._evaluate_coupon_row(cur, req_coupon, int(order_data["subtotal_num"]), redemption_actor, lock=True)
                 coupon_code = eval_res["code"]
                 discount_num = int(eval_res["discountNum"])
                 cur.execute(
@@ -1083,13 +1237,14 @@ class UrbainDB:
             if coupon_code:
                 cur.execute(
                     "INSERT INTO coupon_redemptions (coupon_code, email, order_no, discount_num, created_at) VALUES (%s, %s, %s, %s, %s)",
-                    (coupon_code, email_val or "pos@urbain", order_no, discount_num, now_s),
+                    (coupon_code, redemption_actor, order_no, discount_num, now_s),
                 )
 
-            if email_val and "@" in email_val:
+            profile_key = account_key if (account_key and not is_pos) else (email_val if email_val and "@" in email_val else "")
+            if profile_key:
                 cur.execute(
-                    "INSERT INTO users (email, created_at, updated_at) VALUES (%s, %s, %s) ON CONFLICT (email) DO NOTHING",
-                    (email_val, now_ms, now_ms),
+                    "INSERT INTO users (email, contact_email, created_at, updated_at) VALUES (%s, %s, %s, %s) ON CONFLICT (email) DO NOTHING",
+                    (profile_key, email_val if "@" in profile_key else "", now_ms, now_ms),
                 )
                 cur.execute(
                     """
@@ -1109,7 +1264,7 @@ class UrbainDB:
                         order_data["area"],
                         order_data["street_address"] or order_data["delivery_address"],
                         now_ms,
-                        email_val,
+                        profile_key,
                     ),
                 )
 
@@ -1126,36 +1281,22 @@ class UrbainDB:
             return self._serialize_order(cur, dict(row), mask_pii=True)
 
     def get_user_order_by_no(self, email: str, order_no: str) -> Optional[dict]:
-        user = self.get_user(email)
-        p10 = user["phone10"] if user else ""
-        with self._conn(user_email=email, user_phone10=p10) as cur:
-            if p10:
-                cur.execute(
-                    "SELECT * FROM orders WHERE UPPER(order_no) = %s AND (email = %s OR phone10 = %s)",
-                    (order_no.upper(), email, p10),
-                )
-            else:
-                cur.execute(
-                    "SELECT * FROM orders WHERE UPPER(order_no) = %s AND email = %s",
-                    (order_no.upper(), email),
-                )
+        account_key, verified_p10, scope_sql, scope_params = self._user_order_scope(email)
+        with self._conn(user_email=account_key, user_phone10=verified_p10) as cur:
+            cur.execute(
+                f"SELECT * FROM orders WHERE UPPER(order_no) = %s AND {scope_sql}",
+                (order_no.upper(),) + scope_params,
+            )
             row = cur.fetchone()
             return self._serialize_order(cur, dict(row), mask_pii=False) if row else None
 
     def get_user_orders(self, email: str, cutoff_ms: int, channel: str = "all") -> List[dict]:
-        user = self.get_user(email)
-        p10 = user["phone10"] if user else ""
-        with self._conn(user_email=email, user_phone10=p10) as cur:
-            if p10:
-                cur.execute(
-                    "SELECT * FROM orders WHERE timestamp >= %s AND (email = %s OR phone10 = %s) ORDER BY timestamp DESC",
-                    (cutoff_ms, email, p10),
-                )
-            else:
-                cur.execute(
-                    "SELECT * FROM orders WHERE timestamp >= %s AND email = %s ORDER BY timestamp DESC",
-                    (cutoff_ms, email),
-                )
+        account_key, verified_p10, scope_sql, scope_params = self._user_order_scope(email)
+        with self._conn(user_email=account_key, user_phone10=verified_p10) as cur:
+            cur.execute(
+                f"SELECT * FROM orders WHERE timestamp >= %s AND {scope_sql} ORDER BY timestamp DESC",
+                (cutoff_ms,) + scope_params,
+            )
             rows = cur.fetchall()
             out = []
             for r in rows:
@@ -1293,10 +1434,26 @@ class UrbainDB:
 
     @staticmethod
     def _format_user(row: dict) -> dict:
+        raw_key = row["email"]
+        is_phone_key = raw_key.startswith("phone:")
+        real_email = row.get("contact_email") or ("" if is_phone_key else raw_key)
+        p10 = row.get("phone10", "")
+        ev = row.get("email_verified")
+        pv = row.get("phone_verified")
+        email_verified = bool(ev) if ev is not None else (bool(real_email) and not is_phone_key)
+        if real_email and not is_phone_key:
+            email_verified = True
+        phone_verified = bool(pv) if pv is not None else is_phone_key
+        if is_phone_key and p10:
+            phone_verified = True
         return {
-            "email": row["email"],
+            "accountKey": raw_key,
+            "email": real_email,
             "fullName": row.get("full_name", ""),
-            "phone10": row.get("phone10", ""),
+            "phone10": p10,
+            "phoneE164": f"+880{p10}" if p10 else "",
+            "emailVerified": email_verified,
+            "phoneVerified": phone_verified,
             "district": row.get("district", ""),
             "area": row.get("area", ""),
             "address": row.get("address", ""),

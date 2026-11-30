@@ -278,7 +278,8 @@ def test_full_auth_otp_lockout_single_use_and_server_priced_order(live_server):
     assert status == 200
     otp_resp = json.loads(raw)
     code = otp_resp["previewCode"]
-    assert len(code) == 4
+    assert len(code) == 6
+    assert otp_resp["digits"] == 6
 
     # Resend immediately hits Redis 45s cooldown -> 429 + Retry-After
     status, hdrs, _ = _http_req(
@@ -290,7 +291,7 @@ def test_full_auth_otp_lockout_single_use_and_server_priced_order(live_server):
     assert int(hdrs["retry-after"]) >= 1
 
     # Wrong OTP code fails; verify single-use + hashed session storage
-    wrong_code = "0000" if code != "0000" else "9999"
+    wrong_code = "000000" if code != "000000" else "999999"
     status, _, _ = _http_req(port, "POST", "/api/auth/verify-otp", body={"email": "client@example.com", "code": wrong_code})
     assert status == 400
 
@@ -375,7 +376,8 @@ def test_otp_five_wrong_attempts_lockout(live_server):
     )
     assert status == 200
     real_code = json.loads(raw)["previewCode"]
-    wrong = "1111" if real_code != "1111" else "2222"
+    assert len(real_code) == 6
+    wrong = "111111" if real_code != "111111" else "222222"
 
     for _ in range(5):
         s, _, _ = _http_req(port, "POST", "/api/auth/verify-otp", body={"email": "lockout@example.com", "code": wrong})
@@ -1052,4 +1054,172 @@ def test_admin_rbac_totp_2fa_fraud_triage_and_csv_export(live_server, monkeypatc
     assert s == 200
     actions = {log["action"] for log in json.loads(raw)["logs"]}
     assert {"admin_staff_created", "admin_order_updated", "admin_ticket_updated", "admin_orders_exported", "admin_login_ok"} <= actions
+
+
+# =============================================================================
+# 9. PHONE OR EMAIL OTP LOGIN, WEB-OTP SMS GATEWAY, STEP-UP LINK & ANTI-IDOR
+# =============================================================================
+def test_phone_otp_login_sms_webotp_and_unverified_phone_idor_block(live_server, monkeypatch):
+    monkeypatch.setenv("URBAIN_OTP_COOLDOWN_SEC", "0")
+    port, _, _, _ = live_server
+
+    # 1. Invalid / international numbers blocked cleanly (prevents SMS pumping abroad)
+    for bad_phone in ("12345", "+447911123456", "01112345678"):
+        s, _, _ = _http_req(
+            port, "POST", "/api/auth/send-otp",
+            body={"channel": "phone", "phone": bad_phone},
+        )
+        assert s == 400, f"Expected 400 for bad/intl phone {bad_phone}"
+
+    # 2. Mock SSL Wireless SMS delivery + verify WebOTP format (@domain #code) & NO previewCode leak
+    sent_sms = []
+
+    class FakeResp:
+        status = 200
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+        def read(self):
+            return b'{"status":"SUCCESS"}'
+
+    import urllib.request as _ureq
+
+    def fake_urlopen(req, timeout=8.0):
+        sent_sms.append(json.loads(req.data.decode("utf-8")))
+        return FakeResp()
+
+    monkeypatch.setenv("SSLWIRELESS_API_TOKEN", "tok-test-ssl")
+    monkeypatch.setenv("SSLWIRELESS_SID", "URBAINOTP")
+    monkeypatch.setattr(_ureq, "urlopen", fake_urlopen)
+
+    s, _, raw = _http_req(
+        port, "POST", "/api/auth/send-otp",
+        body={"channel": "phone", "phone": "01711-223344", "purpose": "login"},
+    )
+    assert s == 200, raw
+    otp_meta = json.loads(raw)
+    assert otp_meta["channel"] == "phone"
+    assert otp_meta["digits"] == 6
+    assert "previewCode" not in otp_meta  # Delivered via SMS provider -> zero preview leak!
+    assert len(sent_sms) == 1
+    assert sent_sms[0]["msisdn"] == "8801711223344"
+    m_code = re.search(r"@urbain\.com\.bd #(\d{6})", sent_sms[0]["sms"])
+    assert m_code is not None, f"Missing WebOTP tag in SMS: {sent_sms[0]['sms']}"
+    sms_code = m_code.group(1)
+
+    # Clear SMS env mock for subsequent loopback dev checks
+    monkeypatch.delenv("SSLWIRELESS_API_TOKEN", raising=False)
+    monkeypatch.delenv("SSLWIRELESS_SID", raising=False)
+
+    # 3. Verify 6-digit SMS OTP -> creates Phone-verified session (no synthetic email exposed!)
+    s, hdrs, raw = _http_req(
+        port, "POST", "/api/auth/verify-otp",
+        body={"channel": "phone", "phone": "+8801711223344", "code": sms_code, "purpose": "login"},
+    )
+    assert s == 200, raw
+    assert "httponly" in hdrs["set-cookie"].lower()
+    auth_phone = json.loads(raw)
+    tok_phone = auth_phone["token"]
+    u_phone = auth_phone["user"]
+    assert u_phone["phoneVerified"] is True
+    assert u_phone["phone10"] == "1711223344"
+    assert u_phone["email"] == ""
+    assert u_phone["accountKey"] == "phone:+8801711223344"
+
+    # 4. Phone-authenticated user places order -> server binds session phone10 even if payload swaps phone
+    s, _, raw = _http_req(
+        port, "POST", "/api/orders",
+        body={
+            "customerName": "Mahmudul Hasan",
+            "phone": "01999999999",
+            "city": "Dhaka",
+            "streetAddress": "Road 27, Dhanmondi",
+            "items": [{"handle": "backpack", "qty": 1}],
+        },
+        headers={"Authorization": f"Bearer {tok_phone}"},
+    )
+    assert s == 201, raw
+    phone_ord = json.loads(raw)["order"]
+    assert phone_ord["phone10"] == "1711223344"
+
+    # Server invoice works for Phone-verified owner too
+    s, _, inv_raw = _http_req(
+        port, "GET", f"/api/account/orders/invoice?order_no={phone_ord['orderNo']}&format=html",
+        headers={"Authorization": f"Bearer {tok_phone}"},
+    )
+    assert s == 200 and phone_ord["orderNo"] in inv_raw.decode("utf-8")
+
+    # 5. Anti-IDOR Unverified Phone Check: Attacker signs in with Email & writes Victim's phone into profile
+    tok_attacker = _login_customer_otp(port, "attacker@example.com")
+    s, _, raw = _http_req(
+        port, "PUT", "/api/account/profile",
+        body={"fullName": "Attacker", "phone": "01711223344", "district": "Dhaka", "area": "Banani", "address": "Test"},
+        headers={"Authorization": f"Bearer {tok_attacker}"},
+    )
+    assert s == 200
+    assert json.loads(raw)["user"]["phoneVerified"] is False
+
+    # Attacker MUST NOT see Phone user's order via unverified profile phone!
+    s, _, raw = _http_req(port, "GET", "/api/account/orders?years=3", headers={"Authorization": f"Bearer {tok_attacker}"})
+    assert s == 200 and json.loads(raw)["orders"] == []
+
+    # 6. Step-Up Verification (`link_email` / `link_phone`) & Unified Login:
+    # Unauthenticated link attempt rejected (401)
+    s, _, _ = _http_req(
+        port, "POST", "/api/auth/send-otp",
+        body={"channel": "email", "email": "mahmud@example.com", "purpose": "link_email"},
+    )
+    assert s == 401
+
+    # Attacker trying to OTP-verify Phone user's ALREADY-verified number (01711223344) -> 409 Conflict
+    s, _, raw = _http_req(
+        port, "POST", "/api/auth/send-otp",
+        body={"channel": "phone", "phone": "01711223344", "purpose": "link_phone"},
+        headers={"Authorization": f"Bearer {tok_attacker}"},
+    )
+    assert s == 200
+    dup_code = json.loads(raw)["previewCode"]
+    s, _, _ = _http_req(
+        port, "POST", "/api/auth/verify-otp",
+        body={"channel": "phone", "phone": "01711223344", "code": dup_code, "purpose": "link_phone"},
+        headers={"Authorization": f"Bearer {tok_attacker}"},
+    )
+    assert s == 409
+
+    # Phone user verifies email "mahmud@example.com" via Step-Up OTP (`link_email`)
+    s, _, raw = _http_req(
+        port, "POST", "/api/auth/send-otp",
+        body={"channel": "email", "email": "mahmud@example.com", "purpose": "link_email"},
+        headers={"Authorization": f"Bearer {tok_phone}"},
+    )
+    assert s == 200
+    link_code = json.loads(raw)["previewCode"]
+    s, _, raw = _http_req(
+        port, "POST", "/api/auth/verify-otp",
+        body={"channel": "email", "email": "mahmud@example.com", "code": link_code, "purpose": "link_email"},
+        headers={"Authorization": f"Bearer {tok_phone}"},
+    )
+    assert s == 200, raw
+    linked_user = json.loads(raw)["user"]
+    assert linked_user["emailVerified"] is True
+    assert linked_user["phoneVerified"] is True
+    assert linked_user["email"] == "mahmud@example.com"
+
+    # Signing in via the newly linked Email resolves into the SAME unified account with original order!
+    tok_unified = _login_customer_otp(port, "mahmud@example.com")
+    s, _, raw = _http_req(port, "GET", "/api/account/orders?years=3", headers={"Authorization": f"Bearer {tok_unified}"})
+    assert s == 200
+    assert any(o["orderNo"] == phone_ord["orderNo"] for o in json.loads(raw)["orders"])
+
+    # 7. Daily Global SMS Budget Circuit Breaker blocks excess SMS bursts (429) while Email stays open
+    monkeypatch.setenv("URBAIN_DAILY_SMS_CAP", "2")
+    s, _, _ = _http_req(port, "POST", "/api/auth/send-otp", body={"channel": "phone", "phone": "01812345670"})
+    assert s == 429
+    s, _, _ = _http_req(port, "POST", "/api/auth/send-otp", body={"channel": "email", "email": "fallback@example.com"})
+    assert s == 200
+
 

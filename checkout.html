@@ -226,6 +226,67 @@
       margin: 0 0 10px 0;
       line-height: 1.45;
     }
+    .co-auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: #ECECE6;
+      padding: 4px;
+      border-radius: 5px;
+      margin-bottom: 10px;
+    }
+    .co-auth-tab {
+      height: 36px;
+      border: none;
+      border-radius: 4px;
+      background: transparent;
+      color: #555;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .co-auth-tab.active {
+      background: #FFFFFF;
+      color: var(--forest);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+    .co-phone-row {
+      display: flex;
+      align-items: stretch;
+      flex: 1;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      overflow: hidden;
+      background: #FFFFFF;
+    }
+    .co-phone-prefix {
+      display: inline-flex;
+      align-items: center;
+      padding: 0 11px;
+      background: #F4F3EE;
+      border-right: 1px solid var(--border);
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--forest);
+      white-space: nowrap;
+    }
+    .co-phone-row .co-input {
+      border: none;
+      border-radius: 0;
+    }
+    .co-lock-banner {
+      padding: 11px 14px;
+      border-radius: 5px;
+      border: 1px solid #E5DFD0;
+      background: #FAF8F3;
+      color: var(--forest);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
     .co-inline-email-row {
       display: flex;
       gap: 8px;
@@ -256,19 +317,19 @@
     .co-inline-otp-row {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
       margin-top: 6px;
     }
     .co-otp-box {
-      width: 46px;
+      width: 42px;
       height: 44px;
       border: 1px solid #BFC0BB;
       border-radius: 5px;
       background: #FFFFFF;
       text-align: center;
       font-family: inherit;
-      font-size: 1.15rem;
+      font-size: max(16px, 1.08rem);
       font-weight: 700;
       color: var(--ink);
       outline: none;
@@ -738,10 +799,10 @@
     <div class="co-form-col">
       <div class="co-form-inner">
 
-        <!-- 1. CONTACT (Verified Automatically if Logged In; Inline OTP if Guest) -->
+        <!-- 1. CONTACT LOGIN (Phone OR Email OTP Before Ordering) -->
         <section class="co-section" id="co-contact-section">
           <div class="co-sec-head">
-            <h2 class="co-sec-title">Contact</h2>
+            <h2 class="co-sec-title">1. Login / Contact Verification</h2>
           </div>
 
           <div class="co-contact-card" id="co-contact-card">
@@ -886,6 +947,10 @@
               </div>
             </div>
           </section>
+
+          <div class="co-lock-banner" id="co-auth-lock-notice" style="display:none;">
+            Login Required Before Ordering: Complete Phone (+880) or Email OTP verification in Step 1 above to unlock order confirmation.
+          </div>
 
           <div class="co-error-banner" id="co-error-banner"></div>
 
@@ -1156,11 +1221,17 @@
         }
       }
 
-      // 4. Contact Section: Verified Badge vs Inline 1-Minute OTP Verification
+      // 4. Contact Section: Pre-Order Auth Gate (Phone +880 OR Email OTP)
       var contactCard = document.getElementById('co-contact-card');
+      var lockNoticeEl = document.getElementById('co-auth-lock-notice');
+      var stopInlineWebOtp = function () {};
 
       function clearInlineTimer() {
         if (otpInterval) { clearInterval(otpInterval); otpInterval = null; }
+        if (typeof stopInlineWebOtp === 'function') {
+          stopInlineWebOtp();
+          stopInlineWebOtp = function () {};
+        }
       }
 
       function renderContactSection(forceEditEmail) {
@@ -1169,9 +1240,10 @@
         contactCard.classList.remove('needs-attention');
 
         var currentUser = window.urbainAccount.getCurrentUser();
-        if (currentUser && !forceEditEmail) {
-          verifiedEmail = currentUser.email;
+        if (currentUser && (currentUser.accountKey || currentUser.email || currentUser.phone10) && !forceEditEmail) {
+          verifiedEmail = currentUser.email || '';
           contactCard.classList.add('verified');
+          if (lockNoticeEl) lockNoticeEl.style.display = 'none';
 
           var row = document.createElement('div');
           row.className = 'co-verified-row';
@@ -1181,16 +1253,21 @@
 
           var circle = document.createElement('span');
           circle.className = 'co-initial-circle';
-          var initialSource = currentUser.fullName || currentUser.email || 'U';
+          var initialSource = currentUser.fullName || currentUser.email || currentUser.phone10 || 'U';
           circle.textContent = initialSource.trim().charAt(0).toUpperCase();
 
           var txtWrap = document.createElement('div');
           var emP = document.createElement('p');
           emP.className = 'co-verified-email';
-          emP.textContent = currentUser.email;
+          var primaryLabel = currentUser.email
+            ? (currentUser.phoneVerified && currentUser.phone10 ? (currentUser.email + ' · +880' + currentUser.phone10) : currentUser.email)
+            : ('+880 ' + currentUser.phone10);
+          emP.textContent = primaryLabel;
           var vTag = document.createElement('span');
           vTag.className = 'co-verified-tag';
-          vTag.textContent = '✓ Contact Verified';
+          vTag.textContent = currentUser.phoneVerified && !currentUser.emailVerified
+            ? '✓ Contact Verified (Mobile SMS)'
+            : '✓ Contact Verified';
           txtWrap.appendChild(emP);
           txtWrap.appendChild(vTag);
 
@@ -1200,11 +1277,11 @@
           var swBtn = document.createElement('button');
           swBtn.type = 'button';
           swBtn.className = 'co-switch-btn';
-          swBtn.textContent = 'Change email';
+          swBtn.textContent = 'Switch Account';
           swBtn.onclick = function () {
             verifiedEmail = '';
             window.urbainAccount.logout();
-            renderContactSection(currentUser.email);
+            renderContactSection(currentUser.email || currentUser.phone10 || 'switch');
           };
 
           row.appendChild(left);
@@ -1213,32 +1290,70 @@
           return;
         }
 
-        // Guest Inline Contact Email Verification (No page redirect, preserves typed delivery form!)
+        // Guest Inline Pre-Order Authentication (Phone +880 OR Email OTP — Preserves delivery draft!)
         verifiedEmail = '';
         contactCard.classList.remove('verified');
+        if (lockNoticeEl) lockNoticeEl.style.display = 'block';
 
+        var activeChannel = 'email';
         var note = document.createElement('p');
         note.className = 'co-contact-note';
-        note.textContent = 'Verify your email with a quick 1-minute code before completing your order—no separate account registration required.';
+        note.textContent = 'Sign in with Phone Number (+880 SMS) or Email OTP before completing your order.';
 
-        var emailRow = document.createElement('div');
-        emailRow.className = 'co-inline-email-row';
+        var tabs = document.createElement('div');
+        tabs.className = 'co-auth-tabs';
+        var tabPhone = document.createElement('button');
+        tabPhone.type = 'button';
+        tabPhone.id = 'co-auth-tab-phone';
+        tabPhone.className = 'co-auth-tab';
+        tabPhone.textContent = 'Phone Number (+880)';
+        var tabEmail = document.createElement('button');
+        tabEmail.type = 'button';
+        tabEmail.id = 'co-auth-tab-email';
+        tabEmail.className = 'co-auth-tab active';
+        tabEmail.textContent = 'Email Address';
+        tabs.appendChild(tabPhone);
+        tabs.appendChild(tabEmail);
+
+        var inputRow = document.createElement('div');
+        inputRow.className = 'co-inline-email-row';
+
+        var phoneWrap = document.createElement('div');
+        phoneWrap.className = 'co-phone-row';
+        var phonePref = document.createElement('span');
+        phonePref.className = 'co-phone-prefix';
+        phonePref.textContent = '+880';
+        var phoneInput = document.createElement('input');
+        phoneInput.type = 'tel';
+        phoneInput.inputMode = 'tel';
+        phoneInput.id = 'co-contact-phone-input';
+        phoneInput.className = 'co-input';
+        phoneInput.placeholder = '017XXXXXXXX';
+        phoneInput.autocomplete = 'tel-national';
+        phoneWrap.appendChild(phonePref);
+        phoneWrap.appendChild(phoneInput);
 
         var emInput = document.createElement('input');
         emInput.type = 'email';
         emInput.id = 'co-contact-email-input';
         emInput.className = 'co-input';
         emInput.placeholder = 'Enter your email address (e.g. name@gmail.com)';
-        emInput.value = typeof forceEditEmail === 'string' ? forceEditEmail : '';
+        emInput.autocomplete = 'email';
+        if (typeof forceEditEmail === 'string' && forceEditEmail.indexOf('@') !== -1) {
+          emInput.value = forceEditEmail;
+        }
+
+        var fieldMount = document.createElement('div');
+        fieldMount.style.flex = '1';
+        fieldMount.style.minWidth = '0';
 
         var sendBtn = document.createElement('button');
         sendBtn.type = 'button';
         sendBtn.id = 'co-send-otp-btn';
         sendBtn.className = 'co-verify-btn';
-        sendBtn.textContent = 'Verify Email';
 
-        emailRow.appendChild(emInput);
-        emailRow.appendChild(sendBtn);
+        inputRow.appendChild(fieldMount);
+        inputRow.appendChild(sendBtn);
 
         var msgP = document.createElement('p');
         msgP.style.fontSize = '0.86rem';
@@ -1248,16 +1363,51 @@
 
         var otpMount = document.createElement('div');
 
-        function showOtpBoxes(targetEmail, expiresAt) {
+        function syncContactChannelUI() {
+          fieldMount.textContent = '';
+          msgP.style.display = 'none';
+          tabPhone.classList.toggle('active', activeChannel === 'phone');
+          tabEmail.classList.toggle('active', activeChannel === 'email');
+          if (activeChannel === 'phone') {
+            fieldMount.appendChild(phoneWrap);
+            sendBtn.textContent = 'Send SMS Code';
+          } else {
+            fieldMount.appendChild(emInput);
+            sendBtn.textContent = 'Verify Email';
+          }
+        }
+
+        tabPhone.onclick = function () {
+          activeChannel = 'phone';
+          otpMount.textContent = '';
+          syncContactChannelUI();
+          setTimeout(function () { phoneInput.focus(); }, 30);
+        };
+        tabEmail.onclick = function () {
+          activeChannel = 'email';
+          otpMount.textContent = '';
+          syncContactChannelUI();
+          setTimeout(function () { emInput.focus(); }, 30);
+        };
+
+        function showOtpBoxes(otpRes) {
           clearInlineTimer();
           otpMount.textContent = '';
           otpMount.className = 'co-inline-otp-wrap';
 
+          var ch = otpRes.channel || 'email';
+          var dCount = Number(otpRes.digits || 6);
+          var dispTarget = otpRes.displayTarget || otpRes.email || ('+880' + otpRes.phone10);
+          var resendVal = ch === 'phone' ? ('0' + otpRes.phone10) : otpRes.email;
+          var expiresAt = otpRes.expiresAt;
+
           var prompt = document.createElement('p');
           prompt.style.margin = '0 0 6px 0';
-          prompt.style.fontSize = '0.88rem';
+          prompt.style.fontSize = '0.86rem';
           prompt.style.fontWeight = '600';
-          prompt.textContent = 'Enter 4-digit code sent from ' + window.urbainAccount.senderEmail + ' to ' + targetEmail + ':';
+          prompt.textContent = ch === 'phone'
+            ? ('Enter ' + dCount + '-digit SMS code sent to ' + dispTarget + ':')
+            : ('Enter ' + dCount + '-digit code sent from ' + window.urbainAccount.senderEmail + ' to ' + dispTarget + ':');
 
           var otpRow = document.createElement('div');
           otpRow.className = 'co-inline-otp-row';
@@ -1265,8 +1415,8 @@
           var boxes = [];
           function checkCode() {
             var code = boxes.map(function (b) { return b.value; }).join('');
-            if (code.length === 4) {
-              window.urbainAccount.verifyEmailOTP(code, function (res) {
+            if (code.length === dCount) {
+              window.urbainAccount.verifyAuthOTP(code, 'login', function (res) {
                 if (!res.ok) {
                   msgP.style.display = 'block';
                   msgP.textContent = res.error || 'Invalid code.';
@@ -1280,29 +1430,43 @@
                 var loggedU = window.urbainAccount.getCurrentUser();
                 autofillDeliveryFromUser(loggedU, false);
                 renderContactSection(false);
+                loadSavedAddressesForCheckout();
               });
             }
           }
 
-          for (var i = 0; i < 4; i++) {
+          for (var i = 0; i < dCount; i++) {
             (function (idx) {
               var b = document.createElement('input');
               b.type = 'text';
               b.inputMode = 'numeric';
               b.maxLength = 1;
               b.className = 'co-otp-box';
+              if (idx === 0) b.autocomplete = 'one-time-code';
               b.setAttribute('aria-label', 'OTP digit ' + (idx + 1));
               b.addEventListener('input', function () {
                 var d = b.value.replace(/\D/g, '').slice(-1);
                 b.value = d;
                 msgP.style.display = 'none';
-                if (d && idx < 3) boxes[idx + 1].focus();
+                if (d && idx < dCount - 1) boxes[idx + 1].focus();
                 checkCode();
               });
               b.addEventListener('keydown', function (ev) {
                 if (ev.key === 'Backspace' && !b.value && idx > 0) {
                   boxes[idx - 1].focus();
                   boxes[idx - 1].value = '';
+                }
+              });
+              b.addEventListener('paste', function (ev) {
+                ev.preventDefault();
+                var pasted = ((ev.clipboardData || window.clipboardData).getData('text') || '').replace(/\D/g, '').slice(0, dCount);
+                if (!pasted) return;
+                for (var k = 0; k < dCount; k++) boxes[k].value = pasted[k] || '';
+                if (pasted.length === dCount) {
+                  boxes[dCount - 1].focus();
+                  checkCode();
+                } else if (boxes[pasted.length]) {
+                  boxes[pasted.length].focus();
                 }
               });
               boxes.push(b);
@@ -1335,10 +1499,10 @@
 
           resend.onclick = function () {
             if (resend.disabled) return;
-            window.urbainAccount.requestEmailOTP(targetEmail, function (r2) {
+            window.urbainAccount.requestAuthOTP(ch, resendVal, 'login', function (r2) {
               if (r2.ok) {
                 msgP.style.display = 'none';
-                showOtpBoxes(r2.email, r2.expiresAt);
+                showOtpBoxes(r2);
               } else {
                 msgP.style.display = 'block';
                 msgP.textContent = r2.error || 'Please wait before requesting another code.';
@@ -1358,52 +1522,72 @@
               window.removeEventListener('urbain:autofill-otp', onAutoFill);
               return;
             }
-            var d4 = String((ev.detail && ev.detail.code) || '').replace(/\D/g, '').slice(0, 4);
-            if (d4.length === 4) {
-              for (var k = 0; k < 4; k++) boxes[k].value = d4[k];
+            var dStr = String((ev.detail && ev.detail.code) || '').replace(/\D/g, '').slice(0, dCount);
+            if (dStr.length === dCount) {
+              for (var k = 0; k < dCount; k++) boxes[k].value = dStr[k];
               checkCode();
             }
           };
           window.addEventListener('urbain:autofill-otp', onAutoFill);
+          stopInlineWebOtp = window.urbainAccount.startWebOtpListener(dCount, function (smsCode) {
+            for (var k = 0; k < dCount; k++) boxes[k].value = smsCode[k] || '';
+            checkCode();
+          });
           setTimeout(function () { boxes[0].focus(); }, 50);
         }
 
         function triggerSendOtp() {
-          var raw = emInput.value.trim();
-          if (!raw || raw.indexOf('@') === -1) {
+          var raw = (activeChannel === 'phone' ? phoneInput.value : emInput.value).trim();
+          if (activeChannel === 'email' && /^[\+\d\s\-]{7,}$/.test(raw) && raw.indexOf('@') === -1 && window.urbainAccount.normalizeBDPhoneDigits(raw)) {
+            activeChannel = 'phone';
+            phoneInput.value = raw;
+            syncContactChannelUI();
+          }
+          if (activeChannel === 'phone') {
+            if (!window.urbainAccount.normalizeBDPhoneDigits(raw)) {
+              msgP.style.display = 'block';
+              msgP.textContent = 'Please enter a valid 11-digit Bangladesh mobile number (e.g. 017XXXXXXXX).';
+              phoneInput.focus();
+              return;
+            }
+          } else if (!raw || raw.indexOf('@') === -1) {
             msgP.style.display = 'block';
-            msgP.textContent = 'Please enter a valid email address to receive your 1-minute verification code.';
+            msgP.textContent = 'Please enter a valid email address to receive your verification code.';
             emInput.focus();
             return;
           }
           msgP.style.display = 'none';
           sendBtn.disabled = true;
           sendBtn.textContent = 'Sending...';
-          window.urbainAccount.requestEmailOTP(raw, function (res) {
+          window.urbainAccount.requestAuthOTP(activeChannel, raw, 'login', function (res) {
             sendBtn.disabled = false;
             if (!res.ok) {
-              sendBtn.textContent = 'Verify Email';
+              sendBtn.textContent = activeChannel === 'phone' ? 'Send SMS Code' : 'Verify Email';
               msgP.style.display = 'block';
               msgP.textContent = res.error || 'Could not send code.';
               return;
             }
             sendBtn.textContent = 'Code Sent';
-            showOtpBoxes(res.email, res.expiresAt);
+            showOtpBoxes(res);
           });
         }
 
         sendBtn.onclick = triggerSendOtp;
-        emInput.addEventListener('keydown', function (e) {
-          if (e.key === 'Enter') {
-            e.preventDefault();
-            triggerSendOtp();
-          }
+        [emInput, phoneInput].forEach(function (inpEl) {
+          inpEl.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              triggerSendOtp();
+            }
+          });
         });
 
         contactCard.appendChild(note);
-        contactCard.appendChild(emailRow);
+        contactCard.appendChild(tabs);
+        contactCard.appendChild(inputRow);
         contactCard.appendChild(msgP);
         contactCard.appendChild(otpMount);
+        syncContactChannelUI();
       }
 
       // 5. Shipping Method & City Synchronization
@@ -1464,13 +1648,13 @@
           return;
         }
 
-        // Enforce Contact Login / Email Verification at top before completing checkout!
+        // Enforce Pre-Order Contact Login (Phone OR Email OTP) before completing checkout!
         var activeUser = window.urbainAccount.getCurrentUser();
-        if (!activeUser || !activeUser.email) {
+        if (!activeUser || (!activeUser.accountKey && !activeUser.email && !activeUser.phone10)) {
           contactCard.classList.add('needs-attention');
           document.getElementById('co-contact-section').scrollIntoView({ behavior: 'smooth', block: 'center' });
-          var cInp = document.getElementById('co-contact-email-input');
-          showFormError('Please verify your Contact email at the top of this page before completing your order.', cInp);
+          var cInp = document.getElementById('co-contact-email-input') || document.getElementById('co-contact-phone-input');
+          showFormError('Please sign in with Phone (+880) or Email OTP at Step 1 before completing your order.', cInp);
           return;
         }
 
@@ -1520,7 +1704,7 @@
         // Also save/sync profile details on the user's account for future orders
         window.urbainAccount.updateProfile({
           fullName: fullName,
-          phone10: phone10,
+          phone10: (activeUser.accountKey && activeUser.accountKey.indexOf('phone:') === 0 && activeUser.phone10) ? activeUser.phone10 : phone10,
           district: city,
           area: apt || activeUser.area || '',
           address: street
@@ -1712,6 +1896,15 @@
       }
 
       window.addEventListener('urbain:account-updated', loadSavedAddressesForCheckout);
+      window.addEventListener('urbain:account-logged-in', function () {
+        var u = window.urbainAccount.getCurrentUser();
+        if (u) autofillDeliveryFromUser(u, false);
+        renderContactSection(false);
+        loadSavedAddressesForCheckout();
+      });
+      window.addEventListener('urbain:account-logged-out', function () {
+        renderContactSection(false);
+      });
 
       // Initialize Checkout View
       var initialUser = window.urbainAccount.getCurrentUser();

@@ -17,7 +17,8 @@
   var SESSION_KEY = 'urbain_active_session_v1';
   var OTP_STATE_KEY = 'urbain_pending_otp_v1';
   var SENDER_EMAIL = 'urbaindhaka@gmail.com';
-  var OTP_TTL_MS = 60 * 1000; // Strict 1 minute (60 seconds)
+  var OTP_TTL_MS = 120 * 1000; // Strict 2-minute (120 seconds) verification window
+  var DEFAULT_OTP_DIGITS = 6;
   var YEAR_MS = 365.25 * 24 * 60 * 60 * 1000;
 
   // Exact first photo index per color key across all 19 URBAIN products
@@ -220,29 +221,51 @@
     });
   }
 
+  function getSessionKey(parsed) {
+    if (!parsed || typeof parsed !== 'object') return '';
+    if (parsed.accountKey && String(parsed.accountKey).trim()) {
+      return String(parsed.accountKey).trim().toLowerCase();
+    }
+    if (parsed.email && isValidEmail(parsed.email)) {
+      return normalizeEmail(parsed.email);
+    }
+    var p10 = normalizeBDPhoneDigits(parsed.phone10 || '');
+    if (p10) return 'phone:+880' + p10;
+    return '';
+  }
+
   function getSession() {
     try {
       var raw = localStorage.getItem(SESSION_KEY);
       if (!raw) return null;
       var parsed = JSON.parse(raw);
-      if (parsed && parsed.email && isValidEmail(parsed.email)) {
-        return parsed;
+      var key = getSessionKey(parsed);
+      if (!key) return null;
+      parsed.accountKey = key;
+      if (!parsed.email) parsed.email = '';
+      if (!parsed.phone10 && key.indexOf('phone:') === 0) {
+        parsed.phone10 = normalizeBDPhoneDigits(key.replace('phone:', ''));
       }
-      return null;
+      return parsed;
     } catch (e) {
       return null;
     }
   }
 
-  function getOrCreateUserRecord(email) {
-    var em = normalizeEmail(email);
-    if (!em) return null;
+  function getOrCreateUserRecord(accountKey) {
+    var rawKey = String(accountKey || '').trim().toLowerCase();
+    if (!rawKey) return null;
+    var isPhoneKey = rawKey.indexOf('phone:') === 0;
+    var derivedP10 = isPhoneKey ? normalizeBDPhoneDigits(rawKey.replace('phone:', '')) : '';
     var db = loadAccountsDB();
-    if (!db[em]) {
-      db[em] = {
-        email: em,
+    if (!db[rawKey]) {
+      db[rawKey] = {
+        accountKey: rawKey,
+        email: isPhoneKey ? '' : rawKey,
         fullName: '',
-        phone10: '',
+        phone10: derivedP10,
+        emailVerified: !isPhoneKey,
+        phoneVerified: isPhoneKey,
         district: '',
         area: '',
         address: '',
@@ -253,20 +276,26 @@
       };
       saveAccountsDB(db);
     } else {
-      db[em].orders = pruneThreeYearOrders(db[em].orders || []);
+      db[rawKey].accountKey = db[rawKey].accountKey || rawKey;
+      db[rawKey].orders = pruneThreeYearOrders(db[rawKey].orders || []);
     }
-    return db[em];
+    return db[rawKey];
   }
 
   function getCurrentUser() {
     var sess = getSession();
     if (!sess) return null;
-    return getOrCreateUserRecord(sess.email);
+    var rec = getOrCreateUserRecord(sess.accountKey);
+    if (rec && sess.emailVerified) rec.emailVerified = true;
+    if (rec && sess.phoneVerified) rec.phoneVerified = true;
+    return rec;
   }
 
   function getDisplayName(user) {
     if (!user) return 'URBAIN Member';
     if (user.fullName && user.fullName.trim()) return user.fullName.trim();
+    if (user.email) return user.email;
+    if (user.phone10) return '+880 ' + user.phone10;
     return 'URBAIN Member';
   }
 
@@ -282,7 +311,7 @@
         list.push(own[i]);
       }
     }
-    var p10 = normalizeBDPhoneDigits(user.phone10);
+    var p10 = user.phoneVerified ? normalizeBDPhoneDigits(user.phone10) : '';
     if (p10) {
       var pdb = loadPhoneOrdersDB();
       var pOrders = pruneThreeYearOrders(pdb[p10] || []);
@@ -308,22 +337,31 @@
 
   function updateProfile(fields) {
     var sess = getSession();
-    if (!sess) return null;
+    if (!sess || !sess.accountKey) return null;
+    var key = sess.accountKey;
     var db = loadAccountsDB();
-    var rec = db[sess.email] || getOrCreateUserRecord(sess.email);
+    var rec = db[key] || getOrCreateUserRecord(key);
     if (typeof fields.fullName === 'string') rec.fullName = fields.fullName.trim();
-    if (typeof fields.phone10 === 'string') rec.phone10 = normalizeBDPhoneDigits(fields.phone10);
+    if (typeof fields.phone10 === 'string') {
+      var nextP10 = normalizeBDPhoneDigits(fields.phone10);
+      if (key.indexOf('phone:') !== 0 || nextP10 === rec.phone10) {
+        if (nextP10 !== rec.phone10) rec.phoneVerified = false;
+        rec.phone10 = nextP10;
+      }
+    }
     if (typeof fields.email === 'string' && isValidEmail(fields.email)) {
       var nextEmail = normalizeEmail(fields.email);
-      if (nextEmail !== sess.email) {
-        // Migrate key cleanly if user updated their contact email
+      if (key.indexOf('phone:') !== 0 && nextEmail !== key) {
         var existing = db[nextEmail];
         rec.email = nextEmail;
+        rec.accountKey = nextEmail;
         if (existing && existing.orders) {
           rec.orders = pruneThreeYearOrders((rec.orders || []).concat(existing.orders));
         }
         db[nextEmail] = rec;
-        delete db[sess.email];
+        delete db[key];
+        key = nextEmail;
+        sess.accountKey = nextEmail;
         sess.email = nextEmail;
         try { localStorage.setItem(SESSION_KEY, JSON.stringify(sess)); } catch (e) {}
       }
@@ -332,7 +370,7 @@
     if (typeof fields.area === 'string') rec.area = fields.area.trim();
     if (typeof fields.address === 'string') rec.address = fields.address.trim();
     rec.updatedAt = Date.now();
-    db[sess.email] = rec;
+    db[key] = rec;
     saveAccountsDB(db);
     syncHeaderAccountIcons();
     window.dispatchEvent(new CustomEvent('urbain:account-updated', { detail: rec }));
@@ -343,7 +381,7 @@
       body: JSON.stringify({
         fullName: rec.fullName,
         phone10: rec.phone10,
-        email: rec.email,
+        email: rec.email || '',
         district: rec.district,
         area: rec.area,
         address: rec.address
@@ -369,10 +407,41 @@
     return fetch(url, cfg);
   }
 
+  function applyCloudUserToLocal(cloudUser) {
+    if (!cloudUser) return null;
+    var key = String(cloudUser.accountKey || cloudUser.email || (cloudUser.phone10 ? ('phone:+880' + cloudUser.phone10) : '')).toLowerCase();
+    if (!key) return null;
+    var db = loadAccountsDB();
+    var rec = db[key] || getOrCreateUserRecord(key);
+    rec.accountKey = key;
+    if (typeof cloudUser.email === 'string') rec.email = cloudUser.email;
+    if (cloudUser.fullName) rec.fullName = cloudUser.fullName;
+    if (cloudUser.phone10) rec.phone10 = cloudUser.phone10;
+    if (typeof cloudUser.emailVerified === 'boolean') rec.emailVerified = cloudUser.emailVerified;
+    if (typeof cloudUser.phoneVerified === 'boolean') rec.phoneVerified = cloudUser.phoneVerified;
+    if (cloudUser.district) rec.district = cloudUser.district;
+    if (cloudUser.area) rec.area = cloudUser.area;
+    if (cloudUser.address) rec.address = cloudUser.address;
+    db[key] = rec;
+    saveAccountsDB(db);
+    try {
+      var prev = getSession() || {};
+      localStorage.setItem(SESSION_KEY, JSON.stringify({
+        accountKey: key,
+        email: rec.email || '',
+        phone10: rec.phone10 || '',
+        emailVerified: !!rec.emailVerified,
+        phoneVerified: !!rec.phoneVerified,
+        loggedInAt: prev.loggedInAt || Date.now()
+      }));
+    } catch (e) {}
+    return rec;
+  }
+
   function pullCloudAccountData() {
     if (!hasDynamicBackend()) return;
     var sess = getSession();
-    if (!sess || !sess.email) return;
+    if (!sess || !sess.accountKey) return;
     fetch('/api/account/me', { headers: apiHeaders() })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) {
@@ -384,15 +453,7 @@
           return;
         }
         if (!d.loggedIn || !d.user) return;
-        var db = loadAccountsDB();
-        var rec = db[d.user.email] || getOrCreateUserRecord(d.user.email);
-        if (d.user.fullName) rec.fullName = d.user.fullName;
-        if (d.user.phone10) rec.phone10 = d.user.phone10;
-        if (d.user.district) rec.district = d.user.district;
-        if (d.user.area) rec.area = d.user.area;
-        if (d.user.address) rec.address = d.user.address;
-        db[d.user.email] = rec;
-        saveAccountsDB(db);
+        var rec = applyCloudUserToLocal(d.user);
         syncHeaderAccountIcons();
         window.dispatchEvent(new CustomEvent('urbain:account-updated', { detail: rec }));
       }).catch(function () {});
@@ -402,11 +463,11 @@
       .then(function (d) {
         if (!d || !Array.isArray(d.orders)) return;
         var cur = getSession();
-        if (!cur) return;
+        if (!cur || !cur.accountKey) return;
         var db = loadAccountsDB();
-        var rec = db[cur.email] || getOrCreateUserRecord(cur.email);
+        var rec = db[cur.accountKey] || getOrCreateUserRecord(cur.accountKey);
         rec.orders = pruneThreeYearOrders(d.orders);
-        db[cur.email] = rec;
+        db[cur.accountKey] = rec;
         saveAccountsDB(db);
         var gdb = loadGlobalOrdersDB();
         d.orders.forEach(function (o) { if (o && o.orderNo) gdb[o.orderNo] = o; });
@@ -480,8 +541,9 @@
   function buildOrderApiBody(payload, orderNoFallback, timestampFallback) {
     var p10 = normalizeBDPhoneDigits(payload.phone || '');
     var sess = getSession();
+    var acctKey = sess ? sess.accountKey : '';
     var targetEmail = normalizeEmail(payload.email || (sess ? sess.email : ''));
-    var user = targetEmail ? getOrCreateUserRecord(targetEmail) : null;
+    var user = acctKey ? getOrCreateUserRecord(acctKey) : (targetEmail ? getOrCreateUserRecord(targetEmail) : null);
     if (!p10 && user && user.phone10) p10 = user.phone10;
     var channel = payload.channel === 'store' ? 'store' : 'online';
     if (payload.paymentMethod && String(payload.paymentMethod).toLowerCase().indexOf('studio pickup') !== -1) {
@@ -531,11 +593,14 @@
     gdb[orderObj.orderNo] = orderObj;
     saveGlobalOrdersDB(gdb);
 
+    var sess = getSession();
+    var activeKey = sess ? sess.accountKey : '';
     var targetEmail = normalizeEmail(orderObj.email || '');
     var p10 = normalizeBDPhoneDigits(orderObj.phone10 || '');
-    if (targetEmail) {
+    var storeKey = activeKey || targetEmail || (p10 ? ('phone:+880' + p10) : '');
+    if (storeKey) {
       var db = loadAccountsDB();
-      var rec = db[targetEmail] || getOrCreateUserRecord(targetEmail);
+      var rec = db[storeKey] || getOrCreateUserRecord(storeKey);
       rec.orders = pruneThreeYearOrders([orderObj].concat(
         (rec.orders || []).filter(function (o) { return o && o.orderNo !== orderObj.orderNo; })
       ));
@@ -545,7 +610,7 @@
       if (payloadMeta && !rec.area && payloadMeta.area) rec.area = String(payloadMeta.area).trim();
       if (payloadMeta && !rec.address && payloadMeta.streetAddress) rec.address = String(payloadMeta.streetAddress).trim();
       else if (!rec.address && orderObj.deliveryAddress) rec.address = String(orderObj.deliveryAddress).trim();
-      db[targetEmail] = rec;
+      db[storeKey] = rec;
       saveAccountsDB(db);
     }
 
@@ -715,15 +780,15 @@
       }).catch(function () {});
     }
     var sess = getSession();
-    if (sess) {
+    if (sess && sess.accountKey) {
       var db = loadAccountsDB();
-      var rec = db[sess.email];
+      var rec = db[sess.accountKey];
       if (rec && rec.phone10) {
         var pdb = loadPhoneOrdersDB();
         delete pdb[rec.phone10];
         savePhoneOrdersDB(pdb);
       }
-      delete db[sess.email];
+      delete db[sess.accountKey];
       saveAccountsDB(db);
     }
     clearLocalAuthStorage();
@@ -802,53 +867,140 @@
     });
   }
 
-  // ---------- 60-Second Cryptographic Email OTP Generator & Sender ----------
-  function generateSecure4DigitOTP() {
+  // ---------- Cryptographic Dual-Channel (Phone SMS OR Email) OTP Engine ----------
+  function generateSecureOTP(digitCount) {
+    var len = digitCount === 4 ? 4 : DEFAULT_OTP_DIGITS;
+    var minV = len === 4 ? 1000 : 100000;
+    var span = len === 4 ? 9000 : 900000;
     if (window.crypto && window.crypto.getRandomValues) {
       var arr = new Uint32Array(1);
       window.crypto.getRandomValues(arr);
-      return String(1000 + (arr[0] % 9000));
+      return String(minV + (arr[0] % span));
     }
-    return String(1000 + Math.floor(Math.random() * 9000));
+    return String(minV + Math.floor(Math.random() * span));
   }
 
-  function issueLocalOTP(email, onResult) {
-    var code = generateSecure4DigitOTP();
+  function resolveAuthTarget(channel, rawIdentifier) {
+    var ch = String(channel || '').trim().toLowerCase();
+    var raw = String(rawIdentifier || '').trim();
+    if (ch !== 'phone' && ch !== 'email') {
+      ch = (/^[\+\d\s\-]{7,}$/.test(raw) && raw.indexOf('@') === -1) ? 'phone' : 'email';
+    }
+    if (ch === 'phone') {
+      var p10 = normalizeBDPhoneDigits(raw);
+      if (!p10) {
+        return { ok: false, error: 'Please enter a valid 11-digit Bangladesh mobile number (e.g. 017XXXXXXXX).' };
+      }
+      return {
+        ok: true,
+        channel: 'phone',
+        target: 'phone:+880' + p10,
+        displayTarget: '+880' + p10,
+        phone10: p10,
+        email: ''
+      };
+    }
+    var em = normalizeEmail(raw);
+    if (!isValidEmail(em)) {
+      return { ok: false, error: 'Please enter a valid email address (e.g. name@example.com).' };
+    }
+    return {
+      ok: true,
+      channel: 'email',
+      target: em,
+      displayTarget: em,
+      phone10: '',
+      email: em
+    };
+  }
+
+  function startWebOtpListener(digitCount, onFill) {
+    try {
+      if (!('OTPCredential' in window) || !navigator.credentials || typeof navigator.credentials.get !== 'function' || typeof AbortController === 'undefined') {
+        return function () {};
+      }
+      var ac = new AbortController();
+      var timer = setTimeout(function () { try { ac.abort(); } catch (e) {} }, OTP_TTL_MS);
+      navigator.credentials.get({ otp: { transport: ['sms'] }, signal: ac.signal })
+        .then(function (otp) {
+          clearTimeout(timer);
+          var c = otp && otp.code ? String(otp.code).replace(/\D/g, '').slice(0, digitCount) : '';
+          if (c.length === digitCount && typeof onFill === 'function') onFill(c);
+        })
+        .catch(function () { clearTimeout(timer); });
+      return function () {
+        clearTimeout(timer);
+        try { ac.abort(); } catch (e) {}
+      };
+    } catch (e) {
+      return function () {};
+    }
+  }
+
+  function issueLocalOTP(resolved, purpose, onResult) {
+    var code = generateSecureOTP(DEFAULT_OTP_DIGITS);
     var expiresAt = Date.now() + OTP_TTL_MS;
     try {
       sessionStorage.setItem(OTP_STATE_KEY, JSON.stringify({
-        email: email,
+        channel: resolved.channel,
+        target: resolved.target,
+        displayTarget: resolved.displayTarget,
+        phone10: resolved.phone10,
+        email: resolved.email,
+        purpose: purpose || 'login',
+        digits: DEFAULT_OTP_DIGITS,
         serverManaged: false,
         code: code,
         expiresAt: expiresAt
       }));
     } catch (e) {}
-    showSimulatedEmailBanner(email, code);
-    onResult({ ok: true, email: email, expiresAt: expiresAt, code: code, deliveredViaSMTP: false });
+    showSimulatedEmailBanner(resolved.channel, resolved.displayTarget, code, OTP_TTL_MS);
+    onResult({
+      ok: true,
+      channel: resolved.channel,
+      email: resolved.email,
+      phone10: resolved.phone10,
+      target: resolved.target,
+      displayTarget: resolved.displayTarget,
+      digits: DEFAULT_OTP_DIGITS,
+      ttlMs: OTP_TTL_MS,
+      expiresAt: expiresAt,
+      code: code,
+      deliveredViaSMTP: false
+    });
   }
 
-  function requestEmailOTP(rawEmail, onResult) {
-    var email = normalizeEmail(rawEmail);
-    if (!isValidEmail(email)) {
-      onResult({ ok: false, error: 'Please enter a valid email address (e.g. name@example.com).' });
+  function requestAuthOTP(channel, rawIdentifier, purposeOrCb, maybeCb) {
+    var purpose = typeof purposeOrCb === 'string' ? purposeOrCb : 'login';
+    var onResult = typeof purposeOrCb === 'function' ? purposeOrCb : maybeCb;
+    if (typeof onResult !== 'function') onResult = function () {};
+
+    var resolved = resolveAuthTarget(channel, rawIdentifier);
+    if (!resolved.ok) {
+      onResult({ ok: false, error: resolved.error });
       return;
     }
 
     if (!hasDynamicBackend()) {
-      issueLocalOTP(email, onResult);
+      issueLocalOTP(resolved, purpose, onResult);
       return;
     }
 
-    // Call real backend OTP endpoint (/api/auth/send-otp); NEVER bypass server 400/403/429/503 rejections
     getTurnstileTokenAsync().then(function (cfTok) {
       var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
       var timeoutId = controller ? setTimeout(function () { controller.abort(); }, 10000) : null;
-      var payload = { email: email };
+      var payload = {
+        channel: resolved.channel,
+        identifier: resolved.channel === 'phone' ? ('0' + resolved.phone10) : resolved.email,
+        purpose: purpose
+      };
+      if (resolved.channel === 'phone') payload.phone = '0' + resolved.phone10;
+      else payload.email = resolved.email;
       if (cfTok) payload.cfTurnstileToken = cfTok;
 
       return fetch('/api/auth/send-otp', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: apiHeaders(),
         body: JSON.stringify(payload),
         signal: controller ? controller.signal : undefined
       }).then(function (resp) {
@@ -868,19 +1020,39 @@
     }).then(function (res) {
       var data = res && res.data;
       if (res && res.ok && data && data.ok) {
-        var expiresAt = Date.now() + OTP_TTL_MS;
+        var digits = Number(data.digits || DEFAULT_OTP_DIGITS);
+        var ttlMs = Math.max(60000, Number(data.ttl || 120) * 1000);
+        var expiresAt = Date.now() + ttlMs;
+        var disp = data.displayTarget || resolved.displayTarget;
         try {
           sessionStorage.setItem(OTP_STATE_KEY, JSON.stringify({
-            email: email,
+            channel: resolved.channel,
+            target: resolved.target,
+            displayTarget: disp,
+            phone10: resolved.phone10,
+            email: resolved.email,
+            purpose: purpose,
+            digits: digits,
             serverManaged: true,
             code: data.previewCode || null,
             expiresAt: expiresAt
           }));
         } catch (e) {}
         if (data.previewCode) {
-          showSimulatedEmailBanner(email, data.previewCode);
+          showSimulatedEmailBanner(resolved.channel, disp, data.previewCode, ttlMs);
         }
-        onResult({ ok: true, email: email, expiresAt: expiresAt, deliveredViaSMTP: !data.previewCode });
+        onResult({
+          ok: true,
+          channel: resolved.channel,
+          email: resolved.email,
+          phone10: resolved.phone10,
+          target: resolved.target,
+          displayTarget: disp,
+          digits: digits,
+          ttlMs: ttlMs,
+          expiresAt: expiresAt,
+          deliveredViaSMTP: !data.previewCode
+        });
       } else {
         onResult({
           ok: false,
@@ -889,58 +1061,82 @@
       }
     }).catch(function (err) {
       if (err && err.message === '__STATIC_SERVER__') {
-        issueLocalOTP(email, onResult);
+        issueLocalOTP(resolved, purpose, onResult);
         return;
       }
       onResult({ ok: false, error: 'Verification service temporarily unreachable. Please try again.' });
     });
   }
 
-  function verifyEmailOTP(enteredCode, onResult) {
+  function requestEmailOTP(rawEmail, onResult) {
+    requestAuthOTP('email', rawEmail, 'login', onResult);
+  }
+
+  function requestPhoneOTP(rawPhone, onResult) {
+    requestAuthOTP('phone', rawPhone, 'login', onResult);
+  }
+
+  function verifyAuthOTP(enteredCode, purposeOrCb, maybeCb) {
+    var purposeOverride = typeof purposeOrCb === 'string' ? purposeOrCb : '';
+    var onResult = typeof purposeOrCb === 'function' ? purposeOrCb : maybeCb;
+    if (typeof onResult !== 'function') onResult = function () {};
+
     var cleanCode = String(enteredCode || '').replace(/\D/g, '');
-    if (cleanCode.length !== 4) {
-      onResult({ ok: false, error: 'Please enter the 4-digit verification code.' });
-      return;
-    }
     var state = null;
     try {
       state = JSON.parse(sessionStorage.getItem(OTP_STATE_KEY) || 'null');
     } catch (e) {}
 
-    if (!state || !state.email) {
-      onResult({ ok: false, error: 'Session expired. Please enter your email again.' });
+    var expectedLen = (state && Number(state.digits)) || DEFAULT_OTP_DIGITS;
+    if (cleanCode.length !== expectedLen) {
+      onResult({ ok: false, error: 'Please enter the ' + expectedLen + '-digit verification code.' });
+      return;
+    }
+    if (!state || (!state.target && !state.email)) {
+      onResult({ ok: false, error: 'Verification session expired. Please request a new code.' });
       return;
     }
     if (Date.now() > Number(state.expiresAt || 0)) {
-      onResult({ ok: false, expired: true, error: 'Verification code expired (1-minute limit). Please click Resend.' });
+      onResult({ ok: false, expired: true, error: 'Verification code expired. Please click Resend.' });
       return;
     }
 
+    var channel = state.channel || (state.phone10 ? 'phone' : 'email');
+    var purpose = purposeOverride || state.purpose || 'login';
+
     if (state.serverManaged) {
+      var payload = {
+        channel: channel,
+        identifier: channel === 'phone' ? ('0' + state.phone10) : (state.email || state.target),
+        code: cleanCode,
+        purpose: purpose
+      };
+      if (channel === 'phone') payload.phone = '0' + state.phone10;
+      else payload.email = state.email || state.target;
+
       fetch('/api/auth/verify-otp', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: state.email, code: cleanCode })
+        headers: apiHeaders(),
+        body: JSON.stringify(payload)
       }).then(function (r) { return r.json(); }).then(function (res) {
         if (res && res.ok) {
           try {
             localStorage.removeItem(API_TOKEN_KEY);
             if (res.token) sessionStorage.setItem(API_TOKEN_KEY, res.token);
-            if (res.user && res.user.email) {
-              var db = loadAccountsDB();
-              var rec = db[res.user.email] || getOrCreateUserRecord(res.user.email);
-              if (res.user.fullName) rec.fullName = res.user.fullName;
-              if (res.user.phone10) rec.phone10 = res.user.phone10;
-              if (res.user.district) rec.district = res.user.district;
-              if (res.user.area) rec.area = res.user.area;
-              if (res.user.address) rec.address = res.user.address;
-              db[res.user.email] = rec;
-              saveAccountsDB(db);
-            }
+            sessionStorage.removeItem(OTP_STATE_KEY);
           } catch (e) {}
-          completeLoginSession(state.email);
+          var rec = res.user ? applyCloudUserToLocal(res.user) : null;
+          completeLoginSession(res.user || state, !!res.linked);
           pullCloudAccountData();
-          onResult({ ok: true, email: state.email });
+          onResult({
+            ok: true,
+            linked: !!res.linked,
+            channel: channel,
+            email: (rec && rec.email) || state.email || '',
+            phone10: (rec && rec.phone10) || state.phone10 || '',
+            accountKey: (rec && rec.accountKey) || state.target || '',
+            user: rec || res.user
+          });
         } else {
           onResult({ ok: false, expired: !!(res && res.expired), error: (res && res.error) || 'Invalid verification code.' });
         }
@@ -951,27 +1147,56 @@
     }
 
     if (cleanCode !== String(state.code)) {
-      onResult({ ok: false, error: 'Incorrect verification code. Please check your email and try again.' });
+      onResult({ ok: false, error: 'Incorrect verification code. Please check your code and try again.' });
       return;
     }
 
-    completeLoginSession(state.email);
-    onResult({ ok: true, email: state.email });
+    completeLoginSession(state, purpose === 'link_phone' || purpose === 'link_email');
+    onResult({
+      ok: true,
+      channel: channel,
+      email: state.email || '',
+      phone10: state.phone10 || '',
+      accountKey: state.target || state.email || ''
+    });
   }
 
-  function completeLoginSession(email) {
-    var em = normalizeEmail(email);
-    getOrCreateUserRecord(em);
+  function verifyEmailOTP(enteredCode, onResult) {
+    verifyAuthOTP(enteredCode, onResult);
+  }
+
+  function completeLoginSession(userOrState, isLinkedOnly) {
+    var rec = null;
+    if (userOrState && typeof userOrState === 'object' && (userOrState.accountKey || userOrState.phone10 || userOrState.email)) {
+      var uObj = Object.assign({}, userOrState);
+      if (!uObj.accountKey) {
+        uObj.accountKey = uObj.email || (uObj.phone10 ? ('phone:+880' + uObj.phone10) : uObj.target);
+      }
+      rec = applyCloudUserToLocal(uObj);
+    } else if (typeof userOrState === 'string') {
+      rec = getOrCreateUserRecord(userOrState);
+      if (rec) {
+        try {
+          localStorage.setItem(SESSION_KEY, JSON.stringify({
+            accountKey: rec.accountKey,
+            email: rec.email || '',
+            phone10: rec.phone10 || '',
+            emailVerified: !!rec.emailVerified,
+            phoneVerified: !!rec.phoneVerified,
+            loggedInAt: Date.now()
+          }));
+        } catch (e) {}
+      }
+    }
     try {
-      localStorage.setItem(SESSION_KEY, JSON.stringify({ email: em, loggedInAt: Date.now() }));
       sessionStorage.removeItem(OTP_STATE_KEY);
     } catch (e) {}
     dismissSimulatedEmailBanner();
     syncHeaderAccountIcons();
-    window.dispatchEvent(new CustomEvent('urbain:account-logged-in', { detail: { email: em } }));
+    window.dispatchEvent(new CustomEvent(isLinkedOnly ? 'urbain:account-updated' : 'urbain:account-logged-in', { detail: rec || {} }));
   }
 
-  // ---------- Sleek One-Time Email Preview Banner (for Local / Static Mode) ----------
+  // ---------- Sleek One-Time Preview Toast (Loopback Dev / Static Mode Only) ----------
   var mailBannerEl = null;
   var mailBannerTimer = null;
 
@@ -983,7 +1208,12 @@
     mailBannerEl = null;
   }
 
-  function showSimulatedEmailBanner(toEmail, code) {
+  function showSimulatedEmailBanner(channelOrEmail, toTargetOrCode, maybeCode, ttlMs) {
+    var isPhone = channelOrEmail === 'phone';
+    var toTarget = maybeCode ? toTargetOrCode : channelOrEmail;
+    var code = maybeCode || toTargetOrCode;
+    var validSec = Math.max(60, Math.round((ttlMs || OTP_TTL_MS) / 1000));
+
     injectAuthStyles();
     dismissSimulatedEmailBanner();
 
@@ -994,7 +1224,7 @@
     var top = document.createElement('div');
     top.className = 'ua-mail-toast-head';
     var fromSpan = document.createElement('span');
-    fromSpan.textContent = 'NEW MAIL · ' + SENDER_EMAIL;
+    fromSpan.textContent = isPhone ? 'NEW SMS · URBAIN' : ('NEW MAIL · ' + SENDER_EMAIL);
     var closeX = document.createElement('button');
     closeX.type = 'button';
     closeX.className = 'ua-mail-toast-close';
@@ -1005,12 +1235,12 @@
 
     var toLine = document.createElement('p');
     toLine.className = 'ua-mail-toast-to';
-    toLine.textContent = 'To: ' + toEmail;
+    toLine.textContent = 'To: ' + toTarget;
 
     var codeWrap = document.createElement('div');
     codeWrap.className = 'ua-mail-toast-code-row';
     var codeLbl = document.createElement('span');
-    codeLbl.textContent = 'One-Time Passcode (valid 60s):';
+    codeLbl.textContent = 'One-Time Passcode (valid ' + validSec + 's):';
     var codeStrong = document.createElement('strong');
     codeStrong.className = 'ua-mail-toast-digits';
     codeStrong.textContent = code;
@@ -1032,7 +1262,7 @@
     document.body.appendChild(box);
     mailBannerEl = box;
 
-    mailBannerTimer = setTimeout(dismissSimulatedEmailBanner, OTP_TTL_MS);
+    mailBannerTimer = setTimeout(dismissSimulatedEmailBanner, ttlMs || OTP_TTL_MS);
   }
 
   // ---------- Full-Screen Split Login & 60s OTP Interface Builder ----------
@@ -1122,10 +1352,35 @@
       '  font-size: 0.77rem; line-height: 1.55; color: #6B6E72;',
       '  margin: 0 auto 20px auto; max-width: 40ch;',
       '}',
+      '.ua-auth-tabs {',
+      '  display: grid; grid-template-columns: 1fr 1fr; gap: 6px;',
+      '  background: #F4F4F1; padding: 4px; border-radius: 4px; margin-bottom: 14px;',
+      '}',
+      '.ua-auth-tab {',
+      '  height: 38px; border: none; border-radius: 3px; background: transparent;',
+      '  color: #5A5E62; font-family: inherit; font-size: 0.78rem; font-weight: 700;',
+      '  letter-spacing: 0.04em; cursor: pointer; transition: all 0.16s ease;',
+      '}',
+      '.ua-auth-tab.active {',
+      '  background: #FFFFFF; color: #122118; box-shadow: 0 1px 4px rgba(0,0,0,0.08);',
+      '}',
+      '.ua-phone-row {',
+      '  display: flex; align-items: stretch; margin-bottom: 14px;',
+      '  border: 1px solid #D9D9D6; border-radius: 2px; overflow: hidden; background: #FFFFFF;',
+      '}',
+      '.ua-phone-row:focus-within { border-color: #182B1F; }',
+      '.ua-phone-prefix {',
+      '  display: inline-flex; align-items: center; padding: 0 13px;',
+      '  background: #F7F6F2; border-right: 1px solid #E5E4DE;',
+      '  font-size: 0.9rem; font-weight: 700; color: #182B1F; white-space: nowrap;',
+      '}',
+      '.ua-phone-row .ua-email-input {',
+      '  border: none; margin-bottom: 0; border-radius: 0; flex: 1;',
+      '}',
       '.ua-email-input {',
       '  width: 100%; height: 48px; padding: 0 16px;',
       '  border: 1px solid #D9D9D6; border-radius: 2px;',
-      '  font-family: inherit; font-size: 0.92rem; color: #161718; background: #FFFFFF;',
+      '  font-family: inherit; font-size: max(16px, 0.96rem); color: #161718; background: #FFFFFF;',
       '  outline: none; transition: border-color 0.2s ease;',
       '  margin-bottom: 14px;',
       '}',
@@ -1144,15 +1399,15 @@
       '  margin: 10px 0 0 0; line-height: 1.4;',
       '}',
 
-      /* Step 2: 4-Digit Underline OTP View (Matching Screenshot 2) */
+      /* Step 2: 6-Digit Responsive Underline OTP View */
       '.ua-otp-slots {',
       '  display: flex; align-items: center; justify-content: center;',
-      '  gap: 22px; margin: 36px 0 26px 0;',
+      '  gap: 12px; margin: 30px 0 24px 0;',
       '}',
       '.ua-otp-digit {',
-      '  width: 62px; height: 54px; border: none; border-bottom: 2px solid #B5B5B2;',
+      '  width: 44px; height: 52px; border: none; border-bottom: 2px solid #B5B5B2;',
       '  background: transparent; text-align: center;',
-      '  font-family: inherit; font-size: 1.6rem; font-weight: 600; color: #122118;',
+      '  font-family: inherit; font-size: max(16px, 1.45rem); font-weight: 600; color: #122118;',
       '  outline: none; border-radius: 0; padding: 0;',
       '  transition: border-color 0.18s ease;',
       '}',
@@ -1222,8 +1477,8 @@
       '  .ua-login-visual { display: none; }',
       '  .ua-login-panel { min-height: 100dvh; padding: 56px 22px 36px; }',
       '  .ua-login-overlay.ua-inline-page .ua-login-panel { min-height: calc(100dvh - 64px); }',
-      '  .ua-otp-slots { gap: 14px; }',
-      '  .ua-otp-digit { width: 52px; }',
+      '  .ua-otp-slots { gap: 8px; }',
+      '  .ua-otp-digit { width: 38px; height: 48px; }',
       '}'
     ].join('\n');
     document.head.appendChild(st);
@@ -1291,16 +1546,23 @@
     panel.appendChild(card);
 
     var otpTimerId = null;
+    var stopWebOtp = function () {};
     function clearOtpTimer() {
       if (otpTimerId) {
         clearInterval(otpTimerId);
         otpTimerId = null;
       }
+      if (typeof stopWebOtp === 'function') {
+        stopWebOtp();
+        stopWebOtp = function () {};
+      }
     }
 
-    function renderEmailStep(prefillEmail) {
+    function renderIdentifierStep(initialChannel, prefillVal) {
       clearOtpTimer();
       card.textContent = '';
+
+      var activeChannel = initialChannel === 'phone' ? 'phone' : 'email';
 
       var brand = document.createElement('h2');
       brand.className = 'ua-brand-wordmark';
@@ -1308,83 +1570,156 @@
 
       var welcome = document.createElement('p');
       welcome.className = 'ua-welcome-copy';
-      welcome.textContent = 'Step inside the URBAIN Private Circle — unlock member-only privileges, early access to limited leather releases, surprise gift vouchers, and instant one-time passcodes.';
+      welcome.textContent = 'Step inside the URBAIN Private Circle — sign in with your Phone Number or Email to place orders, track deliveries, and unlock member privileges.';
 
       var heading = document.createElement('h3');
       heading.className = 'ua-field-heading';
-      heading.textContent = 'Enter Your Email Address';
 
       var note = document.createElement('p');
       note.className = 'ua-privilege-note';
-      note.textContent = '(Note: Sign in with your email address to access your URBAIN Privilege Membership, track online & studio purchases, and enjoy member benefits online.)';
+
+      var tabs = document.createElement('div');
+      tabs.className = 'ua-auth-tabs';
+      var tabPhone = document.createElement('button');
+      tabPhone.type = 'button';
+      tabPhone.className = 'ua-auth-tab ua-auth-tab-phone';
+      tabPhone.textContent = 'Phone (+880)';
+      var tabEmail = document.createElement('button');
+      tabEmail.type = 'button';
+      tabEmail.className = 'ua-auth-tab ua-auth-tab-email';
+      tabEmail.textContent = 'Email';
+      tabs.appendChild(tabPhone);
+      tabs.appendChild(tabEmail);
 
       var form = document.createElement('form');
       form.noValidate = true;
 
-      var input = document.createElement('input');
-      input.type = 'email';
-      input.className = 'ua-email-input';
-      input.placeholder = 'name@example.com';
-      input.autocomplete = 'email';
-      input.value = prefillEmail || '';
+      var inputSlot = document.createElement('div');
+      var phoneRow = document.createElement('div');
+      phoneRow.className = 'ua-phone-row';
+      var phonePrefix = document.createElement('span');
+      phonePrefix.className = 'ua-phone-prefix';
+      phonePrefix.textContent = '+880';
+      var phoneInput = document.createElement('input');
+      phoneInput.type = 'tel';
+      phoneInput.inputMode = 'tel';
+      phoneInput.className = 'ua-email-input ua-phone-input';
+      phoneInput.placeholder = '017XXXXXXXX';
+      phoneInput.autocomplete = 'tel-national';
+      phoneRow.appendChild(phonePrefix);
+      phoneRow.appendChild(phoneInput);
+
+      var emailInput = document.createElement('input');
+      emailInput.type = 'email';
+      emailInput.className = 'ua-email-input';
+      emailInput.placeholder = 'name@example.com';
+      emailInput.autocomplete = 'email';
+
+      if (activeChannel === 'phone') phoneInput.value = prefillVal || '';
+      else emailInput.value = prefillVal || '';
+
+      // Subtle honeypot field invisible to real buyers
+      var hpInput = document.createElement('input');
+      hpInput.type = 'text';
+      hpInput.name = 'website_hp';
+      hpInput.tabIndex = -1;
+      hpInput.autocomplete = 'off';
+      hpInput.setAttribute('aria-hidden', 'true');
+      hpInput.style.position = 'absolute';
+      hpInput.style.left = '-9999px';
+      hpInput.style.width = '1px';
+      hpInput.style.height = '1px';
+      hpInput.style.opacity = '0';
 
       var btn = document.createElement('button');
       btn.type = 'submit';
       btn.className = 'ua-submit-btn';
-      btn.textContent = 'LOGIN';
+      btn.textContent = 'SEND VERIFICATION CODE';
 
       var errP = document.createElement('p');
       errP.className = 'ua-auth-err';
 
+      function syncModeUI() {
+        inputSlot.textContent = '';
+        errP.textContent = '';
+        tabPhone.classList.toggle('active', activeChannel === 'phone');
+        tabEmail.classList.toggle('active', activeChannel === 'email');
+        if (activeChannel === 'phone') {
+          heading.textContent = 'Continue with Mobile Number';
+          note.textContent = 'Receive a 6-digit SMS one-time verification code on your Bangladesh mobile number (+880).';
+          inputSlot.appendChild(phoneRow);
+          setTimeout(function () { phoneInput.focus(); }, 40);
+        } else {
+          heading.textContent = 'Continue with Email Address';
+          note.textContent = 'Receive a 6-digit one-time verification code directly in your inbox.';
+          inputSlot.appendChild(emailInput);
+          setTimeout(function () { emailInput.focus(); }, 40);
+        }
+      }
+
+      tabPhone.addEventListener('click', function () {
+        activeChannel = 'phone';
+        syncModeUI();
+      });
+      tabEmail.addEventListener('click', function () {
+        activeChannel = 'email';
+        syncModeUI();
+      });
+
       form.addEventListener('submit', function (e) {
         e.preventDefault();
-        var raw = input.value.trim();
+        if (hpInput.value) return;
+        var raw = (activeChannel === 'phone' ? phoneInput.value : emailInput.value).trim();
         if (!raw) {
-          errP.textContent = 'Please enter your email address.';
-          input.focus();
+          errP.textContent = activeChannel === 'phone'
+            ? 'Please enter your Bangladesh mobile number (e.g. 017XXXXXXXX).'
+            : 'Please enter your email address.';
+          (activeChannel === 'phone' ? phoneInput : emailInput).focus();
           return;
         }
-        if (/^[\+\d\s\-]{7,}$/.test(raw) && raw.indexOf('@') === -1) {
-          errP.textContent = 'Phone login is disabled. Please enter your email address for a one-time code.';
-          input.focus();
-          return;
-        }
-        if (!isValidEmail(raw)) {
-          errP.textContent = 'Please enter a valid email address (e.g. name@example.com).';
-          input.focus();
-          return;
+        if (activeChannel === 'email' && /^[\+\d\s\-]{7,}$/.test(raw) && raw.indexOf('@') === -1 && normalizeBDPhoneDigits(raw)) {
+          activeChannel = 'phone';
+          phoneInput.value = raw;
+          syncModeUI();
         }
         errP.textContent = '';
         btn.disabled = true;
         btn.textContent = 'SENDING CODE...';
 
-        requestEmailOTP(raw, function (res) {
+        requestAuthOTP(activeChannel, raw, 'login', function (res) {
           btn.disabled = false;
-          btn.textContent = 'LOGIN';
+          btn.textContent = 'SEND VERIFICATION CODE';
           if (!res.ok) {
             errP.textContent = res.error || 'Could not send verification code.';
             return;
           }
-          renderOtpStep(res.email, res.expiresAt);
+          renderOtpStep(res);
         });
       });
 
-      form.appendChild(input);
+      form.appendChild(hpInput);
+      form.appendChild(inputSlot);
       form.appendChild(btn);
       form.appendChild(errP);
 
       card.appendChild(brand);
       card.appendChild(welcome);
+      card.appendChild(tabs);
       card.appendChild(heading);
       card.appendChild(note);
       card.appendChild(form);
-
-      setTimeout(function () { input.focus(); }, 60);
+      syncModeUI();
     }
 
-    function renderOtpStep(email, expiresAt) {
+    function renderOtpStep(otpRes) {
       clearOtpTimer();
       card.textContent = '';
+
+      var channel = otpRes.channel || 'email';
+      var digitCount = Number(otpRes.digits || DEFAULT_OTP_DIGITS);
+      var displayTarget = otpRes.displayTarget || otpRes.email || ('+880' + otpRes.phone10);
+      var expiresAt = otpRes.expiresAt;
+      var resendRawVal = channel === 'phone' ? ('0' + otpRes.phone10) : otpRes.email;
 
       var brand = document.createElement('h2');
       brand.className = 'ua-brand-wordmark';
@@ -1403,8 +1738,8 @@
 
       function attemptVerifyIfComplete() {
         var c = collectCode();
-        if (c.length === 4) {
-          verifyEmailOTP(c, function (res) {
+        if (c.length === digitCount) {
+          verifyAuthOTP(c, function (res) {
             if (!res.ok) {
               errP.textContent = res.error || 'Invalid verification code.';
               if (!res.expired) {
@@ -1415,26 +1750,27 @@
             }
             clearOtpTimer();
             if (typeof opts.onSuccess === 'function') {
-              opts.onSuccess(res.email);
+              opts.onSuccess(res.user || res);
             }
           });
         }
       }
 
-      for (var i = 0; i < 4; i++) {
+      for (var i = 0; i < digitCount; i++) {
         (function (idx) {
           var inp = document.createElement('input');
           inp.type = 'text';
           inp.inputMode = 'numeric';
           inp.maxLength = 1;
           inp.className = 'ua-otp-digit';
+          if (idx === 0) inp.autocomplete = 'one-time-code';
           inp.setAttribute('aria-label', 'Verification digit ' + (idx + 1));
 
           inp.addEventListener('input', function () {
             var digit = inp.value.replace(/\D/g, '').slice(-1);
             inp.value = digit;
             errP.textContent = '';
-            if (digit && idx < 3) {
+            if (digit && idx < digitCount - 1) {
               inputs[idx + 1].focus();
             }
             attemptVerifyIfComplete();
@@ -1449,13 +1785,13 @@
 
           inp.addEventListener('paste', function (e) {
             e.preventDefault();
-            var pasted = ((e.clipboardData || window.clipboardData).getData('text') || '').replace(/\D/g, '').slice(0, 4);
+            var pasted = ((e.clipboardData || window.clipboardData).getData('text') || '').replace(/\D/g, '').slice(0, digitCount);
             if (!pasted) return;
-            for (var k = 0; k < 4; k++) {
+            for (var k = 0; k < digitCount; k++) {
               inputs[k].value = pasted[k] || '';
             }
-            if (pasted.length === 4) {
-              inputs[3].focus();
+            if (pasted.length === digitCount) {
+              inputs[digitCount - 1].focus();
               attemptVerifyIfComplete();
             } else if (inputs[pasted.length]) {
               inputs[pasted.length].focus();
@@ -1469,18 +1805,19 @@
 
       var title = document.createElement('p');
       title.className = 'ua-otp-title';
-      title.textContent = 'Enter verification code';
+      title.textContent = 'Enter ' + digitCount + '-digit verification code';
 
       var sentTo = document.createElement('p');
       sentTo.className = 'ua-otp-sent-to';
-      sentTo.appendChild(document.createTextNode('Sent from ' + SENDER_EMAIL + ' to ' + email + ' '));
+      var viaLabel = channel === 'phone' ? 'Sent via SMS to ' : ('Sent from ' + SENDER_EMAIL + ' to ');
+      sentTo.appendChild(document.createTextNode(viaLabel + displayTarget + ' '));
       var changeBtn = document.createElement('button');
       changeBtn.type = 'button';
       changeBtn.className = 'ua-change-email-btn';
       changeBtn.textContent = '(Change)';
       changeBtn.onclick = function () {
         dismissSimulatedEmailBanner();
-        renderEmailStep(email);
+        renderIdentifierStep(channel, resendRawVal);
       };
       sentTo.appendChild(changeBtn);
 
@@ -1507,7 +1844,7 @@
           resendBtn.disabled = false;
           resendBtn.classList.add('ready');
           if (!errP.textContent) {
-            errP.textContent = '1-minute verification window expired. Click Resend for a new code.';
+            errP.textContent = 'Verification code expired. Click Resend for a new code.';
           }
         }
       }
@@ -1517,9 +1854,9 @@
         errP.textContent = '';
         resendBtn.disabled = true;
         resendBtn.classList.remove('ready');
-        requestEmailOTP(email, function (res) {
+        requestAuthOTP(channel, resendRawVal, 'login', function (res) {
           if (res.ok) {
-            renderOtpStep(res.email, res.expiresAt);
+            renderOtpStep(res);
           } else {
             errP.textContent = res.error || 'Could not resend code.';
           }
@@ -1539,33 +1876,37 @@
       tickClock();
       otpTimerId = setInterval(tickClock, 250);
 
-      // Listen for 1-click autofill from local email preview toast
       var onAutoFill = function (ev) {
         if (!document.body.contains(slotsRow)) {
           window.removeEventListener('urbain:autofill-otp', onAutoFill);
           return;
         }
-        var digits = String((ev.detail && ev.detail.code) || '').replace(/\D/g, '').slice(0, 4);
-        if (digits.length === 4) {
-          for (var m = 0; m < 4; m++) inputs[m].value = digits[m];
+        var digits = String((ev.detail && ev.detail.code) || '').replace(/\D/g, '').slice(0, digitCount);
+        if (digits.length === digitCount) {
+          for (var m = 0; m < digitCount; m++) inputs[m].value = digits[m];
           attemptVerifyIfComplete();
         }
       };
       window.addEventListener('urbain:autofill-otp', onAutoFill);
+      stopWebOtp = startWebOtpListener(digitCount, function (smsCode) {
+        for (var m = 0; m < digitCount; m++) inputs[m].value = smsCode[m] || '';
+        attemptVerifyIfComplete();
+      });
 
       setTimeout(function () { inputs[0].focus(); }, 60);
     }
 
     containerEl.appendChild(visual);
     containerEl.appendChild(panel);
-    renderEmailStep('');
+    renderIdentifierStep(opts.initialChannel || 'email', '');
   }
 
   // ---------- Global Modal Instance for Storefront Pages ----------
   var globalOverlay = null;
 
-  function openLoginModal() {
+  function openLoginModal(customOpts) {
     injectAuthStyles();
+    customOpts = customOpts || {};
     if (!globalOverlay) {
       globalOverlay = document.createElement('div');
       globalOverlay.className = 'ua-login-overlay';
@@ -1573,10 +1914,18 @@
       document.body.appendChild(globalOverlay);
     }
     mountSplitAuthWidget(globalOverlay, {
-      onClose: closeLoginModal,
-      onSuccess: function () {
+      initialChannel: customOpts.initialChannel || 'email',
+      onClose: function () {
         closeLoginModal();
-        window.location.href = 'account.html';
+        if (typeof customOpts.onClose === 'function') customOpts.onClose();
+      },
+      onSuccess: function (user) {
+        closeLoginModal();
+        if (typeof customOpts.onSuccess === 'function') {
+          customOpts.onSuccess(user);
+        } else {
+          window.location.href = 'account.html';
+        }
       }
     });
     globalOverlay.classList.add('open');
@@ -2110,8 +2459,13 @@
     openTrackOrderModal: openTrackOrderModal,
     closeTrackOrderModal: closeTrackOrderModal,
     resolveExactColorImage: resolveExactColorImage,
+    requestAuthOTP: requestAuthOTP,
+    requestPhoneOTP: requestPhoneOTP,
     requestEmailOTP: requestEmailOTP,
+    verifyAuthOTP: verifyAuthOTP,
     verifyEmailOTP: verifyEmailOTP,
+    applyCloudUserToLocal: applyCloudUserToLocal,
+    startWebOtpListener: startWebOtpListener,
     logout: logoutUser,
     deleteAccount: deleteCurrentAccount,
     openLoginModal: openLoginModal,

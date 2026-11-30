@@ -148,11 +148,11 @@ def test_e2e_pdp_checkout_otp_tamper_resistance_and_track(e2e_server, chrome_pag
     page.fill("#co-contact-email-input", "amina.e2e@example.com")
     page.click("#co-send-otp-btn")
 
-    # Wait for OTP boxes + dev preview toast, read 4-digit OTP, type into .co-otp-box inputs
+    # Wait for 6-digit OTP boxes + dev preview toast, read 6-digit OTP, type into .co-otp-box inputs
     page.wait_for_selector(".co-otp-box", timeout=5000)
     page.wait_for_selector(".ua-mail-toast-digits", timeout=5000)
     otp_code = page.locator(".ua-mail-toast-digits").text_content().strip()
-    assert len(otp_code) == 4 and otp_code.isdigit()
+    assert len(otp_code) == 6 and otp_code.isdigit()
     otp_boxes = page.locator(".co-otp-box")
     for idx, ch in enumerate(otp_code):
         otp_boxes.nth(idx).fill(ch)
@@ -407,7 +407,8 @@ def test_e2e_customer_and_admin_dashboards_full_flow(e2e_server, chrome_page):
 
     page.click('.acc-nav-btn[data-acc-tab="settings"]')
     assert page.get_attribute("#acc-in-email", "readonly") is not None
-    assert "Verified" in page.locator(".acc-verified-pill").first.text_content()
+    page.wait_for_selector("#acc-email-verified-pill", state="visible", timeout=5000)
+    assert "Verified" in page.locator("#acc-email-verified-pill").text_content()
 
     # Purchase History -> Order Details modal -> 4-stage Timeline & Print / Download Invoice
     page.click('.acc-nav-btn[data-acc-tab="history"]')
@@ -509,4 +510,93 @@ def test_e2e_customer_and_admin_dashboards_full_flow(e2e_server, chrome_page):
 
     assert csp_violations == []
     assert page_errors == []
+
+
+def test_e2e_preorder_phone_otp_checkout_and_bag_gate(e2e_server, chrome_page):
+    base_url, _, _ = e2e_server
+    _, page, page_errors, csp_violations = chrome_page
+
+    # 1. Guest adds Backpack freely, then Express Bag Drawer enforces Pre-Order Login
+    page.goto(f"{base_url}/product.html?handle=backpack", wait_until="domcontentloaded")
+    page.wait_for_load_state("load")
+    page.wait_for_selector("#pdp-add-to-cart-btn")
+    page.click("#pdp-add-to-cart-btn")
+    page.wait_for_timeout(150)
+
+    page.evaluate("() => window.urbainCart.open(true)")
+    page.wait_for_selector('#urbain-bag-drawer .ub-footer:has-text("Sign in with Phone")', state="visible", timeout=5000)
+    page.click('#urbain-bag-drawer .ub-footer button:has-text("Sign In")')
+    page.wait_for_selector("#urbain-global-login-modal.open .ua-auth-tab-phone", state="visible", timeout=5000)
+    page.click("#urbain-global-login-modal .ua-close-btn")
+
+    # 2. On checkout.html as guest: pre-order lock notice visible & unauthenticated submit blocked
+    page.goto(f"{base_url}/checkout.html", wait_until="domcontentloaded")
+    page.wait_for_load_state("load")
+    page.wait_for_selector("#co-auth-lock-notice", state="visible", timeout=5000)
+    page.click("#co-complete-btn")
+    page.wait_for_selector("#co-error-banner.show", state="visible", timeout=5000)
+    assert "Phone (+880) or Email OTP" in page.locator("#co-error-banner").text_content()
+
+    # 3. Choose Phone Number (+880), send 6-digit SMS OTP, verify, and unlock checkout
+    page.click("#co-auth-tab-phone")
+    page.wait_for_selector("#co-contact-phone-input", state="visible", timeout=5000)
+    page.fill("#co-contact-phone-input", "01755443322")
+    page.click("#co-send-otp-btn")
+
+    page.wait_for_selector(".co-otp-box", state="visible", timeout=5000)
+    page.wait_for_selector(".ua-mail-toast-digits", state="visible", timeout=5000)
+    sms_code = page.locator(".ua-mail-toast-digits").text_content().strip()
+    assert len(sms_code) == 6 and sms_code.isdigit()
+    otp_boxes = page.locator(".co-otp-box")
+    assert otp_boxes.count() == 6
+    for idx, ch in enumerate(sms_code):
+        otp_boxes.nth(idx).fill(ch)
+
+    page.wait_for_selector(".co-verified-tag", state="visible", timeout=8000)
+    assert "Contact Verified" in page.locator(".co-verified-tag").text_content()
+    assert page.locator("#co-auth-lock-notice").is_hidden()
+
+    # Confirm checkout auto-filled phone and place Phone-verified order
+    assert page.input_value("#co-phone") == "01755443322"
+    page.fill("#co-fname", "Tariq")
+    page.fill("#co-lname", "Mahmud")
+    page.fill("#co-address", "House 22, Road 6, Uttara")
+    page.select_option("#co-city", "Dhaka")
+    page.click("#co-complete-btn")
+    page.wait_for_selector("#co-success-wrap", state="visible", timeout=8000)
+    order_no = page.locator("#co-confirmed-order-no").text_content().strip()
+    assert re.match(r"^URB-\d{6}$", order_no)
+
+    # 4. In account.html: Phone verified pill visible + Step-Up verify Email via OTP + check Order History
+    page.goto(f"{base_url}/account.html?tab=settings", wait_until="domcontentloaded")
+    page.wait_for_load_state("load")
+    page.wait_for_selector("#acc-phone-verified-pill", state="visible", timeout=5000)
+    page.wait_for_selector("#acc-verify-email-btn", state="visible", timeout=5000)
+
+    page.fill("#acc-in-email", "tariq.phone@example.com")
+    page.click("#acc-verify-email-btn")
+    page.wait_for_selector("#acc-stepup-box", state="visible", timeout=5000)
+    page.wait_for_selector(".ua-mail-toast-digits", state="visible", timeout=5000)
+    em_code = page.locator(".ua-mail-toast-digits").text_content().strip()
+    assert len(em_code) == 6
+    page.fill("#acc-stepup-code", em_code)
+    page.click("#acc-stepup-confirm-btn")
+    page.wait_for_selector("#acc-email-verified-pill", state="visible", timeout=5000)
+
+    page.click('.acc-nav-btn[data-acc-tab="history"]')
+    page.wait_for_selector("#acc-orders-tbody tr", state="visible", timeout=5000)
+    assert order_no in page.locator("#acc-orders-tbody").text_content()
+
+    # 5. Logout & check Phone OTP modal toggle inside Header Account Modal
+    page.click("#acc-logout-btn")
+    page.wait_for_url(f"{base_url}/urbain.html", timeout=5000)
+    page.wait_for_load_state("domcontentloaded")
+    page.click('a[title*="Member Login"], a[title*="Account"], .util-icon-btn[href="#account"]')
+    page.wait_for_selector("#urbain-global-login-modal.open .ua-auth-tab-phone", state="visible", timeout=5000)
+    page.click("#urbain-global-login-modal .ua-auth-tab-phone")
+    page.wait_for_selector("#urbain-global-login-modal .ua-phone-input", state="visible", timeout=5000)
+
+    assert csp_violations == []
+    assert page_errors == []
+
 
