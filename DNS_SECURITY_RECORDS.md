@@ -32,3 +32,8 @@ Configure these authoritative DNS records on `urbain.com.bd` (and `urbain-bd.com
 - **Always Use HTTPS & Automatic HTTPS Rewrites:** Enabled + **TLS 1.2+ Minimum** (`1.3` preferred).
 - **Zero-Trust Lookalike Defense:** Monitor/register typo variants (`urbain-shop.com`, `urbainbd.com`, `urbain-leather.com`).
 - **Verify Live Domain:** Run `python3 urbain_security_audit.py --domain urbain.com.bd` to audit live HTTP & DNS posture.
+
+## 5. BTCL (`.com.bd`) Portal + Isolated Singapore Hosting Setup
+1. **BTCL Nameserver Delegation:** Log in at `https://bdia.btcl.com.bd` and point your BTCL `.com.bd` nameservers strictly to your Cloudflare zone's `*.ns.cloudflare.com` pair so Cloudflare enforces DDoS WAF, Turnstile, SPF/DKIM/DMARC (`p=reject`), and Strict SSL.
+2. **Strict Project Isolation:** Host `URBAIN` completely separate from `RAW_CORPORATION` and `VERB AND CO` — its own origin container (e.g. **Railway Singapore** / **Render Singapore** / **Fly.io `sin`** for `urbain_server.py`), its own **Supabase PostgreSQL (Singapore)** database (`DATABASE_URL` with `sslmode=require`), its own **Upstash Redis (Singapore)** instance, and its own `SSLCOMMERZ_STORE_ID` + `URBAIN_OTP_PEPPER` / `URBAIN_SESSION_SECRET`.
+3. **What NEVER to Deploy:** Exclude `.env`, `.private_data/`, `*.db`, `.venv/`, `__pycache__/`, `.pytest_cache/`, `_archive/`, and raw dump folders (enforced by `.gitignore`).

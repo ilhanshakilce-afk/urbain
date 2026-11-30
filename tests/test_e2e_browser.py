@@ -334,7 +334,7 @@ def test_e2e_customer_and_admin_dashboards_full_flow(e2e_server, chrome_page):
     page.fill("#cp-user", "2")
     page.fill("#cp-days", "15")
     page.click('#ad-coupon-form button[type="submit"]')
-    page.wait_for_timeout(250)
+    page.wait_for_selector('#ad-coupon-feedback:has-text("EID10")', timeout=5000)
     assert "Saved promo code EID10" in page.locator("#ad-coupon-feedback").text_content()
     assert "EID10" in page.locator("#ad-coupons-tbody").text_content()
 
@@ -344,7 +344,7 @@ def test_e2e_customer_and_admin_dashboards_full_flow(e2e_server, chrome_page):
     first_inv_row = page.locator("#ad-inventory-tbody tr").first
     first_inv_row.locator('input[type="number"]').fill("15")
     first_inv_row.locator("button").click()
-    page.wait_for_timeout(200)
+    page.wait_for_selector('#ad-inv-feedback:has-text("Updated stock")', timeout=5000)
     assert "Updated stock for" in page.locator("#ad-inv-feedback").text_content()
 
     # 4. Admin creates OPS_MANAGER staff account & tests role-scoped login + Logout
@@ -354,7 +354,7 @@ def test_e2e_customer_and_admin_dashboards_full_flow(e2e_server, chrome_page):
     page.select_option("#st-role", "OPS_MANAGER")
     page.fill("#st-pass", "OpsManager#2026")
     page.click('#ad-staff-form button[type="submit"]')
-    page.wait_for_timeout(250)
+    page.wait_for_selector('#ad-staff-feedback:has-text("saved")', timeout=5000)
     assert "ops.e2e@urbain saved" in page.locator("#ad-staff-feedback").text_content()
     assert "ops.e2e@urbain" in page.locator("#ad-staff-tbody").text_content()
 
@@ -365,7 +365,7 @@ def test_e2e_customer_and_admin_dashboards_full_flow(e2e_server, chrome_page):
     page.fill("#ad-passcode-input", "OpsManager#2026")
     page.click('#ad-login-form button[type="submit"]')
     page.wait_for_selector("#ad-main-panel", state="visible", timeout=5000)
-    page.wait_for_timeout(250)
+    page.wait_for_selector('#ad-role-badge:has-text("OPS_MANAGER")', timeout=5000)
     assert "OPS_MANAGER" in page.locator("#ad-role-badge").text_content()
     assert page.locator("#ad-tab-staff-btn").is_hidden()
 

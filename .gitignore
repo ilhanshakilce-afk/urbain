@@ -55,3 +55,6 @@ extracted_assets/check_step_*
 extracted_assets/what_is_rendered.png
 extracted_assets/urbain_instagram/ig_reel_poster_*.png
 extracted_assets/products_hd/*.png
+
+# Local Legacy Archives
+_archive/
