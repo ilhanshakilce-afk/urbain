@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
   <meta http-equiv="X-Content-Type-Options" content="nosniff">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; img-src 'self' https: data: blob:; media-src 'self' https: data: blob:; style-src 'self' 'unsafe-inline' https:; font-src 'self' https: data:; script-src 'self' 'unsafe-inline'; connect-src 'self' https:; base-uri 'self'; object-src 'none';">
@@ -474,6 +475,7 @@
     }
     .sim-cta-btn.secondary {
       background: rgba(255,255,255,0.12);
+      -webkit-backdrop-filter: blur(6px);
       backdrop-filter: blur(6px);
       color: #FFFFFF;
       border: 1.5px solid rgba(255,255,255,0.42);
@@ -836,6 +838,7 @@
       .sim-header-wrap.nav-stacked .sim-header-utils { position: static; }
     }
   </style>
+  <link rel="stylesheet" href="urbain_responsive.css?v=10">
 </head>
 <body>
 

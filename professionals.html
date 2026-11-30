@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
   <meta http-equiv="X-Content-Type-Options" content="nosniff">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; img-src 'self' https: data: blob:; media-src 'self' https: data: blob:; style-src 'self' 'unsafe-inline' https:; font-src 'self' https: data:; script-src 'self' 'unsafe-inline'; connect-src 'self' https:; base-uri 'self'; object-src 'none';">
@@ -41,7 +42,7 @@
       color: var(--text-dark);
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
+      overflow-x: clip;
     }
 
     a {
@@ -75,6 +76,7 @@
       height: 64px !important;
       padding: 0 !important;
       background: rgba(255, 255, 255, 0.98) !important;
+      -webkit-backdrop-filter: blur(12px);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid #ECECEC !important;
@@ -383,6 +385,7 @@
       bottom: 14px;
       left: 16px;
       background: transparent !important;
+      -webkit-backdrop-filter: none !important;
       backdrop-filter: none !important;
       -webkit-backdrop-filter: none !important;
       color: #111111;
@@ -1123,7 +1126,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="urbain_responsive.css?v=9">
+  <link rel="stylesheet" href="urbain_responsive.css?v=10">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="URBAIN">
   <meta property="og:title" content="Professionals Collection | URBAIN Official">

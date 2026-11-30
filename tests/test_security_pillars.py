@@ -2047,6 +2047,66 @@ def test_sslcommerz_tamper_proof_ipn_validation_and_inventory_release(live_serve
     assert "sslcommerz_tamper_rejected" in audit_actions and "sslcommerz_payment_paid" in audit_actions
 
 
+def test_cross_device_html_css_safari_samsung_and_cwv_standards():
+    """Verify Pillar জ: Safari, Chrome, iPhone, iPad, Android, Samsung & CWV standards across all URBAIN pages."""
+    html_files = [f for f in sorted(os.listdir(URBAIN_DIR)) if f.endswith(".html")]
+    assert len(html_files) >= 16
+
+    for fname in html_files:
+        txt = open(os.path.join(URBAIN_DIR, fname), encoding="utf-8").read()
+        lines = txt.splitlines()
+        assert "viewport-fit=cover" in txt, f"{fname} missing viewport-fit=cover for iPhone notch/Dynamic Island"
+        assert 'name="color-scheme"' in txt and 'content="light"' in txt, f"{fname} missing <meta name='color-scheme' content='light'>"
+        if fname != "index.html":
+            assert "urbain_responsive.css?v=10" in txt, f"{fname} missing unified urbain_responsive.css?v=10"
+        assert not re.search(r"overflow-x:\s*hidden", txt), f"{fname} uses overflow-x: hidden which breaks Safari sticky"
+        for i, line in enumerate(lines):
+            if "100vh" in line:
+                nxt = lines[i + 1] if i + 1 < len(lines) else ""
+                assert ("100dvh" in line) or ("100dvh" in nxt), f"{fname}:{i+1} has unpaired 100vh without 100dvh"
+            if re.search(r"(?<!-)backdrop-filter\s*:", line):
+                win = "\n".join(lines[max(0, i - 2):min(len(lines), i + 3)])
+                assert "-webkit-backdrop-filter" in win, f"{fname}:{i+1} backdrop-filter missing -webkit-backdrop-filter"
+
+    # iOS Safari autoplay requires playsinline + muted on every hero/editorial <video>, plus LCP hero preload
+    urbain_html = open(os.path.join(URBAIN_DIR, "urbain.html"), encoding="utf-8").read()
+    assert '<link rel="preload" as="image" href="extracted_assets/urbain_wordmark_hero.png">' in urbain_html
+    assert 'fetchpriority="high"' in urbain_html
+    videos = re.findall(r"<video\b[^>]*>", urbain_html, flags=re.IGNORECASE)
+    assert len(videos) >= 3
+    for vtag in videos:
+        assert "playsinline" in vtag.lower() and "muted" in vtag.lower(), f"Video missing playsinline/muted: {vtag}"
+
+    # Verify responsive stylesheet hardening
+    resp_css = open(os.path.join(URBAIN_DIR, "urbain_responsive.css"), encoding="utf-8").read()
+    assert "color-scheme: light;" in resp_css
+    assert "-webkit-text-size-adjust: 100%;" in resp_css
+    assert "overflow-x: clip;" in resp_css
+    assert not re.search(r"overflow-x:\s*hidden", resp_css)
+    assert "@media (hover: hover) and (pointer: fine)" in resp_css
+    assert "font-size: max(16px, 1rem) !important;" in resp_css
+    assert "env(safe-area-inset-bottom)" in resp_css
+    assert "@media (max-width: 340px)" in resp_css
+    assert "@media (prefers-reduced-motion: reduce)" in resp_css
+
+    mob_css = open(os.path.join(URBAIN_DIR, "mobile_responsive.css"), encoding="utf-8").read()
+    assert "@media (hover: hover) and (pointer: fine)" in mob_css
+
+    # Verify JS bfcache, overscroll containment, and SMS/Email OTP autofill readiness (and zero bfcache blockers)
+    cart_js = open(os.path.join(URBAIN_DIR, "urbain_cart.js"), encoding="utf-8").read()
+    acct_js = open(os.path.join(URBAIN_DIR, "urbain_account.js"), encoding="utf-8").read()
+    srch_js = open(os.path.join(URBAIN_DIR, "urbain_search.js"), encoding="utf-8").read()
+    assert "pageshow" in cart_js and "e.persisted" in cart_js
+    assert "pageshow" in acct_js and "e.persisted" in acct_js
+    assert "overscroll-behavior: contain" in cart_js
+    assert "overscroll-behavior: contain" in acct_js
+    assert "overscroll-behavior: contain" in srch_js
+    assert "one-time-code" in acct_js
+    for js_name, js_src in [("urbain_cart.js", cart_js), ("urbain_account.js", acct_js), ("urbain_search.js", srch_js)]:
+        assert "addEventListener('unload'" not in js_src and 'addEventListener("unload"' not in js_src, f"{js_name} breaks bfcache with unload"
+
+
+
 
 
 

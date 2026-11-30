@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
   <meta http-equiv="X-Content-Type-Options" content="nosniff">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; img-src 'self' https: data: blob:; media-src 'self' https: data: blob:; style-src 'self' 'unsafe-inline' https:; font-src 'self' https: data:; script-src 'self' 'unsafe-inline'; connect-src 'self' https:; base-uri 'self'; object-src 'none';">
@@ -16,6 +17,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="urbain_favicon_192.png?v=3">
   <link rel="apple-touch-icon" sizes="180x180" href="urbain_favicon_180.png?v=3">
   <link rel="shortcut icon" href="favicon.ico?v=3">
+  <link rel="preload" as="image" href="extracted_assets/urbain_wordmark_hero.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -47,7 +49,7 @@
       font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
+      overflow-x: clip;
     }
 
     .container { max-width: 1360px; margin: 0 auto; padding: 0 2rem; }
@@ -79,6 +81,7 @@
       height: 64px !important;
       padding: 0 !important;
       background: rgba(255, 255, 255, 0.98) !important;
+      -webkit-backdrop-filter: blur(12px);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid #ECECEC !important;
@@ -395,6 +398,7 @@
       bottom: 14px;
       left: 16px;
       background: transparent !important;
+      -webkit-backdrop-filter: none !important;
       backdrop-filter: none !important;
       -webkit-backdrop-filter: none !important;
       color: #111111;
@@ -502,6 +506,7 @@
       text-decoration: none;
       padding: 0.85rem 2.25rem;
       background: rgba(255, 255, 255, 0.14);
+      -webkit-backdrop-filter: blur(8px);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       border: 1px solid rgba(255, 255, 255, 0.65);
@@ -729,6 +734,7 @@
       gap: 0.5rem;
       padding: 0.65rem 1.25rem;
       background: rgba(18, 33, 24, 0.78);
+      -webkit-backdrop-filter: blur(10px);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       border: 1px solid rgba(255, 255, 255, 0.35);
@@ -868,6 +874,7 @@
       top: 1rem;
       left: 1rem;
       background: rgba(255, 255, 255, 0.92);
+      -webkit-backdrop-filter: blur(6px);
       backdrop-filter: blur(6px);
       padding: 0.25rem 0.65rem;
       font-size: 0.68rem;
@@ -942,6 +949,7 @@
       inset: 0;
       z-index: 100000;
       background: rgba(18, 33, 24, 0.65);
+      -webkit-backdrop-filter: blur(8px);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       display: flex;
@@ -1488,6 +1496,7 @@
     }
     .drawer-backdrop {
       position: absolute; inset: 0; background: rgba(18, 33, 24, 0.65);
+      -webkit-backdrop-filter: blur(8px);
       backdrop-filter: blur(8px);
     }
     .drawer-pane {
@@ -1634,6 +1643,7 @@
       left: 18px;
       right: 18px;
       background: rgba(14, 25, 18, 0.88);
+      -webkit-backdrop-filter: blur(14px);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border: 1px solid rgba(255, 255, 255, 0.15);
@@ -1830,6 +1840,7 @@
       top: 10px;
       left: 10px;
       background: rgba(14, 25, 18, 0.85);
+      -webkit-backdrop-filter: blur(8px);
       backdrop-filter: blur(8px);
       color: #FFFFFF;
       font-family: 'Plus Jakarta Sans', sans-serif;
@@ -2066,6 +2077,7 @@
       left: 12px;
       right: 12px;
       background: rgba(255, 255, 255, 0.95);
+      -webkit-backdrop-filter: blur(8px);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       border: 1px solid rgba(28, 29, 31, 0.12);
@@ -2246,6 +2258,7 @@
       top: 12px;
       right: 12px;
       background: rgba(14, 25, 18, 0.82);
+      -webkit-backdrop-filter: blur(8px);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       color: #FFFFFF;
@@ -2299,6 +2312,7 @@
       position: fixed;
       inset: 0;
       background: rgba(0, 0, 0, 0.82);
+      -webkit-backdrop-filter: blur(10px);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       z-index: 99999;
@@ -2345,6 +2359,7 @@
       width: 36px;
       height: 36px;
       background: rgba(18, 33, 24, 0.65);
+      -webkit-backdrop-filter: blur(8px);
       backdrop-filter: blur(8px);
       border: 1px solid rgba(255,255,255,0.25);
       border-radius: 50%;
@@ -2842,6 +2857,7 @@
       position: absolute;
       inset: 0;
       background: rgba(18, 33, 24, 0.65);
+      -webkit-backdrop-filter: blur(2px);
       backdrop-filter: blur(2px);
       -webkit-backdrop-filter: blur(2px);
       display: flex;
@@ -3003,6 +3019,7 @@
       top: 14px;
       right: 14px;
       background: rgba(18, 33, 24, 0.85);
+      -webkit-backdrop-filter: blur(6px);
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
       color: #FFFFFF;
@@ -3612,6 +3629,7 @@
       position: absolute !important;
       inset: 0 !important;
       background: rgba(18, 33, 24, 0.62) !important;
+      -webkit-backdrop-filter: blur(2px) !important;
       backdrop-filter: blur(2px) !important;
       -webkit-backdrop-filter: blur(2px) !important;
       display: flex !important;
@@ -3766,7 +3784,7 @@
       }
     }
   </style>
-  <link rel="stylesheet" href="urbain_responsive.css?v=9">
+  <link rel="stylesheet" href="urbain_responsive.css?v=10">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="URBAIN">
   <meta property="og:title" content="URBAIN — Official Maison | Handcrafted Luxury Leather">
@@ -3955,7 +3973,7 @@
       <!-- Centered Hero Brand & Shop Now CTA -->
       <div class="hero-center-content" id="hero-center-brand">
         <div class="hero-wordmark-wrap">
-          <img src="extracted_assets/urbain_wordmark_hero.png" alt="URBAIN" class="hero-wordmark-img" decoding="async">
+          <img src="extracted_assets/urbain_wordmark_hero.png" alt="URBAIN" class="hero-wordmark-img" fetchpriority="high" decoding="sync">
         </div>
         <a href="#shop-by-collection" class="hero-cta-btn">Shop now</a>
       </div>
@@ -4171,7 +4189,7 @@
                    class="arrival-slide-img" 
                    data-c1="extracted_assets/urbain_store/images/executive/img_01.jpg" 
                    data-c2="extracted_assets/urbain_store/images/executive/img_02.jpg"
-                   width="360" height="450" loading="eager" decoding="async">
+                   width="360" height="450" loading="lazy" decoding="async">
             </div>
             <div class="arrival-slide-info">
               <h3 class="arrival-slide-title" data-u-click="openProductModal" data-u-arg="executive">Executive</h3>
@@ -4192,7 +4210,7 @@
                    class="arrival-slide-img" 
                    data-c1="extracted_assets/urbain_store/images/fanny-pack/img_01.jpg" 
                    data-c2="extracted_assets/urbain_store/images/fanny-pack/img_02.jpg"
-                   width="360" height="450" loading="eager" decoding="async">
+                   width="360" height="450" loading="lazy" decoding="async">
             </div>
             <div class="arrival-slide-info">
               <h3 class="arrival-slide-title" data-u-click="openProductModal" data-u-arg="fannypack">Fanny Pack</h3>
@@ -4213,7 +4231,7 @@
                    class="arrival-slide-img" 
                    data-c1="extracted_assets/urbain_store/images/metro/img_01.jpg" 
                    data-c2="extracted_assets/urbain_store/images/metro/img_02.jpg"
-                   width="360" height="450" loading="eager" decoding="async">
+                   width="360" height="450" loading="lazy" decoding="async">
             </div>
             <div class="arrival-slide-info">
               <h3 class="arrival-slide-title" data-u-click="openProductModal" data-u-arg="metro">Metro</h3>
@@ -4234,7 +4252,7 @@
                    class="arrival-slide-img" 
                    data-c1="extracted_assets/urbain_store/images/metro-vault/img_01.jpg" 
                    data-c2="extracted_assets/urbain_store/images/metro-vault/img_02.jpg"
-                   width="360" height="450" loading="eager" decoding="async">
+                   width="360" height="450" loading="lazy" decoding="async">
             </div>
             <div class="arrival-slide-info">
               <h3 class="arrival-slide-title" data-u-click="openProductModal" data-u-arg="metrovault">Metro Vault</h3>
@@ -4255,7 +4273,7 @@
                    class="arrival-slide-img" 
                    data-c1="extracted_assets/urbain_store/images/satchel/img_01.jpg" 
                    data-c2="extracted_assets/urbain_store/images/satchel/img_02.jpg"
-                   width="360" height="450" loading="eager" decoding="async">
+                   width="360" height="450" loading="lazy" decoding="async">
             </div>
             <div class="arrival-slide-info">
               <h3 class="arrival-slide-title" data-u-click="openProductModal" data-u-arg="satchel">Satchel</h3>
@@ -4275,7 +4293,7 @@
                    class="arrival-slide-img" 
                    data-c1="extracted_assets/urbain_store/images/stash/img_01.jpg" 
                    data-c2="extracted_assets/urbain_store/images/stash/img_02.jpg"
-                   width="360" height="450" loading="eager" decoding="async">
+                   width="360" height="450" loading="lazy" decoding="async">
             </div>
             <div class="arrival-slide-info">
               <h3 class="arrival-slide-title" data-u-click="openProductModal" data-u-arg="stash">Stash</h3>
@@ -4296,7 +4314,7 @@
                    class="arrival-slide-img" 
                    data-c1="extracted_assets/urbain_store/images/sunglass-holder/img_01.jpg" 
                    data-c2="extracted_assets/urbain_store/images/sunglass-holder/img_02.jpg"
-                   width="360" height="450" loading="eager" decoding="async">
+                   width="360" height="450" loading="lazy" decoding="async">
             </div>
             <div class="arrival-slide-info">
               <h3 class="arrival-slide-title" data-u-click="openProductModal" data-u-arg="sunglass">Sunglass Holder</h3>
@@ -4317,7 +4335,7 @@
                    class="arrival-slide-img" 
                    data-c1="extracted_assets/urbain_store/images/urban-exclusive/img_01.jpg" 
                    data-c2="extracted_assets/urbain_store/images/urban-exclusive/img_02.jpg"
-                   width="360" height="450" loading="eager" decoding="async">
+                   width="360" height="450" loading="lazy" decoding="async">
             </div>
             <div class="arrival-slide-info">
               <h3 class="arrival-slide-title" data-u-click="openProductModal" data-u-arg="urbanexclusive">Urban Exclusive</h3>
@@ -4338,7 +4356,7 @@
                    class="arrival-slide-img" 
                    data-c1="extracted_assets/urbain_store/images/velora/img_01.jpg" 
                    data-c2="extracted_assets/urbain_store/images/velora/img_02.jpg"
-                   width="360" height="450" loading="eager" decoding="async">
+                   width="360" height="450" loading="lazy" decoding="async">
             </div>
             <div class="arrival-slide-info">
               <h3 class="arrival-slide-title" data-u-click="openProductModal" data-u-arg="velora">Velora</h3>
@@ -4360,7 +4378,7 @@
                    class="arrival-slide-img" 
                    data-c1="extracted_assets/urbain_store/images/victoria/img_01.jpg" 
                    data-c2="extracted_assets/urbain_store/images/victoria/img_02.jpg"
-                   width="360" height="450" loading="eager" decoding="async">
+                   width="360" height="450" loading="lazy" decoding="async">
             </div>
             <div class="arrival-slide-info">
               <h3 class="arrival-slide-title" data-u-click="openProductModal" data-u-arg="victoria">Victoria</h3>
@@ -4381,7 +4399,7 @@
                    class="arrival-slide-img" 
                    data-c1="extracted_assets/urbain_store/images/crest-pouch/img_01.jpg" 
                    data-c2="extracted_assets/urbain_store/images/crest-pouch/img_02.jpg"
-                   width="360" height="450" loading="eager" decoding="async">
+                   width="360" height="450" loading="lazy" decoding="async">
             </div>
             <div class="arrival-slide-info">
               <h3 class="arrival-slide-title" data-u-click="openProductModal" data-u-arg="crestpouch">Crest Pouch</h3>
@@ -4450,7 +4468,7 @@
                    class="arrival-slide-img"
                    data-c1="extracted_assets/urbain_store/images/backpack/img_01.jpg"
                    data-c2="extracted_assets/urbain_store/images/backpack/img_02.jpg"
-                   width="360" height="450" loading="eager" decoding="async">
+                   width="360" height="450" loading="lazy" decoding="async">
             </div>
             <div class="arrival-slide-info">
               <h3 class="arrival-slide-title" data-u-click="openProductModal" data-u-arg="backpack">Bagpack</h3>
@@ -4471,7 +4489,7 @@
                    class="arrival-slide-img"
                    data-c1="extracted_assets/urbain_store/images/urban-exclusive/img_01.jpg"
                    data-c2="extracted_assets/urbain_store/images/urban-exclusive/img_02.jpg"
-                   width="360" height="450" loading="eager" decoding="async">
+                   width="360" height="450" loading="lazy" decoding="async">
             </div>
             <div class="arrival-slide-info">
               <h3 class="arrival-slide-title" data-u-click="openProductModal" data-u-arg="urbanexclusive">Urban Exclusive</h3>
@@ -4492,7 +4510,7 @@
                    class="arrival-slide-img"
                    data-c1="extracted_assets/urbain_store/images/dopp-kit/img_01.jpg"
                    data-c2="extracted_assets/urbain_store/images/dopp-kit/img_02.jpg"
-                   width="360" height="450" loading="eager" decoding="async">
+                   width="360" height="450" loading="lazy" decoding="async">
             </div>
             <div class="arrival-slide-info">
               <h3 class="arrival-slide-title" data-u-click="openProductModal" data-u-arg="doppkit">Dopp Kit</h3>
@@ -4513,7 +4531,7 @@
                    class="arrival-slide-img"
                    data-c1="extracted_assets/urbain_store/images/velora/img_01.jpg"
                    data-c2="extracted_assets/urbain_store/images/velora/img_02.jpg"
-                   width="360" height="450" loading="eager" decoding="async">
+                   width="360" height="450" loading="lazy" decoding="async">
             </div>
             <div class="arrival-slide-info">
               <h3 class="arrival-slide-title" data-u-click="openProductModal" data-u-arg="velora">Velora</h3>
@@ -4534,7 +4552,7 @@
                    class="arrival-slide-img"
                    data-c1="extracted_assets/urbain_store/images/fanny-pack/img_01.jpg"
                    data-c2="extracted_assets/urbain_store/images/fanny-pack/img_02.jpg"
-                   width="360" height="450" loading="eager" decoding="async">
+                   width="360" height="450" loading="lazy" decoding="async">
             </div>
             <div class="arrival-slide-info">
               <h3 class="arrival-slide-title" data-u-click="openProductModal" data-u-arg="fannypack">Fanny Pack</h3>
@@ -4577,7 +4595,7 @@
         <!-- ==================== ROW 1: 6 PHOTOS ==================== -->
         <!-- Tile 1: Sunglass Holder (Photo) -->
         <a href="https://www.instagram.com/p/DcOHaAaksOq/" target="_blank" rel="noopener noreferrer" class="ig-card-item" title="Sunglass Holder">
-          <img src="extracted_assets/urbain_instagram/ig_photo_1_sunglass.jpg" alt="Sunglass Holder" loading="eager" decoding="async">
+          <img src="extracted_assets/urbain_instagram/ig_photo_1_sunglass.jpg" alt="Sunglass Holder" loading="lazy" decoding="async">
           <div class="ig-card-overlay">
             <span class="ig-product-name">Sunglass Holder</span>
             <span class="ig-card-link-hint">View on Instagram ↗</span>
@@ -4586,7 +4604,7 @@
 
         <!-- Tile 2: Executive Briefcase (Photo) -->
         <a href="https://www.instagram.com/p/DbVc0MMEk6n/" target="_blank" rel="noopener noreferrer" class="ig-card-item" title="Executive Briefcase">
-          <img src="extracted_assets/urbain_instagram/ig_photo_2_briefcase.jpg" alt="Executive Briefcase" loading="eager" decoding="async">
+          <img src="extracted_assets/urbain_instagram/ig_photo_2_briefcase.jpg" alt="Executive Briefcase" loading="lazy" decoding="async">
           <div class="ig-card-overlay">
             <span class="ig-product-name">Executive Briefcase</span>
             <span class="ig-card-link-hint">View on Instagram ↗</span>
@@ -4595,7 +4613,7 @@
 
         <!-- Tile 3: Artisan Leather Backpack (Photo) -->
         <a href="https://www.instagram.com/p/DbDtjgwEl8k/" target="_blank" rel="noopener noreferrer" class="ig-card-item" title="Artisan Bagpack">
-          <img src="extracted_assets/urbain_instagram/ig_photo_3_backpack.jpg" alt="Artisan Bagpack" loading="eager" decoding="async">
+          <img src="extracted_assets/urbain_instagram/ig_photo_3_backpack.jpg" alt="Artisan Bagpack" loading="lazy" decoding="async">
           <div class="ig-card-overlay">
             <span class="ig-product-name">Artisan Bagpack</span>
             <span class="ig-card-link-hint">View on Instagram ↗</span>
@@ -4604,7 +4622,7 @@
 
         <!-- Tile 4: Horizon Clutch (Photo) -->
         <a href="https://www.instagram.com/p/DVDrRwLkjeJ/" target="_blank" rel="noopener noreferrer" class="ig-card-item" title="Horizon Clutch">
-          <img src="extracted_assets/urbain_instagram/ig_photo_4_horizon_clutch.jpg" alt="Horizon Clutch" loading="eager" decoding="async">
+          <img src="extracted_assets/urbain_instagram/ig_photo_4_horizon_clutch.jpg" alt="Horizon Clutch" loading="lazy" decoding="async">
           <div class="ig-card-overlay">
             <span class="ig-product-name">Horizon Clutch</span>
             <span class="ig-card-link-hint">View on Instagram ↗</span>
@@ -4613,7 +4631,7 @@
 
         <!-- Tile 5: Crest Pouch (Photo) -->
         <a href="https://www.instagram.com/p/Da-LU3MEh28/" target="_blank" rel="noopener noreferrer" class="ig-card-item" title="Crest Pouch">
-          <img src="extracted_assets/urbain_instagram/ig_photo_5_crest_pouch.jpg" alt="Crest Pouch" loading="eager" decoding="async">
+          <img src="extracted_assets/urbain_instagram/ig_photo_5_crest_pouch.jpg" alt="Crest Pouch" loading="lazy" decoding="async">
           <div class="ig-card-overlay">
             <span class="ig-product-name">Crest Pouch</span>
             <span class="ig-card-link-hint">View on Instagram ↗</span>
@@ -4622,7 +4640,7 @@
 
         <!-- Tile 6: Blue Dopp Kit & Model (Photo) -->
         <a href="https://www.instagram.com/p/DGW6U88kS8t/" target="_blank" rel="noopener noreferrer" class="ig-card-item" title="Travel Dopp Kit">
-          <img src="extracted_assets/urbain_instagram/ig_photo_6_fannypack.jpg" alt="Travel Dopp Kit" loading="eager" decoding="async">
+          <img src="extracted_assets/urbain_instagram/ig_photo_6_fannypack.jpg" alt="Travel Dopp Kit" loading="lazy" decoding="async">
           <div class="ig-card-overlay">
             <span class="ig-product-name">Travel Dopp Kit</span>
             <span class="ig-card-link-hint">View on Instagram ↗</span>

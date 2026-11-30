@@ -194,8 +194,8 @@
 
       '.ub-drawer {',
       '  position: fixed; top: 0; right: 0; bottom: 0; z-index: 100011;',
-      '  width: min(460px, 100vw); background: #FFFFFF; color: #141414;',
-      '  display: flex; flex-direction: column;',
+      '  width: min(460px, 100vw); height: 100%; height: 100dvh; background: #FFFFFF; color: #141414;',
+      '  display: flex; flex-direction: column; overscroll-behavior: contain;',
       '  box-shadow: -12px 0 42px rgba(0, 0, 0, 0.18);',
       '  transform: translateX(100%);',
       '  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);',
@@ -262,7 +262,7 @@
       '.ub-item-price { font-size: 0.86rem; font-weight: 600; color: #182B1F; }',
 
       '.ub-footer {',
-      '  border-top: 1px solid #E8E8E8; padding: 16px 20px 20px;',
+      '  border-top: 1px solid #E8E8E8; padding: 16px 20px max(20px, calc(12px + env(safe-area-inset-bottom)));',
       '  background: #FAFAFA; flex-shrink: 0;',
       '}',
       '.ub-subtotal-row {',
@@ -324,7 +324,7 @@
       '}',
       '.ub-chat-log {',
       '  display: flex; flex-direction: column; gap: 10px; padding: 12px;',
-      '  min-height: 210px; max-height: 310px; overflow-y: auto;',
+      '  min-height: 210px; max-height: 310px; overflow-y: auto; overscroll-behavior: contain;',
       '  background: #F8F7F4; border: 1px solid #E5E4DE; border-radius: 6px; margin-bottom: 10px;',
       '}',
       '.ub-chat-msg {',
@@ -1098,9 +1098,12 @@
   function initCartBindings() {
     syncAllBadges();
 
-    // Sync across tabs
+    // Sync across tabs & bfcache back/forward restoration
     window.addEventListener('storage', function (e) {
       if (e.key === BAG_STORAGE_KEY) syncAllBadges();
+    });
+    window.addEventListener('pageshow', function (e) {
+      if (e && e.persisted) syncAllBadges();
     });
 
     // Escape key closes either drawer

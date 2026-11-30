@@ -235,7 +235,7 @@
 
       '.us-drawer {',
       '  position: fixed; top: 0; right: 0; bottom: 0; z-index: 100001;',
-      '  width: min(620px, 100vw);',
+      '  width: min(620px, 100vw); height: 100%; height: 100dvh; overscroll-behavior: contain;',
       '  background: #FFFFFF;',
       '  color: #141414;',
       '  display: flex; flex-direction: column;',

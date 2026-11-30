@@ -852,6 +852,92 @@ def test_e2e_sslcommerz_checkout_emulator_paid_and_cancel_flow(e2e_server, chrom
     assert page_errors == []
 
 
+def test_e2e_cross_device_responsive_matrix(e2e_server, chrome_page):
+    """Real Chrome E2E across Desktop, iPad, iPhone, Android & Galaxy Fold checking zero overflow, 16px inputs, tap sizes & CSP."""
+    base_url, _db, _redis = e2e_server
+    _, page, page_errors, csp_violations = chrome_page
+
+    viewports = [
+        ("Desktop Mac/Win", 1440, 900, ["urbain.html", "bags.html", "product.html?item=backpack", "checkout.html", "account.html"]),
+        ("iPad Landscape", 1024, 768, ["urbain.html", "checkout.html", "account.html"]),
+        ("iPad Portrait", 768, 1024, ["urbain.html", "bags.html", "product.html?item=backpack", "checkout.html", "account.html"]),
+        ("iPhone", 390, 844, ["urbain.html", "bags.html", "product.html?item=backpack", "checkout.html", "account.html"]),
+        ("Android", 360, 800, ["urbain.html", "checkout.html", "account.html"]),
+        ("Galaxy Fold", 280, 653, ["urbain.html", "bags.html", "checkout.html"]),
+    ]
+
+    for label, vw, vh, routes in viewports:
+        page.set_viewport_size({"width": vw, "height": vh})
+        for route in routes:
+            page.goto(f"{base_url}/{route}", wait_until="domcontentloaded")
+            page.wait_for_load_state("load")
+
+            metrics = page.evaluate(
+                """() => {
+                    const docEl = document.documentElement;
+                    const docStyle = getComputedStyle(docEl);
+                    const badInputs = [];
+                    document.querySelectorAll('input:not([type="checkbox"]):not([type="radio"]), select, textarea').forEach((el) => {
+                        const cs = getComputedStyle(el);
+                        const r = el.getBoundingClientRect();
+                        if (cs.display !== 'none' && cs.visibility !== 'hidden' && r.width > 5 && r.height > 5) {
+                            const fs = parseFloat(cs.fontSize || '0');
+                            if (fs > 0 && fs < 16) badInputs.push((el.id || el.name || el.tagName) + ':' + fs);
+                        }
+                    });
+                    const fab = document.getElementById('urbain-concierge-fab');
+                    const fabRect = fab ? fab.getBoundingClientRect() : null;
+                    const ctas = Array.from(document.querySelectorAll('.co-submit-btn, .ua-submit-btn, #posh-header .header-menu-hamburger')).map((el) => {
+                        const r = el.getBoundingClientRect();
+                        return r.width > 0 ? { id: el.id || el.className, h: r.height } : null;
+                    }).filter(Boolean);
+                    return {
+                        scrollW: docEl.scrollWidth,
+                        innerW: window.innerWidth,
+                        overflowX: docStyle.overflowX,
+                        colorScheme: docStyle.colorScheme,
+                        badInputs: badInputs,
+                        fabRight: fabRect ? fabRect.right : 0,
+                        ctas: ctas,
+                    };
+                }"""
+            )
+            assert metrics["scrollW"] <= metrics["innerW"], (
+                f"{label} ({vw}x{vh}) overflow on /{route}: scrollWidth={metrics['scrollW']} > innerWidth={metrics['innerW']}"
+            )
+            assert "light" in metrics["colorScheme"], f"{label} colorScheme not light on /{route}: {metrics['colorScheme']}"
+            assert metrics["overflowX"] == "clip", f"{label} overflowX={metrics['overflowX']} on /{route}"
+            if metrics["fabRight"] > 0:
+                assert metrics["fabRight"] <= metrics["innerW"], f"{label} concierge FAB exceeds viewport on /{route}"
+            if vw <= 1024:
+                assert metrics["badInputs"] == [], f"{label} sub-16px inputs causing iOS zoom on /{route}: {metrics['badInputs']}"
+                for cta in metrics["ctas"]:
+                    assert cta["h"] >= 43.5, f"{label} small touch target {cta} on /{route}"
+
+    # Verify interactive drawers/modals on iPhone (390x844): Bag Drawer + Search Drawer contain overscroll cleanly
+    page.set_viewport_size({"width": 390, "height": 844})
+    page.goto(f"{base_url}/urbain.html", wait_until="domcontentloaded")
+    page.wait_for_load_state("load")
+    page.click('.util-icon-btn[title="Shopping Bag"]')
+    page.wait_for_selector("#urbain-bag-backdrop.open", state="visible", timeout=5000)
+    drawer_state = page.evaluate(
+        """() => {
+            const d = document.getElementById('urbain-bag-drawer');
+            return {
+                width: d ? d.getBoundingClientRect().width : 0,
+                innerW: window.innerWidth,
+                overscroll: d ? getComputedStyle(d).overscrollBehavior : '',
+            };
+        }"""
+    )
+    assert drawer_state["width"] <= drawer_state["innerW"]
+    assert "contain" in drawer_state["overscroll"]
+
+    assert csp_violations == []
+    assert page_errors == []
+
+
+
 
 
 

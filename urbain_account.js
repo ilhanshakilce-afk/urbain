@@ -2045,7 +2045,7 @@
       '}',
       '.ut-backdrop.open { opacity: 1; visibility: visible; pointer-events: auto; }',
       '.ut-box {',
-      '  width: 100%; max-width: 620px; max-height: 90vh; overflow-y: auto;',
+      '  width: 100%; max-width: 620px; max-height: 90vh; max-height: 90dvh; overflow-y: auto; overscroll-behavior: contain;',
       '  background: #FFFFFF; border-radius: 6px; padding: 30px 32px;',
       '  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.28); position: relative;',
       '}',
@@ -2467,6 +2467,12 @@
     window.addEventListener('storage', function (e) {
       if (e.key === SESSION_KEY || e.key === DB_KEY) {
         syncHeaderAccountIcons();
+      }
+    });
+    window.addEventListener('pageshow', function (e) {
+      if (e && e.persisted) {
+        syncHeaderAccountIcons();
+        pullCloudAccountData();
       }
     });
 
