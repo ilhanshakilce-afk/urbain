@@ -2446,7 +2446,8 @@
       entries.forEach(function (ent) {
         var v = ent.target;
         if (ent.isIntersecting) {
-          if (v.muted && v.paused && v.getAttribute('autoplay') !== null) {
+          if (v.muted && v.paused && (v.getAttribute('autoplay') !== null || v.getAttribute('data-smart-autoplay') === '1')) {
+            if (v.preload === 'none') v.preload = 'metadata';
             v.play().catch(function () {});
           }
         } else if (!v.paused) {
@@ -2460,6 +2461,10 @@
   }
 
   function initGlobalAccountBindings() {
+    var fontLinks = document.querySelectorAll('link[data-u-font-async]');
+    for (var fIdx = 0; fIdx < fontLinks.length; fIdx++) {
+      if (fontLinks[fIdx].media !== 'all') fontLinks[fIdx].media = 'all';
+    }
     syncHeaderAccountIcons();
     pullCloudAccountData();
     initSmartVideoObserver();

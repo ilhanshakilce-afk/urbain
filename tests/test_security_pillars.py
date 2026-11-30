@@ -6,6 +6,7 @@ import re
 import sqlite3
 import sys
 import threading
+import time
 import urllib.parse
 
 import pytest
@@ -387,6 +388,55 @@ def test_otp_five_wrong_attempts_lockout(live_server):
     s, _, raw = _http_req(port, "POST", "/api/auth/verify-otp", body={"email": "lockout@example.com", "code": real_code})
     assert s == 400
     assert json.loads(raw).get("expired") is True
+
+
+def test_expired_otp_rejected_even_with_valid_code(live_server):
+    """Explicitly verify that an expired OTP cannot be redeemed even when submitting the authentic 6-digit code."""
+    port, db, redis_store, _ = live_server
+    target_email = "ttl_expired@example.com"
+    s, _, raw = _http_req(
+        port, "POST", "/api/auth/send-otp",
+        body={"email": target_email},
+        headers={"Host": f"localhost:{port}"},
+    )
+    assert s == 200
+    valid_code = json.loads(raw)["previewCode"]
+
+    # Force expiry in both Redis challenge cache and SQLite challenge table (beyond TTL)
+    with redis_store._lock:
+        key = f"urbain:otp:login:{target_email}"
+        if key in redis_store._mem_kv:
+            raw_json, _exp = redis_store._mem_kv[key]
+            payload = json.loads(raw_json)
+            payload["expires_at"] = time.time() - 10
+            redis_store._mem_kv[key] = (json.dumps(payload), time.time() + 60)
+
+    with db._conn(auth_system=True) as cur:
+        cur.execute("UPDATE otp_challenges SET expires_at = ? WHERE email = ?", (time.time() - 10, target_email))
+
+    # 1) Force Redis cache expiry + DB expiry -> verify rejection even with authentic valid_code
+    s, _, raw = _http_req(port, "POST", "/api/auth/verify-otp", body={"email": target_email, "code": valid_code})
+    assert s == 400, raw
+    res = json.loads(raw)
+    assert res.get("ok") is False and res.get("expired") is True
+    assert redis_store.get_otp("login", target_email) is None
+
+    # 2) Test DB fallback path directly when Redis OTP entry evaporated but DB challenge row expired
+    db_only_email = "db_ttl_expired@example.com"
+    s2, _, raw2 = _http_req(
+        port, "POST", "/api/auth/send-otp",
+        body={"email": db_only_email},
+        headers={"Host": f"localhost:{port}"},
+    )
+    assert s2 == 200
+    valid_code2 = json.loads(raw2)["previewCode"]
+    redis_store.consume_otp("login", db_only_email)
+    with db._conn(auth_system=True) as cur:
+        cur.execute("UPDATE otp_challenges SET expires_at = ? WHERE email = ?", (time.time() - 10, db_only_email))
+    s2, _, raw2 = _http_req(port, "POST", "/api/auth/verify-otp", body={"email": db_only_email, "code": valid_code2})
+    assert s2 == 400, raw2
+    assert json.loads(raw2).get("expired") is True
+
 
 
 def test_admin_login_lockout_audit_and_dotfile_block(live_server):
@@ -2072,6 +2122,8 @@ def test_cross_device_html_css_safari_samsung_and_cwv_standards():
     urbain_html = open(os.path.join(URBAIN_DIR, "urbain.html"), encoding="utf-8").read()
     assert '<link rel="preload" as="image" href="extracted_assets/urbain_wordmark_hero.png">' in urbain_html
     assert 'fetchpriority="high"' in urbain_html
+    assert "<h1 " in urbain_html
+    assert 'aria-label="Search"' in urbain_html and 'aria-label="Shopping Bag"' in urbain_html
     videos = re.findall(r"<video\b[^>]*>", urbain_html, flags=re.IGNORECASE)
     assert len(videos) >= 3
     for vtag in videos:

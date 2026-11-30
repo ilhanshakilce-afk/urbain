@@ -983,6 +983,7 @@
       var linkWrap = document.createElement('a');
       linkWrap.className = 'pdp-rel-img-wrap';
       linkWrap.href = 'product.html?item=' + encodeURIComponent(h);
+      linkWrap.setAttribute('aria-label', prod.title);
 
       var img = document.createElement('img');
       img.className = 'pdp-rel-img';

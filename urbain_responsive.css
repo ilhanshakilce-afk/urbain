@@ -30,8 +30,21 @@ body {
   pointer-events: none !important;
   overflow: hidden !important;
 }
-.mobile-drawer-overlay:not(.open):not(.active) .mobile-drawer-content {
+.mobile-drawer-overlay:not(.open):not(.active) .mobile-drawer-content,
+#mobile-drawer-overlay:not(.open):not(.active) .mobile-nav-links {
   display: none !important;
+}
+
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
 }
 
 /* Unified mobile navigation drawer for collection, product, and account subpages */
@@ -352,9 +365,11 @@ footer#site-footer.urbain-footer {
    TABLET & MOBILE NAVIGATION (<= 1080px: iPad, iPhone, Android)
    ========================================================================== */
 @media (max-width: 1080px) {
-  /* Hide desktop text nav links so they NEVER collide with centered URBAIN wordmark */
+  /* Hide desktop text nav links & dropdown images on phones/tablets so they NEVER block mobile 4G paint */
   #posh-header .header-left-nav,
-  #urbain-header .header-left-nav {
+  #urbain-header .header-left-nav,
+  #posh-header .mega-full-dropdown,
+  #urbain-header .mega-full-dropdown {
     display: none !important;
   }
 
@@ -711,6 +726,18 @@ footer#site-footer.urbain-footer {
     height: 44px !important;
   }
 }
+
+/* Reserve dynamic container heights so Slow-4G hydration avoids layout shift (CLS ~ 0) */
+.co-contact-card { min-height: 196px; }
+.co-items-stack { min-height: 92px; }
+.pdp-related-track { min-height: 290px; }
+#pdp-color-swatches { min-height: 36px; }
+#pdp-features-list { min-height: 96px; }
+.thumbs-strip { min-height: 72px; }
+.product-main-section { min-height: 760px; }
+.gallery-column { min-height: 440px; }
+.details-column { min-height: 560px; }
+#acc-guest-shell { min-height: 520px; }
 
 /* Prevent oversized hero/canvas blur & heavy paint cost for reduced motion / low-power Android */
 @media (prefers-reduced-motion: reduce) {

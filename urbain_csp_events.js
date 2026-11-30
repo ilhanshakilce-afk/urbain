@@ -122,4 +122,16 @@
       }
     }
   });
+
+  function enableAsyncFontLinks() {
+    var fontLinks = document.querySelectorAll('link[data-u-font-async]');
+    for (var i = 0; i < fontLinks.length; i++) {
+      if (fontLinks[i].media !== 'all') fontLinks[i].media = 'all';
+    }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', enableAsyncFontLinks);
+  } else {
+    enableAsyncFontLinks();
+  }
 })();
