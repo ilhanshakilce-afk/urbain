@@ -911,14 +911,28 @@
             </div>
             <p class="co-sec-sub">All transactions are secure and encrypted.</p>
 
-            <div class="co-cod-card">
-              <div class="co-cod-head">
-                <span>Cash on Delivery (COD)</span>
-                <span style="font-size:0.8rem; font-weight:700; color:#13733D;">Official URBAIN Guarantee</span>
-              </div>
-              <div class="co-cod-body">
-                You'll receive your handcrafted URBAIN leather piece within <strong>2 to 3 business days (Inside Dhaka)</strong> &amp; <strong>3 to 4 business days (Outside Dhaka)</strong>. Inspect and pay upon delivery.
-              </div>
+            <div class="co-radio-group" id="co-payment-group">
+              <label class="co-radio-option selected" data-pay="cod">
+                <span class="co-radio-left">
+                  <input type="radio" name="payment_mode" id="co-pay-cod" value="cod" checked>
+                  <span>
+                    <span class="co-radio-title" style="display:block;">Cash on Delivery (COD)</span>
+                    <span class="co-radio-desc" style="display:block;">Pay on delivery within 2–3 business days (Dhaka) &amp; 3–4 days (Nationwide)</span>
+                  </span>
+                </span>
+                <span class="co-radio-price" style="color:#13733D;">Standard</span>
+              </label>
+
+              <label class="co-radio-option" data-pay="sslcommerz">
+                <span class="co-radio-left">
+                  <input type="radio" name="payment_mode" id="co-pay-sslcommerz" value="sslcommerz">
+                  <span>
+                    <span class="co-radio-title" style="display:block;">SSLCommerz Online Payment</span>
+                    <span class="co-radio-desc" style="display:block;">Visa, Mastercard, Amex, bKash, Nagad &amp; Rocket (Server-Validated BDT Checkout)</span>
+                  </span>
+                </span>
+                <span class="co-radio-price" style="color:#182B1F;">Instant</span>
+              </label>
             </div>
           </section>
 
@@ -1636,7 +1650,7 @@
         });
       });
 
-      // 6. Billing Address Toggle
+      // 6. Billing Address & Payment Method Toggles
       document.querySelectorAll('#co-billing-group input[name="billing_mode"]').forEach(function (radio) {
         radio.addEventListener('change', function () {
           document.querySelectorAll('#co-billing-group .co-radio-option').forEach(function (lbl) {
@@ -1645,6 +1659,48 @@
           document.getElementById('co-billing-extra').classList.toggle('open', radio.value === 'different');
         });
       });
+
+      var completeBtn = document.getElementById('co-complete-btn');
+      function syncPaymentSelectionUI() {
+        var sel = document.querySelector('#co-payment-group input[name="payment_mode"]:checked');
+        var payVal = sel ? sel.value : 'cod';
+        document.querySelectorAll('#co-payment-group .co-radio-option').forEach(function (lbl) {
+          lbl.classList.toggle('selected', lbl.getAttribute('data-pay') === payVal);
+        });
+        if (completeBtn && !completeBtn.disabled) {
+          completeBtn.textContent = payVal === 'sslcommerz' ? 'Pay Online with SSLCommerz' : 'Complete order';
+        }
+      }
+      document.querySelectorAll('#co-payment-group input[name="payment_mode"]').forEach(function (radio) {
+        radio.addEventListener('change', syncPaymentSelectionUI);
+      });
+
+      function showConfirmedOrderReceipt(savedOrder) {
+        try {
+          localStorage.setItem('urbain_shopping_bag_v1', '[]');
+          if (window.urbainCart && window.urbainCart.syncBadges) window.urbainCart.syncBadges([]);
+        } catch (err) {}
+        document.getElementById('co-checkout-grid').style.display = 'none';
+        var succ = document.getElementById('co-success-wrap');
+        succ.style.display = 'block';
+        document.getElementById('co-confirmed-order-no').textContent = savedOrder.orderNo;
+        var payDesc = (savedOrder.paymentStatus === 'PAID')
+          ? ('Online Paid' + (savedOrder.cardType ? ' (' + savedOrder.cardType + ')' : '') + (savedOrder.tranId ? ' · Ref: ' + savedOrder.tranId : ''))
+          : (savedOrder.paymentMethod || 'Cash on Delivery');
+        document.getElementById('co-confirmed-summary').textContent =
+          'Total: BDT ' + formatTk(savedOrder.totalNum) + ' · ' + (savedOrder.shippingZone || shippingZoneName) + ' (' + (savedOrder.etaText || '2 to 3 business days') + ') · ' + payDesc;
+        var copyBtn = document.getElementById('co-copy-order-btn');
+        copyBtn.onclick = function () {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(savedOrder.orderNo);
+          }
+          copyBtn.textContent = 'Copied: ' + savedOrder.orderNo + ' ✓';
+        };
+        document.getElementById('co-track-now-btn').onclick = function () {
+          window.urbainAccount.openTrackOrderModal(savedOrder.orderNo);
+        };
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
 
       // 7. Complete Order Submission
       var orderForm = document.getElementById('co-order-form');
@@ -1737,6 +1793,8 @@
 
         // Submit Order with server-authoritative pricing & session verification
         var hpInputEl = document.getElementById('co-website-hp');
+        var payRadio = document.querySelector('#co-payment-group input[name="payment_mode"]:checked');
+        var isSslCommerz = payRadio && payRadio.value === 'sslcommerz';
         window.urbainAccount.submitOrder({
           email: activeUser.email,
           customerName: fullName,
@@ -1751,9 +1809,10 @@
           subtotalNum: subtotal,
           couponCode: appliedCouponCode,
           totalNum: Math.max(0, subtotal - appliedDiscountNum) + shippingFee,
-          paymentMethod: 'Cash on Delivery (COD)',
-          status: 'Order Confirmed',
-          dispatchStage: 2,
+          paymentMethod: isSslCommerz ? 'SSLCommerz Online Payment' : 'Cash on Delivery (COD)',
+          sslcommerzInit: !!isSslCommerz,
+          status: isSslCommerz ? 'Awaiting SSLCommerz Payment' : 'Order Confirmed',
+          dispatchStage: isSslCommerz ? 1 : 2,
           website_hp: hpInputEl ? hpInputEl.value : '',
           items: items
         }, function (orderRes) {
@@ -1773,35 +1832,16 @@
             return;
           }
 
-          var savedOrder = orderRes.order;
-
-          // Clear Shopping Bag only after confirmed
-          try {
-            localStorage.setItem('urbain_shopping_bag_v1', '[]');
-            if (window.urbainCart && window.urbainCart.syncBadges) window.urbainCart.syncBadges([]);
-          } catch (err) {}
-
-          // Show Luxury Confirmation & Unique Tracking Number View
-          document.getElementById('co-checkout-grid').style.display = 'none';
-          var succ = document.getElementById('co-success-wrap');
-          succ.style.display = 'block';
-          document.getElementById('co-confirmed-order-no').textContent = savedOrder.orderNo;
-          document.getElementById('co-confirmed-summary').textContent =
-            'Total: BDT ' + formatTk(savedOrder.totalNum) + ' · ' + (savedOrder.shippingZone || shippingZoneName) + ' (' + savedOrder.etaText + ') · Cash on Delivery';
-
-          var copyBtn = document.getElementById('co-copy-order-btn');
-          copyBtn.onclick = function () {
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-              navigator.clipboard.writeText(savedOrder.orderNo);
+          if (orderRes.gatewayUrl) {
+            if (submitBtn) {
+              submitBtn.disabled = true;
+              submitBtn.textContent = 'Redirecting to SSLCommerz...';
             }
-            copyBtn.textContent = 'Copied: ' + savedOrder.orderNo + ' ✓';
-          };
+            window.location.href = orderRes.gatewayUrl;
+            return;
+          }
 
-          document.getElementById('co-track-now-btn').onclick = function () {
-            window.urbainAccount.openTrackOrderModal(savedOrder.orderNo);
-          };
-
-          window.scrollTo({ top: 0, behavior: 'smooth' });
+          showConfirmedOrderReceipt(orderRes.order);
         });
       });
 
@@ -1941,6 +1981,48 @@
         loadSavedAddressesForCheckout();
       }
       renderOrderSummary();
+
+      // Handle SSLCommerz return callback safely (always verify server-side payment status)
+      (function handleSslCommerzReturn() {
+        try {
+          var qs = new URLSearchParams(window.location.search);
+          var sslState = qs.get('sslcommerz') || '';
+          var retOrdNo = (qs.get('order_no') || '').trim().toUpperCase();
+          if (!sslState) return;
+          if (sslState === 'failed') {
+            showFormError('SSLCommerz payment failed or declined. Your shopping bag is preserved — you may retry or select Cash on Delivery.');
+            return;
+          }
+          if (sslState === 'cancelled') {
+            showFormError('Payment was cancelled at SSLCommerz. Your items remain in your shopping bag.');
+            return;
+          }
+          if (sslState === 'success' && retOrdNo && window.urbainAccount && window.urbainAccount.apiFetch) {
+            var pollAttempts = 0;
+            function pollVerifiedOrder() {
+              pollAttempts += 1;
+              window.urbainAccount.apiFetch('/api/payments/sslcommerz/status?order_no=' + encodeURIComponent(retOrdNo))
+                .then(function (r) { return r.ok ? r.json() : null; })
+                .then(function (res) {
+                  var ord = res && res.ok ? res.order : null;
+                  if (ord && ord.paymentStatus === 'PAID') {
+                    if (window.urbainAccount.persistConfirmedOrder) {
+                      window.urbainAccount.persistConfirmedOrder(ord);
+                    }
+                    showConfirmedOrderReceipt(ord);
+                    return;
+                  }
+                  if (pollAttempts < 6) {
+                    setTimeout(pollVerifiedOrder, 500);
+                  } else {
+                    showFormError('Awaiting bank confirmation for order ' + retOrdNo + '. Check Purchase History in a moment.');
+                  }
+                }).catch(function () {});
+            }
+            pollVerifiedOrder();
+          }
+        } catch (e) {}
+      })();
     })();
   </script>
 </body>

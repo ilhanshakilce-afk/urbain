@@ -329,6 +329,11 @@ class UrbainDB:
                         billing_address TEXT NOT NULL DEFAULT 'Same as shipping address',
                         payment_method TEXT NOT NULL DEFAULT 'Cash on Delivery (COD)',
                         payment_status TEXT NOT NULL DEFAULT 'COD_PENDING',
+                        tran_id TEXT NOT NULL DEFAULT '',
+                        val_id TEXT NOT NULL DEFAULT '',
+                        bank_tran_id TEXT NOT NULL DEFAULT '',
+                        card_type TEXT NOT NULL DEFAULT '',
+                        paid_at REAL NOT NULL DEFAULT 0,
                         risk_score INTEGER NOT NULL DEFAULT 0,
                         risk_flags TEXT NOT NULL DEFAULT ''
                     );
@@ -432,10 +437,21 @@ class UrbainDB:
                     conn.execute("ALTER TABLE orders ADD COLUMN coupon_code TEXT NOT NULL DEFAULT ''")
                 if "discount_num" not in cols_orders:
                     conn.execute("ALTER TABLE orders ADD COLUMN discount_num INTEGER NOT NULL DEFAULT 0")
+                if "tran_id" not in cols_orders:
+                    conn.execute("ALTER TABLE orders ADD COLUMN tran_id TEXT NOT NULL DEFAULT ''")
+                if "val_id" not in cols_orders:
+                    conn.execute("ALTER TABLE orders ADD COLUMN val_id TEXT NOT NULL DEFAULT ''")
+                if "bank_tran_id" not in cols_orders:
+                    conn.execute("ALTER TABLE orders ADD COLUMN bank_tran_id TEXT NOT NULL DEFAULT ''")
+                if "card_type" not in cols_orders:
+                    conn.execute("ALTER TABLE orders ADD COLUMN card_type TEXT NOT NULL DEFAULT ''")
+                if "paid_at" not in cols_orders:
+                    conn.execute("ALTER TABLE orders ADD COLUMN paid_at REAL NOT NULL DEFAULT 0")
                 if "risk_score" not in cols_orders:
                     conn.execute("ALTER TABLE orders ADD COLUMN risk_score INTEGER NOT NULL DEFAULT 0")
                 if "risk_flags" not in cols_orders:
                     conn.execute("ALTER TABLE orders ADD COLUMN risk_flags TEXT NOT NULL DEFAULT ''")
+                conn.execute("CREATE INDEX IF NOT EXISTS idx_orders_tran_id ON orders(tran_id)")
                 cols_sess = {r["name"] for r in conn.execute("PRAGMA table_info(sessions)").fetchall()}
                 if "token_hash" not in cols_sess and "token" in cols_sess:
                     conn.execute("DROP TABLE sessions")
@@ -1352,14 +1368,16 @@ class UrbainDB:
             total_num = max(0, subtotal_num - discount_num) + shipping_fee
 
             order_no = self._pick_unique_order_no(cur, order_data.get("order_no_candidate", ""))
+            tran_id_val = str(order_data.get("tran_id") or "").strip()
             dispatched_val = self._bool(order_data["dispatched"])
             cur.execute(
                 """
                 INSERT INTO orders (
                     order_no, timestamp, date_text, channel, status, dispatch_stage, dispatched,
                     courier_note, shipping_zone, shipping_fee, subtotal_num, coupon_code, discount_num, total_num, eta_text,
-                    customer_name, phone10, email, city, delivery_address, billing_address, payment_method, payment_status, risk_score, risk_flags
-                ) VALUES (%s, %s, %s, %s, %s, %s, %s, '', %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                    customer_name, phone10, email, city, delivery_address, billing_address, payment_method, payment_status,
+                    tran_id, risk_score, risk_flags
+                ) VALUES (%s, %s, %s, %s, %s, %s, %s, '', %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
                 """,
                 (
                     order_no, now_ms, date_text, order_data["channel"], order_data["status"],
@@ -1367,7 +1385,7 @@ class UrbainDB:
                     shipping_fee, subtotal_num, coupon_code, discount_num, total_num,
                     order_data["eta_text"], order_data["customer_name"], p10, email_val,
                     order_data["city"], order_data["delivery_address"], order_data["billing_address"],
-                    order_data["payment_method"], order_data["payment_status"], risk_score, ",".join(risk_flags),
+                    order_data["payment_method"], order_data["payment_status"], tran_id_val, risk_score, ",".join(risk_flags),
                 ),
             )
             for vit in order_data["items"]:
@@ -1424,6 +1442,96 @@ class UrbainDB:
             if not row:
                 return None
             return self._serialize_order(cur, dict(row), mask_pii=True)
+
+    def get_order_by_tran_id(self, tran_id: str) -> Optional[dict]:
+        tid = str(tran_id or "").strip()
+        if not tid:
+            return None
+        with self._conn(auth_system=True) as cur:
+            cur.execute("SELECT * FROM orders WHERE tran_id = %s", (tid,))
+            row = cur.fetchone()
+            return self._serialize_order(cur, dict(row), mask_pii=False) if row else None
+
+    def mark_sslcommerz_paid(self, tran_id: str, val_id: str, bank_tran_id: str, card_type: str) -> dict:
+        """Atomically settle a PENDING_PAYMENT order as PAID (strictly idempotent on IPN retries)."""
+        tid = str(tran_id or "").strip()
+        if not tid:
+            raise DomainError("Missing transaction ID.", 400)
+        now_s = time.time()
+        with self._conn(is_admin=True, auth_system=True) as cur:
+            lock_sql = "SELECT * FROM orders WHERE tran_id = %s FOR UPDATE" if self.is_postgres else "SELECT * FROM orders WHERE tran_id = %s"
+            cur.execute(lock_sql, (tid,))
+            row = cur.fetchone()
+            if not row:
+                raise DomainError("Transaction order not found.", 404)
+            cur_status = str(row["payment_status"] or "")
+            if cur_status == "PAID":
+                return {"ok": True, "alreadyPaid": True, "order": self._serialize_order(cur, dict(row), mask_pii=False)}
+            if cur_status not in ("PENDING_PAYMENT", "SSLCOMMERZ_PENDING"):
+                raise DomainError(f"Order cannot be settled from state {cur_status}.", 409)
+            cur.execute(
+                """
+                UPDATE orders
+                SET payment_status = 'PAID',
+                    status = 'Order Confirmed (Online Paid)',
+                    dispatch_stage = 2,
+                    val_id = %s,
+                    bank_tran_id = %s,
+                    card_type = %s,
+                    paid_at = %s
+                WHERE tran_id = %s AND payment_status IN ('PENDING_PAYMENT', 'SSLCOMMERZ_PENDING')
+                """,
+                (str(val_id or "")[:80], str(bank_tran_id or "")[:80], str(card_type or "")[:80], now_s, tid),
+            )
+            if cur.rowcount != 1:
+                cur.execute("SELECT * FROM orders WHERE tran_id = %s", (tid,))
+                latest = cur.fetchone()
+                if latest and str(latest["payment_status"] or "") == "PAID":
+                    return {"ok": True, "alreadyPaid": True, "order": self._serialize_order(cur, dict(latest), mask_pii=False)}
+                raise DomainError("Concurrent payment settlement conflict.", 409)
+            cur.execute("SELECT * FROM orders WHERE tran_id = %s", (tid,))
+            updated = dict(cur.fetchone())
+            return {"ok": True, "alreadyPaid": False, "order": self._serialize_order(cur, updated, mask_pii=False)}
+
+    def release_sslcommerz_pending_order(self, tran_id: str, final_status: str = "PAYMENT_CANCELLED") -> Optional[dict]:
+        """Atomically mark unpaid SSLCommerz order cancelled/failed and restore stock + coupon hold."""
+        tid = str(tran_id or "").strip()
+        if not tid:
+            return None
+        safe_status = "PAYMENT_FAILED" if final_status == "PAYMENT_FAILED" else "PAYMENT_CANCELLED"
+        human_status = "Payment Failed" if safe_status == "PAYMENT_FAILED" else "Payment Cancelled"
+        with self._conn(is_admin=True, auth_system=True) as cur:
+            lock_sql = "SELECT * FROM orders WHERE tran_id = %s FOR UPDATE" if self.is_postgres else "SELECT * FROM orders WHERE tran_id = %s"
+            cur.execute(lock_sql, (tid,))
+            row = cur.fetchone()
+            if not row:
+                return None
+            if str(row["payment_status"] or "") not in ("PENDING_PAYMENT", "SSLCOMMERZ_PENDING"):
+                return self._serialize_order(cur, dict(row), mask_pii=False)
+
+            order_no = row["order_no"]
+            cur.execute("SELECT handle, qty FROM order_items WHERE order_no = %s", (order_no,))
+            for it in cur.fetchall():
+                if it["handle"]:
+                    cur.execute(
+                        "UPDATE product_inventory SET stock_qty = stock_qty + %s WHERE handle = %s",
+                        (int(it["qty"]), it["handle"]),
+                    )
+            ccode = str(row["coupon_code"] or "").strip().upper()
+            if ccode:
+                cur.execute(
+                    "UPDATE coupons SET used_count = CASE WHEN used_count > 0 THEN used_count - 1 ELSE 0 END WHERE code = %s",
+                    (ccode,),
+                )
+                cur.execute("DELETE FROM coupon_redemptions WHERE order_no = %s AND coupon_code = %s", (order_no, ccode))
+
+            cur.execute(
+                "UPDATE orders SET payment_status = %s, status = %s, dispatch_stage = 1 WHERE tran_id = %s AND payment_status IN ('PENDING_PAYMENT', 'SSLCOMMERZ_PENDING')",
+                (safe_status, human_status, tid),
+            )
+            cur.execute("SELECT * FROM orders WHERE tran_id = %s", (tid,))
+            updated = cur.fetchone()
+            return self._serialize_order(cur, dict(updated), mask_pii=False) if updated else None
 
     def get_user_order_by_no(self, email: str, order_no: str) -> Optional[dict]:
         account_key, verified_p10, scope_sql, scope_params = self._user_order_scope(email)
@@ -1679,11 +1787,16 @@ class UrbainDB:
             "city": row["city"],
             "paymentMethod": row["payment_method"],
             "paymentStatus": row.get("payment_status") or "COD_PENDING",
+            "cardType": row.get("card_type") or "",
+            "paidAt": float(row.get("paid_at") or 0),
             "riskScore": int(row.get("risk_score") or 0),
             "riskFlags": [f for f in str(row.get("risk_flags") or "").split(",") if f],
             "items": items,
         }
         if not mask_pii:
+            out["tranId"] = row.get("tran_id") or ""
+            out["valId"] = row.get("val_id") or ""
+            out["bankTranId"] = row.get("bank_tran_id") or ""
             out["customerName"] = row["customer_name"]
             out["phone10"] = row["phone10"]
             out["email"] = row["email"]

@@ -706,6 +706,7 @@
     var orderNo = payload.orderNo ? String(payload.orderNo).toUpperCase() : generateUniqueOrderNo(gdb);
     var apiBody = buildOrderApiBody(payload, orderNo, now);
 
+    var endpoint = payload.sslcommerzInit ? '/api/payments/sslcommerz/init' : '/api/orders';
     var reqId = payload.clientRequestId || generateClientRequestId();
     var sendBody = Object.assign({}, apiBody, { clientRequestId: reqId });
     if (payload.website_hp !== undefined) sendBody.website_hp = String(payload.website_hp || '');
@@ -714,7 +715,7 @@
       var fTok = payload.formToken || tokens[1];
       if (cfTok) sendBody.cfTurnstileToken = cfTok;
       if (fTok) sendBody.formToken = fTok;
-      return fetch('/api/orders', {
+      return fetch(endpoint, {
         method: 'POST',
         headers: Object.assign({}, apiHeaders(), { 'Idempotency-Key': reqId }),
         body: JSON.stringify(sendBody)
@@ -731,6 +732,20 @@
     }).then(function (res) {
       var data = res && res.data;
       if (res && res.ok && data && data.ok && data.order) {
+        if (payload.sslcommerzInit && data.gatewayUrl) {
+          var gwUrl = String(data.gatewayUrl || '').trim();
+          var safeGw = (
+            gwUrl.indexOf('https://sandbox.sslcommerz.com/') === 0 ||
+            gwUrl.indexOf('https://securepay.sslcommerz.com/') === 0 ||
+            gwUrl.indexOf('/api/payments/sslcommerz/dev-gateway') === 0
+          );
+          if (!safeGw) {
+            if (onResult) onResult({ ok: false, status: 400, error: 'Untrusted payment redirect URL rejected.' });
+            return;
+          }
+          if (onResult) onResult({ ok: true, order: data.order, tranId: data.tranId || '', gatewayUrl: gwUrl });
+          return;
+        }
         persistLocalOrderRecord(data.order, payload);
         if (onResult) onResult({ ok: true, order: data.order });
       } else {
@@ -2497,6 +2512,7 @@
     getCombinedOrders: getUserCombinedOrders,
     updateProfile: updateProfile,
     recordOrder: recordOrder,
+    persistConfirmedOrder: persistLocalOrderRecord,
     submitOrder: submitOrder,
     lookupOrder: lookupOrderByNumber,
     openTrackOrderModal: openTrackOrderModal,

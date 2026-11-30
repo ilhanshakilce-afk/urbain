@@ -1820,6 +1820,234 @@ def test_owasp_top10_headers_ssrf_svg_csp_host_and_dns_shield(live_server, monke
     assert "p=reject" in posture["dnsRecommended"]["dmarc"]
 
 
+# =============================================================================
+# 10. SSLCOMMERZ GATEWAY INIT, MD5 IPN, VALIDATION API & STOCK-RELEASE TESTS
+# =============================================================================
+def _post_form_req(port: int, path: str, form_dict: dict):
+    conn = http.client.HTTPConnection("127.0.0.1", port, timeout=5)
+    body = urllib.parse.urlencode(form_dict).encode("utf-8")
+    conn.request(
+        "POST",
+        path,
+        body=body,
+        headers={
+            "Host": f"127.0.0.1:{port}",
+            "Content-Type": "application/x-www-form-urlencoded",
+            "Content-Length": str(len(body)),
+        },
+    )
+    resp = conn.getresponse()
+    raw = resp.read()
+    hdrs = {k.lower(): v for k, v in resp.getheaders()}
+    conn.close()
+    return resp.status, hdrs, raw
+
+
+def test_sslcommerz_tamper_proof_ipn_validation_and_inventory_release(live_server, monkeypatch):
+    import hashlib
+    import urbain_sslcommerz
+
+    port, db, _, _ = live_server
+    monkeypatch.setenv("URBAIN_OTP_COOLDOWN_SEC", "0")
+    monkeypatch.setenv("URBAIN_ORDER_DEDUP_SEC", "0")
+
+    # 1. Gateway redirect URL guard blocks open-redirect / phishing domains
+    for bad_gw in ("http://sandbox.sslcommerz.com/gw", "https://evil-pay.com/ssl", "javascript:alert(1)"):
+        with pytest.raises(ValueError):
+            urbain_sslcommerz.validate_gateway_redirect_url(bad_gw)
+    assert urbain_sslcommerz.validate_gateway_redirect_url("https://securepay.sslcommerz.com/gwprocess/v4/gw.php?Q=OK").startswith("https://")
+
+    # 2. Authenticate buyer + attacker, Admin creates promo SSL20 (20% off)
+    buyer_tok = _login_customer_otp(port, "ssl.buyer@example.com")
+    attacker_tok = _login_customer_otp(port, "ssl.attacker@example.com")
+    _, _, raw = _http_req(port, "POST", "/api/admin/login", body={"passcode": "urbain2026"})
+    adm_tok = json.loads(raw)["token"]
+    s, _, _ = _http_req(
+        port, "POST", "/api/admin/coupons",
+        body={"code": "SSL20", "discountType": "PERCENT", "discountValue": 20, "minSpend": 1000, "maxGlobalUses": 10, "maxPerUser": 2, "expiresDays": 10, "active": True},
+        headers={"Authorization": f"Bearer {adm_tok}"},
+    )
+    assert s == 201
+
+    # Direct /api/orders cannot bypass payment by sending paymentMethod=SSLCommerz
+    s, _, _ = _http_req(
+        port, "POST", "/api/orders",
+        body={
+            "customerName": "Bypass User",
+            "phone": "01712349876",
+            "city": "Dhaka",
+            "deliveryAddress": "House 12, Road 3, Banani",
+            "paymentMethod": "SSLCommerz Online Payment",
+            "items": [{"handle": "backpack", "qty": 1}],
+        },
+        headers={"Authorization": f"Bearer {buyer_tok}"},
+    )
+    assert s == 400
+
+    # Production fail-closed when SSLCOMMERZ_STORE_ID/PASSWD unset
+    monkeypatch.setattr(urbain_server, "URBAIN_ENV", "production")
+    s, _, _ = _http_req(
+        port, "POST", "/api/payments/sslcommerz/init",
+        body={
+            "customerName": "Prod Buyer",
+            "phone": "01712349876",
+            "city": "Dhaka",
+            "deliveryAddress": "House 12, Road 3, Banani",
+            "items": [{"handle": "backpack", "qty": 1}],
+        },
+        headers={"Authorization": f"Bearer {buyer_tok}"},
+    )
+    assert s == 503
+    monkeypatch.setattr(urbain_server, "URBAIN_ENV", "development")
+
+    # 3. Mock live SSLCommerz Gateway API + Validation API
+    monkeypatch.setenv("SSLCOMMERZ_STORE_ID", "urbain_test_store")
+    monkeypatch.setenv("SSLCOMMERZ_STORE_PASSWD", "SslSecretPass#2026")
+    monkeypatch.setenv("SSLCOMMERZ_IS_LIVE", "0")
+
+    init_captured = []
+    validation_mock_payload = {"status": "VALID", "currency_type": "BDT", "amount": "2892.00", "bank_tran_id": "BANK9911", "card_type": "BKASH-BKash"}
+
+    class FakeSslResp:
+        def __init__(self, body_dict: dict):
+            self._raw = json.dumps(body_dict).encode("utf-8")
+
+        def read(self):
+            return self._raw
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+    def fake_ssl_urlopen(req, context=None, timeout=12.0):
+        url = req.full_url
+        if "gwprocess/v4/api.php" in url:
+            form_parsed = dict(urllib.parse.parse_qsl(req.data.decode("utf-8")))
+            init_captured.append(form_parsed)
+            return FakeSslResp({
+                "status": "SUCCESS",
+                "sessionkey": "sess_abc123",
+                "GatewayPageURL": "https://sandbox.sslcommerz.com/EasyCheckOut/test123",
+            })
+        if "validationserverAPI.php" in url:
+            qs_parsed = dict(urllib.parse.parse_qsl(urllib.parse.urlparse(url).query))
+            out = dict(validation_mock_payload)
+            out.setdefault("tran_id", init_captured[-1]["tran_id"])
+            out["val_id"] = qs_parsed.get("val_id", "")
+            return FakeSslResp(out)
+        raise AssertionError(f"Unexpected outbound URL: {url}")
+
+    monkeypatch.setattr(urbain_sslcommerz.urllib.request, "urlopen", fake_ssl_urlopen)
+
+    # Initiate payment: backpack (3490) - 20% SSL20 (698) + Dhaka shipping (100) = 2892 BDT (client sends tampered totalNum=1!)
+    s, _, raw = _http_req(
+        port, "POST", "/api/payments/sslcommerz/init",
+        body={
+            "customerName": "Tasnim Rahman",
+            "phone": "01712349876",
+            "city": "Dhaka",
+            "deliveryAddress": "House 14, Road 9, Gulshan",
+            "couponCode": "SSL20",
+            "totalNum": 1,  # Attempted price tamper -> ignored by server!
+            "items": [{"handle": "backpack", "qty": 1}],
+        },
+        headers={"Authorization": f"Bearer {buyer_tok}"},
+    )
+    assert s == 201, raw
+    init_res = json.loads(raw)
+    ord1 = init_res["order"]
+    tran1 = init_res["tranId"]
+    assert ord1["paymentStatus"] == "PENDING_PAYMENT"
+    assert ord1["totalNum"] == 2892
+    assert init_res["gatewayUrl"].startswith("https://sandbox.sslcommerz.com/")
+    assert init_captured[-1]["total_amount"] == "2892.00" and init_captured[-1]["currency"] == "BDT"
+    assert db.get_catalog_availability()["backpack"]["stockQty"] == 24
+
+    # Visiting GET /api/payments/sslcommerz/success alone MUST NOT mark PENDING_PAYMENT -> PAID
+    s, hdrs, _ = _http_req(port, "GET", f"/api/payments/sslcommerz/success?tran_id={tran1}&order_no={ord1['orderNo']}")
+    assert s == 303
+    assert db.get_order_by_tran_id(tran1)["paymentStatus"] == "PENDING_PAYMENT"
+
+    # Helper building real SSLCommerz v4 MD5 verify_sign
+    def make_signed_ipn(fields: dict, passwd: str = "SslSecretPass#2026") -> dict:
+        keys = ["amount", "status", "tran_id", "val_id"]
+        hpwd = hashlib.md5(passwd.encode("utf-8")).hexdigest()
+        p = {k: str(fields[k]) for k in keys}
+        p["store_passwd"] = hpwd
+        raw_s = "".join(f"{k}={p[k]}&" for k in sorted(p.keys()))
+        sign = hashlib.md5(raw_s.encode("utf-8")).hexdigest()
+        out = dict(fields)
+        out["verify_key"] = ",".join(keys)
+        out["verify_sign"] = sign
+        return out
+
+    # Forged verify_sign blocked (403)
+    bad_ipn = {"tran_id": tran1, "val_id": "VAL001", "status": "VALID", "amount": "2892.00", "verify_key": "amount,status,tran_id,val_id", "verify_sign": "deadbeef" * 4}
+    s, _, _ = _post_form_req(port, "/api/payments/sslcommerz/ipn", bad_ipn)
+    assert s == 403
+
+    # Validation API returning 10 BDT instead of 2892 BDT rejected as payment tamper (403)
+    validation_mock_payload = {"status": "VALID", "currency_type": "BDT", "amount": "10.00", "bank_tran_id": "BANKBAD", "card_type": "VISA"}
+    s, _, _ = _post_form_req(port, "/api/payments/sslcommerz/ipn", make_signed_ipn({"tran_id": tran1, "val_id": "VAL001", "status": "VALID", "amount": "2892.00"}))
+    assert s == 403
+    assert db.get_order_by_tran_id(tran1)["paymentStatus"] == "PENDING_PAYMENT"
+
+    # Validation API returning USD instead of BDT rejected (403)
+    validation_mock_payload = {"status": "VALID", "currency_type": "USD", "amount": "2892.00", "bank_tran_id": "BANKUSD", "card_type": "VISA"}
+    s, _, _ = _post_form_req(port, "/api/payments/sslcommerz/ipn", make_signed_ipn({"tran_id": tran1, "val_id": "VAL001", "status": "VALID", "amount": "2892.00"}))
+    assert s == 403
+
+    # Authentic Validation API settles order PENDING_PAYMENT -> PAID atomically
+    validation_mock_payload = {"status": "VALID", "currency_type": "BDT", "amount": "2892.00", "bank_tran_id": "BANK9911", "card_type": "BKASH-BKash"}
+    valid_ipn = make_signed_ipn({"tran_id": tran1, "val_id": "VAL9911", "status": "VALID", "amount": "2892.00"})
+    s, _, raw = _post_form_req(port, "/api/payments/sslcommerz/ipn", valid_ipn)
+    assert s == 200, raw
+    settled = json.loads(raw)
+    assert settled["ok"] is True and settled["alreadyPaid"] is False
+    assert settled["order"]["paymentStatus"] == "PAID"
+    assert settled["order"]["cardType"] == "BKASH-BKash"
+    assert settled["order"]["bankTranId"] == "BANK9911"
+
+    # Duplicate IPN replay is safely idempotent (alreadyPaid=True)
+    s, _, raw = _post_form_req(port, "/api/payments/sslcommerz/ipn", valid_ipn)
+    assert s == 200 and json.loads(raw)["alreadyPaid"] is True
+
+    # Zero-IDOR Payment Status Check
+    assert _http_req(port, "GET", f"/api/payments/sslcommerz/status?order_no={ord1['orderNo']}", headers={"Authorization": f"Bearer {attacker_tok}"})[0] == 404
+    s, _, raw = _http_req(port, "GET", f"/api/payments/sslcommerz/status?order_no={ord1['orderNo']}", headers={"Authorization": f"Bearer {buyer_tok}"})
+    assert s == 200 and json.loads(raw)["order"]["paymentStatus"] == "PAID"
+
+    # 4. Cancelled SSLCommerz payment restores reserved stock & promo redemption cleanly
+    s, _, raw = _http_req(
+        port, "POST", "/api/payments/sslcommerz/init",
+        body={
+            "customerName": "Tasnim Rahman",
+            "phone": "01712349876",
+            "city": "Dhaka",
+            "deliveryAddress": "House 14, Road 9, Gulshan",
+            "couponCode": "SSL20",
+            "items": [{"handle": "backpack", "qty": 2}],
+        },
+        headers={"Authorization": f"Bearer {buyer_tok}"},
+    )
+    assert s == 201, raw
+    tran2 = json.loads(raw)["tranId"]
+    assert db.get_catalog_availability()["backpack"]["stockQty"] == 22
+
+    s, hdrs, _ = _post_form_req(port, "/api/payments/sslcommerz/cancel", {"tran_id": tran2, "status": "CANCELLED"})
+    assert s == 303 and "sslcommerz=cancelled" in hdrs["location"]
+    assert db.get_order_by_tran_id(tran2)["paymentStatus"] == "PAYMENT_CANCELLED"
+    assert db.get_catalog_availability()["backpack"]["stockQty"] == 24  # Stock atomically restored!
+
+    # Tamper attempt logged in audit logs
+    s, _, raw = _http_req(port, "GET", "/api/admin/audit-logs", headers={"Authorization": f"Bearer {adm_tok}"})
+    audit_actions = {lg["action"] for lg in json.loads(raw)["logs"]}
+    assert "sslcommerz_tamper_rejected" in audit_actions and "sslcommerz_payment_paid" in audit_actions
+
+
+
 
 
 

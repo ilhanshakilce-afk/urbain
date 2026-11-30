@@ -782,6 +782,77 @@ def test_e2e_owasp_dns_admin_posture_and_well_known(e2e_server, chrome_page):
     assert page_errors == []
 
 
+def test_e2e_sslcommerz_checkout_emulator_paid_and_cancel_flow(e2e_server, chrome_page):
+    base_url, db, _ = e2e_server
+    _, page, page_errors, csp_violations = chrome_page
+
+    # 1. Add Backpack & verify OTP cleanly inside checkout
+    page.goto(f"{base_url}/product.html?handle=backpack", wait_until="domcontentloaded")
+    page.wait_for_load_state("load")
+    page.wait_for_selector("#pdp-add-to-cart-btn")
+    page.click("#pdp-add-to-cart-btn")
+    page.wait_for_timeout(150)
+
+    page.goto(f"{base_url}/checkout.html", wait_until="domcontentloaded")
+    page.wait_for_load_state("load")
+    page.click("#co-auth-tab-email")
+    page.fill("#co-contact-email-input", "ssl.e2e@example.com")
+    page.click("#co-send-otp-btn")
+    page.wait_for_selector(".ua-mail-toast-digits", state="visible", timeout=5000)
+    code = page.locator(".ua-mail-toast-digits").text_content().strip()
+    boxes = page.locator(".co-otp-box")
+    for idx, ch in enumerate(code):
+        boxes.nth(idx).fill(ch)
+    page.wait_for_selector(".co-verified-tag", state="visible", timeout=8000)
+
+    # Fill Delivery & pick SSLCommerz Online Payment -> test Cancel preserves bag!
+    page.fill("#co-fname", "Farhana")
+    page.fill("#co-lname", "Karim")
+    page.fill("#co-address", "House 27, Road 7, Dhanmondi")
+    page.select_option("#co-city", "Dhaka")
+    page.fill("#co-phone", "01811223344")
+    page.click('#co-payment-group [data-pay="sslcommerz"]')
+    assert "SSLCommerz" in page.locator("#co-complete-btn").text_content()
+
+    page.click("#co-complete-btn")
+    page.wait_for_selector("#ssl-dev-cancel-btn", state="visible", timeout=8000)
+    page.click("#ssl-dev-cancel-btn")
+    page.wait_for_selector("#co-error-banner.show", state="visible", timeout=8000)
+    assert "cancelled" in page.locator("#co-error-banner").text_content().lower()
+    # Bag items preserved when payment is cancelled!
+    assert db.get_catalog_availability()["backpack"]["stockQty"] == 25
+
+    # 2. Retry SSLCommerz -> Simulate Approved Payment (bKash) -> Verified Receipt & Invoice!
+    page.fill("#co-fname", "Farhana")
+    page.fill("#co-lname", "Karim")
+    page.fill("#co-address", "House 27, Road 7, Dhanmondi")
+    page.select_option("#co-city", "Dhaka")
+    page.fill("#co-phone", "01811223344")
+    page.click('#co-payment-group [data-pay="sslcommerz"]')
+    page.click("#co-complete-btn")
+    page.wait_for_selector("#ssl-dev-approve-bkash", state="visible", timeout=8000)
+    page.click("#ssl-dev-approve-bkash")
+
+    page.wait_for_selector("#co-success-wrap", state="visible", timeout=8000)
+    order_no = page.locator("#co-confirmed-order-no").text_content().strip()
+    assert re.match(r"^URB-\d{6}$", order_no)
+    assert "Online Paid (BKASH-BKash)" in page.locator("#co-confirmed-summary").text_content()
+
+    # Check Purchase History & Printable Invoice in account.html
+    page.goto(f"{base_url}/account.html?tab=history", wait_until="domcontentloaded")
+    page.wait_for_load_state("load")
+    page.wait_for_selector("#acc-orders-tbody tr", state="visible", timeout=5000)
+    assert order_no in page.locator("#acc-orders-tbody").text_content()
+
+    page.goto(f"{base_url}/api/account/orders/invoice?order_no={order_no}&format=html", wait_until="domcontentloaded")
+    inv_txt = page.locator("body").text_content()
+    assert "PAID" in inv_txt and "BKASH-BKash" in inv_txt
+
+    assert csp_violations == []
+    assert page_errors == []
+
+
+
 
 
 

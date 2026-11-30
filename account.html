@@ -2019,6 +2019,15 @@
           body.appendChild(discLine);
         }
 
+        if (order.tranId || order.cardType) {
+          var gwLine = document.createElement('div');
+          gwLine.style.fontSize = '0.78rem';
+          gwLine.style.color = '#182B1F';
+          gwLine.style.marginTop = '8px';
+          gwLine.textContent = 'SSLCommerz Payment: ' + (order.cardType || 'Verified Online') + (order.tranId ? (' · Tran ID: ' + order.tranId) : '');
+          body.appendChild(gwLine);
+        }
+
         var totRow = document.createElement('div');
         totRow.style.marginTop = '14px';
         totRow.style.paddingTop = '12px';

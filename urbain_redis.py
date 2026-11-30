@@ -319,6 +319,11 @@ class UrbainRedisStore:
             self._mem_kv[full_key] = ("1", now + ttl)
             return True
 
+    def release_claim(self, namespace: str, key: str) -> None:
+        """Release a single-use claim key (e.g. when user cancels gateway checkout and retries)."""
+        if key:
+            self._delete(f"urbain:once:{namespace}:{key}")
+
     def track_distinct_in_window(self, actor_key: str, member: str, max_unique: int, window_sec: int) -> bool:
         """Track distinct targets per actor within a sliding/rolling window to stop SMS spraying."""
         full_key = f"urbain:distinct:{actor_key}"
