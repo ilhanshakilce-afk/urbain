@@ -849,3 +849,55 @@ def validate_blocklist_entry(body: dict) -> dict:
             raise ValidationError("Please enter a valid IPv4 or IPv6 address.", field="entityValue")
     reason = clean_text(body.get("reason", ""), 200) or "Fraud / Fake Order Abuse"
     return {"entityType": etype, "entityValue": norm_val, "reason": reason}
+
+
+def validate_chat_message(
+    body: dict,
+    client_ip: str = "",
+    form_secret: str = "",
+    replay_check_fn: Optional[Callable[[str], bool]] = None,
+) -> dict:
+    """Strict input validation & bot guard for public/authenticated /api/chat requests."""
+    allowed = frozenset({"message", "conversationHistory", "website_hp", "cfTurnstileToken", "formToken"})
+    reject_unexpected_keys(body, allowed)
+
+    if clean_text(body.get("website_hp", ""), 80):
+        raise ValidationError("Invalid chat request.", status_code=400)
+
+    if client_ip:
+        min_ms, req_tok = _resolve_form_timing_policy()
+        verify_form_timing_token(form_secret, body.get("formToken", ""), min_wait_ms=min_ms, required=req_tok)
+        verify_turnstile_if_configured(body.get("cfTurnstileToken", ""), client_ip, replay_check_fn=replay_check_fn)
+
+    raw_msg = body.get("message")
+    if not isinstance(raw_msg, str):
+        raise ValidationError("Please enter a valid message.", field="message")
+    if len(raw_msg.strip()) > 500:
+        raise ValidationError("Message must be 500 characters or fewer.", field="message")
+    message = clean_text(raw_msg, 500)
+    if len(message) < 2:
+        raise ValidationError("Please enter your question (at least 2 characters).", field="message")
+    if _REPEAT_CHAR_RE.search(message):
+        raise ValidationError("Please enter a valid question.", field="message")
+
+    clean_hist: List[dict] = []
+    raw_hist = body.get("conversationHistory", [])
+    if raw_hist is not None:
+        if not isinstance(raw_hist, list) or len(raw_hist) > 6:
+            raise ValidationError("Conversation history limited to 6 messages.", field="conversationHistory")
+        for turn in raw_hist:
+            if not isinstance(turn, dict):
+                raise ValidationError("Invalid history item.", field="conversationHistory")
+            if not set(turn.keys()).issubset({"role", "content"}):
+                raise ValidationError("Unexpected field in conversationHistory.", field="conversationHistory")
+            role = clean_text(turn.get("role", ""), 16).lower()
+            if role not in ("user", "assistant"):
+                raise ValidationError("Chat history role must strictly be user or assistant.", field="conversationHistory")
+            content = clean_text(turn.get("content", ""), 400)
+            if content:
+                clean_hist.append({"role": role, "content": content})
+
+    return {
+        "message": message,
+        "history": clean_hist,
+    }

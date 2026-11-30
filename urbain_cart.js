@@ -317,6 +317,55 @@
       '  margin-bottom: 10px; transition: border-color 0.2s, background 0.2s;',
       '}',
       '.ub-concierge-link:hover { border-color: #182B1F; background: #F7F9F7; }',
+      '.ub-chat-shield {',
+      '  background: #F1F6F2; border: 1px solid #C6DEC9; color: #182B1F;',
+      '  border-radius: 5px; padding: 10px 12px; font-size: 0.78rem; line-height: 1.45;',
+      '  margin-bottom: 10px; font-weight: 600;',
+      '}',
+      '.ub-chat-log {',
+      '  display: flex; flex-direction: column; gap: 10px; padding: 12px;',
+      '  min-height: 210px; max-height: 310px; overflow-y: auto;',
+      '  background: #F8F7F4; border: 1px solid #E5E4DE; border-radius: 6px; margin-bottom: 10px;',
+      '}',
+      '.ub-chat-msg {',
+      '  padding: 10px 12px; border-radius: 6px; font-size: 0.85rem; line-height: 1.5;',
+      '  white-space: pre-wrap; word-break: break-word; max-width: 92%;',
+      '}',
+      '.ub-chat-msg.user { align-self: flex-end; background: #182B1F; color: #FFFFFF; }',
+      '.ub-chat-msg.bot { align-self: flex-start; background: #FFFFFF; color: #1C1D1F; border: 1px solid #E4E3DD; }',
+      '.ub-chat-msg.flagged { align-self: flex-start; background: #FEF6EE; color: #9A3412; border: 1px solid #F9DBAF; }',
+      '.ub-chat-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }',
+      '.ub-chat-link-chip {',
+      '  display: inline-flex; align-items: center; padding: 5px 10px; border-radius: 999px;',
+      '  border: 1px solid #182B1F; color: #182B1F; background: #FFFFFF; text-decoration: none;',
+      '  font-size: 0.76rem; font-weight: 700;',
+      '}',
+      '.ub-chat-quick-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }',
+      '.ub-chat-quick-btn {',
+      '  border: 1px solid #DAD8D0; background: #FFFFFF; color: #182B1F;',
+      '  border-radius: 999px; padding: 6px 10px; font-size: 0.74rem; font-weight: 600;',
+      '  cursor: pointer; font-family: inherit;',
+      '}',
+      '.ub-chat-form { display: flex; gap: 8px; margin-bottom: 16px; position: relative; }',
+      '.ub-chat-input {',
+      '  flex: 1; min-width: 0; height: 44px; padding: 0 12px; border: 1.5px solid #D5D3CA;',
+      '  border-radius: 5px; font-family: inherit; font-size: 16px; color: #141414;',
+      '}',
+      '.ub-chat-send-btn {',
+      '  height: 44px; padding: 0 16px; border: none; border-radius: 5px;',
+      '  background: #182B1F; color: #FFFFFF; font-family: inherit;',
+      '  font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer;',
+      '}',
+      '.ub-chat-send-btn:disabled { opacity: 0.6; cursor: wait; }',
+      '.ub-concierge-fab {',
+      '  position: fixed; right: 18px; bottom: max(18px, env(safe-area-inset-bottom)); z-index: 99940;',
+      '  height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.22);',
+      '  background: #182B1F; color: #FFFFFF; font-family: "Plus Jakarta Sans", sans-serif;',
+      '  font-size: 0.76rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;',
+      '  box-shadow: 0 10px 26px rgba(18, 33, 24, 0.28); cursor: pointer;',
+      '  display: inline-flex; align-items: center; gap: 8px;',
+      '}',
+      '@media (hover: hover) and (pointer: fine) { .ub-concierge-fab:hover { background: #233E2D; } }',
 
       '.ub-toast {',
       '  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(24px);',
@@ -748,6 +797,40 @@
     checkoutStep = false;
   }
 
+  var _SAFE_REL_CHAT_PATHS = {
+    '/': 1, '/index.html': 1, '/urbain.html': 1, '/product.html': 1,
+    '/checkout.html': 1, '/account.html': 1, '/bags.html': 1, '/backpacks.html': 1,
+    '/wallets.html': 1, '/bestsellers.html': 1, '/women.html': 1,
+    '/accessories.html': 1, '/women-accessories.html': 1, '/jackets.html': 1, '/professionals.html': 1
+  };
+  var _SAFE_ABS_CHAT_HOSTS = {
+    'urbain.com.bd': 1, 'www.urbain.com.bd': 1,
+    'urbain-bd.com': 1, 'www.urbain-bd.com': 1
+  };
+
+  function isSafeUrbainChatUrl(rawHref) {
+    var s = String(rawHref || '').trim();
+    if (!s || s.length > 300 || s.indexOf('..') !== -1 || s.indexOf('\\') !== -1) return false;
+    var low = s.toLowerCase();
+    if (low.indexOf('javascript:') === 0 || low.indexOf('data:') === 0 || low.indexOf('vbscript:') === 0) return false;
+    if (low === 'https://wa.me/8801774041984' || low === 'https://instagram.com/urbain_dhaka' || low === 'tel:+8801774041984') return true;
+    if (s.charAt(0) === '/') {
+      if (s.charAt(1) === '/' || s.indexOf('@') !== -1) return false;
+      var qIdx = s.indexOf('?');
+      var relPath = (qIdx !== -1 ? s.slice(0, qIdx) : s).toLowerCase();
+      return !!_SAFE_REL_CHAT_PATHS[relPath];
+    }
+    try {
+      var u = new URL(s);
+      if (u.protocol !== 'https:' || u.username || u.password || u.port) return false;
+      var host = String(u.hostname || '').toLowerCase();
+      if (!host || host.indexOf('xn--') !== -1) return false;
+      return !!_SAFE_ABS_CHAT_HOSTS[host];
+    } catch (e) {
+      return false;
+    }
+  }
+
   function ensureConciergeDOM() {
     if (conciergeBackdrop) return;
     injectStyles();
@@ -784,6 +867,177 @@
     var body = document.createElement('div');
     body.className = 'ub-body';
 
+    var shield = document.createElement('div');
+    shield.id = 'ub-chat-shield-banner';
+    shield.className = 'ub-chat-shield';
+    shield.textContent = 'Verified URBAIN AI Shield · We never ask for OTP codes, bKash/Nagad PINs, or third-party payment links.';
+    body.appendChild(shield);
+
+    var chatLog = document.createElement('div');
+    chatLog.id = 'ub-chat-log';
+    chatLog.className = 'ub-chat-log';
+    chatLog.setAttribute('aria-live', 'polite');
+    body.appendChild(chatLog);
+
+    var chatHistory = [];
+
+    function appendChatBubble(kind, text, links) {
+      var msgEl = document.createElement('div');
+      msgEl.className = 'ub-chat-msg ' + kind;
+      msgEl.textContent = String(text || '');
+      if (Array.isArray(links) && links.length) {
+        var linksWrap = document.createElement('div');
+        linksWrap.className = 'ub-chat-links';
+        for (var li = 0; li < links.length; li++) {
+          var item = links[li];
+          if (!item || !item.href || !isSafeUrbainChatUrl(item.href)) continue;
+          var chipA = document.createElement('a');
+          chipA.className = 'ub-chat-link-chip';
+          chipA.href = item.href;
+          chipA.textContent = String(item.label || 'Open');
+          if (item.href.indexOf('https://wa.me/') === 0 || item.href.indexOf('https://instagram.com/') === 0) {
+            chipA.target = '_blank';
+            chipA.rel = 'noopener noreferrer';
+          }
+          linksWrap.appendChild(chipA);
+        }
+        if (linksWrap.children.length) msgEl.appendChild(linksWrap);
+      }
+      chatLog.appendChild(msgEl);
+      chatLog.scrollTop = chatLog.scrollHeight;
+    }
+
+    appendChatBubble(
+      'bot',
+      'Welcome to URBAIN Client Concierge. Ask about handcrafted leather pieces, shipping fees, Banani Studio, or your signed-in order status.',
+      [{ label: 'Explore Best Sellers', href: '/bestsellers.html' }]
+    );
+
+    var quickRow = document.createElement('div');
+    quickRow.className = 'ub-chat-quick-row';
+    [
+      'Tell me about the Bagpack',
+      'Delivery fees & Dhaka time',
+      'Check my order status',
+      'Banani Studio address'
+    ].forEach(function (qText) {
+      var qb = document.createElement('button');
+      qb.type = 'button';
+      qb.className = 'ub-chat-quick-btn';
+      qb.textContent = qText;
+      qb.addEventListener('click', function () {
+        chatIn.value = qText;
+        submitChatPrompt();
+      });
+      quickRow.appendChild(qb);
+    });
+    body.appendChild(quickRow);
+
+    var chatForm = document.createElement('form');
+    chatForm.id = 'ub-chat-form';
+    chatForm.className = 'ub-chat-form';
+    chatForm.noValidate = true;
+
+    var hpIn = document.createElement('input');
+    hpIn.type = 'text';
+    hpIn.id = 'ub-chat-hp';
+    hpIn.name = 'website_hp';
+    hpIn.tabIndex = -1;
+    hpIn.autocomplete = 'off';
+    hpIn.setAttribute('aria-hidden', 'true');
+    hpIn.style.position = 'absolute';
+    hpIn.style.left = '-9999px';
+    hpIn.style.width = '1px';
+    hpIn.style.height = '1px';
+    hpIn.style.opacity = '0';
+
+    var chatIn = document.createElement('input');
+    chatIn.type = 'text';
+    chatIn.id = 'ub-chat-input';
+    chatIn.className = 'ub-chat-input';
+    chatIn.placeholder = 'Ask URBAIN Concierge...';
+    chatIn.maxLength = 500;
+    chatIn.autocomplete = 'off';
+
+    var sendBtn = document.createElement('button');
+    sendBtn.type = 'submit';
+    sendBtn.id = 'ub-chat-send-btn';
+    sendBtn.className = 'ub-chat-send-btn';
+    sendBtn.textContent = 'Send';
+
+    chatForm.appendChild(hpIn);
+    chatForm.appendChild(chatIn);
+    chatForm.appendChild(sendBtn);
+    body.appendChild(chatForm);
+
+    function submitChatPrompt() {
+      var text = String(chatIn.value || '').trim();
+      if (!text || sendBtn.disabled) return;
+      chatIn.value = '';
+      appendChatBubble('user', text);
+      sendBtn.disabled = true;
+      sendBtn.textContent = '...';
+
+      var reqPayload = {
+        message: text,
+        conversationHistory: chatHistory.slice(-4),
+        website_hp: hpIn.value || ''
+      };
+      var tokProm = (window.urbainAccount && typeof window.urbainAccount.getSecurityTokensAsync === 'function')
+        ? window.urbainAccount.getSecurityTokensAsync()
+        : Promise.resolve({});
+
+      tokProm.then(function (sec) {
+        if (sec && sec.cfTurnstileToken) reqPayload.cfTurnstileToken = sec.cfTurnstileToken;
+        if (sec && sec.formToken) reqPayload.formToken = sec.formToken;
+        if (window.urbainAccount && typeof window.urbainAccount.apiFetch === 'function') {
+          return window.urbainAccount.apiFetch('/api/chat', {
+            method: 'POST',
+            body: JSON.stringify(reqPayload)
+          });
+        }
+        return fetch('/api/chat', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(reqPayload)
+        });
+      }).then(function (resp) {
+        return resp.json().catch(function () { return null; }).then(function (data) {
+          return { ok: resp.ok, status: resp.status, data: data };
+        });
+      }).then(function (res) {
+        sendBtn.disabled = false;
+        sendBtn.textContent = 'Send';
+        var data = res && res.data;
+        if (res && res.ok && data && data.ok) {
+          var bKind = data.flagged ? 'flagged' : 'bot';
+          appendChatBubble(bKind, data.reply, data.links || []);
+          chatHistory.push({ role: 'user', content: text.slice(0, 300) });
+          chatHistory.push({ role: 'assistant', content: String(data.reply || '').slice(0, 300) });
+          if (chatHistory.length > 6) chatHistory = chatHistory.slice(-6);
+        } else {
+          appendChatBubble(
+            'flagged',
+            (data && data.error) || 'Concierge request could not be completed. Please try again shortly.'
+          );
+        }
+      }).catch(function () {
+        sendBtn.disabled = false;
+        sendBtn.textContent = 'Send';
+        appendChatBubble(
+          'bot',
+          'URBAIN Banani Studio is open daily (01774-041984 · House 142, Road 12, Banani, Dhaka).',
+          [{ label: 'Official WhatsApp Concierge', href: 'https://wa.me/8801774041984' }]
+        );
+      });
+    }
+
+    chatForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      submitChatPrompt();
+    });
+
     var studioCard = document.createElement('div');
     studioCard.className = 'ub-concierge-card';
     var sl = document.createElement('p');
@@ -798,7 +1052,7 @@
 
     var links = [
       { label: 'WhatsApp Order & Support (+880 1774-041984)', href: 'https://wa.me/8801774041984', ext: true },
-      { label: 'Call Concierge Desk (01774-041984)', href: 'tel:01774041984', ext: false },
+      { label: 'Call Concierge Desk (01774-041984)', href: 'tel:+8801774041984', ext: false },
       { label: 'Email: urbaindhaka@gmail.com', href: 'mailto:urbaindhaka@gmail.com', ext: false },
       { label: 'Follow @urbain_dhaka on Instagram', href: 'https://instagram.com/urbain_dhaka', ext: true },
       { label: 'RAW Corporation Corporate Atelier', href: 'index.html', ext: false }
@@ -923,12 +1177,26 @@
         qty: qtyVal
       });
     };
+    // Mount floating Concierge AI button cleanly on storefront pages
+    var pagePath = String(window.location.pathname || '').toLowerCase();
+    if (pagePath.indexOf('checkout.html') === -1 && pagePath.indexOf('admin.html') === -1 && !document.getElementById('urbain-concierge-fab')) {
+      injectStyles();
+      var fab = document.createElement('button');
+      fab.type = 'button';
+      fab.id = 'urbain-concierge-fab';
+      fab.className = 'ub-concierge-fab';
+      fab.setAttribute('aria-label', 'Open URBAIN Client Concierge Chat');
+      fab.textContent = 'Concierge AI';
+      fab.addEventListener('click', openConciergeDrawer);
+      document.body.appendChild(fab);
+    }
   }
 
   window.urbainCart = {
     open: openBagDrawer,
     close: closeBagDrawer,
     openConcierge: openConciergeDrawer,
+    isSafeUrl: isSafeUrbainChatUrl,
     add: addItemToBag,
     getItems: loadBag,
     syncBadges: syncAllBadges
