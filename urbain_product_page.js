@@ -14,27 +14,27 @@
   // Exact visually verified color variants & photo indices for all 19 products
   var COLOR_MAP = {
     'backpack': [
-      { key: 'brown', label: 'Chestnut Brown', hex: '#6B442A', firstIdx: 0 },
-      { key: 'black', label: 'Obsidian Black', hex: '#1C1D1F', firstIdx: 1 }
+      { key: 'black', label: 'Obsidian Black', hex: '#1C1D1F', firstIdx: 0 },
+      { key: 'brown', label: 'Chestnut Brown', hex: '#6B442A', firstIdx: 1 }
     ],
     'nubuck-urban-exclusive': [
       { key: 'brown', label: 'Nubuck Espresso Brown', hex: '#6B442A', firstIdx: 0 }
     ],
     'nubuck-backpack': [
       { key: 'brown', label: 'Nubuck Saddle Brown', hex: '#6B442A', firstIdx: 0 },
-      { key: 'black', label: 'Nubuck Velvet Black', hex: '#1C1D1F', firstIdx: 2 }
+      { key: 'black', label: 'Nubuck Velvet Black', hex: '#1C1D1F', firstIdx: 1 }
     ],
     'metro': [
       { key: 'brown', label: 'Saddle Brown', hex: '#7B4B2A', firstIdx: 0 },
-      { key: 'black', label: 'Midnight Black', hex: '#1C1D1F', firstIdx: 2 }
+      { key: 'black', label: 'Midnight Black', hex: '#1C1D1F', firstIdx: 1 }
     ],
     'crest-pouch': [
       { key: 'brown', label: 'Nubuck Chestnut', hex: '#6B442A', firstIdx: 0 },
       { key: 'black', label: 'Nubuck Black', hex: '#1C1D1F', firstIdx: 3 }
     ],
     'horizon-clutch': [
-      { key: 'brown', label: 'Nubuck Chestnut', hex: '#6B442A', firstIdx: 0 },
-      { key: 'black', label: 'Nubuck Black', hex: '#1C1D1F', firstIdx: 1 }
+      { key: 'black', label: 'Nubuck Black', hex: '#1C1D1F', firstIdx: 0 },
+      { key: 'brown', label: 'Nubuck Chestnut', hex: '#6B442A', firstIdx: 1 }
     ],
     'executive': [
       { key: 'black', label: 'Onyx Black', hex: '#1C1D1F', firstIdx: 0 }
@@ -44,7 +44,7 @@
     ],
     'ceo': [
       { key: 'brown', label: 'Cognac Brown', hex: '#7B4B2A', firstIdx: 0 },
-      { key: 'black', label: 'Jet Black', hex: '#1C1D1F', firstIdx: 2 }
+      { key: 'black', label: 'Jet Black', hex: '#1C1D1F', firstIdx: 1 }
     ],
     'satchel': [
       { key: 'black', label: 'Black / Sunset Contrast', hex: '#1C1D1F', firstIdx: 0 }
@@ -497,23 +497,14 @@
 
   // Visually verified per-photo color tags for dual-color products so selecting a color puts its photos right at the top
   var PHOTO_COLORS = {
-    'backpack': ['brown', 'black', 'black', 'black', 'black', 'black', 'brown', 'brown', 'brown'],
-    'nubuck-urban-exclusive': ['brown', 'brown', 'brown', 'brown', 'brown'],
-    'nubuck-backpack': ['brown', 'brown', 'black', 'brown', 'brown', 'black', 'black', 'black', 'black', 'brown'],
-    'metro': ['brown', 'brown', 'black', 'brown', 'black', 'black', 'brown', 'black', 'brown', 'black', 'black'],
+    'backpack': ['black', 'brown', 'black', 'black', 'black', 'black', 'brown', 'brown', 'brown'],
+    'nubuck-backpack': ['brown', 'black', 'brown', 'brown', 'black', 'black', 'black', 'black', 'brown'],
+    'metro': ['brown', 'black', 'brown', 'black', 'black', 'brown', 'brown', 'black', 'brown', 'black', 'black'],
     'crest-pouch': ['brown', 'brown', 'brown', 'black', 'black', 'brown', 'black', 'brown'],
-    'horizon-clutch': ['brown', 'black', 'brown', 'brown', 'brown', 'black', 'black', 'brown'],
-    'executive': ['black', 'black', 'black', 'black', 'black', 'black', 'black', 'black', 'black', 'black'],
-    'urban-exclusive': ['black', 'black', 'black', 'black', 'black', 'black'],
-    'ceo': ['brown', 'brown', 'black', 'black', 'brown', 'brown', 'black', 'black', 'brown', 'black', 'brown', 'black'],
-    'satchel': ['black', 'black', 'black', 'black'],
-    'metro-vault': ['black', 'black', 'black', 'black'],
-    'dopp-kit': ['black', 'black', 'black', 'black', 'black'],
-    'sunglass-holder': ['black', 'black', 'black', 'black', 'black', 'black', 'black'],
+    'horizon-clutch': ['black', 'brown', 'brown', 'brown', 'black', 'black', 'brown'],
+    'ceo': ['brown', 'black', 'black', 'brown', 'brown', 'black', 'black', 'brown', 'black', 'brown', 'brown', 'black'],
     'fanny-pack': ['black', 'brown', 'black', 'black', 'brown', 'brown'],
     'stash': ['dark', 'brown', 'dark', 'brown', 'brown', 'dark', 'dark', 'dark', 'brown'],
-    'victoria': ['black', 'black', 'black', 'black', 'black', 'black'],
-    'belle': ['black', 'black', 'black', 'black', 'black'],
     'amara': ['black', 'black', 'black', 'black', 'black', 'brown', 'brown', 'brown', 'brown', 'black', 'black'],
     'velora': ['black', 'brown', 'black', 'brown', 'brown', 'brown', 'black', 'brown', 'brown']
   };
