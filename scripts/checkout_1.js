@@ -9,7 +9,17 @@
 
       function formatTk(num) {
         var n = Math.max(0, Math.round(Number(num) || 0));
-        return 'Tk ' + n.toLocaleString('en-US') + '.00';
+        return '৳' + n.toLocaleString('en-US') + '.00';
+      }
+
+      function applyWebpSrcset(imgEl, srcUrl) {
+        if (!imgEl || !srcUrl) return;
+        imgEl.src = srcUrl;
+        if (/\.(jpe?g|png)$/i.test(srcUrl) && srcUrl.indexOf('extracted_assets/') === 0) {
+          var baseW = srcUrl.replace(/\.(jpe?g|png)$/i, '');
+          imgEl.srcset = baseW + '-640w.webp 640w, ' + baseW + '.webp 1200w';
+          imgEl.sizes = '(max-width: 999px) 100px, 128px';
+        }
       }
 
       // 1. Populate all 64 Bangladesh Districts in City / District dropdown
@@ -102,17 +112,18 @@
           frame.className = 'co-item-photo-frame';
           var img = document.createElement('img');
           img.className = 'co-item-photo';
-          img.src = exactImg;
+          applyWebpSrcset(img, exactImg);
           img.alt = it.title + ' — ' + (it.color || 'Signature');
           var badge = document.createElement('span');
           badge.className = 'co-qty-pill';
-          badge.textContent = items.length > 1 ? ('Item ' + (idx + 1) + ' · Qty ' + qty) : ('Qty ' + qty);
+          badge.textContent = String(qty);
           frame.appendChild(img);
           frame.appendChild(badge);
 
           var cap = document.createElement('div');
           cap.className = 'co-item-caption';
           var left = document.createElement('div');
+          left.style.minWidth = '0';
           var nm = document.createElement('h3');
           nm.className = 'co-item-name';
           nm.textContent = it.title;
@@ -134,7 +145,7 @@
           stack.appendChild(card);
         });
 
-        countLbl.textContent = totalQty + (totalQty === 1 ? ' piece' : ' pieces');
+        countLbl.textContent = totalQty + (totalQty === 1 ? ' item' : ' items');
         subEl.textContent = formatTk(subtotal);
         var discRow = document.getElementById('co-discount-row');
         var discVal = document.getElementById('co-discount-val');
@@ -143,7 +154,7 @@
         if (discRow && discVal && discLbl) {
           if (activeDisc > 0) {
             discRow.style.display = 'flex';
-            discLbl.textContent = 'Promo (' + appliedCouponCode + ')';
+            discLbl.textContent = 'Discount (' + appliedCouponCode + ')';
             discVal.textContent = '- ' + formatTk(activeDisc);
           } else {
             discRow.style.display = 'none';
@@ -151,7 +162,20 @@
         }
         shipLbl.textContent = 'Shipping (' + shippingZoneName + ')';
         shipVal.textContent = formatTk(shippingFee);
-        grandEl.textContent = formatTk(Math.max(0, subtotal - activeDisc) + shippingFee);
+        var finalTotalStr = formatTk(Math.max(0, subtotal - activeDisc) + shippingFee);
+        grandEl.textContent = finalTotalStr;
+        var mobTopPrice = document.getElementById('co-mob-top-price');
+        var mobBotTotal = document.getElementById('co-mob-bottom-total');
+        var mobBotItems = document.getElementById('co-mob-total-items');
+        var mobMiniThumb = document.getElementById('co-mob-mini-thumb');
+        if (mobTopPrice) mobTopPrice.textContent = finalTotalStr;
+        if (mobBotTotal) mobBotTotal.textContent = finalTotalStr;
+        if (mobBotItems) mobBotItems.textContent = totalQty + (totalQty === 1 ? ' item' : ' items');
+        if (mobMiniThumb && items[0]) {
+          var firstImg = sanitizeCheckoutImg(window.urbainAccount.resolveExactColorImage(items[0].handle, items[0].color, items[0].image));
+          applyWebpSrcset(mobMiniThumb, firstImg);
+          mobMiniThumb.alt = items[0].title || 'Selected URBAIN Product';
+        }
       }
 
       // 3. Auto-fill Delivery Fields from User Record (without overwriting fields user already typed)
@@ -260,24 +284,21 @@
         if (lockNoticeEl) lockNoticeEl.style.display = 'block';
 
         var activeChannel = 'email';
-        var note = document.createElement('p');
-        note.className = 'co-contact-note';
-        note.textContent = 'Sign in with Phone Number (+880 SMS) or Email OTP before completing your order.';
 
         var tabs = document.createElement('div');
         tabs.className = 'co-auth-tabs';
-        var tabPhone = document.createElement('button');
-        tabPhone.type = 'button';
-        tabPhone.id = 'co-auth-tab-phone';
-        tabPhone.className = 'co-auth-tab';
-        tabPhone.textContent = 'Phone Number (+880)';
         var tabEmail = document.createElement('button');
         tabEmail.type = 'button';
         tabEmail.id = 'co-auth-tab-email';
         tabEmail.className = 'co-auth-tab active';
-        tabEmail.textContent = 'Email Address';
-        tabs.appendChild(tabPhone);
+        tabEmail.textContent = 'Email OTP';
+        var tabPhone = document.createElement('button');
+        tabPhone.type = 'button';
+        tabPhone.id = 'co-auth-tab-phone';
+        tabPhone.className = 'co-auth-tab';
+        tabPhone.textContent = 'Phone (+880)';
         tabs.appendChild(tabEmail);
+        tabs.appendChild(tabPhone);
 
         var inputRow = document.createElement('div');
         inputRow.className = 'co-inline-email-row';
@@ -297,15 +318,23 @@
         phoneWrap.appendChild(phonePref);
         phoneWrap.appendChild(phoneInput);
 
+        var emWrap = document.createElement('div');
+        emWrap.className = 'co-input-wrap-rel';
         var emInput = document.createElement('input');
         emInput.type = 'email';
         emInput.id = 'co-contact-email-input';
-        emInput.className = 'co-input';
-        emInput.placeholder = 'Enter your email address (e.g. name@gmail.com)';
+        emInput.className = 'co-input co-input-with-tip';
+        emInput.placeholder = 'Email address (OTP verified before order)';
         emInput.autocomplete = 'email';
         if (typeof forceEditEmail === 'string' && forceEditEmail.indexOf('@') !== -1) {
           emInput.value = forceEditEmail;
         }
+        var emTip = document.createElement('span');
+        emTip.className = 'co-input-tip-btn';
+        emTip.title = 'Enter your email to receive a 6-digit one-time verification code';
+        emTip.textContent = '?';
+        emWrap.appendChild(emInput);
+        emWrap.appendChild(emTip);
 
         var fieldMount = document.createElement('div');
         fieldMount.style.flex = '1';
@@ -348,10 +377,10 @@
           tabEmail.classList.toggle('active', activeChannel === 'email');
           if (activeChannel === 'phone') {
             fieldMount.appendChild(phoneWrap);
-            sendBtn.textContent = 'Send SMS Code';
+            sendBtn.textContent = 'Send Code';
           } else {
-            fieldMount.appendChild(emInput);
-            sendBtn.textContent = 'Verify Email';
+            fieldMount.appendChild(emWrap);
+            sendBtn.textContent = 'Send Code';
           }
         }
 
@@ -540,7 +569,7 @@
           window.urbainAccount.requestAuthOTP(activeChannel, raw, { purpose: 'login', website_hp: coOtpHpInput.value || '' }, function (res) {
             sendBtn.disabled = false;
             if (!res.ok) {
-              sendBtn.textContent = activeChannel === 'phone' ? 'Send SMS Code' : 'Verify Email';
+              sendBtn.textContent = 'Send Code';
               msgP.style.display = 'block';
               msgP.textContent = res.error || 'Could not send code.';
               return;
@@ -560,7 +589,6 @@
           });
         });
 
-        contactCard.appendChild(note);
         contactCard.appendChild(tabs);
         contactCard.appendChild(inputRow);
         contactCard.appendChild(msgP);
@@ -607,19 +635,24 @@
       });
 
       var completeBtn = document.getElementById('co-complete-btn');
+      var sslDrawer = document.getElementById('co-ssl-drawer');
       function syncPaymentSelectionUI() {
         var sel = document.querySelector('#co-payment-group input[name="payment_mode"]:checked');
         var payVal = sel ? sel.value : 'cod';
         document.querySelectorAll('#co-payment-group .co-radio-option').forEach(function (lbl) {
           lbl.classList.toggle('selected', lbl.getAttribute('data-pay') === payVal);
         });
+        if (sslDrawer) {
+          sslDrawer.classList.toggle('open', payVal === 'sslcommerz');
+        }
         if (completeBtn && !completeBtn.disabled) {
-          completeBtn.textContent = payVal === 'sslcommerz' ? 'Pay Online with SSLCommerz' : 'Complete order';
+          completeBtn.textContent = payVal === 'sslcommerz' ? 'Pay now · SSLCommerz' : 'Complete order';
         }
       }
       document.querySelectorAll('#co-payment-group input[name="payment_mode"]').forEach(function (radio) {
         radio.addEventListener('change', syncPaymentSelectionUI);
       });
+      syncPaymentSelectionUI();
 
       function showConfirmedOrderReceipt(savedOrder) {
         try {
@@ -849,6 +882,55 @@
       var promoBtn = document.getElementById('co-apply-promo-btn');
       var promoInput = document.getElementById('co-promo-code');
       var promoFeedback = document.getElementById('co-promo-feedback');
+      if (promoInput && promoBtn) {
+        promoInput.addEventListener('input', function () {
+          promoBtn.classList.toggle('ready', promoInput.value.trim().length > 0);
+        });
+      }
+
+      // Mobile collapsible summary bar + Terms modal
+      var mobTopToggle = document.getElementById('co-mob-top-toggle');
+      var summaryCol = document.getElementById('co-summary-col');
+      var mobBotToggle = document.getElementById('co-mob-bottom-toggle');
+      var mobDiscBtn = document.getElementById('co-mob-discount-btn');
+      function setMobileSummaryOpen(open) {
+        if (!summaryCol || !mobTopToggle) return;
+        summaryCol.classList.toggle('mob-expanded', open);
+        mobTopToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+      if (mobTopToggle) {
+        mobTopToggle.addEventListener('click', function () {
+          setMobileSummaryOpen(!summaryCol.classList.contains('mob-expanded'));
+        });
+      }
+      if (mobBotToggle) {
+        mobBotToggle.addEventListener('click', function () {
+          var willOpen = !summaryCol.classList.contains('mob-expanded');
+          setMobileSummaryOpen(willOpen);
+          if (willOpen && summaryCol) summaryCol.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
+      if (mobDiscBtn) {
+        mobDiscBtn.addEventListener('click', function () {
+          setMobileSummaryOpen(true);
+          if (promoInput) {
+            promoInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            setTimeout(function () { promoInput.focus(); }, 200);
+          }
+        });
+      }
+      var termsBtn = document.getElementById('co-terms-btn');
+      var policyModal = document.getElementById('co-policy-modal');
+      var policyClose = document.getElementById('co-policy-close');
+      if (termsBtn && policyModal) {
+        termsBtn.addEventListener('click', function () { policyModal.classList.add('open'); });
+      }
+      if (policyClose && policyModal) {
+        policyClose.addEventListener('click', function () { policyModal.classList.remove('open'); });
+        policyModal.addEventListener('click', function (ev) {
+          if (ev.target === policyModal) policyModal.classList.remove('open');
+        });
+      }
       if (promoBtn && promoInput) {
         promoBtn.addEventListener('click', function () {
           var code = promoInput.value.trim().toUpperCase();
