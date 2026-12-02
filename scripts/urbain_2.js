@@ -307,11 +307,15 @@
     
     const src1 = imgElem.getAttribute('data-c1');
     const src2 = imgElem.getAttribute('data-c2');
-    
-    if (colorIdx === 1 && src1) {
-      imgElem.src = src1;
-    } else if (colorIdx === 2 && src2) {
-      imgElem.src = src2;
+    const targetSrc = (colorIdx === 1 && src1) ? src1 : ((colorIdx === 2 && src2) ? src2 : '');
+    if (targetSrc) {
+      if (/\.(jpe?g|png)$/i.test(targetSrc) && targetSrc.indexOf('extracted_assets/') === 0) {
+        const baseW = targetSrc.replace(/\.(jpe?g|png)$/i, '');
+        imgElem.srcset = baseW + '-640w.webp 640w, ' + baseW + '.webp 960w';
+      } else {
+        imgElem.removeAttribute('srcset');
+      }
+      imgElem.src = targetSrc;
     }
     
     // Update active swatch state

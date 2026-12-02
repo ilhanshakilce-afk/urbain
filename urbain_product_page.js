@@ -1125,6 +1125,7 @@
 
       var card = document.createElement('article');
       card.className = 'pdp-rel-card';
+      card.setAttribute('data-handle', h);
 
       var mediaBox = document.createElement('div');
       mediaBox.className = 'pdp-rel-card-media';
@@ -1206,6 +1207,8 @@
           sb.style.backgroundColor = v.hex;
           sb.title = v.label;
           sb.setAttribute('aria-label', v.label);
+          sb.setAttribute('data-color-key', v.key);
+          sb.setAttribute('data-first-idx', String(Math.min((prod.images && prod.images.length ? prod.images.length - 1 : 0), Math.max(0, v.firstIdx || 0))));
           sb.addEventListener('click', function (e) {
             e.preventDefault();
             e.stopPropagation();
@@ -1227,6 +1230,9 @@
       card.appendChild(info);
       track.appendChild(card);
     });
+    if (typeof window.urbainEnhanceGalleryCards === 'function') {
+      window.urbainEnhanceGalleryCards();
+    }
   }
 
   function initDragTrack(track) {
