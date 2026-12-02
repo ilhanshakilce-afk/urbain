@@ -40,7 +40,7 @@
     }
 
     *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; height: 100%; }
+    html { scroll-behavior: auto; }
     body {
       margin: 0;
       min-height: 100vh;
@@ -224,42 +224,43 @@
       width: 100%;
       max-width: none;
       margin: 0;
-      padding: 18px clamp(16px, 2.5vw, 32px) 56px 14px;
+      padding: 14px clamp(18px, 2.2vw, 36px) 56px clamp(26px, 2.8vw, 52px);
       display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(380px, 1fr);
-      gap: 20px;
+      grid-template-columns: minmax(0, 1.55fr) minmax(360px, 1fr);
+      gap: clamp(16px, 2vw, 32px);
       align-items: start;
       background: #FFFFFF;
     }
 
-    /* Left Media Shell = Sticky Vertical Thumb Rail (66px) Flush Left + Hero & 2-Col Stack */
+    /* Left Media Shell = Larger Sticky Vertical Thumb Rail + Comfortable Gaps + Full-Height Hero & 1-Col Stack */
     .pdp-left-media {
       justify-self: start;
       width: 100%;
-      max-width: 860px;
+      max-width: none;
       display: grid;
-      grid-template-columns: 66px minmax(0, 1fr);
-      gap: 12px;
+      grid-template-columns: clamp(68px, 5vw, 82px) minmax(0, 1fr);
+      gap: clamp(12px, 1.2vw, 20px);
       align-items: start;
       min-width: 0;
     }
 
     .pdp-thumb-rail {
       position: sticky;
-      top: 84px;
-      max-height: calc(100dvh - 104px);
+      top: 82px;
+      max-height: calc(100dvh - 102px);
       overflow-y: auto;
+      overscroll-behavior-y: auto;
       scrollbar-width: none;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
       padding: 2px;
     }
     .pdp-thumb-rail::-webkit-scrollbar { display: none; }
 
     .pdp-thumb-btn {
-      width: 62px;
-      height: 62px;
+      width: clamp(66px, 4.8vw, 80px);
+      height: clamp(66px, 4.8vw, 80px);
       padding: 0;
       border-radius: 6px;
       border: 1.5px solid transparent;
@@ -289,11 +290,11 @@
       min-width: 0;
     }
 
-    /* First Image Full Width Hero, Remaining Images in 2-Column Square Grid */
+    /* First Image Full-Viewport Height Hero, Remaining Images Large Single-Column Stack */
     .pdp-photo-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
       background: #FFFFFF;
     }
     .pdp-photo-cell {
@@ -307,7 +308,10 @@
     }
     .pdp-photo-cell--hero {
       grid-column: 1 / -1;
-      aspect-ratio: 1 / 1;
+      aspect-ratio: auto;
+      height: calc(100dvh - 92px);
+      min-height: 580px;
+      max-height: 980px;
     }
     .pdp-photo-img {
       width: 100%;
@@ -338,15 +342,13 @@
       top: 84px;
       align-self: start;
       width: 100%;
-      max-height: calc(100dvh - 100px);
-      overflow-y: auto;
-      scrollbar-width: none;
+      max-height: none;
+      overflow-y: visible;
       background: #FFFFFF;
       display: flex;
       justify-content: center;
       padding: 16px clamp(20px, 3.8vw, 64px) 40px;
     }
-    .pdp-info-panel::-webkit-scrollbar { display: none; }
     .pdp-info-inner {
       width: 100%;
       max-width: 390px;
@@ -718,7 +720,7 @@
       width: 100%;
       box-sizing: border-box;
       margin: 0;
-      padding: 36px clamp(10px, 1.1vw, 18px) 56px;
+      padding: 36px clamp(10px, 1.1vw, 18px) 68px;
       background: #FFFFFF;
     }
     .pdp-related-header {
@@ -770,6 +772,9 @@
       display: flex;
       gap: clamp(8px, 0.7vw, 12px);
       overflow-x: auto;
+      touch-action: pan-y;
+      overscroll-behavior-x: contain;
+      overscroll-behavior-y: auto;
       scroll-snap-type: x mandatory;
       scrollbar-width: none;
       cursor: grab;
@@ -894,80 +899,7 @@
     }
 
     /* =========================================================================
-       4. IN MOTION — PRODUCT ATELIER REELS SHOWCASE
-       ========================================================================= */
-    .pdp-reels-section {
-      background: #FAFAFA;
-      border-top: 1px solid #ECECEC;
-      border-bottom: 1px solid #ECECEC;
-      padding: 48px clamp(10px, 1.1vw, 18px);
-    }
-    .pdp-reels-inner {
-      max-width: none;
-      width: 100%;
-      margin: 0;
-    }
-    .pdp-section-eyebrow {
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: #666666;
-      margin: 0 0 6px 0;
-    }
-    .pdp-section-heading {
-      font-size: clamp(1.25rem, 1.8vw, 1.6rem);
-      font-weight: 500;
-      color: #111111;
-      margin: 0 0 24px 0;
-    }
-    .pdp-reels-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px;
-    }
-    .pdp-reel-card {
-      background: #FFFFFF;
-      border: 1px solid #E5E5E5;
-      border-radius: 8px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-    .pdp-reel-video-wrap {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 4 / 4.4;
-      background: #111111;
-      overflow: hidden;
-    }
-    .pdp-reel-video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      cursor: pointer;
-    }
-    .pdp-reel-sound-btn {
-      position: absolute;
-      bottom: 14px;
-      right: 14px;
-      background: rgba(17, 17, 17, 0.78);
-      color: #FFFFFF;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-family: inherit;
-      font-size: 0.72rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .pdp-reel-caption-box { padding: 14px 18px; }
-    .pdp-reel-title { font-size: 0.92rem; font-weight: 600; color: #111111; margin: 0 0 3px 0; }
-    .pdp-reel-caption { font-size: 0.82rem; color: #666666; margin: 0; }
-
-    /* =========================================================================
-       5. FULLSCREEN WHITE VERTICAL SCROLL MEDIA MODAL (Reference Media Gallery Modal)
+       4. FULLSCREEN WHITE VERTICAL SCROLL MEDIA MODAL (Reference Media Gallery Modal)
        ========================================================================= */
     .pdp-lightbox {
       position: fixed;
@@ -1039,14 +971,19 @@
        ========================================================================= */
     @media (max-width: 1200px) and (min-width: 1000px) {
       .pdp-split-section {
-        grid-template-columns: minmax(0, 1.1fr) minmax(350px, 1fr);
-        gap: 16px;
+        grid-template-columns: minmax(0, 1.38fr) minmax(340px, 1fr);
+        gap: 18px;
+        padding: 14px 20px 48px 24px;
       }
       .pdp-left-media {
-        grid-template-columns: 58px minmax(0, 1fr);
-        gap: 10px;
+        grid-template-columns: 64px minmax(0, 1fr);
+        gap: 12px;
       }
-      .pdp-thumb-btn { width: 56px; height: 56px; }
+      .pdp-thumb-btn { width: 64px; height: 64px; }
+      .pdp-photo-cell--hero {
+        height: calc(100dvh - 90px);
+        min-height: 520px;
+      }
       .pdp-info-panel { padding: 12px 24px 36px; }
     }
 
@@ -1082,6 +1019,12 @@
         aspect-ratio: 1 / 1;
         border-radius: 0;
         scroll-snap-align: start;
+      }
+      .pdp-photo-cell--hero {
+        height: auto;
+        min-height: 0;
+        max-height: none;
+        aspect-ratio: 1 / 1;
       }
       .pdp-mob-counter {
         display: inline-block;
@@ -1132,12 +1075,6 @@
         flex: 0 0 calc((100% - 8px) / 2);
         width: calc((100% - 8px) / 2);
         min-width: calc((100% - 8px) / 2);
-      }
-      .pdp-reels-section {
-        padding: 36px 10px;
-      }
-      .pdp-reels-grid {
-        grid-template-columns: 1fr;
       }
       .pdp-monogram-input {
         font-size: max(16px, 16px) !important;
@@ -1480,17 +1417,6 @@
       </div>
       <div class="pdp-related-track" id="pdp-related-track"></div>
     </section>
-
-    <!-- =====================================================================
-         SECTION 3: IN MOTION — PRODUCT-RELATED REELS SHOWCASE
-         ===================================================================== -->
-    <section class="pdp-reels-section" id="pdp-reels-section">
-      <div class="pdp-reels-inner">
-        <p class="pdp-section-eyebrow">IN MOTION · ATELIER FILM</p>
-        <h2 class="pdp-section-heading">See the Craftsmanship Up Close</h2>
-        <div class="pdp-reels-grid" id="pdp-reels-grid"></div>
-      </div>
-    </section>
   </main>
 
   <!-- =========================================================================
@@ -1595,9 +1521,9 @@
   <script src="scripts/product_1.js"></script>
   <script defer src="urbain_search.js?v=5"></script>
   <script defer src="urbain_account.js?v=3"></script>
-  <script defer src="urbain_cart.js?v=6"></script>
+  <script defer src="urbain_cart.js?v=7"></script>
   <script defer src="urbain_gallery_scrub.js?v=8"></script>
-  <script defer src="urbain_product_page.js?v=6"></script>
+  <script defer src="urbain_product_page.js?v=8"></script>
   <script defer src="urbain_csp_events.js?v=1"></script>
 </body>
 </html>

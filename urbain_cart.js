@@ -264,16 +264,81 @@
       '.ub-item-price { font-size: 0.86rem; font-weight: 600; color: #182B1F; }',
 
       '.ub-footer {',
-      '  border-top: 1px solid #E8E8E8; padding: 16px 20px max(20px, calc(12px + env(safe-area-inset-bottom)));',
-      '  background: #FAFAFA; flex-shrink: 0;',
+      '  border-top: 1px solid #EFEFEF; padding: 14px 16px max(18px, calc(12px + env(safe-area-inset-bottom)));',
+      '  background: #FFFFFF; flex-shrink: 0;',
+      '}',
+      '.ub-rec-wrap { margin-bottom: 12px; }',
+      '.ub-rec-toggle {',
+      '  width: 100%; display: flex; align-items: center; justify-content: space-between;',
+      '  background: #F5F5F4; border: none; border-radius: 14px; padding: 10px 14px;',
+      '  cursor: pointer; font-family: inherit; color: #141414; margin-bottom: 10px;',
+      '  transition: background 0.16s ease;',
+      '}',
+      '.ub-rec-toggle:hover { background: #ECECE9; }',
+      '.ub-rec-heading {',
+      '  font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em;',
+      '  text-transform: uppercase; color: #1A1A1A; display: inline-flex; align-items: flex-start; gap: 4px;',
+      '}',
+      '.ub-rec-count { font-size: 0.62rem; font-weight: 600; color: #555555; line-height: 1; }',
+      '.ub-rec-chevron {',
+      '  width: 28px; height: 28px; border-radius: 50%; background: #FFFFFF;',
+      '  color: #141414; display: inline-flex; align-items: center; justify-content: center;',
+      '  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.07); transition: transform 0.24s ease;',
+      '  flex-shrink: 0;',
+      '}',
+      '.ub-rec-toggle.is-collapsed .ub-rec-chevron { transform: rotate(180deg); }',
+      '.ub-rec-toggle.is-collapsed { margin-bottom: 0; }',
+      '.ub-rec-panel {',
+      '  overflow: hidden; max-height: 220px; opacity: 1;',
+      '  transition: max-height 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;',
+      '}',
+      '.ub-rec-panel.is-collapsed { max-height: 0; opacity: 0; }',
+      '.ub-rec-track {',
+      '  display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x proximity;',
+      '  scrollbar-width: none; padding: 2px 2px 4px; overscroll-behavior-x: contain;',
+      '}',
+      '.ub-rec-track::-webkit-scrollbar { display: none; }',
+      '.ub-rec-card {',
+      '  flex: 0 0 calc((100% - 24px) / 3.75); min-width: 92px; max-width: 112px;',
+      '  text-decoration: none; color: #141414; display: flex; flex-direction: column;',
+      '  scroll-snap-align: start;',
+      '}',
+      '.ub-rec-thumb {',
+      '  width: 100%; aspect-ratio: 4 / 5; background: #EFEFED; border-radius: 10px;',
+      '  overflow: hidden; margin-bottom: 6px; display: block;',
+      '}',
+      '.ub-rec-thumb img {',
+      '  width: 100%; height: 100%; object-fit: cover; display: block;',
+      '  transition: transform 0.28s ease;',
+      '}',
+      '.ub-rec-card:hover .ub-rec-thumb img { transform: scale(1.04); }',
+      '.ub-rec-title {',
+      '  font-size: 0.74rem; font-weight: 600; color: #141414; line-height: 1.25;',
+      '  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 2px;',
+      '}',
+      '.ub-rec-price {',
+      '  font-size: 0.72rem; font-weight: 500; color: #333333; font-variant-numeric: tabular-nums;',
+      '}',
+      '.ub-sub-card {',
+      '  background: #F5F5F4; border-radius: 16px; padding: 16px 18px; margin-bottom: 12px;',
       '}',
       '.ub-subtotal-row {',
-      '  display: flex; justify-content: space-between; align-items: center;',
-      '  margin-bottom: 6px; font-size: 0.92rem;',
+      '  display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;',
+      '  margin-bottom: 10px;',
       '}',
-      '.ub-subtotal-label { font-weight: 500; color: #444; }',
-      '.ub-subtotal-val { font-weight: 700; color: #182B1F; font-size: 1rem; }',
-      '.ub-note { font-size: 0.75rem; color: #6B7280; margin: 0 0 12px; line-height: 1.45; }',
+      '.ub-subtotal-label {',
+      '  font-size: 1.55rem; font-weight: 500; color: #111111; letter-spacing: -0.02em;',
+      '  line-height: 1.1; display: block;',
+      '}',
+      '.ub-sub-items-count {',
+      '  font-size: 0.82rem; font-weight: 400; color: #555555; margin-top: 3px; display: block;',
+      '}',
+      '.ub-subtotal-val {',
+      '  background: #EFE75A; color: #111111; font-weight: 700; font-size: 1.05rem;',
+      '  padding: 4px 10px; border-radius: 4px; font-variant-numeric: tabular-nums;',
+      '  white-space: nowrap; line-height: 1.25;',
+      '}',
+      '.ub-note { font-size: 0.82rem; color: #333333; margin: 0; line-height: 1.4; }',
 
       '.ub-checkout-form { display: flex; flex-direction: column; gap: 9px; margin-bottom: 12px; }',
       '.ub-field {',
@@ -285,8 +350,8 @@
       '.ub-err { font-size: 0.76rem; color: #B91C1C; margin: 0; min-height: 16px; }',
 
       '.ub-primary-btn {',
-      '  width: 100%; padding: 13px 18px; border: none; border-radius: 3px;',
-      '  background: #182B1F; color: #FFFFFF; font-size: 0.8rem; font-weight: 700;',
+      '  width: 100%; height: 60px; padding: 0 24px; border: none; border-radius: 999px;',
+      '  background: #000000; color: #FFFFFF; font-size: 0.84rem; font-weight: 600;',
       '  letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer;',
       '  font-family: inherit; transition: opacity 0.2s;',
       '}',
@@ -418,6 +483,99 @@
   var toastEl = null;
   var toastTimer = null;
   var checkoutStep = false;
+  var recsCollapsed = false;
+
+  var CURATED_REC_HANDLES = [
+    'backpack', 'nubuck-backpack', 'amara', 'velora',
+    'urban-exclusive', 'victoria', 'belle', 'ceo',
+    'executive', 'dopp-kit', 'fanny-pack', 'satchel',
+    'stash', 'horizon-clutch', 'crest-pouch'
+  ];
+
+  var FALLBACK_REC_ITEMS = [
+    { handle: 'backpack', title: 'Bagpack', price_num: 3490, images: ['extracted_assets/urbain_store/images/backpack/img_01.jpg'] },
+    { handle: 'nubuck-backpack', title: 'NUBUCK BAGPACK', price_num: 4490, images: ['extracted_assets/urbain_store/images/nubuck-backpack/img_01.jpg'] },
+    { handle: 'amara', title: 'Amara', price_num: 3390, images: ['extracted_assets/urbain_store/images/amara/img_01.jpg'] },
+    { handle: 'velora', title: 'Velora', price_num: 3390, images: ['extracted_assets/urbain_store/images/velora/img_01.jpg'] },
+    { handle: 'urban-exclusive', title: 'Urban Exclusive', price_num: 3590, images: ['extracted_assets/urbain_store/images/urban-exclusive/img_01.jpg'] },
+    { handle: 'victoria', title: 'Victoria', price_num: 2790, images: ['extracted_assets/urbain_store/images/victoria/img_01.jpg'] },
+    { handle: 'belle', title: 'Belle', price_num: 3490, images: ['extracted_assets/urbain_store/images/belle/img_01.jpg'] },
+    { handle: 'dopp-kit', title: 'Dopp Kit', price_num: 1590, images: ['extracted_assets/urbain_store/images/dopp-kit/img_01.jpg'] },
+    { handle: 'ceo', title: 'Ceo', price_num: 3690, images: ['extracted_assets/urbain_store/images/ceo/img_01.jpg'] }
+  ];
+
+  function formatDrawerBDT(amount) {
+    var num = Math.max(0, Math.round(Number(amount) || 0));
+    return num.toLocaleString('en-US') + '\u09F3';
+  }
+
+  function makeChevronUpIcon() {
+    var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('width', '14');
+    svg.setAttribute('height', '14');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('stroke', 'currentColor');
+    svg.setAttribute('stroke-width', '2.1');
+    svg.setAttribute('stroke-linecap', 'round');
+    svg.setAttribute('stroke-linejoin', 'round');
+    var poly = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
+    poly.setAttribute('points', '18 15 12 9 6 15');
+    svg.appendChild(poly);
+    return svg;
+  }
+
+  function getCartRecProducts(bagItems, maxCount) {
+    var reg = getRegistry();
+    var inBag = {};
+    for (var i = 0; i < (bagItems || []).length; i++) {
+      var h = normalizeHandle(bagItems[i].handle) || String(bagItems[i].handle || '').toLowerCase();
+      if (h) inBag[h] = true;
+    }
+    var out = [];
+    var seen = {};
+    for (var j = 0; j < CURATED_REC_HANDLES.length; j++) {
+      var cand = CURATED_REC_HANDLES[j];
+      var item = reg[cand];
+      if (!item || inBag[cand] || seen[cand]) continue;
+      seen[cand] = true;
+      out.push({
+        handle: cand,
+        title: item.title || cand,
+        priceNum: parsePriceNum(item.price_num || item.price),
+        image: sanitizeAssetUrl((item.images && item.images[0]) || '')
+      });
+      if (out.length >= maxCount) return out;
+    }
+    var keys = Object.keys(reg);
+    for (var k = 0; k < keys.length; k++) {
+      var rk = keys[k];
+      if (inBag[rk] || seen[rk]) continue;
+      seen[rk] = true;
+      var ri = reg[rk];
+      if (!ri) continue;
+      out.push({
+        handle: rk,
+        title: ri.title || rk,
+        priceNum: parsePriceNum(ri.price_num || ri.price),
+        image: sanitizeAssetUrl((ri.images && ri.images[0]) || '')
+      });
+      if (out.length >= maxCount) return out;
+    }
+    for (var f = 0; f < FALLBACK_REC_ITEMS.length; f++) {
+      var fi = FALLBACK_REC_ITEMS[f];
+      if (inBag[fi.handle] || seen[fi.handle]) continue;
+      seen[fi.handle] = true;
+      out.push({
+        handle: fi.handle,
+        title: fi.title,
+        priceNum: fi.price_num,
+        image: sanitizeAssetUrl(fi.images[0])
+      });
+      if (out.length >= maxCount) return out;
+    }
+    return out;
+  }
 
   function showToast(msg) {
     injectStyles();
@@ -610,29 +768,118 @@
     }
 
     var subtotal = getSubtotal(items);
+    var recs = getCartRecProducts(items, 7);
+
+    if (recs.length && !checkoutStep) {
+      var recWrap = document.createElement('div');
+      recWrap.className = 'ub-rec-wrap';
+
+      var recToggle = document.createElement('button');
+      recToggle.type = 'button';
+      recToggle.id = 'ub-rec-toggle';
+      recToggle.className = recsCollapsed ? 'ub-rec-toggle is-collapsed' : 'ub-rec-toggle';
+      recToggle.setAttribute('aria-expanded', recsCollapsed ? 'false' : 'true');
+      recToggle.setAttribute('aria-controls', 'ub-rec-panel');
+
+      var recHead = document.createElement('span');
+      recHead.className = 'ub-rec-heading';
+      recHead.appendChild(document.createTextNode('YOU MAY ALSO LIKE'));
+      var recCount = document.createElement('span');
+      recCount.className = 'ub-rec-count';
+      recCount.textContent = String(recs.length);
+      recHead.appendChild(recCount);
+
+      var recChev = document.createElement('span');
+      recChev.className = 'ub-rec-chevron';
+      recChev.setAttribute('aria-hidden', 'true');
+      recChev.appendChild(makeChevronUpIcon());
+
+      recToggle.appendChild(recHead);
+      recToggle.appendChild(recChev);
+
+      var recPanel = document.createElement('div');
+      recPanel.id = 'ub-rec-panel';
+      recPanel.className = recsCollapsed ? 'ub-rec-panel is-collapsed' : 'ub-rec-panel';
+
+      var recTrack = document.createElement('div');
+      recTrack.className = 'ub-rec-track';
+
+      for (var rIdx = 0; rIdx < recs.length; rIdx++) {
+        (function (rec) {
+          var card = document.createElement('a');
+          card.className = 'ub-rec-card';
+          card.href = 'product.html?item=' + encodeURIComponent(rec.handle);
+
+          var thumb = document.createElement('span');
+          thumb.className = 'ub-rec-thumb';
+          var rImg = document.createElement('img');
+          rImg.src = rec.image;
+          rImg.alt = rec.title;
+          rImg.loading = 'lazy';
+          rImg.decoding = 'async';
+          thumb.appendChild(rImg);
+
+          var rt = document.createElement('span');
+          rt.className = 'ub-rec-title';
+          rt.textContent = rec.title;
+
+          var rp = document.createElement('span');
+          rp.className = 'ub-rec-price';
+          rp.textContent = Math.max(0, Math.round(rec.priceNum)).toLocaleString('en-US');
+
+          card.appendChild(thumb);
+          card.appendChild(rt);
+          card.appendChild(rp);
+          recTrack.appendChild(card);
+        })(recs[rIdx]);
+      }
+
+      recPanel.appendChild(recTrack);
+      recToggle.addEventListener('click', function () {
+        recsCollapsed = !recsCollapsed;
+        recToggle.classList.toggle('is-collapsed', recsCollapsed);
+        recToggle.setAttribute('aria-expanded', recsCollapsed ? 'false' : 'true');
+        recPanel.classList.toggle('is-collapsed', recsCollapsed);
+      });
+
+      recWrap.appendChild(recToggle);
+      recWrap.appendChild(recPanel);
+      bagFooter.appendChild(recWrap);
+    }
+
+    var subCard = document.createElement('div');
+    subCard.className = 'ub-sub-card';
 
     var subRow = document.createElement('div');
     subRow.className = 'ub-subtotal-row';
+    var subLeft = document.createElement('div');
     var sl = document.createElement('span');
     sl.className = 'ub-subtotal-label';
-    sl.textContent = 'Estimated Subtotal';
+    sl.textContent = 'Subtotal';
+    var sc = document.createElement('span');
+    sc.className = 'ub-sub-items-count';
+    sc.textContent = count === 1 ? '1 item' : (count + ' items');
+    subLeft.appendChild(sl);
+    subLeft.appendChild(sc);
+
     var sv = document.createElement('span');
     sv.className = 'ub-subtotal-val';
-    sv.textContent = formatBDT(subtotal);
-    subRow.appendChild(sl);
+    sv.textContent = formatDrawerBDT(subtotal);
+    subRow.appendChild(subLeft);
     subRow.appendChild(sv);
-    bagFooter.appendChild(subRow);
+    subCard.appendChild(subRow);
 
     var note = document.createElement('p');
     note.className = 'ub-note';
-    note.textContent = 'Dhaka delivery, nationwide courier, or Banani Flagship Studio pickup confirmed via Concierge.';
-    bagFooter.appendChild(note);
+    note.textContent = 'Shipping and taxes calculated at checkout';
+    subCard.appendChild(note);
+    bagFooter.appendChild(subCard);
 
     if (!checkoutStep) {
       var proceedBtn = document.createElement('button');
       proceedBtn.type = 'button';
       proceedBtn.className = 'ub-primary-btn';
-      proceedBtn.textContent = 'Proceed to Order Checkout';
+      proceedBtn.textContent = 'CHECK OUT';
       proceedBtn.addEventListener('click', function () {
         closeBagDrawer();
         window.location.href = 'checkout.html';

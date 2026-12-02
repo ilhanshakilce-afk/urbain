@@ -1116,7 +1116,7 @@
        5. SECTION: INSTANT CLASSICS / 2-COL VIDEO SHOWCASE
        ========================================================================= */
     .foundation-split-section {
-      background: #F4F2EC;
+      background: #FFFFFF;
       overflow: hidden;
     }
 
@@ -2173,7 +2173,7 @@
 
     /* 3. Handbag Classic Video Split Section (Continuous Autoplay, Full Height) */
     .foundation-split-section {
-      background: #EDE9E3;
+      background: #FFFFFF;
       overflow: hidden;
       border-top: 1px solid rgba(28, 29, 31, 0.08);
       border-bottom: 1px solid rgba(28, 29, 31, 0.08);
@@ -2532,7 +2532,7 @@
        Matching media_1795064128974_55bed530.jpg & media_1795064167237_ef4fcbc5.jpg
        ========================================================================= */
     .foundation-split-section {
-      background: #ECEBE7 !important;
+      background: #FFFFFF !important;
       width: 100% !important;
       overflow: hidden !important;
       border-top: 1px solid rgba(0, 0, 0, 0.06) !important;
@@ -2548,7 +2548,7 @@
       width: 100% !important;
     }
     .foundation-copy-col {
-      background: #ECEBE7 !important;
+      background: #FFFFFF !important;
       padding: 2rem clamp(2rem, 5vw, 4.5rem) 2rem clamp(2rem, 5vw, 4.5rem) !important;
       display: flex !important;
       flex-direction: column !important;
@@ -3384,7 +3384,7 @@
        - Left column: text centered horizontally and vertically, font size cut by more than half
        ========================================================================= */
     .foundation-split-section {
-      background: #ECEBE7 !important;
+      background: #FFFFFF !important;
       overflow: hidden !important;
       border-top: 1px solid rgba(28, 29, 31, 0.06) !important;
       border-bottom: 1px solid rgba(28, 29, 31, 0.06) !important;
@@ -3399,7 +3399,7 @@
     }
     /* Left Column: Centered block, Grand luxury editorial typography */
     .foundation-copy-col {
-      background: #ECEBE7 !important;
+      background: #FFFFFF !important;
       padding: 5rem clamp(3rem, 6vw, 6rem) !important;
       display: flex !important;
       flex-direction: column !important;
@@ -3788,6 +3788,194 @@
         max-width: 100% !important;
       }
     }
+
+    /* Editorial Address & Heritage Marquee Ticker (Centered between equal white bands below Shop by Collection) */
+    #shop-by-collection {
+      padding-bottom: clamp(3rem, 5vw, 5.25rem) !important;
+    }
+    .urbain-marquee-section {
+      width: 100%;
+      max-width: 100%;
+      background: #FFFFFF;
+      margin: 0;
+      padding: 0 0 clamp(3rem, 5vw, 5.25rem) 0;
+      overflow: clip;
+      box-sizing: border-box;
+    }
+    .urbain-marquee-bar {
+      width: 100%;
+      max-width: 100%;
+      background: #FFFFFF;
+      border-top: 1px solid #DFDFDC;
+      border-bottom: 1px solid #DFDFDC;
+      padding: 12px 0;
+      overflow: clip;
+      box-sizing: border-box;
+    }
+    .urbain-marquee-track {
+      display: flex;
+      align-items: center;
+      width: max-content;
+      will-change: transform;
+      animation: urbainAtelierMarquee 34s linear infinite;
+    }
+    .urbain-marquee-group {
+      display: flex;
+      align-items: center;
+      gap: clamp(2.5rem, 4.5vw, 4.5rem);
+      padding-right: clamp(2.5rem, 4.5vw, 4.5rem);
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+    .urbain-marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #141414;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+    .urbain-marquee-pin {
+      display: block;
+      flex-shrink: 0;
+    }
+    @keyframes urbainAtelierMarquee {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .urbain-marquee-bar:hover .urbain-marquee-track {
+        animation-play-state: paused;
+      }
+    }
+    @media (max-width: 768px) {
+      .urbain-marquee-bar {
+        padding: 10px 0;
+      }
+      .urbain-marquee-item {
+        font-size: 10px;
+        letter-spacing: 0.11em;
+      }
+    }
+
+    /* =========================================================================
+       PATRON APPRECIATION QUOTE SPOTLIGHT (Design 06 between Bestsellers & IG)
+       ========================================================================= */
+    .patron-spotlight-section {
+      background: #FFFFFF;
+      padding: clamp(3.75rem, 5.8vw, 5.5rem) clamp(16px, 3vw, 48px);
+      text-align: center;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    .patron-spotlight-inner {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+    .patron-spotlight-label {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #767676;
+      margin: 0 0 14px 0;
+      font-weight: 700;
+    }
+    .patron-spotlight-stars {
+      color: #141414;
+      font-size: 14px;
+      letter-spacing: 2px;
+      line-height: 1;
+    }
+    .patron-spotlight-quote {
+      max-width: 820px;
+      margin: 18px auto 26px;
+      font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+      font-size: clamp(1.35rem, 2.15vw, 1.95rem);
+      line-height: 1.42;
+      color: #141414;
+      font-weight: 400;
+    }
+    .patron-spotlight-author {
+      font-size: 13px;
+      font-weight: 600;
+      color: #141414;
+      margin: 0 0 30px 0;
+    }
+    .patron-spotlight-author .patron-role {
+      color: #767676;
+      font-weight: 400;
+    }
+    .patron-spotlight-switcher {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .patron-nav-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      color: #141414;
+      border: 1px solid #DCDCD8;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+    .patron-piece-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px 6px 6px;
+      border: 1px solid #E5E5E0;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 12px;
+      color: #555555;
+      background: #FFFFFF;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+    .patron-piece-btn.active {
+      border-color: #141414;
+      color: #141414;
+      font-weight: 600;
+      background: #F8F8F6;
+    }
+    .patron-piece-btn img {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      flex-shrink: 0;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .patron-nav-btn:hover,
+      .patron-piece-btn:hover {
+        border-color: #141414;
+        color: #141414;
+      }
+    }
+    @media (max-width: 1024px) {
+      .patron-nav-btn {
+        min-width: 44px;
+        min-height: 44px;
+      }
+      .patron-piece-btn {
+        min-height: 44px;
+      }
+    }
   </style>
   <link rel="stylesheet" href="urbain_responsive.css?v=10">
   <meta property="og:type" content="website">
@@ -4021,6 +4209,56 @@
             <span class="collection-badge-tag">ACCESSORIES</span>
           </a>
 
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         3B. EDITORIAL ADDRESS & HERITAGE MARQUEE TICKER (BETWEEN EQUAL WHITESPACE BANDS)
+         ===================================================================== -->
+    <section class="urbain-marquee-section" id="urbain-atelier-marquee" aria-label="URBAIN Flagship Studio &amp; Heritage">
+      <div class="urbain-marquee-bar">
+        <div class="urbain-marquee-track">
+          <div class="urbain-marquee-group">
+            <span class="urbain-marquee-item">
+              <svg class="urbain-marquee-pin" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" fill="#D93829"/>
+                <circle cx="12" cy="9" r="2.7" fill="#FFFFFF"/>
+              </svg>
+              <span>FLAGSHIP STUDIO — STITCHES BD, HOUSE 142, ROAD 12, BANANI, DHAKA</span>
+            </span>
+            <span class="urbain-marquee-item">&copy; URBAIN 2019</span>
+            <span class="urbain-marquee-item">HANDCRAFTED LUXURY REAL LEATHER</span>
+            <span class="urbain-marquee-item">
+              <svg class="urbain-marquee-pin" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" fill="#D93829"/>
+                <circle cx="12" cy="9" r="2.7" fill="#FFFFFF"/>
+              </svg>
+              <span>FLAGSHIP STUDIO — STITCHES BD, HOUSE 142, ROAD 12, BANANI, DHAKA</span>
+            </span>
+            <span class="urbain-marquee-item">&copy; URBAIN 2019</span>
+            <span class="urbain-marquee-item">HANDCRAFTED LUXURY REAL LEATHER</span>
+          </div>
+          <div class="urbain-marquee-group" aria-hidden="true">
+            <span class="urbain-marquee-item">
+              <svg class="urbain-marquee-pin" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" fill="#D93829"/>
+                <circle cx="12" cy="9" r="2.7" fill="#FFFFFF"/>
+              </svg>
+              <span>FLAGSHIP STUDIO — STITCHES BD, HOUSE 142, ROAD 12, BANANI, DHAKA</span>
+            </span>
+            <span class="urbain-marquee-item">&copy; URBAIN 2019</span>
+            <span class="urbain-marquee-item">HANDCRAFTED LUXURY REAL LEATHER</span>
+            <span class="urbain-marquee-item">
+              <svg class="urbain-marquee-pin" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" fill="#D93829"/>
+                <circle cx="12" cy="9" r="2.7" fill="#FFFFFF"/>
+              </svg>
+              <span>FLAGSHIP STUDIO — STITCHES BD, HOUSE 142, ROAD 12, BANANI, DHAKA</span>
+            </span>
+            <span class="urbain-marquee-item">&copy; URBAIN 2019</span>
+            <span class="urbain-marquee-item">HANDCRAFTED LUXURY REAL LEATHER</span>
+          </div>
         </div>
       </div>
     </section>
@@ -4532,6 +4770,42 @@
     </section>
 
     <!-- =====================================================================
+         5C. SECTION: PATRON APPRECIATION QUOTE SPOTLIGHT (DESIGN 06)
+         ===================================================================== -->
+    <section class="patron-spotlight-section" id="patron-reviews-spotlight" aria-label="Patron Appreciation Customer Reviews">
+      <div class="patron-spotlight-inner">
+        <div class="patron-spotlight-label">Patron Appreciation &middot; 4.9 / 5 Average</div>
+        <div class="patron-spotlight-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <blockquote class="patron-spotlight-quote" id="patron-spotlight-quote">
+          &ldquo;The craftsmanship rivals European leather maisons&mdash;supple full-grain hide, solid hardware, and a silhouette that looks just as composed in a Dhaka boardroom as it does at Heathrow.&rdquo;
+        </blockquote>
+        <div class="patron-spotlight-author">
+          <span id="patron-spotlight-name">Sabbir Chowdhury</span> &nbsp;&middot;&nbsp; <span class="patron-role" id="patron-spotlight-role">Verified CEO &amp; Bagpack Owner</span>
+        </div>
+        <div class="patron-spotlight-switcher">
+          <button type="button" class="patron-nav-btn" id="patron-prev-btn" aria-label="Previous patron review">&lsaquo;</button>
+          <button type="button" class="patron-piece-btn active" data-patron-idx="0" aria-pressed="true">
+            <img src="extracted_assets/urbain_store/images/ceo/img_01.jpg" alt="CEO Briefcase" width="28" height="28" loading="lazy" decoding="async">
+            <span>CEO Briefcase</span>
+          </button>
+          <button type="button" class="patron-piece-btn" data-patron-idx="1" aria-pressed="false">
+            <img src="extracted_assets/urbain_store/images/backpack/img_01.jpg" alt="Bagpack" width="28" height="28" loading="lazy" decoding="async">
+            <span>Bagpack</span>
+          </button>
+          <button type="button" class="patron-piece-btn" data-patron-idx="2" aria-pressed="false">
+            <img src="extracted_assets/urbain_store/images/amara/img_01.jpg" alt="Amara" width="28" height="28" loading="lazy" decoding="async">
+            <span>Amara</span>
+          </button>
+          <button type="button" class="patron-piece-btn" data-patron-idx="3" aria-pressed="false">
+            <img src="extracted_assets/urbain_store/images/belle/img_01.jpg" alt="Belle" width="28" height="28" loading="lazy" decoding="async">
+            <span>Belle</span>
+          </button>
+          <button type="button" class="patron-nav-btn" id="patron-next-btn" aria-label="Next patron review">&rsaquo;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
          6. SECTION: INSTAGRAM EDITORIAL SHOWCASE (@urbain_dhaka)
          ===================================================================== -->
         <!-- =====================================================================
@@ -4764,11 +5038,11 @@
 
     
   <script src="scripts/urbain_2.js"></script>
-<script src="scripts/urbain_3.js"></script>
+<script src="scripts/urbain_3.js?v=2"></script>
   <script defer src="products_data.js"></script>
   <script defer src="urbain_search.js?v=5"></script>
   <script defer src="urbain_account.js?v=3"></script>
-  <script defer src="urbain_cart.js?v=5"></script>
+  <script defer src="urbain_cart.js?v=7"></script>
   <script defer src="urbain_gallery_scrub.js?v=8"></script>
   <script defer src="urbain_csp_events.js?v=1"></script>
 </body>

@@ -466,54 +466,6 @@
     }
   };
 
-  // Product-matched video reels ("In Motion — Atelier Film")
-  var PRODUCT_REELS = {
-    'amara': [
-      { src: 'extracted_assets/urbain_instagram/ig_reel_amara_velora.mp4', poster: 'extracted_assets/urbain_instagram/ig_reel_poster_amara.jpg', title: 'Amara in Motion', caption: 'Sculpted pebbled leather & signature gold turn-lock in natural light.' },
-      { src: 'extracted_assets/urbain_instagram/ig_reel_victoria_belle.mp4', poster: 'extracted_assets/urbain_instagram/ig_reel_poster_victoria.jpg', title: 'Muse Collection Film', caption: 'Everyday sophistication across the URBAIN Muse collection.' }
-    ],
-    'velora': [
-      { src: 'extracted_assets/urbain_instagram/ig_reel_amara_velora.mp4', poster: 'extracted_assets/urbain_instagram/ig_reel_poster_amara.jpg', title: 'Muse Bagpack Showcase', caption: 'Clean silhouettes crafted for effortless city movement.' },
-      { src: 'extracted_assets/urbain_instagram/ig_reel_victoria_belle.mp4', poster: 'extracted_assets/urbain_instagram/ig_reel_poster_victoria.jpg', title: 'Muse Workday Carry', caption: 'Designed to carry your 13″ laptop and daily essentials in style.' }
-    ],
-    'victoria': [
-      { src: 'extracted_assets/urbain_instagram/ig_reel_victoria_belle.mp4', poster: 'extracted_assets/urbain_instagram/ig_reel_poster_victoria.jpg', title: 'Victoria & Belle Atelier Film', caption: 'Structured elegance crafted for modern executive wardrobes.' },
-      { src: 'extracted_assets/video/handbag_video.mp4', poster: 'extracted_assets/video/handbag_video_poster.jpg', title: 'The Foundation of a Classic Wardrobe', caption: 'Timeless proportion and enduring Saffiano leather.' }
-    ],
-    'belle': [
-      { src: 'extracted_assets/urbain_instagram/ig_reel_victoria_belle.mp4', poster: 'extracted_assets/urbain_instagram/ig_reel_poster_victoria.jpg', title: 'Belle Executive Tote in Motion', caption: 'Fits your 13″ laptop, documents, and workday essentials effortlessly.' },
-      { src: 'extracted_assets/video/handbag_video.mp4', poster: 'extracted_assets/video/handbag_video_poster.jpg', title: 'Instant Classics Film', caption: 'Tailored structure built for longevity.' }
-    ],
-    'backpack': [
-      { src: 'extracted_assets/urbain_instagram/ig_reel_6_backpack.mp4', poster: 'extracted_assets/urbain_instagram/ig_photo_3_backpack.jpg', title: 'Signature Bagpack in Motion', caption: 'Cow-milled full-grain leather built for work, study, and travel.' },
-      { src: 'extracted_assets/urbain_instagram/ig_reel_2_nubuck_backpack.mp4', poster: 'extracted_assets/urbain_instagram/ig_reel_poster_2.jpg', title: 'URBAIN Bagpack Craftsmanship', caption: 'Substantial grain and ergonomic all-day comfort.' }
-    ],
-    'nubuck-backpack': [
-      { src: 'extracted_assets/urbain_instagram/ig_reel_2_nubuck_backpack.mp4', poster: 'extracted_assets/urbain_instagram/ig_reel_poster_2.jpg', title: 'Nubuck Bagpack Close-Up', caption: 'Velvet-buffed top-grain Nubuck leather up close.' },
-      { src: 'extracted_assets/urbain_instagram/ig_reel_6_backpack.mp4', poster: 'extracted_assets/urbain_instagram/ig_photo_3_backpack.jpg', title: 'Everyday Carry Silhouette', caption: 'Spacious 17″ commuter architecture.' }
-    ],
-    'fanny-pack': [
-      { src: 'extracted_assets/urbain_instagram/ig_reel_1_fannypack.mp4', poster: 'extracted_assets/urbain_instagram/ig_photo_6_fannypack.jpg', title: 'Fanny Pack Street Styling', caption: 'Hands-free supple full-grain leather carry.' },
-      { src: 'extracted_assets/urbain_instagram/ig_reel_3_accessories.mp4', poster: 'extracted_assets/urbain_instagram/ig_reel_poster_3.jpg', title: 'URBAIN Small Leather Goods', caption: 'Minimalist accessories crafted for daily movement.' }
-    ],
-    'horizon-clutch': [
-      { src: 'extracted_assets/urbain_instagram/ig_reel_4_horizon_clutch.mp4', poster: 'extracted_assets/urbain_instagram/ig_photo_4_horizon_clutch.jpg', title: 'HORIZON Clutch in Motion', caption: 'Sleek outside, spacious enough for your iPad & essentials.' },
-      { src: 'extracted_assets/urbain_instagram/ig_reel_5_crest_pouch.mp4', poster: 'extracted_assets/urbain_instagram/ig_photo_5_crest_pouch.jpg', title: 'Nubuck Hand-Carry Series', caption: 'Top-grain Nubuck texture and solid brass hardware.' }
-    ],
-    'crest-pouch': [
-      { src: 'extracted_assets/urbain_instagram/ig_reel_5_crest_pouch.mp4', poster: 'extracted_assets/urbain_instagram/ig_photo_5_crest_pouch.jpg', title: 'Crest Pouch Close-Up', caption: 'Top-grain Nubuck hand-carry essential.' },
-      { src: 'extracted_assets/urbain_instagram/ig_reel_4_horizon_clutch.mp4', poster: 'extracted_assets/urbain_instagram/ig_photo_4_horizon_clutch.jpg', title: 'Artisan Nubuck Collection', caption: 'Precision stitching and antiqued brass hardware.' }
-    ],
-    'default_accessories': [
-      { src: 'extracted_assets/urbain_instagram/ig_reel_3_accessories.mp4', poster: 'extracted_assets/urbain_instagram/ig_photo_1_sunglass.jpg', title: 'Artisan Accessories in Motion', caption: 'Small leather goods crafted from full-grain hides.' },
-      { src: 'extracted_assets/urbain_instagram/ig_reel_5_crest_pouch.mp4', poster: 'extracted_assets/urbain_instagram/ig_photo_5_crest_pouch.jpg', title: 'Everyday Carry Craftsmanship', caption: 'Designed for longevity and tactile refinement.' }
-    ],
-    'default_professionals': [
-      { src: 'extracted_assets/video/editorial_feature_17s.mp4', poster: 'extracted_assets/video/editorial_feature_poster.jpg', title: 'Executive Briefcase Film', caption: 'Architectural full-grain leather briefcases engineered for modern leadership.' },
-      { src: 'extracted_assets/video/hero_video_left.mp4', poster: 'extracted_assets/urbain_instagram/ig_photo_2_briefcase.jpg', title: 'The CEO & Professionals Series', caption: 'Handcrafted at our Dhaka atelier for boardroom & travel.' }
-    ]
-  };
-
   // Canonical category groupings across Gent, Muse, Professionals, Bagpack, Accessories
   var GROUP_LISTS = {
     'accessories': ['satchel', 'dopp-kit', 'fanny-pack', 'crest-pouch', 'horizon-clutch', 'sunglass-holder', 'stash'],
@@ -697,8 +649,14 @@
       var isAct = i === idx;
       thumbs[i].classList.toggle('active', isAct);
       thumbs[i].setAttribute('aria-current', isAct ? 'true' : 'false');
-      if (isAct && typeof thumbs[i].scrollIntoView === 'function') {
-        thumbs[i].scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      if (isAct && rail.scrollHeight > rail.clientHeight) {
+        var tTop = thumbs[i].offsetTop;
+        var tBot = tTop + thumbs[i].offsetHeight;
+        if (tTop < rail.scrollTop) {
+          rail.scrollTop = Math.max(0, tTop - 4);
+        } else if (tBot > rail.scrollTop + rail.clientHeight) {
+          rail.scrollTop = tBot - rail.clientHeight + 4;
+        }
       }
     }
   }
@@ -721,15 +679,15 @@
         var cells = grid.querySelectorAll('.pdp-photo-cell');
         if (!cells.length) return;
         if (window.scrollY < 110) {
-          setActiveThumb(0);
+          if (activeThumbIdx !== 0) setActiveThumb(0);
           return;
         }
         var anchorY = window.innerHeight * 0.36;
-        var bestIdx = 0;
+        var bestIdx = -1;
         var bestDist = Infinity;
         for (var i = 0; i < cells.length; i++) {
           var rect = cells[i].getBoundingClientRect();
-          if (rect.bottom < 80) continue;
+          if (rect.bottom < 80 || rect.top > window.innerHeight) continue;
           var center = (rect.top + rect.bottom) * 0.5;
           var dist = Math.abs(center - anchorY);
           if (dist < bestDist - 4) {
@@ -737,7 +695,7 @@
             bestIdx = i;
           }
         }
-        if (bestIdx !== activeThumbIdx) {
+        if (bestIdx >= 0 && bestIdx !== activeThumbIdx) {
           setActiveThumb(bestIdx);
         }
       });
@@ -763,7 +721,7 @@
         cell.id = 'pdp-photo-cell-' + idx;
 
         var img = document.createElement('img');
-        applyResponsiveWebp(img, src, '(max-width: 999px) 100vw, (max-width: 1440px) 55vw, 760px');
+        applyResponsiveWebp(img, src, '(max-width: 999px) 100vw, 58vw');
         img.alt = title + ' — Photo ' + (idx + 1);
         img.loading = idx < 3 ? 'eager' : 'lazy';
         img.decoding = 'async';
@@ -1084,80 +1042,6 @@
     }
   }
 
-  function renderReelsSection(handle, meta) {
-    var sec = document.getElementById('pdp-reels-section');
-    var grid = document.getElementById('pdp-reels-grid');
-    if (!sec || !grid) return;
-
-    var reels = PRODUCT_REELS[handle];
-    if (!reels) {
-      reels = meta.categoryGroup === 'accessories'
-        ? PRODUCT_REELS['default_accessories']
-        : PRODUCT_REELS['default_professionals'];
-    }
-    if (!reels || !reels.length) {
-      sec.style.display = 'none';
-      return;
-    }
-
-    sec.style.display = '';
-    grid.textContent = '';
-
-    reels.forEach(function (r) {
-      var card = document.createElement('div');
-      card.className = 'pdp-reel-card';
-
-      var videoWrap = document.createElement('div');
-      videoWrap.className = 'pdp-reel-video-wrap';
-
-      var vid = document.createElement('video');
-      vid.className = 'pdp-reel-video';
-      vid.src = r.src;
-      if (r.poster) vid.poster = r.poster;
-      vid.autoplay = true;
-      vid.loop = true;
-      vid.muted = true;
-      vid.playsInline = true;
-      vid.setAttribute('playsinline', '');
-      vid.preload = 'metadata';
-
-      var soundBtn = document.createElement('button');
-      soundBtn.type = 'button';
-      soundBtn.className = 'pdp-reel-sound-btn';
-      soundBtn.textContent = 'Muted · Tap for Sound';
-      soundBtn.addEventListener('click', function () {
-        vid.muted = !vid.muted;
-        soundBtn.textContent = vid.muted ? 'Muted · Tap for Sound' : 'Sound On';
-      });
-
-      vid.addEventListener('click', function () {
-        if (vid.paused) vid.play();
-        else vid.pause();
-      });
-
-      videoWrap.appendChild(vid);
-      videoWrap.appendChild(soundBtn);
-
-      var capBox = document.createElement('div');
-      capBox.className = 'pdp-reel-caption-box';
-      var rt = document.createElement('h3');
-      rt.className = 'pdp-reel-title';
-      rt.textContent = r.title;
-      var rc = document.createElement('p');
-      rc.className = 'pdp-reel-caption';
-      rc.textContent = r.caption;
-      capBox.appendChild(rt);
-      capBox.appendChild(rc);
-
-      card.appendChild(videoWrap);
-      card.appendChild(capBox);
-      grid.appendChild(card);
-
-      var p = vid.play();
-      if (p && typeof p.catch === 'function') p.catch(function () {});
-    });
-  }
-
   var RECENTLY_VIEWED_KEY = 'urbain_recently_viewed_handles_v1';
 
   function getRecentlyViewedHandles(excludeHandle) {
@@ -1416,7 +1300,6 @@
     recordRecentlyViewed(activeHandle);
     renderGalleryGrid(activeProduct.images || [], activeProduct.title);
     renderDetailsPanel(activeHandle, activeProduct, meta, variants, colorParam);
-    renderReelsSection(activeHandle, meta);
     renderRelatedTrack(activeHandle, 'related', meta);
     initDragTrack(document.getElementById('pdp-related-track'));
     initAccordions();
