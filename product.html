@@ -290,17 +290,17 @@
       min-width: 0;
     }
 
-    /* First Image Full-Viewport Height Hero, Remaining Images Large Single-Column Stack */
+    /* Repeating Editorial Gallery Rhythm: Full-Width Hero (0, 5, 10...) + Paired 2-Up Rows Matching Hero Width */
     .pdp-photo-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 14px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
       background: #FFFFFF;
     }
     .pdp-photo-cell {
       position: relative;
       width: 100%;
-      aspect-ratio: 1 / 1;
+      aspect-ratio: 4 / 5;
       background: #F3F3F3;
       border-radius: 6px;
       overflow: hidden;
@@ -312,6 +312,11 @@
       height: calc(100dvh - 92px);
       min-height: 580px;
       max-height: 980px;
+    }
+    .pdp-photo-cell--wide {
+      grid-column: 1 / -1;
+      aspect-ratio: 4 / 5;
+      max-height: 860px;
     }
     .pdp-photo-img {
       width: 100%;
@@ -1020,7 +1025,8 @@
         border-radius: 0;
         scroll-snap-align: start;
       }
-      .pdp-photo-cell--hero {
+      .pdp-photo-cell--hero,
+      .pdp-photo-cell--wide {
         height: auto;
         min-height: 0;
         max-height: none;
@@ -1523,7 +1529,7 @@
   <script defer src="urbain_account.js?v=3"></script>
   <script defer src="urbain_cart.js?v=7"></script>
   <script defer src="urbain_gallery_scrub.js?v=9"></script>
-  <script defer src="urbain_product_page.js?v=9"></script>
+  <script defer src="urbain_product_page.js?v=10"></script>
   <script defer src="urbain_csp_events.js?v=1"></script>
 </body>
 </html>

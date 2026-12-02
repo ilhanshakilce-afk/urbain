@@ -717,7 +717,11 @@
     for (var i = 0; i < images.length; i++) {
       (function (src, idx) {
         var cell = document.createElement('div');
-        cell.className = idx === 0 ? 'pdp-photo-cell pdp-photo-cell--hero' : 'pdp-photo-cell';
+        var isRepeatHero = (idx % 5 === 0);
+        var isTrailingSolo = (!isRepeatHero && idx === images.length - 1 && (idx % 5 === 1 || idx % 5 === 3));
+        cell.className = isRepeatHero
+          ? 'pdp-photo-cell pdp-photo-cell--hero'
+          : (isTrailingSolo ? 'pdp-photo-cell pdp-photo-cell--wide' : 'pdp-photo-cell');
         cell.id = 'pdp-photo-cell-' + idx;
 
         var img = document.createElement('img');
