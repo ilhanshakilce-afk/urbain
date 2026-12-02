@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="light">
   <meta http-equiv="X-Content-Type-Options" content="nosniff">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; img-src 'self' https: data: blob:; media-src 'self' https: data: blob:; style-src 'self' 'unsafe-inline' https:; font-src 'self' https: data:; script-src 'self' 'unsafe-inline'; connect-src 'self' https:; base-uri 'self'; object-src 'none';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; img-src 'self' https: data: blob:; media-src 'self' https: data: blob:; style-src 'self' 'unsafe-inline' https:; font-src 'self' https: data:; script-src 'self'; connect-src 'self' https:; base-uri 'self'; object-src 'none';">
   <title>URBAIN — Official Maison | Handcrafted Luxury Leather</title>
   <meta name="description" content="Discover URBAIN. Bespoke leathercraft diffusion maison: handcrafted executive bags, bagpacks, travel luggage, artisan accessories, and runway outerwear in Banani, Dhaka.">
   
@@ -3775,12 +3775,17 @@
       transform: scale(1.02) !important;
     }
     @media (min-width: 1025px) {
-      #new-arrivals .arrival-card-slide,
+      #new-arrivals .arrival-card-slide {
+        flex: 0 0 calc((100% - 3 * 24px) / 4) !important;
+        width: calc((100% - 3 * 24px) / 4) !important;
+        min-width: calc((100% - 3 * 24px) / 4) !important;
+        max-width: calc((100% - 3 * 24px) / 4) !important;
+      }
       #bestsellers-showcase .arrival-card-slide {
-        flex: 0 0 20% !important;
-        width: 20% !important;
-        min-width: 20% !important;
-        max-width: 20% !important;
+        flex: none !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
       }
     }
   </style>
@@ -3817,11 +3822,11 @@
               </div>
               <div class="mega-visuals-col">
                 <a href="bags.html?gender=men" class="mega-card-item">
-                  <img src="extracted_assets/urbain_store/images/backpack/img_01.jpg" alt="Gent Collection" loading="lazy" decoding="async">
+                  <img src="extracted_assets/urbain_store/images/backpack/img_01.jpg" alt="Gent Collection" loading="lazy" decoding="async" width="960" height="1200" srcset="extracted_assets/urbain_store/images/backpack/img_01-640w.webp 640w, extracted_assets/urbain_store/images/backpack/img_01.webp 960w" sizes="(max-width: 768px) 100vw, 50vw">
                   <span class="mega-card-pill pill-light">GENT</span>
                 </a>
                 <a href="accessories.html" class="mega-card-item">
-                  <img src="extracted_assets/urbain_store/images/sunglass-holder/img_03.jpg" alt="Accessories" loading="lazy" decoding="async">
+                  <img src="extracted_assets/urbain_store/images/sunglass-holder/img_03.jpg" alt="Accessories" loading="lazy" decoding="async" width="960" height="1200" srcset="extracted_assets/urbain_store/images/sunglass-holder/img_03-640w.webp 640w, extracted_assets/urbain_store/images/sunglass-holder/img_03.webp 960w" sizes="(max-width: 768px) 100vw, 50vw">
                   <span class="mega-card-pill pill-light">ACCESSORIES</span>
                 </a>
               </div>
@@ -3843,11 +3848,11 @@
               </div>
               <div class="mega-visuals-col">
                 <a href="women.html" class="mega-card-item">
-                  <img src="extracted_assets/urbain_store/images/victoria/img_02.jpg" alt="Muse Collection" loading="lazy" decoding="async">
+                  <img src="extracted_assets/urbain_store/images/victoria/img_02.jpg" alt="Muse Collection" loading="lazy" decoding="async" width="959" height="1200" srcset="extracted_assets/urbain_store/images/victoria/img_02-640w.webp 640w, extracted_assets/urbain_store/images/victoria/img_02.webp 959w" sizes="(max-width: 768px) 100vw, 50vw">
                   <span class="mega-card-pill pill-light">MUSE</span>
                 </a>
                 <a href="accessories.html" class="mega-card-item">
-                  <img src="extracted_assets/urbain_store/images/sunglass-holder/img_03.jpg" alt="Accessories" loading="lazy" decoding="async">
+                  <img src="extracted_assets/urbain_store/images/sunglass-holder/img_03.jpg" alt="Accessories" loading="lazy" decoding="async" width="960" height="1200" srcset="extracted_assets/urbain_store/images/sunglass-holder/img_03-640w.webp 640w, extracted_assets/urbain_store/images/sunglass-holder/img_03.webp 960w" sizes="(max-width: 768px) 100vw, 50vw">
                   <span class="mega-card-pill pill-light">ACCESSORIES</span>
                 </a>
               </div>
@@ -3869,11 +3874,11 @@
               </div>
               <div class="mega-visuals-col">
                 <a href="professionals.html?gender=men" class="mega-card-item">
-                  <img src="extracted_assets/urbain_store/images/urban-exclusive/img_01.jpg" alt="Gent Professionals" loading="lazy" decoding="async">
+                  <img src="extracted_assets/urbain_store/images/urban-exclusive/img_01.jpg" alt="Gent Professionals" loading="lazy" decoding="async" width="960" height="1200" srcset="extracted_assets/urbain_store/images/urban-exclusive/img_01-640w.webp 640w, extracted_assets/urbain_store/images/urban-exclusive/img_01.webp 960w" sizes="(max-width: 768px) 100vw, 50vw">
                   <span class="mega-card-pill pill-light">FOR GENT</span>
                 </a>
                 <a href="professionals.html?gender=women" class="mega-card-item">
-                  <img src="extracted_assets/urbain_store/images/victoria/img_01.jpg" alt="Muse Professionals" loading="lazy" decoding="async">
+                  <img src="extracted_assets/urbain_store/images/victoria/img_01.jpg" alt="Muse Professionals" loading="lazy" decoding="async" width="960" height="1200" srcset="extracted_assets/urbain_store/images/victoria/img_01-640w.webp 640w, extracted_assets/urbain_store/images/victoria/img_01.webp 960w" sizes="(max-width: 768px) 100vw, 50vw">
                   <span class="mega-card-pill pill-light">FOR MUSE</span>
                 </a>
               </div>
@@ -3898,11 +3903,11 @@
               </div>
               <div class="mega-visuals-col">
                 <a href="backpacks.html?gender=men" class="mega-card-item">
-                  <img src="extracted_assets/products_hd/backpack_black.jpg" alt="Gent Bagpacks" loading="lazy" decoding="async">
+                  <img src="extracted_assets/products_hd/backpack_black.jpg" alt="Gent Bagpacks" loading="lazy" decoding="async" width="1440" height="1800" srcset="extracted_assets/products_hd/backpack_black-640w.webp 640w, extracted_assets/products_hd/backpack_black.webp 1440w" sizes="(max-width: 768px) 100vw, 50vw">
                   <span class="mega-card-pill pill-light">FOR GENT</span>
                 </a>
                 <a href="backpacks.html?gender=women" class="mega-card-item">
-                  <img src="extracted_assets/products_hd/amara_cognac.jpg" alt="Muse Bagpacks" loading="lazy" decoding="async">
+                  <img src="extracted_assets/products_hd/amara_cognac.jpg" alt="Muse Bagpacks" loading="lazy" decoding="async" width="1440" height="1800" srcset="extracted_assets/products_hd/amara_cognac-640w.webp 640w, extracted_assets/products_hd/amara_cognac.webp 1440w" sizes="(max-width: 768px) 100vw, 50vw">
                   <span class="mega-card-pill pill-light">FOR MUSE</span>
                 </a>
               </div>
@@ -3931,8 +3936,9 @@
           <a href="#search" class="util-icon-btn" title="Search" data-u-click="toggleSearchModal" data-u-arg="true" data-u-prevent="1" aria-label="Search">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
           </a>
-          <a href="#account" class="util-icon-btn" title="Account Concierge" data-u-click="toggleConciergeDrawer" data-u-arg="true" data-u-prevent="1" aria-label="Account Concierge">
+          <a href="#account" class="util-icon-btn util-signin-btn" title="Sign In / My Account" data-u-click="openAccountModal" data-u-prevent="1" aria-label="Sign In">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            <span class="util-signin-label">Sign In</span>
           </a>
           <a href="#cart" class="util-icon-btn util-cart-badge" title="Shopping Bag" data-u-click="toggleCartDrawer" data-u-arg="true" data-u-prevent="1" aria-label="Shopping Bag">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
@@ -3974,42 +3980,11 @@
       <div class="hero-center-content" id="hero-center-brand">
         <h1 class="sr-only">URBAIN Official Maison — Handcrafted Luxury Leather Goods</h1>
         <div class="hero-wordmark-wrap">
-          <img src="extracted_assets/urbain_wordmark_hero.png" alt="URBAIN" class="hero-wordmark-img" fetchpriority="high" decoding="sync">
+          <img src="extracted_assets/urbain_wordmark_hero.png" alt="URBAIN" class="hero-wordmark-img" fetchpriority="high" decoding="sync" width="1182" height="214">
         </div>
         <a href="#shop-by-collection" class="hero-cta-btn">Shop now</a>
       </div>
     </section>
-
-    <!-- Continuous Luxury Scrolling Marquee Ticker (Exact Match with urbain.com.bd) -->
-    <div class="luxury-marquee-bar" aria-label="Brand Philosophy Marquee">
-      <div class="marquee-track">
-        <div class="marquee-content">
-          <span>A world of timeless designs that honor the people who make them &amp; the places they’re made.</span>
-          <span class="marquee-sep">✦</span>
-          <span>URBAIN MAISON DHAKA</span>
-          <span class="marquee-sep">✦</span>
-          <span>HAUTE ATELIER CRAFTSMANSHIP</span>
-          <span class="marquee-sep">✦</span>
-          <span>DRUM-DYED FULL-GRAIN PULL-UP LEATHER</span>
-          <span class="marquee-sep">✦</span>
-          <span>BANANI FLAGSHIP SALON</span>
-          <span class="marquee-sep">✦</span>
-        </div>
-        <div class="marquee-content" aria-hidden="true">
-          <span>A world of timeless designs that honor the people who make them &amp; the places they’re made.</span>
-          <span class="marquee-sep">✦</span>
-          <span>URBAIN MAISON DHAKA</span>
-          <span class="marquee-sep">✦</span>
-          <span>HAUTE ATELIER CRAFTSMANSHIP</span>
-          <span class="marquee-sep">✦</span>
-          <span>DRUM-DYED FULL-GRAIN PULL-UP LEATHER</span>
-          <span class="marquee-sep">✦</span>
-          <span>BANANI FLAGSHIP SALON</span>
-          <span class="marquee-sep">✦</span>
-        </div>
-      </div>
-    </div>
-
 
     <!-- =====================================================================
          3. SECTION: SHOP BY COLLECTION (3 EQUAL CARDS FROM URBAIN.COM.BD)
@@ -4025,7 +4000,7 @@
           <!-- Card 1: PROFESSIONAL -->
           <a href="professionals.html" class="collection-card-item">
             <div class="collection-img-wrap">
-              <img src="extracted_assets/collections/col_professional.png" alt="PROFESSIONAL" class="collection-img" loading="lazy" decoding="async">
+              <img src="extracted_assets/collections/col_professional.png" alt="PROFESSIONAL" class="collection-img" loading="lazy" decoding="async" width="1023" height="1537" srcset="extracted_assets/collections/col_professional-640w.webp 640w, extracted_assets/collections/col_professional.webp 1023w" sizes="(max-width: 768px) 100vw, 50vw">
             </div>
             <span class="collection-badge-tag">PROFESSIONAL</span>
           </a>
@@ -4033,7 +4008,7 @@
           <!-- Card 2: BACKPACK -->
           <a href="backpacks.html" class="collection-card-item">
             <div class="collection-img-wrap">
-              <img src="extracted_assets/urbain_instagram/ig_photo_3_backpack.jpg" alt="BAGPACK" class="collection-img" loading="lazy" decoding="async">
+              <img src="extracted_assets/urbain_instagram/ig_photo_3_backpack.jpg" alt="BAGPACK" class="collection-img" loading="lazy" decoding="async" width="1440" height="1800" srcset="extracted_assets/urbain_instagram/ig_photo_3_backpack-640w.webp 640w, extracted_assets/urbain_instagram/ig_photo_3_backpack.webp 1440w" sizes="(max-width: 768px) 100vw, 50vw">
             </div>
             <span class="collection-badge-tag">BAGPACK</span>
           </a>
@@ -4041,7 +4016,7 @@
           <!-- Card 3: ACCESSORIES -->
           <a href="accessories.html" class="collection-card-item">
             <div class="collection-img-wrap">
-              <img src="extracted_assets/collections/col_accessories.jpg" alt="ACCESSORIES" class="collection-img" loading="lazy" decoding="async">
+              <img src="extracted_assets/collections/col_accessories.jpg" alt="ACCESSORIES" class="collection-img" loading="lazy" decoding="async" width="1440" height="1800" srcset="extracted_assets/collections/col_accessories-640w.webp 640w, extracted_assets/collections/col_accessories.webp 1440w" sizes="(max-width: 768px) 100vw, 50vw">
             </div>
             <span class="collection-badge-tag">ACCESSORIES</span>
           </a>
@@ -4069,6 +4044,14 @@
       <!-- Section Title Matching urbain.com.bd -->
       <div class="arrivals-header-bar">
         <h2 class="arrivals-heading">New Arrivals</h2>
+        <div class="arrivals-slider-arrows">
+          <button type="button" class="carousel-arrow-btn" data-u-click="slideArrivals" data-u-arg="-1" aria-label="Previous new arrivals" title="Previous">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <button type="button" class="carousel-arrow-btn" data-u-click="slideArrivals" data-u-arg="1" aria-label="Next new arrivals" title="Next">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </div>
       </div>
 
       <!-- Edge-to-Edge Product Track -->
@@ -4084,7 +4067,7 @@
                    class="arrival-slide-img" 
                    data-c1="extracted_assets/urbain_store/images/amara/img_01.jpg" 
                    data-c2="extracted_assets/urbain_store/images/amara/img_02.jpg"
-                   width="360" height="450" loading="eager" decoding="async">
+                   width="360" height="450" loading="eager" decoding="async" srcset="extracted_assets/urbain_store/images/amara/img_02-640w.webp 640w, extracted_assets/urbain_store/images/amara/img_02.webp 960w" sizes="(max-width: 768px) 100vw, 50vw">
             </div>
             <div class="arrival-slide-info">
               <h3 class="arrival-slide-title" data-u-click="openProductModal" data-u-arg="amara">Amara</h3>
@@ -4105,7 +4088,7 @@
                    class="arrival-slide-img" 
                    data-c1="extracted_assets/urbain_store/images/backpack/img_01.jpg" 
                    data-c2="extracted_assets/urbain_store/images/backpack/img_02.jpg"
-                   width="360" height="450" loading="eager" decoding="async">
+                   width="360" height="450" loading="eager" decoding="async" srcset="extracted_assets/urbain_store/images/backpack/img_01-640w.webp 640w, extracted_assets/urbain_store/images/backpack/img_01.webp 960w" sizes="(max-width: 768px) 100vw, 50vw">
             </div>
             <div class="arrival-slide-info">
               <h3 class="arrival-slide-title" data-u-click="openProductModal" data-u-arg="backpack">Bagpack</h3>
@@ -4126,7 +4109,7 @@
                    class="arrival-slide-img" 
                    data-c1="extracted_assets/urbain_store/images/belle/img_01.jpg" 
                    data-c2="extracted_assets/urbain_store/images/belle/img_02.jpg"
-                   width="360" height="450" loading="eager" decoding="async">
+                   width="360" height="450" loading="eager" decoding="async" srcset="extracted_assets/urbain_store/images/belle/img_01-640w.webp 640w, extracted_assets/urbain_store/images/belle/img_01.webp 960w" sizes="(max-width: 768px) 100vw, 50vw">
             </div>
             <div class="arrival-slide-info">
               <h3 class="arrival-slide-title" data-u-click="openProductModal" data-u-arg="belle">Belle</h3>
@@ -4138,7 +4121,29 @@
             </div>
           </div>
 
-          <!-- 4. Ceo -->
+          <!-- 4. Victoria -->
+          <div class="arrival-card-slide" data-product="victoria">
+            <div class="arrival-slide-img-frame" data-u-click="openProductModal" data-u-arg="victoria">
+              <span class="arrival-slide-badge badge-sold-out">SOLD OUT</span>
+              <img src="extracted_assets/urbain_store/images/victoria/img_01.jpg" 
+                   id="img-victoria" 
+                   alt="Victoria" 
+                   class="arrival-slide-img" 
+                   data-c1="extracted_assets/urbain_store/images/victoria/img_01.jpg" 
+                   data-c2="extracted_assets/urbain_store/images/victoria/img_02.jpg"
+                   width="360" height="450" loading="eager" decoding="async" srcset="extracted_assets/urbain_store/images/victoria/img_01-640w.webp 640w, extracted_assets/urbain_store/images/victoria/img_01.webp 960w" sizes="(max-width: 768px) 100vw, 50vw">
+            </div>
+            <div class="arrival-slide-info">
+              <h3 class="arrival-slide-title" data-u-click="openProductModal" data-u-arg="victoria">Victoria</h3>
+              <span class="arrival-slide-price">Tk 2,790.00 BDT</span>
+              <div class="arrival-swatches-row">
+                <button type="button" class="swatch-dot-btn active" style="background:#1C1D1F;" title="Pure Black" data-u-click="switchProductDualColor" data-u-arg="victoria" data-u-arg2="1" data-u-stop="1"></button>
+                <button type="button" class="swatch-dot-btn" style="background:#581825;" title="Burgundy Wine" data-u-click="switchProductDualColor" data-u-arg="victoria" data-u-arg2="2" data-u-stop="1"></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5. Ceo -->
           <div class="arrival-card-slide" data-product="ceo">
             <div class="arrival-slide-img-frame" data-u-click="openProductModal" data-u-arg="ceo">
               <img src="extracted_assets/urbain_store/images/ceo/img_01.jpg" 
@@ -4147,7 +4152,7 @@
                    class="arrival-slide-img" 
                    data-c1="extracted_assets/urbain_store/images/ceo/img_01.jpg" 
                    data-c2="extracted_assets/urbain_store/images/ceo/img_02.jpg"
-                   width="360" height="450" loading="eager" decoding="async">
+                   width="360" height="450" loading="lazy" decoding="async" srcset="extracted_assets/urbain_store/images/ceo/img_01-640w.webp 640w, extracted_assets/urbain_store/images/ceo/img_01.webp 960w" sizes="(max-width: 768px) 100vw, 50vw">
             </div>
             <div class="arrival-slide-info">
               <h3 class="arrival-slide-title" data-u-click="openProductModal" data-u-arg="ceo">Ceo</h3>
@@ -4169,7 +4174,7 @@
                    class="arrival-slide-img" 
                    data-c1="extracted_assets/urbain_store/images/dopp-kit/img_01.jpg" 
                    data-c2="extracted_assets/urbain_store/images/dopp-kit/img_02.jpg"
-                   width="360" height="450" loading="eager" decoding="async">
+                   width="360" height="450" loading="eager" decoding="async" srcset="extracted_assets/urbain_store/images/dopp-kit/img_01-640w.webp 640w, extracted_assets/urbain_store/images/dopp-kit/img_01.webp 960w" sizes="(max-width: 768px) 100vw, 50vw">
             </div>
             <div class="arrival-slide-info">
               <h3 class="arrival-slide-title" data-u-click="openProductModal" data-u-arg="doppkit">Dopp Kit</h3>
@@ -4190,7 +4195,7 @@
                    class="arrival-slide-img" 
                    data-c1="extracted_assets/urbain_store/images/executive/img_01.jpg" 
                    data-c2="extracted_assets/urbain_store/images/executive/img_02.jpg"
-                   width="360" height="450" loading="lazy" decoding="async">
+                   width="360" height="450" loading="lazy" decoding="async" srcset="extracted_assets/urbain_store/images/executive/img_01-640w.webp 640w, extracted_assets/urbain_store/images/executive/img_01.webp 959w" sizes="(max-width: 768px) 100vw, 50vw">
             </div>
             <div class="arrival-slide-info">
               <h3 class="arrival-slide-title" data-u-click="openProductModal" data-u-arg="executive">Executive</h3>
@@ -4211,7 +4216,7 @@
                    class="arrival-slide-img" 
                    data-c1="extracted_assets/urbain_store/images/fanny-pack/img_01.jpg" 
                    data-c2="extracted_assets/urbain_store/images/fanny-pack/img_02.jpg"
-                   width="360" height="450" loading="lazy" decoding="async">
+                   width="360" height="450" loading="lazy" decoding="async" srcset="extracted_assets/urbain_store/images/fanny-pack/img_01-640w.webp 640w, extracted_assets/urbain_store/images/fanny-pack/img_01.webp 1200w" sizes="(max-width: 768px) 100vw, 50vw">
             </div>
             <div class="arrival-slide-info">
               <h3 class="arrival-slide-title" data-u-click="openProductModal" data-u-arg="fannypack">Fanny Pack</h3>
@@ -4232,7 +4237,7 @@
                    class="arrival-slide-img" 
                    data-c1="extracted_assets/urbain_store/images/metro/img_01.jpg" 
                    data-c2="extracted_assets/urbain_store/images/metro/img_02.jpg"
-                   width="360" height="450" loading="lazy" decoding="async">
+                   width="360" height="450" loading="lazy" decoding="async" srcset="extracted_assets/urbain_store/images/metro/img_01-640w.webp 640w, extracted_assets/urbain_store/images/metro/img_01.webp 960w" sizes="(max-width: 768px) 100vw, 50vw">
             </div>
             <div class="arrival-slide-info">
               <h3 class="arrival-slide-title" data-u-click="openProductModal" data-u-arg="metro">Metro</h3>
@@ -4253,7 +4258,7 @@
                    class="arrival-slide-img" 
                    data-c1="extracted_assets/urbain_store/images/metro-vault/img_01.jpg" 
                    data-c2="extracted_assets/urbain_store/images/metro-vault/img_02.jpg"
-                   width="360" height="450" loading="lazy" decoding="async">
+                   width="360" height="450" loading="lazy" decoding="async" srcset="extracted_assets/urbain_store/images/metro-vault/img_01-640w.webp 640w, extracted_assets/urbain_store/images/metro-vault/img_01.webp 960w" sizes="(max-width: 768px) 100vw, 50vw">
             </div>
             <div class="arrival-slide-info">
               <h3 class="arrival-slide-title" data-u-click="openProductModal" data-u-arg="metrovault">Metro Vault</h3>
@@ -4274,7 +4279,7 @@
                    class="arrival-slide-img" 
                    data-c1="extracted_assets/urbain_store/images/satchel/img_01.jpg" 
                    data-c2="extracted_assets/urbain_store/images/satchel/img_02.jpg"
-                   width="360" height="450" loading="lazy" decoding="async">
+                   width="360" height="450" loading="lazy" decoding="async" srcset="extracted_assets/urbain_store/images/satchel/img_01-640w.webp 640w, extracted_assets/urbain_store/images/satchel/img_01.webp 960w" sizes="(max-width: 768px) 100vw, 50vw">
             </div>
             <div class="arrival-slide-info">
               <h3 class="arrival-slide-title" data-u-click="openProductModal" data-u-arg="satchel">Satchel</h3>
@@ -4294,7 +4299,7 @@
                    class="arrival-slide-img" 
                    data-c1="extracted_assets/urbain_store/images/stash/img_01.jpg" 
                    data-c2="extracted_assets/urbain_store/images/stash/img_02.jpg"
-                   width="360" height="450" loading="lazy" decoding="async">
+                   width="360" height="450" loading="lazy" decoding="async" srcset="extracted_assets/urbain_store/images/stash/img_01-640w.webp 640w, extracted_assets/urbain_store/images/stash/img_01.webp 960w" sizes="(max-width: 768px) 100vw, 50vw">
             </div>
             <div class="arrival-slide-info">
               <h3 class="arrival-slide-title" data-u-click="openProductModal" data-u-arg="stash">Stash</h3>
@@ -4315,7 +4320,7 @@
                    class="arrival-slide-img" 
                    data-c1="extracted_assets/urbain_store/images/sunglass-holder/img_01.jpg" 
                    data-c2="extracted_assets/urbain_store/images/sunglass-holder/img_02.jpg"
-                   width="360" height="450" loading="lazy" decoding="async">
+                   width="360" height="450" loading="lazy" decoding="async" srcset="extracted_assets/urbain_store/images/sunglass-holder/img_01-640w.webp 640w, extracted_assets/urbain_store/images/sunglass-holder/img_01.webp 960w" sizes="(max-width: 768px) 100vw, 50vw">
             </div>
             <div class="arrival-slide-info">
               <h3 class="arrival-slide-title" data-u-click="openProductModal" data-u-arg="sunglass">Sunglass Holder</h3>
@@ -4336,7 +4341,7 @@
                    class="arrival-slide-img" 
                    data-c1="extracted_assets/urbain_store/images/urban-exclusive/img_01.jpg" 
                    data-c2="extracted_assets/urbain_store/images/urban-exclusive/img_02.jpg"
-                   width="360" height="450" loading="lazy" decoding="async">
+                   width="360" height="450" loading="lazy" decoding="async" srcset="extracted_assets/urbain_store/images/urban-exclusive/img_01-640w.webp 640w, extracted_assets/urbain_store/images/urban-exclusive/img_01.webp 960w" sizes="(max-width: 768px) 100vw, 50vw">
             </div>
             <div class="arrival-slide-info">
               <h3 class="arrival-slide-title" data-u-click="openProductModal" data-u-arg="urbanexclusive">Urban Exclusive</h3>
@@ -4357,7 +4362,7 @@
                    class="arrival-slide-img" 
                    data-c1="extracted_assets/urbain_store/images/velora/img_01.jpg" 
                    data-c2="extracted_assets/urbain_store/images/velora/img_02.jpg"
-                   width="360" height="450" loading="lazy" decoding="async">
+                   width="360" height="450" loading="lazy" decoding="async" srcset="extracted_assets/urbain_store/images/velora/img_01-640w.webp 640w, extracted_assets/urbain_store/images/velora/img_01.webp 981w" sizes="(max-width: 768px) 100vw, 50vw">
             </div>
             <div class="arrival-slide-info">
               <h3 class="arrival-slide-title" data-u-click="openProductModal" data-u-arg="velora">Velora</h3>
@@ -4365,28 +4370,6 @@
               <div class="arrival-swatches-row">
                 <button type="button" class="swatch-dot-btn active" style="background:#A8754F;" title="Tuscan Tan" data-u-click="switchProductDualColor" data-u-arg="velora" data-u-arg2="1" data-u-stop="1"></button>
                 <button type="button" class="swatch-dot-btn" style="background:#1C1D1F;" title="Blackout" data-u-click="switchProductDualColor" data-u-arg="velora" data-u-arg2="2" data-u-stop="1"></button>
-              </div>
-            </div>
-          </div>
-
-          <!-- 15. Victoria -->
-          <div class="arrival-card-slide" data-product="victoria">
-            <div class="arrival-slide-img-frame" data-u-click="openProductModal" data-u-arg="victoria">
-              <span class="arrival-slide-badge badge-sold-out">SOLD OUT</span>
-              <img src="extracted_assets/urbain_store/images/victoria/img_01.jpg" 
-                   id="img-victoria" 
-                   alt="Victoria" 
-                   class="arrival-slide-img" 
-                   data-c1="extracted_assets/urbain_store/images/victoria/img_01.jpg" 
-                   data-c2="extracted_assets/urbain_store/images/victoria/img_02.jpg"
-                   width="360" height="450" loading="lazy" decoding="async">
-            </div>
-            <div class="arrival-slide-info">
-              <h3 class="arrival-slide-title" data-u-click="openProductModal" data-u-arg="victoria">Victoria</h3>
-              <span class="arrival-slide-price">Tk 2,790.00 BDT</span>
-              <div class="arrival-swatches-row">
-                <button type="button" class="swatch-dot-btn active" style="background:#1C1D1F;" title="Pure Black" data-u-click="switchProductDualColor" data-u-arg="victoria" data-u-arg2="1" data-u-stop="1"></button>
-                <button type="button" class="swatch-dot-btn" style="background:#581825;" title="Burgundy Wine" data-u-click="switchProductDualColor" data-u-arg="victoria" data-u-arg2="2" data-u-stop="1"></button>
               </div>
             </div>
           </div>
@@ -4400,7 +4383,7 @@
                    class="arrival-slide-img" 
                    data-c1="extracted_assets/urbain_store/images/crest-pouch/img_01.jpg" 
                    data-c2="extracted_assets/urbain_store/images/crest-pouch/img_02.jpg"
-                   width="360" height="450" loading="lazy" decoding="async">
+                   width="360" height="450" loading="lazy" decoding="async" srcset="extracted_assets/urbain_store/images/crest-pouch/img_01-640w.webp 640w, extracted_assets/urbain_store/images/crest-pouch/img_01.webp 1200w" sizes="(max-width: 768px) 100vw, 50vw">
             </div>
             <div class="arrival-slide-info">
               <h3 class="arrival-slide-title" data-u-click="openProductModal" data-u-arg="crestpouch">Crest Pouch</h3>
@@ -4469,7 +4452,7 @@
                    class="arrival-slide-img"
                    data-c1="extracted_assets/urbain_store/images/backpack/img_01.jpg"
                    data-c2="extracted_assets/urbain_store/images/backpack/img_02.jpg"
-                   width="360" height="450" loading="lazy" decoding="async">
+                   width="360" height="450" loading="lazy" decoding="async" srcset="extracted_assets/urbain_store/images/backpack/img_01-640w.webp 640w, extracted_assets/urbain_store/images/backpack/img_01.webp 960w" sizes="(max-width: 768px) 100vw, 50vw">
             </div>
             <div class="arrival-slide-info">
               <h3 class="arrival-slide-title" data-u-click="openProductModal" data-u-arg="backpack">Bagpack</h3>
@@ -4490,7 +4473,7 @@
                    class="arrival-slide-img"
                    data-c1="extracted_assets/urbain_store/images/urban-exclusive/img_01.jpg"
                    data-c2="extracted_assets/urbain_store/images/urban-exclusive/img_02.jpg"
-                   width="360" height="450" loading="lazy" decoding="async">
+                   width="360" height="450" loading="lazy" decoding="async" srcset="extracted_assets/urbain_store/images/urban-exclusive/img_01-640w.webp 640w, extracted_assets/urbain_store/images/urban-exclusive/img_01.webp 960w" sizes="(max-width: 768px) 100vw, 50vw">
             </div>
             <div class="arrival-slide-info">
               <h3 class="arrival-slide-title" data-u-click="openProductModal" data-u-arg="urbanexclusive">Urban Exclusive</h3>
@@ -4511,7 +4494,7 @@
                    class="arrival-slide-img"
                    data-c1="extracted_assets/urbain_store/images/dopp-kit/img_01.jpg"
                    data-c2="extracted_assets/urbain_store/images/dopp-kit/img_02.jpg"
-                   width="360" height="450" loading="lazy" decoding="async">
+                   width="360" height="450" loading="lazy" decoding="async" srcset="extracted_assets/urbain_store/images/dopp-kit/img_01-640w.webp 640w, extracted_assets/urbain_store/images/dopp-kit/img_01.webp 960w" sizes="(max-width: 768px) 100vw, 50vw">
             </div>
             <div class="arrival-slide-info">
               <h3 class="arrival-slide-title" data-u-click="openProductModal" data-u-arg="doppkit">Dopp Kit</h3>
@@ -4532,7 +4515,7 @@
                    class="arrival-slide-img"
                    data-c1="extracted_assets/urbain_store/images/velora/img_01.jpg"
                    data-c2="extracted_assets/urbain_store/images/velora/img_02.jpg"
-                   width="360" height="450" loading="lazy" decoding="async">
+                   width="360" height="450" loading="lazy" decoding="async" srcset="extracted_assets/urbain_store/images/velora/img_01-640w.webp 640w, extracted_assets/urbain_store/images/velora/img_01.webp 981w" sizes="(max-width: 768px) 100vw, 50vw">
             </div>
             <div class="arrival-slide-info">
               <h3 class="arrival-slide-title" data-u-click="openProductModal" data-u-arg="velora">Velora</h3>
@@ -4540,27 +4523,6 @@
               <div class="arrival-swatches-row">
                 <button type="button" class="swatch-dot-btn active" style="background:#A8754F;" title="Tuscan Tan" data-u-click="switchProductDualColor" data-u-arg="bs-velora" data-u-arg2="1" data-u-stop="1"></button>
                 <button type="button" class="swatch-dot-btn" style="background:#1C1D1F;" title="Blackout" data-u-click="switchProductDualColor" data-u-arg="bs-velora" data-u-arg2="2" data-u-stop="1"></button>
-              </div>
-            </div>
-          </div>
-
-          <!-- 5. Fanny Pack -->
-          <div class="arrival-card-slide" data-product="fannypack">
-            <div class="arrival-slide-img-frame" data-u-click="openProductModal" data-u-arg="fannypack">
-              <img src="extracted_assets/urbain_store/images/fanny-pack/img_01.jpg"
-                   id="img-bs-fannypack"
-                   alt="Fanny Pack"
-                   class="arrival-slide-img"
-                   data-c1="extracted_assets/urbain_store/images/fanny-pack/img_01.jpg"
-                   data-c2="extracted_assets/urbain_store/images/fanny-pack/img_02.jpg"
-                   width="360" height="450" loading="lazy" decoding="async">
-            </div>
-            <div class="arrival-slide-info">
-              <h3 class="arrival-slide-title" data-u-click="openProductModal" data-u-arg="fannypack">Fanny Pack</h3>
-              <span class="arrival-slide-price">Tk 1,690.00 BDT</span>
-              <div class="arrival-swatches-row">
-                <button type="button" class="swatch-dot-btn active" style="background:#825134;" title="Saddle Brown" data-u-click="switchProductDualColor" data-u-arg="bs-fannypack" data-u-arg2="1" data-u-stop="1"></button>
-                <button type="button" class="swatch-dot-btn" style="background:#1C1D1F;" title="Espresso" data-u-click="switchProductDualColor" data-u-arg="bs-fannypack" data-u-arg2="2" data-u-stop="1"></button>
               </div>
             </div>
           </div>
@@ -4591,89 +4553,11 @@
         </p>
       </div>
 
-      <!-- 12 ITEMS TOTAL: 6 PHOTOS (ROW 1) + 6 REELS (ROW 2) -->
+      <!-- 4 CURATED REELS ROW (Clean 4-Column Gallery) -->
       <div class="ig-grid-row-6">
-        <!-- ==================== ROW 1: 6 PHOTOS ==================== -->
-        <!-- Tile 1: Sunglass Holder (Photo) -->
-        <a href="https://www.instagram.com/p/DcOHaAaksOq/" target="_blank" rel="noopener noreferrer" class="ig-card-item" title="Sunglass Holder">
-          <img src="extracted_assets/urbain_instagram/ig_photo_1_sunglass.jpg" alt="Sunglass Holder" loading="lazy" decoding="async">
-          <div class="ig-card-overlay">
-            <span class="ig-product-name">Sunglass Holder</span>
-            <span class="ig-card-link-hint">View on Instagram ↗</span>
-          </div>
-        </a>
-
-        <!-- Tile 2: Executive Briefcase (Photo) -->
-        <a href="https://www.instagram.com/p/DbVc0MMEk6n/" target="_blank" rel="noopener noreferrer" class="ig-card-item" title="Executive Briefcase">
-          <img src="extracted_assets/urbain_instagram/ig_photo_2_briefcase.jpg" alt="Executive Briefcase" loading="lazy" decoding="async">
-          <div class="ig-card-overlay">
-            <span class="ig-product-name">Executive Briefcase</span>
-            <span class="ig-card-link-hint">View on Instagram ↗</span>
-          </div>
-        </a>
-
-        <!-- Tile 3: Artisan Leather Backpack (Photo) -->
-        <a href="https://www.instagram.com/p/DbDtjgwEl8k/" target="_blank" rel="noopener noreferrer" class="ig-card-item" title="Artisan Bagpack">
-          <img src="extracted_assets/urbain_instagram/ig_photo_3_backpack.jpg" alt="Artisan Bagpack" loading="lazy" decoding="async">
-          <div class="ig-card-overlay">
-            <span class="ig-product-name">Artisan Bagpack</span>
-            <span class="ig-card-link-hint">View on Instagram ↗</span>
-          </div>
-        </a>
-
-        <!-- Tile 4: Horizon Clutch (Photo) -->
-        <a href="https://www.instagram.com/p/DVDrRwLkjeJ/" target="_blank" rel="noopener noreferrer" class="ig-card-item" title="Horizon Clutch">
-          <img src="extracted_assets/urbain_instagram/ig_photo_4_horizon_clutch.jpg" alt="Horizon Clutch" loading="lazy" decoding="async">
-          <div class="ig-card-overlay">
-            <span class="ig-product-name">Horizon Clutch</span>
-            <span class="ig-card-link-hint">View on Instagram ↗</span>
-          </div>
-        </a>
-
-        <!-- Tile 5: Crest Pouch (Photo) -->
-        <a href="https://www.instagram.com/p/Da-LU3MEh28/" target="_blank" rel="noopener noreferrer" class="ig-card-item" title="Crest Pouch">
-          <img src="extracted_assets/urbain_instagram/ig_photo_5_crest_pouch.jpg" alt="Crest Pouch" loading="lazy" decoding="async">
-          <div class="ig-card-overlay">
-            <span class="ig-product-name">Crest Pouch</span>
-            <span class="ig-card-link-hint">View on Instagram ↗</span>
-          </div>
-        </a>
-
-        <!-- Tile 6: Blue Dopp Kit & Model (Photo) -->
-        <a href="https://www.instagram.com/p/DGW6U88kS8t/" target="_blank" rel="noopener noreferrer" class="ig-card-item" title="Travel Dopp Kit">
-          <img src="extracted_assets/urbain_instagram/ig_photo_6_fannypack.jpg" alt="Travel Dopp Kit" loading="lazy" decoding="async">
-          <div class="ig-card-overlay">
-            <span class="ig-product-name">Travel Dopp Kit</span>
-            <span class="ig-card-link-hint">View on Instagram ↗</span>
-          </div>
-        </a>
-
-        <!-- ==================== ROW 2: 6 REELS (CONTINUOUS PLAYING) ==================== -->
-        <!-- Tile 7: Velora / Amara Bagpack Reel -->
-        <a href="https://www.instagram.com/reel/DOa3QeDja7n/" target="_blank" rel="noopener noreferrer" class="ig-card-item" title="Velora Bagpack Reel">
-          <video autoplay loop muted playsinline preload="metadata" poster="extracted_assets/urbain_instagram/ig_reel_poster_amara.jpg">
-            <source src="extracted_assets/urbain_instagram/ig_reel_amara_velora.mp4" type="video/mp4">
-          </video>
-          <div class="ig-card-overlay">
-            <span class="ig-product-name">Velora Bagpack Reel</span>
-            <span class="ig-card-link-hint">View on Instagram ↗</span>
-          </div>
-        </a>
-
-        <!-- Tile 8: Victoria / Belle Atelier Reel -->
-        <a href="https://www.instagram.com/reel/DHgK3C5JG76/" target="_blank" rel="noopener noreferrer" class="ig-card-item" title="Victoria Atelier Reel">
-          <video autoplay loop muted playsinline preload="metadata" poster="extracted_assets/urbain_instagram/ig_reel_poster_victoria.jpg">
-            <source src="extracted_assets/urbain_instagram/ig_reel_victoria_belle.mp4" type="video/mp4">
-          </video>
-          <div class="ig-card-overlay">
-            <span class="ig-product-name">Victoria Atelier Reel</span>
-            <span class="ig-card-link-hint">View on Instagram ↗</span>
-          </div>
-        </a>
-
-        <!-- Tile 9: Nubuck Backpack Editorial Reel -->
+        <!-- Tile 1: Nubuck Backpack Editorial Reel -->
         <a href="https://www.instagram.com/reel/DVaf0S-Em3X/" target="_blank" rel="noopener noreferrer" class="ig-card-item" title="Nubuck Bagpack Reel">
-          <video autoplay loop muted playsinline preload="metadata" poster="extracted_assets/urbain_instagram/ig_reel_poster_3.jpg">
+          <video loop muted playsinline preload="none" data-smart-autoplay="1" poster="extracted_assets/urbain_instagram/ig_reel_poster_3.jpg">
             <source src="extracted_assets/urbain_instagram/ig_exact_reel_3.mp4" type="video/mp4">
           </video>
           <div class="ig-card-overlay">
@@ -4684,7 +4568,7 @@
 
         <!-- Tile 10: Commuter Coffee & Library Reel -->
         <a href="https://www.instagram.com/reel/DVGnpJ3EilO/" target="_blank" rel="noopener noreferrer" class="ig-card-item" title="Commuter Daypack Reel">
-          <video autoplay loop muted playsinline preload="metadata" poster="extracted_assets/urbain_instagram/ig_reel_poster_4.jpg">
+          <video loop muted playsinline preload="none" data-smart-autoplay="1" poster="extracted_assets/urbain_instagram/ig_reel_poster_4.jpg">
             <source src="extracted_assets/urbain_instagram/ig_exact_reel_4.mp4" type="video/mp4">
           </video>
           <div class="ig-card-overlay">
@@ -4695,7 +4579,7 @@
 
         <!-- Tile 11: Horizon Clutch Film Reel -->
         <a href="https://www.instagram.com/reel/DVDrRwLkjeJ/" target="_blank" rel="noopener noreferrer" class="ig-card-item" title="Horizon Clutch Film">
-          <video autoplay loop muted playsinline preload="metadata" poster="extracted_assets/urbain_instagram/ig_reel_poster_5.jpg">
+          <video loop muted playsinline preload="none" data-smart-autoplay="1" poster="extracted_assets/urbain_instagram/ig_reel_poster_5.jpg">
             <source src="extracted_assets/urbain_instagram/ig_exact_reel_5.mp4" type="video/mp4">
           </video>
           <div class="ig-card-overlay">
@@ -4706,7 +4590,7 @@
 
         <!-- Tile 12: Crest Pouch Velvet Touch Reel -->
         <a href="https://www.instagram.com/reel/DU-toO1klG9/" target="_blank" rel="noopener noreferrer" class="ig-card-item" title="Crest Pouch Reel">
-          <video autoplay loop muted playsinline preload="metadata" poster="extracted_assets/urbain_instagram/ig_reel_poster_6.jpg">
+          <video loop muted playsinline preload="none" data-smart-autoplay="1" poster="extracted_assets/urbain_instagram/ig_reel_poster_6.jpg">
             <source src="extracted_assets/urbain_instagram/ig_exact_reel_6.mp4" type="video/mp4">
           </video>
           <div class="ig-card-overlay">
@@ -4872,947 +4756,15 @@
     </div>
   </aside>
 
-  <script>
-    function toggleDrawer(open) {
-      const d = document.getElementById('urbain-drawer');
-      if (open) {
-        d.classList.add('active');
-        document.body.style.overflow = 'hidden';
-      } else {
-        d.classList.remove('active');
-        document.body.style.overflow = '';
-      }
-    }
-
-    // Luxury Scroll Reveal Controller: Header URBAIN appears ONLY when hero URBAIN scrolls past top bar
-    function initScrollReveal() {
-      const header = document.getElementById('posh-header');
-      const centerLockup = document.getElementById('header-center-brand');
-      const heroBrand = document.getElementById('hero-center-brand');
-
-      // Support scroll_to parameter for testing or direct deep links
-      const urlParams = new URLSearchParams(window.location.search);
-      const scrollToVal = urlParams.get('scroll_to');
-      if (scrollToVal) {
-        window.scrollTo(0, parseInt(scrollToVal, 10));
-      }
-
-      function onScroll() {
-        const scrollY = window.scrollY || window.pageYOffset;
-        const isForceScrolled = window.location.search.includes('scrolled_preview=1');
-        
-        // Header backdrop styling
-        if (header) {
-          if (scrollY > 25 || isForceScrolled) {
-            header.classList.add('scrolled');
-          } else {
-            header.classList.remove('scrolled');
-          }
-        }
-
-        // Scroll reveal check:
-        // Header URBAIN appears ONLY when hero URBAIN hits top bar and scrolls past it
-        if (heroBrand && centerLockup && header) {
-          const heroWordmark = heroBrand.querySelector('.hero-wordmark-img') || heroBrand;
-          const heroRect = heroWordmark.getBoundingClientRect();
-          const headerHeight = header.offsetHeight || 78;
-
-          // When hero brand hits top bar and scrolls under/past header (or force scrolled preview)
-          if (heroRect.top <= headerHeight || scrollY >= 420 || isForceScrolled) {
-            centerLockup.classList.add('brand-revealed');
-          } else {
-            centerLockup.classList.remove('brand-revealed');
-          }
-        } else if (centerLockup) {
-          if (scrollY >= 420 || isForceScrolled) {
-            centerLockup.classList.add('brand-revealed');
-          } else {
-            centerLockup.classList.remove('brand-revealed');
-          }
-        }
-      }
-
-      window.addEventListener('scroll', onScroll, { passive: true });
-      window.addEventListener('resize', onScroll, { passive: true });
-      onScroll();
-    }
-
-    // 1. Editorial 17-second Video Sound Toggle
-    function toggleEditorialSound() {
-      const vid = document.getElementById('editorial-17s-video');
-      const muteIcon = document.getElementById('sound-icon-mute');
-      const unmuteIcon = document.getElementById('sound-icon-unmute');
-      if (vid) {
-        vid.muted = !vid.muted;
-        if (muteIcon && unmuteIcon) {
-          if (vid.muted) {
-            muteIcon.style.display = 'inline-flex';
-            unmuteIcon.style.display = 'none';
-          } else {
-            muteIcon.style.display = 'none';
-            unmuteIcon.style.display = 'inline-flex';
-          }
-        }
-      }
-    }
-
-    // 2. New Arrivals Carousel Slider
-    function slideArrivals(dir) {
-      const track = document.getElementById('arrivals-track');
-      if (track) {
-        const scrollAmount = track.clientWidth * 0.75;
-        track.scrollBy({ left: dir * scrollAmount, behavior: 'smooth' });
-      }
-    }
-
-    // 3. Color Swatch Image Switcher
-    function switchProductColor(productId, colorKey, btn) {
-      const img = document.getElementById('img-' + productId);
-      if (img && img.dataset[colorKey]) {
-        img.src = img.dataset[colorKey];
-      }
-      const parent = btn.closest('.arrival-swatches-row');
-      if (parent) {
-        parent.querySelectorAll('.swatch-dot-btn').forEach(function(b) {
-          b.classList.remove('active');
-        });
-        btn.classList.add('active');
-      }
-    }
-
-    // 4. Quick-View Product Modal Controller
-    const productCatalogData = {
-      'amara': {
-        title: 'Amara Executive Leather Bag',
-        price: 'Tk 3,390.00 BDT',
-        desc: 'Bespoke commuter briefcase handcrafted from full-grain drum-dyed cowhide pull-up leather. Features dual padded laptop compartment, antique solid brass hardware, and hand-painted edges.',
-        colors: [
-          { key: 'cognac', hex: '#7B3F00', name: 'Cognac Brown', img: 'extracted_assets/products_hd/amara_cognac.jpg' },
-          { key: 'black', hex: '#1C1D1F', name: 'Pitch Black', img: 'extracted_assets/products_hd/amara_black.jpg' }
-        ]
-      },
-      'backpack': {
-        title: 'URBAIN Heritage Commuter Bagpack',
-        price: 'Tk 3,490.00 BDT',
-        desc: 'Structured artisan bagpack tailored from premium pebbled cowhide leather. Ergonomic padded shoulder straps, hidden rear passport pocket, and heavy-duty YKK Excella zippers.',
-        colors: [
-          { key: 'oxblood', hex: '#4A1521', name: 'Oxblood Deep Wine', img: 'extracted_assets/products_hd/backpack_oxblood.jpg' },
-          { key: 'black', hex: '#1C1D1F', name: 'Raven Black', img: 'extracted_assets/products_hd/backpack_black.jpg' }
-        ]
-      },
-      'belle': {
-        title: 'Belle Minimalist Luxury Handbag',
-        price: 'Tk 3,490.00 BDT',
-        desc: 'Sculpted feminine silhouette with rolled artisan handles and magnetic gold crest clasp. Drum-dyed sheepskin nappa lining with reinforced structural base.',
-        colors: [
-          { key: 'tan', hex: '#D2B48C', name: 'Sand Tan', img: 'extracted_assets/products_hd/bella_tan.jpg' },
-          { key: 'black', hex: '#1C1D1F', name: 'Noir Black', img: 'extracted_assets/products_hd/bella_black.jpg' }
-        ]
-      },
-      'ceo': {
-        title: 'The Ceo Boardroom Diplomatic Bag',
-        price: 'Tk 2,990.00 BDT',
-        desc: 'Engineered for executive authority. Accommodates 16-inch laptops, document folios, and travel pass. Drum-dyed pull-up leather that develops rich vintage patina.',
-        colors: [
-          { key: 'cognac', hex: '#7B3F00', name: 'Vintage Cognac', img: 'extracted_assets/products_hd/ceo_cognac.jpg' },
-          { key: 'black', hex: '#1C1D1F', name: 'Executive Black', img: 'extracted_assets/products_hd/ceo_black.jpg' }
-        ]
-      },
-      'doppkit': {
-        title: 'Artisan Grooming Dopp Kit',
-        price: 'Tk 1,590.00 BDT',
-        desc: 'Water-resistant coated leather travel pouch for grooming essentials and grooming accoutrements. Wide-mouth zip opening with solid brass zipper pull.',
-        colors: [
-          { key: 'brown', hex: '#654321', name: 'Havana Brown', img: 'extracted_assets/products_hd/doppkit_brown.jpg' },
-          { key: 'black', hex: '#1C1D1F', name: 'Shadow Black', img: 'extracted_assets/products_hd/doppkit_black.jpg' }
-        ]
-      },
-      'executive': {
-        title: 'Executive Diplomat Briefcase',
-        price: 'Tk 3,490.00 BDT',
-        desc: 'Slim-line executive briefcase crafted from hand-selected calfskin leather with contrasting signature orange silk lining. Removable padded leather shoulder strap.',
-        colors: [
-          { key: 'tan', hex: '#C19A6B', name: 'Artisan Tan', img: 'extracted_assets/products_hd/executive_tan.jpg' },
-          { key: 'black', hex: '#1C1D1F', name: 'Obsidian Black', img: 'extracted_assets/products_hd/executive_black.jpg' }
-        ]
-      },
-      'fannypack': {
-        title: 'Crossbody Utility Fanny Pack',
-        price: 'Tk 1,890.00 BDT',
-        desc: 'Modern luxury waist-and-crossbody sling in supple milled cowhide. Front quick-access zipper pocket with custom antique brass buckle clasp.',
-        colors: [
-          { key: 'saddle', hex: '#8B5A2B', name: 'Saddle Tan', img: 'extracted_assets/products_hd/fannypack_saddle.jpg' },
-          { key: 'espresso', hex: '#2E1D10', name: 'Dark Espresso', img: 'extracted_assets/products_hd/fannypack_espresso.jpg' }
-        ]
-      },
-      'metro': {
-        title: 'Metro Commuter Messenger Bag',
-        price: 'Tk 3,490.00 BDT',
-        desc: 'Refined urban briefcase messenger built for city travel and active meetings. Reinforced grab handles, trolley strap slip on back, and scratch-resistant leather grain.',
-        colors: [
-          { key: 'cognac', hex: '#7B3F00', name: 'Warm Cognac', img: 'extracted_assets/products_hd/metro_cognac.jpg' },
-          { key: 'black', hex: '#1C1D1F', name: 'Pure Black', img: 'extracted_assets/products_hd/metro_black.jpg' }
-        ]
-      },
-      'metrovault': {
-        title: 'Metro Vault Executive Briefcase',
-        price: 'Tk 3,190.00 BDT',
-        desc: 'Secure structured commuter briefcase in drum-dyed full-grain pull-up leather with dual zip chambers and padded 15.6-inch laptop pocket.',
-        colors: [
-          { key: 'cognac', hex: '#8C5837', name: 'Warm Cognac', img: 'extracted_assets/products_hd/metrovault_cognac.jpg' },
-          { key: 'black', hex: '#1C1D1F', name: 'Pure Black', img: 'extracted_assets/products_hd/metrovault_black.jpg' }
-        ]
-      },
-      'satchel': {
-        title: 'URBAIN Heritage Leather Satchel',
-        price: 'Tk 3,290.00 BDT',
-        desc: 'Artisan courier satchel featuring antique solid brass turn-lock closures, reinforced carry handle, and adjustable shoulder strap.',
-        colors: [
-          { key: 'cognac', hex: '#8C5837', name: 'Warm Cognac', img: 'extracted_assets/products_hd/satchel_cognac.jpg' },
-          { key: 'black', hex: '#1C1D1F', name: 'Pure Black', img: 'extracted_assets/products_hd/satchel_black.jpg' }
-        ]
-      },
-      'stash': {
-        title: 'URBAIN Stash Cardholder & Coin Sleeve',
-        price: 'Tk 490.00 BDT',
-        desc: 'Ultra-compact minimalist cardholder engineered from supple top-grain leather with RFID shielding and hand-painted edge burnishing.',
-        colors: [
-          { key: 'brown', hex: '#6B4B35', name: 'Vintage Brown', img: 'extracted_assets/products_hd/stash_brown.jpg' },
-          { key: 'black', hex: '#1C1D1F', name: 'Pure Black', img: 'extracted_assets/products_hd/stash_black.jpg' }
-        ]
-      },
-      'sunglass': {
-        title: 'URBAIN Handcrafted Sunglass Holder',
-        price: 'Tk 790.00 BDT',
-        desc: 'Structured hard-shell leather eyewear case with plush microfiber interior lining and magnetic brass snap button closure.',
-        colors: [
-          { key: 'tan', hex: '#A8794E', name: 'Artisan Tan', img: 'extracted_assets/products_hd/sunglass_tan.jpg' },
-          { key: 'black', hex: '#1C1D1F', name: 'Pure Black', img: 'extracted_assets/products_hd/sunglass_black.jpg' }
-        ]
-      },
-      'urbanexclusive': {
-        title: 'Urban Exclusive Commuter Bagpack',
-        price: 'Tk 3,590.00 BDT',
-        desc: 'Flagship multi-compartment travel bagpack with water-resistant full-grain leather, luggage pass-through strap, and padded tech sleeve.',
-        colors: [
-          { key: 'tan', hex: '#A8794E', name: 'Artisan Tan', img: 'extracted_assets/products_hd/urbanexclusive_tan.jpg' },
-          { key: 'black', hex: '#1C1D1F', name: 'Pure Black', img: 'extracted_assets/products_hd/urbanexclusive_black.jpg' }
-        ]
-      },
-      'velora': {
-        title: 'Velora Designer Leather Tote',
-        price: 'Tk 3,390.00 BDT',
-        desc: 'Spacious architectural shoulder tote crafted with premium milled cowhide leather, solid brass accents, and zippered security pockets.',
-        colors: [
-          { key: 'black', hex: '#1C1D1F', name: 'Pure Black', img: 'extracted_assets/products_hd/velora_black.jpg' },
-          { key: 'tan', hex: '#A8794E', name: 'Artisan Tan', img: 'extracted_assets/products_hd/velora_tan.jpg' }
-        ]
-      },
-      'victoria': {
-        title: 'Victoria Structured Satchel Handbag',
-        price: 'Tk 2,790.00 BDT',
-        desc: 'Haute couture structured top-handle bag with detachable crossbody strap, protective metal feet, and luxury French twill interior lining.',
-        colors: [
-          { key: 'black', hex: '#1C1D1F', name: 'Pure Black', img: 'extracted_assets/products_hd/victoria_black.jpg' },
-          { key: 'burgundy', hex: '#5C1E28', name: 'Royal Burgundy', img: 'extracted_assets/products_hd/victoria_burgundy.jpg' }
-        ]
-      },
-      'crestpouch': {
-        title: 'Crest Pouch Travel Clutch & Tech Sleeve',
-        price: 'Tk 1,890.00 BDT',
-        desc: 'Refined folio sleeve featuring debossed URBAIN heraldic crest, heavy-duty Excella zipper, and multipurpose organization slots.',
-        colors: [
-          { key: 'brown', hex: '#6B4B35', name: 'Vintage Brown', img: 'extracted_assets/products_hd/crestpouch_brown.jpg' },
-          { key: 'black', hex: '#1C1D1F', name: 'Pure Black', img: 'extracted_assets/products_hd/crestpouch_black.jpg' }
-        ]
-      }
-
-    };
-
-    let activeModalProduct = null;
-    let activeModalColor = null;
-
-    function openProductModal(productId) {
-      const aliasMap = {
-        bella: 'belle',
-        urbanexclusive: 'urban-exclusive',
-        nubuckurbanexclusive: 'nubuck-urban-exclusive',
-        nubuckbackpack: 'nubuck-backpack',
-        doppkit: 'dopp-kit',
-        fannypack: 'fanny-pack',
-        metrovault: 'metro-vault',
-        crestpouch: 'crest-pouch',
-        horizonclutch: 'horizon-clutch',
-        sunglass: 'sunglass-holder',
-        sunglassholder: 'sunglass-holder'
-      };
-      const cleanRaw = String(productId || '').toLowerCase().trim();
-      let canonical = aliasMap[cleanRaw] || cleanRaw;
-      if (typeof resolveUrbainProduct === 'function') {
-        const resolved = resolveUrbainProduct(canonical);
-        if (resolved && resolved.handle) canonical = resolved.handle;
-      }
-      let selColor = '';
-      try {
-        const evt = window.event;
-        const clickedCard = evt && evt.target && evt.target.closest ? evt.target.closest('.arrival-card-slide, .product-card') : null;
-        if (clickedCard) {
-          selColor = clickedCard.getAttribute('data-selected-color') || '';
-        }
-      } catch (err) {}
-      if (window.urbainSearch && typeof window.urbainSearch.recordView === 'function') {
-        try { window.urbainSearch.recordView(canonical); } catch (err2) {}
-      }
-      window.location.href = 'product.html?item=' + encodeURIComponent(canonical) + (selColor ? '&color=' + encodeURIComponent(selColor) : '');
-    }
-
-    function closeProductModal() {
-      const modal = document.getElementById('quick-view-modal');
-      modal.classList.remove('active');
-      document.body.style.overflow = '';
-    }
-
-    function addModalToBag() {
-      const prodObj = (activeModalProduct && productCatalogData[activeModalProduct]) ? productCatalogData[activeModalProduct] : null;
-      const modalImg = document.getElementById('quick-modal-img');
-      const activeSwatch = document.querySelector('#quick-modal-swatches .swatch-dot.active, #quick-modal-swatches button.active');
-      const chosenColor = (activeSwatch && (activeSwatch.getAttribute('title') || activeSwatch.textContent.trim())) || 'Signature';
-      closeProductModal();
-      if (window.urbainCart) {
-        window.urbainCart.add({
-          handle: activeModalProduct || '',
-          title: prodObj ? prodObj.title : 'URBAIN Piece',
-          price: prodObj ? prodObj.price : 0,
-          image: modalImg ? modalImg.getAttribute('src') : '',
-          color: chosenColor,
-          qty: 1
-        });
-      }
-    }
-
-    document.addEventListener('keydown', function(e) {
-      if (e.key === 'Escape') closeProductModal();
-    });
-
-    // Interactive Mega-Dropdown Controller for MEN and WOMEN
-    // Robust Mega-Dropdown Controller (Hover bridge + 200ms grace period + Click-toggle)
-    function initMegaDropdowns() {
-      const dropdowns = document.querySelectorAll('.nav-dropdown-wrap');
-
-      dropdowns.forEach(function(wrap) {
-        const btn = wrap.querySelector('.nav-trigger-btn');
-        let closeTimer = null;
-
-        // Hover handling with 200ms grace period so moving downward into menu never closes
-        wrap.addEventListener('mouseenter', function() {
-          if (closeTimer) {
-            clearTimeout(closeTimer);
-            closeTimer = null;
-          }
-          dropdowns.forEach(function(w) {
-            if (w !== wrap) {
-              w.classList.remove('is-open');
-              const ob = w.querySelector('.nav-trigger-btn');
-              if (ob) ob.setAttribute('aria-expanded', 'false');
-            }
-          });
-          wrap.classList.add('is-open');
-          if (btn) btn.setAttribute('aria-expanded', 'true');
-        });
-
-        wrap.addEventListener('mouseleave', function() {
-          closeTimer = setTimeout(function() {
-            wrap.classList.remove('is-open');
-            if (btn) btn.setAttribute('aria-expanded', 'false');
-          }, 200);
-        });
-
-        // Click handling: navigate directly on desktop (hover opens dropdown); toggle on touch
-        if (btn) {
-          btn.addEventListener('click', function(e) {
-            const targetHref = btn.getAttribute('data-href');
-            const isHoverDevice = window.matchMedia && window.matchMedia('(hover: hover)').matches;
-            if (targetHref && (isHoverDevice || wrap.classList.contains('is-open'))) {
-              window.location.href = targetHref;
-              return;
-            }
-            e.preventDefault();
-            e.stopPropagation();
-            if (closeTimer) {
-              clearTimeout(closeTimer);
-              closeTimer = null;
-            }
-            const wasOpen = wrap.classList.contains('is-open');
-            dropdowns.forEach(function(w) { 
-              w.classList.remove('is-open');
-              const b = w.querySelector('.nav-trigger-btn');
-              if (b) b.setAttribute('aria-expanded', 'false');
-            });
-            if (!wasOpen) {
-              wrap.classList.add('is-open');
-              btn.setAttribute('aria-expanded', 'true');
-            }
-          });
-        }
-      });
-
-      // Close dropdown when clicking outside
-      document.addEventListener('click', function(e) {
-        if (!e.target.closest('.nav-dropdown-wrap')) {
-          dropdowns.forEach(function(w) { 
-            w.classList.remove('is-open');
-            const b = w.querySelector('.nav-trigger-btn');
-            if (b) b.setAttribute('aria-expanded', 'false');
-          });
-        }
-      });
-    }
-
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', function() {
-        initMegaDropdowns();
-        initScrollReveal();
-      });
-    } else {
-      initMegaDropdowns();
-      initScrollReveal();
-    }
-  </script>
+  <script src="scripts/urbain_1.js"></script>
 
     
-  <script>
-/* =========================================================================
-       ARRIVALS PROGRESS TRACK & SCROLL SYNC
-       ========================================================================= */
-    (function initArrivalsScrollbar() {
-      const track = document.getElementById('arrivals-track');
-      const progressFill = document.getElementById('arrivals-progress-fill');
-      const progressTrack = document.getElementById('arrivals-progress-track');
-      if (!track || !progressFill) return;
-
-      function updateProgress() {
-        const maxScroll = track.scrollWidth - track.clientWidth;
-        if (maxScroll <= 0) {
-          progressFill.style.width = '100%';
-          progressFill.style.left = '0%';
-          return;
-        }
-        const visibleRatio = track.clientWidth / track.scrollWidth;
-        const fillWidthPct = Math.max(12, Math.min(100, visibleRatio * 100));
-        const scrollPct = track.scrollLeft / maxScroll;
-        const maxLeft = 100 - fillWidthPct;
-        progressFill.style.width = fillWidthPct + '%';
-        progressFill.style.left = (scrollPct * maxLeft) + '%';
-      }
-
-      track.addEventListener('scroll', updateProgress, { passive: true });
-      window.addEventListener('resize', updateProgress, { passive: true });
-      updateProgress();
-
-      if (progressTrack) {
-        progressTrack.addEventListener('click', (e) => {
-          const rect = progressTrack.getBoundingClientRect();
-          const clickX = e.clientX - rect.left;
-          const ratio = Math.min(1, Math.max(0, clickX / rect.width));
-          const maxScroll = track.scrollWidth - track.clientWidth;
-          track.scrollTo({ left: ratio * maxScroll, behavior: 'smooth' });
-        });
-      }
-    })();
-
-    /* =========================================================================
-       LUXURY VIDEO PLAYER CONTROLS (FULLSCREEN, VOLUME, PAUSE/PLAY, TIMESTAMP)
-       ========================================================================= */
-    (function initLuxuryVideoPlayers() {
-      function formatTime(seconds) {
-        if (isNaN(seconds) || seconds < 0) return '00:00';
-        const mins = Math.floor(seconds / 60);
-        const secs = Math.floor(seconds % 60);
-        return String(mins).padStart(2, '0') + ':' + String(secs).padStart(2, '0');
-      }
-
-      document.querySelectorAll('.video-luxury-controls').forEach(controls => {
-        const videoId = controls.getAttribute('data-player');
-        const video = document.getElementById(videoId);
-        if (!video) return;
-
-        const container = controls.closest('.video-player-container') || video.parentElement;
-        const btnPlayPause = controls.querySelector('.btn-play-pause');
-        const iconPlay = controls.querySelector('.v-icon-play');
-        const iconPause = controls.querySelector('.v-icon-pause');
-        const timelineWrapper = controls.querySelector('.v-timeline-wrapper');
-        const timelineProgress = controls.querySelector('.v-timeline-progress');
-        const timeCurrent = controls.querySelector('.v-time-current');
-        const timeTotal = controls.querySelector('.v-time-total');
-        const btnMute = controls.querySelector('.btn-mute');
-        const iconUnmuted = controls.querySelector('.v-icon-unmuted');
-        const iconMuted = controls.querySelector('.v-icon-muted');
-        const volumeSlider = controls.querySelector('.v-volume-slider');
-        const btnFullscreen = controls.querySelector('.btn-fullscreen');
-
-        // Initial Duration
-        video.addEventListener('loadedmetadata', () => {
-          if (timeTotal) timeTotal.textContent = formatTime(video.duration);
-        });
-        if (video.duration && timeTotal) {
-          timeTotal.textContent = formatTime(video.duration);
-        }
-
-        // Time Update
-        video.addEventListener('timeupdate', () => {
-          if (timeCurrent) timeCurrent.textContent = formatTime(video.currentTime);
-          if (timeTotal && video.duration && (timeTotal.textContent === '00:00' || timeTotal.textContent === '00:17')) {
-            timeTotal.textContent = formatTime(video.duration);
-          }
-          if (timelineProgress && video.duration) {
-            const pct = (video.currentTime / video.duration) * 100;
-            timelineProgress.style.width = pct + '%';
-          }
-        });
-
-        // Play / Pause
-        function updatePlayPauseIcons() {
-          if (video.paused) {
-            if (iconPlay) iconPlay.style.display = 'block';
-            if (iconPause) iconPause.style.display = 'none';
-          } else {
-            if (iconPlay) iconPlay.style.display = 'none';
-            if (iconPause) iconPause.style.display = 'block';
-          }
-        }
-        if (btnPlayPause) {
-          btnPlayPause.addEventListener('click', (e) => {
-            e.stopPropagation();
-            if (video.paused) {
-              video.play();
-            } else {
-              video.pause();
-            }
-            updatePlayPauseIcons();
-          });
-        }
-        video.addEventListener('play', updatePlayPauseIcons);
-        video.addEventListener('pause', updatePlayPauseIcons);
-
-        // Timeline Seek
-        if (timelineWrapper) {
-          timelineWrapper.addEventListener('click', (e) => {
-            e.stopPropagation();
-            const rect = timelineWrapper.getBoundingClientRect();
-            const clickPos = (e.clientX - rect.left) / rect.width;
-            if (video.duration) {
-              video.currentTime = Math.min(video.duration, Math.max(0, clickPos * video.duration));
-            }
-          });
-        }
-
-        // Volume & Mute Controls
-        function updateVolumeUI() {
-          const isMuted = video.muted || video.volume === 0;
-          if (iconUnmuted && iconMuted) {
-            if (isMuted) {
-              iconUnmuted.style.display = 'none';
-              iconMuted.style.display = 'block';
-            } else {
-              iconUnmuted.style.display = 'block';
-              iconMuted.style.display = 'none';
-            }
-          }
-          if (volumeSlider) {
-            volumeSlider.value = isMuted ? 0 : video.volume;
-          }
-        }
-
-        if (btnMute) {
-          btnMute.addEventListener('click', (e) => {
-            e.stopPropagation();
-            if (video.muted) {
-              video.muted = false;
-              if (video.volume === 0) video.volume = 0.75;
-            } else {
-              video.muted = true;
-            }
-            updateVolumeUI();
-          });
-        }
-
-        if (volumeSlider) {
-          volumeSlider.addEventListener('input', (e) => {
-            e.stopPropagation();
-            const val = parseFloat(volumeSlider.value);
-            video.volume = val;
-            video.muted = (val === 0);
-            updateVolumeUI();
-          });
-        }
-        video.addEventListener('volumechange', updateVolumeUI);
-        updateVolumeUI();
-
-        // Fullscreen Toggle
-        if (btnFullscreen) {
-          btnFullscreen.addEventListener('click', (e) => {
-            e.stopPropagation();
-            const target = container || video;
-            if (!document.fullscreenElement) {
-              if (target.requestFullscreen) target.requestFullscreen();
-              else if (target.webkitRequestFullscreen) target.webkitRequestFullscreen();
-              else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
-            } else {
-              if (document.exitFullscreen) document.exitFullscreen();
-              else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
-            }
-          });
-        }
-      });
-    })();
-  
-  /* ==========================================================================
-     URBAIN INTERACTIVE ENGINE (COLOR SWAP, QUICK ADD, IG LIGHTBOX, AUTOPLAY)
-     ========================================================================== */
-  
-  // Instagram Posts Registry
-  const IG_POSTS_REGISTRY = [
-    {
-      type: 'image',
-      src: 'extracted_assets/products_hd/ig_hd_01.jpg',
-      title: 'Sunglass Case',
-      caption: 'A little luxury for the things you never leave behind.\nCrafted in supple saddle leather with brass hardware and soft velvet lining.\nProtect your shades in style.\n\n#Urbain #LeatherGoods #SunglassCase #Artisan #EverydayLuxury',
-      date: 'July 30'
-    },
-    {
-      type: 'image',
-      src: 'extracted_assets/products_hd/ig_hd_02.jpg',
-      title: 'Executive Briefcase',
-      caption: 'Carries deadlines, documents and a 16″ laptop.\nStill manages to look better than everyone in the meeting.\nThe NUBUCK URBAN EXCLUSIVE combines polished structure, generous space and rich Nubuck texture made to elevate even the simplest look.\n\n#EXCLUSIVE #UrbainPremium #lifestyle #TimelessStyle #ModernEssentials',
-      date: 'July 28'
-    },
-    {
-      type: 'image',
-      src: 'extracted_assets/products_hd/ig_hd_03.jpg',
-      title: 'Nubuck Bagpack',
-      caption: 'Your favourite Urbain bagpack just entered its premium era.\nThe same best-selling design, now crafted in rich Nubuck leather ready for workdays, casual plans and wherever the weekend takes you.\n\nNUBUCK BAGPACK\nAvailable in Black & Brown.\n#Bagpack #LeatherBagpack #luxury #nubuck #urbain',
-      date: 'July 21'
-    },
-    {
-      type: 'image',
-      src: 'extracted_assets/products_hd/ig_hd_04.jpg',
-      title: 'Horizon Clutch',
-      caption: 'Still carrying a large bag just for your iPad and a few essentials?\nThe HORIZON Clutch gives you the space you need without the unnecessary bulk. Sleek from the outside, surprisingly spacious enough for an iPad/tab, charger, wallet along with daily accessories, and finished in premium Nubuck leather.\nAvailable in Black and Brown.\n\nNow, what would you carry in yours?\n#HorizonClutch #UrbainPremium #CarryWithEase #TimelessStyle',
-      date: 'July 20'
-    },
-    {
-      type: 'image',
-      src: 'extracted_assets/products_hd/ig_hd_05.jpg',
-      title: 'Crest Pouch',
-      caption: 'Some accessories simply carry your things.\nOthers change how you carry yourself.\nCrafted from Nubuck top-grain leather, the Crest Pouch combines a rich hand touch feel with the space your everyday essentials actually need.\nA small detail that makes the whole look feel complete.\n\n#UrbainDhaka #CrestPouch #NubuckLeather #PremiumCollection #EverydayLuxury',
-      date: 'July 19'
-    },
-    {
-      type: 'video',
-      src: 'extracted_assets/urbain_instagram/ig_reel_2_nubuck_backpack.mp4',
-      poster: 'extracted_assets/products_hd/ig_hd_06.jpg',
-      title: 'Nubuck Bagpack Reel',
-      caption: 'Try not to pause.\nYou can’t.\nBecause nubuck hits different up close.\nUrbain Nubuck Bagpack 🤎\n\n#Nubuck #NubuckLeather #NubuckBagpack #LeatherBagpack #LeatherGoods',
-      date: 'March 3'
-    },
-    {
-      type: 'video',
-      src: 'extracted_assets/urbain_instagram/ig_reel_5_crest_pouch.mp4',
-      poster: 'extracted_assets/products_hd/ig_hd_07.jpg',
-      title: 'Crest Pouch Velvet',
-      caption: 'Crest Pouch — crafted in nubuck leather for that soft, velvety touch you can’t stop feeling.\nMatte finish, rich texture, and a luxury look that stays low-key but loud.\nBuilt for your daily essentials—wallet, phone, keys, documents—without the bulk.\nThis is Urbain’s Premium Collection. 🖤\n\n#UrbainDhaka #CrestPouch #NubuckLeather #PremiumCollection #EverydayLuxury',
-      date: 'February 20'
-    },
-    {
-      type: 'video',
-      src: 'extracted_assets/urbain_instagram/ig_reel_6_backpack.mp4',
-      poster: 'extracted_assets/products_hd/ig_hd_08.jpg',
-      title: 'Everyday Coffee Runs',
-      caption: 'From meetings to coffee runs—this is the bagpack that doesn’t try too hard.\nNubuck leather gives it that soft, rich, “always classy” vibe.\nNew collection.\nIf you loved our regular bagpack, this one’s your “grown-up” version.\n\n#Urbain #UrbainDhaka #NubuckBagpack #BagpackBangladesh #LeatherBagpack',
-      date: 'February 23'
-    }
-  ];
-
-  // Open Instagram Modal Lightbox
-  function openIgModal(idx) {
-    const post = IG_POSTS_REGISTRY[idx];
-    if (!post) return;
-    
-    const modal = document.getElementById('ig-lightbox-modal');
-    const mediaWrap = document.getElementById('ig-modal-media-wrap');
-    const captionBody = document.getElementById('ig-modal-caption-body');
-    const postDate = document.getElementById('ig-modal-post-date');
-    
-    mediaWrap.textContent = '';
-    if (post.type === 'video') {
-      const vid = document.createElement('video');
-      vid.src = post.src;
-      vid.autoplay = true;
-      vid.loop = true;
-      vid.playsInline = true;
-      vid.controls = true;
-      vid.style.cssText = 'width:100%; height:100%; object-fit:contain; background:#000;';
-      mediaWrap.appendChild(vid);
-    } else {
-      const im = document.createElement('img');
-      im.src = post.src;
-      im.alt = post.title || 'URBAIN Instagram';
-      im.style.cssText = 'width:100%; height:100%; object-fit:contain; background:#000;';
-      mediaWrap.appendChild(im);
-    }
-    
-    captionBody.textContent = post.caption;
-    postDate.textContent = post.date;
-    
-    modal.classList.add('active');
-    document.body.style.overflow = 'hidden';
-  }
-
-  // Close Instagram Modal Lightbox
-  function closeIgModal(e) {
-    if (e && e.target && e.target.closest && e.target.closest('.ig-modal-dialog') && !e.target.classList.contains('ig-modal-close')) {
-      return;
-    }
-    const modal = document.getElementById('ig-lightbox-modal');
-    if (modal) {
-      modal.classList.remove('active');
-      const mediaWrap = document.getElementById('ig-modal-media-wrap');
-      if (mediaWrap) mediaWrap.textContent = '';
-      document.body.style.overflow = '';
-    }
-  }
-
-  // Dual-color switcher for all 16 New Arrivals products
-  function switchProductDualColor(handle, colorIdx, btn) {
-    const card = btn ? btn.closest('.arrival-card-slide') : null;
-    const imgElem = (card && card.querySelector('.arrival-slide-img')) || document.getElementById('img-' + handle);
-    if (!imgElem) return;
-    
-    const src1 = imgElem.getAttribute('data-c1');
-    const src2 = imgElem.getAttribute('data-c2');
-    
-    if (colorIdx === 1 && src1) {
-      imgElem.src = src1;
-    } else if (colorIdx === 2 && src2) {
-      imgElem.src = src2;
-    }
-    
-    // Update active swatch state
-    if (card) {
-      card.querySelectorAll('.swatch-dot-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-    }
-  }
-
-  // Silky-smooth physics-based mouse click-and-drag carousel (New Arrivals & Bestsellers)
-  (function initSmoothCarouselDrag() {
-    if (!document.getElementById('urbain-carousel-drag-css')) {
-      const st = document.createElement('style');
-      st.id = 'urbain-carousel-drag-css';
-      st.textContent = [
-        '.arrivals-carousel-track { cursor: grab !important; user-select: none !important; -webkit-user-select: none !important; }',
-        '.arrivals-carousel-track .arrival-card-slide { cursor: grab !important; }',
-        '.arrivals-carousel-track img { -webkit-user-drag: none !important; user-drag: none !important; pointer-events: auto; }',
-        '.arrivals-carousel-track.is-dragging, .arrivals-carousel-track.is-dragging * { cursor: grabbing !important; }',
-        '.arrivals-carousel-track.is-dragging, .arrivals-carousel-track.is-gliding { scroll-snap-type: none !important; scroll-behavior: auto !important; }'
-      ].join('\n');
-      document.head.appendChild(st);
-    }
-
-    document.querySelectorAll('.arrivals-carousel-track').forEach(function (track) {
-      // Prevent native browser ghost-image dragging on all product images
-      track.querySelectorAll('img').forEach(function (img) {
-        img.setAttribute('draggable', 'false');
-      });
-      track.addEventListener('dragstart', function (e) { e.preventDefault(); });
-
-      let isDown = false;
-      let dragged = false;
-      let startX = 0;
-      let scrollStart = 0;
-      let lastX = 0;
-      let lastTime = 0;
-      let velocity = 0; // px per ms
-      let rafId = null;
-      let suppressClickUntil = 0;
-
-      function stopGlide() {
-        if (rafId !== null) {
-          cancelAnimationFrame(rafId);
-          rafId = null;
-        }
-        track.classList.remove('is-gliding');
-      }
-
-      function snapToNearestCard() {
-        const firstCard = track.querySelector('.arrival-card-slide');
-        if (!firstCard) {
-          track.classList.remove('is-gliding');
-          return;
-        }
-        const cardW = firstCard.getBoundingClientRect().width;
-        if (!cardW) {
-          track.classList.remove('is-gliding');
-          return;
-        }
-        const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
-        const target = Math.min(maxScroll, Math.max(0, Math.round(track.scrollLeft / cardW) * cardW));
-        const startPos = track.scrollLeft;
-        const delta = target - startPos;
-        if (Math.abs(delta) < 1) {
-          track.classList.remove('is-gliding');
-          return;
-        }
-        const duration = 260;
-        const t0 = performance.now();
-        function animateSnap(now) {
-          const p = Math.min(1, (now - t0) / duration);
-          // Ease out cubic
-          const eased = 1 - Math.pow(1 - p, 3);
-          track.scrollLeft = startPos + delta * eased;
-          if (p < 1) {
-            rafId = requestAnimationFrame(animateSnap);
-          } else {
-            rafId = null;
-            track.classList.remove('is-gliding');
-          }
-        }
-        rafId = requestAnimationFrame(animateSnap);
-      }
-
-      track.addEventListener('mousedown', function (e) {
-        if (e.button !== 0) return; // Left mouse button only
-        if (e.target.closest('button')) return; // Allow color swatch clicks
-        stopGlide();
-        isDown = true;
-        dragged = false;
-        startX = e.clientX;
-        lastX = e.clientX;
-        lastTime = performance.now();
-        scrollStart = track.scrollLeft;
-        velocity = 0;
-        e.preventDefault(); // Prevent text selection & ghost drag immediately
-      });
-
-      window.addEventListener('mousemove', function (e) {
-        if (!isDown) return;
-        const dxTotal = e.clientX - startX;
-        if (!dragged && Math.abs(dxTotal) > 5) {
-          dragged = true;
-          track.classList.add('is-dragging');
-        }
-        if (dragged) {
-          e.preventDefault();
-          const now = performance.now();
-          const dt = Math.max(1, now - lastTime);
-          const dxStep = e.clientX - lastX;
-          // Smoothed velocity (px/ms)
-          velocity = velocity * 0.4 + (-dxStep / dt) * 0.6;
-          lastX = e.clientX;
-          lastTime = now;
-
-          const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
-          const nextLeft = Math.min(maxScroll, Math.max(0, scrollStart - dxTotal));
-          track.scrollLeft = nextLeft;
-        }
-      });
-
-      function endDrag() {
-        if (!isDown) return;
-        isDown = false;
-        track.classList.remove('is-dragging');
-
-        if (!dragged) return;
-        suppressClickUntil = Date.now() + 180;
-
-        // Momentum inertia glide then smooth snap to nearest card
-        track.classList.add('is-gliding');
-        let v = velocity * 16; // px per ~16ms frame
-        const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
-
-        function stepMomentum() {
-          if (Math.abs(v) < 0.6) {
-            rafId = null;
-            snapToNearestCard();
-            return;
-          }
-          const next = track.scrollLeft + v;
-          if (next <= 0 || next >= maxScroll) {
-            track.scrollLeft = Math.min(maxScroll, Math.max(0, next));
-            rafId = null;
-            snapToNearestCard();
-            return;
-          }
-          track.scrollLeft = next;
-          v *= 0.91;
-          rafId = requestAnimationFrame(stepMomentum);
-        }
-
-        if (Math.abs(v) > 1.2) {
-          rafId = requestAnimationFrame(stepMomentum);
-        } else {
-          snapToNearestCard();
-        }
-      }
-
-      window.addEventListener('mouseup', endDrag);
-      window.addEventListener('blur', endDrag);
-
-      // Block accidental product modal click immediately after dragging
-      track.addEventListener('click', function (e) {
-        if (Date.now() < suppressClickUntil) {
-          e.preventDefault();
-          e.stopPropagation();
-        }
-      }, true);
-    });
-  })();
-
-  // Quick Add To Cart function
-  function quickAddToCart(handle, title, price, img) {
-    if (window.urbainCart) window.urbainCart.add({ handle: handle, title: title, price: price, image: img, qty: 1 });
-  }
-
-  // Continuous Autoplay Enforcer for Main Videos
-  document.addEventListener('DOMContentLoaded', () => {
-    const vFeature = document.getElementById('editorial-17s-video');
-    const vHandbag = document.getElementById('handbag-classic-video');
-    
-    [vFeature, vHandbag].forEach(v => {
-      if (v) {
-        v.muted = true;
-        v.playsInline = true;
-        v.loop = true;
-        const playPromise = v.play();
-        if (playPromise !== undefined) {
-          playPromise.catch(() => {
-            // Autoplay policy fallback: re-trigger on first interaction
-            window.addEventListener('click', () => { v.play(); }, { once: true });
-            window.addEventListener('scroll', () => { v.play(); }, { once: true });
-          });
-        }
-      }
-    });
-
-    // Close modal on Escape key
-    window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeIgModal();
-    });
-  });
-
-</script>
-<script>
-
-    /* =========================================================================
-       HIGH-DEFINITION INTERACTIVE LENS ZOOM FOR NEW ARRIVALS
-       ========================================================================= */
-    
-
-</script>
+  <script src="scripts/urbain_2.js"></script>
+<script src="scripts/urbain_3.js"></script>
   <script defer src="products_data.js"></script>
   <script defer src="urbain_search.js?v=5"></script>
   <script defer src="urbain_account.js?v=3"></script>
-  <script defer src="urbain_cart.js?v=4"></script>
+  <script defer src="urbain_cart.js?v=5"></script>
   <script defer src="urbain_gallery_scrub.js?v=8"></script>
   <script defer src="urbain_csp_events.js?v=1"></script>
 </body>

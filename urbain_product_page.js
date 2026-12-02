@@ -618,8 +618,15 @@
 
         var img = document.createElement('img');
         img.src = src;
+        if (/\.(jpe?g|png)$/i.test(src) && src.indexOf('extracted_assets/') === 0) {
+          var baseW = src.replace(/\.(jpe?g|png)$/i, '');
+          img.srcset = baseW + '-640w.webp 640w, ' + baseW + '.webp 1200w';
+          img.sizes = '(max-width: 768px) 100vw, 45vw';
+        }
         img.alt = title + ' — Photo ' + (idx + 1);
-        img.loading = idx < 4 ? 'eager' : 'lazy';
+        img.loading = idx < 2 ? 'eager' : 'lazy';
+        img.decoding = 'async';
+        if (idx === 0) img.setAttribute('fetchpriority', 'high');
         img.className = 'pdp-photo-img';
         img.setAttribute('draggable', 'false');
 
@@ -927,6 +934,36 @@
     });
   }
 
+  var RECENTLY_VIEWED_KEY = 'urbain_recently_viewed_handles_v1';
+
+  function getRecentlyViewedHandles(excludeHandle) {
+    var reg = getRegistry();
+    try {
+      var raw = window.localStorage ? window.localStorage.getItem(RECENTLY_VIEWED_KEY) : null;
+      var parsed = raw ? JSON.parse(raw) : [];
+      if (!Array.isArray(parsed)) return [];
+      return parsed.filter(function (h) {
+        return typeof h === 'string' && h !== excludeHandle && Boolean(reg[h]);
+      });
+    } catch (_err) {
+      return [];
+    }
+  }
+
+  function recordRecentlyViewed(handle) {
+    if (!handle) return;
+    var reg = getRegistry();
+    if (!reg[handle]) return;
+    try {
+      if (!window.localStorage) return;
+      var existing = getRecentlyViewedHandles(handle);
+      var updated = [handle].concat(existing).slice(0, 12);
+      window.localStorage.setItem(RECENTLY_VIEWED_KEY, JSON.stringify(updated));
+    } catch (_err) {
+      // Ignore storage quota/privacy mode errors cleanly
+    }
+  }
+
   function buildRelatedHandles(currentHandle, mode, meta) {
     var reg = getRegistry();
     var seen = {};
@@ -942,7 +979,12 @@
       });
     }
 
-    if (mode === 'all_bags') {
+    if (mode === 'recently_viewed') {
+      pushList(getRecentlyViewedHandles(currentHandle));
+      if (!out.length) {
+        pushList(['victoria', 'urban-exclusive', 'nubuck-backpack', 'amara']);
+      }
+    } else if (mode === 'all_bags') {
       pushList(GROUP_LISTS['all_bags']);
     } else if (mode === 'accessories') {
       pushList(GROUP_LISTS['accessories']);
@@ -1090,6 +1132,25 @@
         this.setAttribute('aria-expanded', open ? 'true' : 'false');
       });
     }
+
+    var aboutCollapsible = document.getElementById('pdp-about-collapsible');
+    var readMoreBtn = document.getElementById('pdp-read-more-btn');
+    if (aboutCollapsible && readMoreBtn) {
+      function setAboutExpanded(expanded) {
+        aboutCollapsible.classList.toggle('expanded', expanded);
+        readMoreBtn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+        readMoreBtn.textContent = expanded ? 'Read less' : 'Read more';
+      }
+      setAboutExpanded(false);
+      readMoreBtn.addEventListener('click', function () {
+        setAboutExpanded(!aboutCollapsible.classList.contains('expanded'));
+      });
+      aboutCollapsible.addEventListener('click', function () {
+        if (!aboutCollapsible.classList.contains('expanded')) {
+          setAboutExpanded(true);
+        }
+      });
+    }
   }
 
   function initProductPage() {
@@ -1105,6 +1166,7 @@
     var meta = EDITORIAL_SPECS[activeHandle] || EDITORIAL_SPECS['satchel'];
     var variants = COLOR_MAP[activeHandle] || [{ key: 'black', label: 'Signature', hex: '#1C1D1F', firstIdx: 0 }];
 
+    recordRecentlyViewed(activeHandle);
     renderGalleryGrid(activeProduct.images || [], activeProduct.title);
     renderDetailsPanel(activeHandle, activeProduct, meta, variants, colorParam);
     renderReelsSection(activeHandle, meta);

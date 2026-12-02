@@ -111,6 +111,13 @@ def test_e2e_storefront_nonce_csp_search_and_collection_filters(e2e_server, chro
     page.click("#grid-btn-7")
     assert "active" in (page.get_attribute("#grid-btn-7", "class") or "")
 
+    # Unified Sign In header control opens Account Login modal with Google OAuth button
+    page.click(".util-signin-btn")
+    page.wait_for_selector("#urbain-global-login-modal.open", state="visible", timeout=5000)
+    assert page.get_attribute("#ua-google-oauth-btn", "href") == "/api/auth/google"
+    page.click("#urbain-global-login-modal .ua-close-btn")
+    page.wait_for_selector("#urbain-global-login-modal", state="hidden", timeout=4000)
+
     page.click("#price-filter-btn")
     page.wait_for_selector("#price-slider", state="visible")
     page.fill("#price-slider", "2500")
@@ -710,9 +717,9 @@ def test_e2e_ai_chatbot_concierge_xss_safety_and_auth_order_lookup(e2e_server, c
     page.goto(f"{base_url}/urbain.html", wait_until="domcontentloaded")
     page.wait_for_load_state("load")
 
-    # 1. Floating Concierge AI launcher visible & opens Client Concierge drawer cleanly
-    page.wait_for_selector("#urbain-concierge-fab", state="visible", timeout=5000)
-    page.click("#urbain-concierge-fab")
+    # 1. Floating Concierge AI pill is removed; Client Concierge drawer still works cleanly when invoked
+    assert page.evaluate("() => document.getElementById('urbain-concierge-fab')") is None
+    page.evaluate("() => window.urbainCart.openConcierge()")
     page.wait_for_selector("#urbain-concierge-drawer", state="visible", timeout=5000)
     assert "never ask for OTP" in page.locator("#ub-chat-shield-banner").text_content()
 

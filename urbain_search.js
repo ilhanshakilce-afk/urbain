@@ -598,9 +598,13 @@
     inputEl.placeholder = 'Search';
     inputEl.autocomplete = 'off';
     inputEl.setAttribute('aria-label', 'Search products');
+    var inputTimer = null;
     inputEl.addEventListener('input', function () {
-      renderDrawerContent();
-      if (bodyEl) bodyEl.scrollTop = 0;
+      if (inputTimer) clearTimeout(inputTimer);
+      inputTimer = setTimeout(function () {
+        renderDrawerContent();
+        if (bodyEl) bodyEl.scrollTop = 0;
+      }, 120);
     });
     inputEl.addEventListener('keydown', function (e) {
       if (e.key === 'Enter') {

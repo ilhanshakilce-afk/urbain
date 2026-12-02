@@ -115,16 +115,16 @@ def verify_ipn_md5_sign(params: Dict[str, str], store_passwd: str = "") -> bool:
         return False
 
     keys = [k.strip() for k in verify_key.split(",") if k.strip() and k.strip() not in ("verify_sign", "verify_key")]
-    hashed_pwd = hashlib.md5(pwd.encode("utf-8")).hexdigest()
+    hashed_pwd = hashlib.md5(pwd.encode("utf-8"), usedforsecurity=False).hexdigest()
 
     # Standard SSLCommerz v4 specification uses md5(store_passwd) + sorted fields
     pairs_hashed = {k: str(params.get(k, "")) for k in keys if k in params}
     pairs_hashed["store_passwd"] = hashed_pwd
     raw_v4 = "".join(f"{k}={pairs_hashed[k]}&" for k in sorted(pairs_hashed.keys()))
-    sig_v4 = hashlib.md5(raw_v4.encode("utf-8")).hexdigest().lower()
+    sig_v4 = hashlib.md5(raw_v4.encode("utf-8"), usedforsecurity=False).hexdigest().lower()
 
     # Variant without trailing '&'
-    sig_v4_no_amp = hashlib.md5(raw_v4.rstrip("&").encode("utf-8")).hexdigest().lower()
+    sig_v4_no_amp = hashlib.md5(raw_v4.rstrip("&").encode("utf-8"), usedforsecurity=False).hexdigest().lower()
     return hmac.compare_digest(sig_v4, verify_sign) or hmac.compare_digest(sig_v4_no_amp, verify_sign)
 
 

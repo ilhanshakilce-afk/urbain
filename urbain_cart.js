@@ -1130,7 +1130,7 @@
       }
 
       var acctBtn = target.closest(
-        'a[href="#account"], .util-icon-btn[title*="Account"], .header-icon-btn[title*="Account"], .header-icon-btn[title*="Concierge"]'
+        'a[href="#account"], .util-signin-btn, .util-icon-btn[title*="Account"], .util-icon-btn[title*="Sign In"], .header-icon-btn[title*="Account"], .header-icon-btn[title*="Concierge"]'
       );
       if (acctBtn) {
         e.preventDefault();
@@ -1180,19 +1180,6 @@
         qty: qtyVal
       });
     };
-    // Mount floating Concierge AI button cleanly on storefront pages
-    var pagePath = String(window.location.pathname || '').toLowerCase();
-    if (pagePath.indexOf('checkout.html') === -1 && pagePath.indexOf('admin.html') === -1 && !document.getElementById('urbain-concierge-fab')) {
-      injectStyles();
-      var fab = document.createElement('button');
-      fab.type = 'button';
-      fab.id = 'urbain-concierge-fab';
-      fab.className = 'ub-concierge-fab';
-      fab.setAttribute('aria-label', 'Open URBAIN Client Concierge Chat');
-      fab.textContent = 'Concierge AI';
-      fab.addEventListener('click', openConciergeDrawer);
-      document.body.appendChild(fab);
-    }
   }
 
   window.urbainCart = {

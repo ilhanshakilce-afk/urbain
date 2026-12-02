@@ -1,0 +1,54 @@
+{
+  "waf_version": "2026-12-enterprise",
+  "ssl_tls": {
+    "mode": "full_strict",
+    "always_use_https": true,
+    "min_tls_version": "1.2",
+    "tls_1_3": "on",
+    "automatic_https_rewrites": true,
+    "hsts": {
+      "enabled": true,
+      "max_age": 63072000,
+      "include_subdomains": true,
+      "preload": true
+    }
+  },
+  "ddos_and_rate_limits": [
+    {
+      "name": "OTP_Send_RateLimit",
+      "expression": "(http.request.uri.path eq \"/api/auth/send-otp\")",
+      "requests_per_period": 5,
+      "period_seconds": 60,
+      "mitigation_timeout_seconds": 600,
+      "action": "block"
+    },
+    {
+      "name": "OTP_Verify_Max_3_Burst",
+      "expression": "(http.request.uri.path eq \"/api/auth/verify-otp\")",
+      "requests_per_period": 4,
+      "period_seconds": 60,
+      "mitigation_timeout_seconds": 600,
+      "action": "block"
+    },
+    {
+      "name": "Global_API_DDoS_Shield",
+      "expression": "(starts_with(http.request.uri.path, \"/api/\"))",
+      "requests_per_period": 120,
+      "period_seconds": 60,
+      "mitigation_timeout_seconds": 300,
+      "action": "managed_challenge"
+    }
+  ],
+  "waf_custom_rules": [
+    {
+      "name": "Block_SQLi_XSS_Traversal_Payloads",
+      "expression": "(http.request.uri.query contains \"union select\" or http.request.uri.query contains \"<script\" or http.request.uri.path contains \"../\" or http.request.uri.path contains \".env\")",
+      "action": "block"
+    },
+    {
+      "name": "Block_Automated_Vulnerability_Scanners",
+      "expression": "(lower(http.user_agent) contains \"sqlmap\" or lower(http.user_agent) contains \"nikto\" or lower(http.user_agent) contains \"nuclei\" or lower(http.user_agent) contains \"dirbuster\")",
+      "action": "block"
+    }
+  ]
+}

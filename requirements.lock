@@ -1,0 +1,11 @@
+argon2-cffi==25.1.0
+argon2-cffi-bindings==25.1.0
+async-timeout==5.0.1
+cffi==2.0.0
+cryptography==50.0.2
+psycopg==3.2.13
+psycopg-pool==3.2.8
+pycparser==2.23
+pyjwt==2.15.1
+redis==7.0.1
+typing-extensions==4.16.0

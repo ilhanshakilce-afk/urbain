@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="light">
   <meta http-equiv="X-Content-Type-Options" content="nosniff">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'self';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'self';">
   <title>URBAIN — Official Maison Product Atelier</title>
   <meta name="description" content="Urbain blends cutting-edge fashion with artisanal craftsmanship. Elevate your look with our meticulously crafted leather goods.">
   <link rel="icon" type="image/svg+xml" href="urbain_favicon.svg?v=3">
@@ -215,32 +215,33 @@
     .mobile-nav-links a { font-size: 0.92rem; font-weight: 600; color: #1C1D1F; padding: 6px 0; border-bottom: 1px solid #F3F3F3; }
 
     /* =========================================================================
-       2. EDITORIAL 2-COLUMN SPLIT PRODUCT SHOWCASE (LEFT 2-COL PHOTOS | RIGHT STICKY PANEL)
+       2. LOUIS VUITTON 50/50 SPLIT PDP (HALF-SCREEN STACKED PHOTOS | RIGHT STICKY)
        ========================================================================= */
     .pdp-split-section {
       display: grid;
-      grid-template-columns: minmax(0, 1.56fr) minmax(380px, 1fr);
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       align-items: start;
       width: 100%;
+      background: #FFFFFF;
     }
 
-    /* Left Flush 2-Column Photo Grid */
+    /* Left 50% Half-Bleed Vertical Gallery Stack */
     .pdp-gallery-wrap {
       position: relative;
       width: 100%;
-      background: #F4F3F0;
+      background: #F6F5F3;
     }
     .pdp-photo-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 3px;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2px;
       background: #FFFFFF;
     }
     .pdp-photo-cell {
       position: relative;
       width: 100%;
-      aspect-ratio: 4 / 5;
-      background: #F4F3F0;
+      aspect-ratio: 4 / 4.4;
+      background: linear-gradient(180deg, #F6F5F3 0%, #EFEFED 100%);
       overflow: hidden;
       cursor: zoom-in;
     }
@@ -252,7 +253,7 @@
       transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .pdp-photo-cell:hover .pdp-photo-img {
-      transform: scale(1.03);
+      transform: scale(1.02);
     }
     @keyframes pdpGoldPulse {
       0% { box-shadow: inset 0 0 0 0 rgba(202, 187, 159, 0.9); }
@@ -266,51 +267,45 @@
       display: none;
     }
 
-    /* Right Sticky Atelier Details Panel */
+    /* Right 50% Sticky Louis Vuitton Editorial Panel */
     .pdp-info-panel {
       position: sticky;
       top: 64px;
-      padding: clamp(28px, 3.6vw, 52px) clamp(24px, 3.8vw, 56px) 56px;
+      align-self: start;
+      padding: clamp(36px, 5vw, 72px) clamp(28px, 5vw, 72px) 64px;
       background: #FFFFFF;
+      max-height: calc(100dvh - 64px);
+      overflow-y: auto;
+      scrollbar-width: none;
+    }
+    .pdp-info-panel::-webkit-scrollbar { display: none; }
+    .pdp-info-inner {
+      max-width: 440px;
+      margin: 0 auto;
     }
 
     .pdp-breadcrumb {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 8px;
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.14em;
+      gap: 6px;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: #7A7E82;
-      margin-bottom: 14px;
+      color: #8A8A8A;
+      margin-bottom: 10px;
     }
-    .pdp-breadcrumb a:hover { color: var(--forest); text-decoration: underline; }
+    .pdp-breadcrumb a:hover { color: #191919; text-decoration: underline; }
 
     .pdp-eyebrow-badge {
-      display: inline-block;
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.16em;
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--forest);
-      background: rgba(24, 43, 31, 0.07);
-      border: 1px solid rgba(24, 43, 31, 0.14);
-      padding: 5px 11px;
-      border-radius: 2px;
+      color: #6E6E6E;
       margin-bottom: 14px;
-    }
-
-    /* Larger Product Title & Price as Requested */
-    .pdp-title {
-      font-family: "Plus Jakarta Sans", sans-serif;
-      font-size: clamp(2rem, 2.75vw, 2.65rem);
-      font-weight: 600;
-      letter-spacing: -0.015em;
-      line-height: 1.15;
-      color: #122118;
-      margin: 0 0 12px 0;
     }
 
     .pdp-price-row {
@@ -318,25 +313,38 @@
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 18px;
+      gap: 10px;
+      margin-bottom: 6px;
     }
     .pdp-price {
-      font-size: clamp(1.28rem, 1.55vw, 1.5rem);
-      font-weight: 600;
-      color: #1C1D1F;
+      font-size: clamp(1rem, 1.25vw, 1.15rem);
+      font-weight: 400;
+      color: #191919;
       letter-spacing: 0.01em;
     }
     .pdp-stock-tag {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 0.74rem;
-      font-weight: 600;
+      font-size: 0.7rem;
+      font-weight: 500;
       color: #1B5E3A;
-      background: #EDF7F1;
-      padding: 4px 10px;
+      background: #F2F7F4;
+      padding: 3px 10px;
       border-radius: 999px;
+    }
+
+    /* Product Name cleanly below Price */
+    .pdp-title {
+      font-family: "Plus Jakarta Sans", -apple-system, sans-serif;
+      font-size: clamp(1.45rem, 2vw, 1.9rem);
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+      color: #191919;
+      margin: 0 0 22px 0;
+      padding-bottom: 18px;
+      border-bottom: 1px solid #EAEAE6;
     }
     .pdp-stock-dot {
       width: 7px; height: 7px; border-radius: 50%; background: #1B8A4E;
@@ -402,48 +410,91 @@
     }
     .pdp-add-btn {
       width: 100%;
-      height: 54px;
+      height: 50px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 10px;
-      background: #14241B;
+      background: #191919;
       color: #FFFFFF;
       border: none;
-      border-radius: 2px;
+      border-radius: 999px;
       font-family: inherit;
       font-size: 0.86rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
+      font-weight: 500;
+      letter-spacing: 0.03em;
       cursor: pointer;
       transition: background 0.22s ease, transform 0.15s ease;
     }
     .pdp-add-btn:hover {
-      background: #0B150F;
+      background: #000000;
       transform: translateY(-1px);
     }
-    .pdp-wa-link {
-      width: 100%;
-      height: 46px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      background: transparent;
-      color: #182B1F;
-      border: 1px solid rgba(24, 43, 31, 0.32);
-      border-radius: 2px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: border-color 0.2s, background 0.2s;
+    .pdp-section-block {
+      padding: 20px 0;
+      border-top: 1px solid #EAEAE6;
     }
-    .pdp-wa-link:hover {
-      border-color: #182B1F;
-      background: #F6F8F6;
+    .pdp-block-label {
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #191919;
+      margin: 0 0 12px 0;
+    }
+    .pdp-about-collapsible {
+      position: relative;
+      max-height: 68px;
+      overflow: hidden;
+      font-size: 0.86rem;
+      line-height: 1.62;
+      color: #3D4043;
+      cursor: pointer;
+    }
+    .pdp-about-collapsible::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 22px;
+      bottom: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.58) 46%,
+        rgba(255, 255, 255, 0.96) 88%,
+        #FFFFFF 100%
+      );
+      backdrop-filter: blur(0.65px);
+      -webkit-backdrop-filter: blur(0.65px);
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .pdp-about-collapsible.expanded {
+      max-height: none;
+      overflow: visible;
+      cursor: text;
+    }
+    .pdp-about-collapsible.expanded::after {
+      opacity: 0;
+      display: none;
+    }
+    .pdp-read-more-btn {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 0;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: #191919;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      cursor: pointer;
+    }
+    .pdp-read-more-btn:hover {
+      opacity: 0.72;
     }
 
     /* Structured Luxury Accordions & Spec Sheet */
@@ -667,15 +718,16 @@
     }
 
     /* =========================================================================
-       4. SMART CATEGORY-AWARE RELATED ITEMS CAROUSEL (MATCHING SCREENSHOT 3)
+       4. SMART CATEGORY-AWARE RELATED ITEMS CAROUSEL (LOUIS VUITTON 4-COL WHITESPACE)
        ========================================================================= */
     .pdp-related-section {
-      padding: 52px 0 44px;
+      padding: clamp(56px, 7vw, 96px) clamp(24px, 4.8vw, 76px) clamp(64px, 8vw, 108px);
       background: #FFFFFF;
     }
     .pdp-related-header {
-      padding: 0 clamp(16px, 3vw, 40px);
-      margin-bottom: 20px;
+      max-width: 1460px;
+      margin: 0 auto 28px;
+      padding: 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -683,9 +735,9 @@
       gap: 14px;
     }
     .pdp-related-title {
-      font-size: 1.05rem;
-      font-weight: 500;
-      color: #1C1D1F;
+      font-size: clamp(1.2rem, 1.6vw, 1.5rem);
+      font-weight: 400;
+      color: #191919;
       margin: 0;
     }
     .pdp-rel-controls {
@@ -714,14 +766,17 @@
       color: #FFFFFF;
     }
     .pdp-rel-arrow {
-      width: 32px; height: 32px; border-radius: 50%;
-      border: 1px solid #DCDCDC; background: #FFFFFF; color: #182B1F;
+      width: 34px; height: 34px; border-radius: 50%;
+      border: 1px solid #E3E1DC; background: #FFFFFF; color: #191919;
       cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
     }
-    .pdp-rel-arrow:hover { background: #F4F4F2; }
+    .pdp-rel-arrow:hover { background: #191919; color: #FFFFFF; border-color: #191919; }
 
     .pdp-related-track {
+      max-width: 1460px;
+      margin: 0 auto;
       display: flex;
+      gap: clamp(20px, 2.2vw, 32px);
       overflow-x: auto;
       scroll-snap-type: x mandatory;
       scrollbar-width: none;
@@ -732,11 +787,11 @@
     .pdp-related-track.is-dragging { cursor: grabbing; scroll-snap-type: none; }
 
     .pdp-rel-card {
-      flex: 0 0 25%;
-      width: 25%;
-      min-width: 25%;
+      flex: 0 0 calc((100% - 3 * clamp(20px, 2.2vw, 32px)) / 4);
+      width: calc((100% - 3 * clamp(20px, 2.2vw, 32px)) / 4);
+      min-width: calc((100% - 3 * clamp(20px, 2.2vw, 32px)) / 4);
       scroll-snap-align: start;
-      border-right: 1px solid rgba(0, 0, 0, 0.06);
+      border-right: none;
       background: #FFFFFF;
       display: flex;
       flex-direction: column;
@@ -745,7 +800,7 @@
       display: block;
       width: 100%;
       aspect-ratio: 4 / 5;
-      background: #F4F3F0;
+      background: linear-gradient(180deg, #F6F5F3 0%, #EFEFED 100%);
       overflow: hidden;
     }
     .pdp-rel-img {
@@ -755,74 +810,28 @@
       display: block;
       transition: transform 0.4s ease;
     }
-    .pdp-rel-card:hover .pdp-rel-img { transform: scale(1.03); }
+    .pdp-rel-card:hover .pdp-rel-img { transform: scale(1.02); }
     .pdp-rel-info {
-      padding: 12px 16px 18px;
+      padding: 14px 2px 12px;
       display: flex;
       flex-direction: column;
       gap: 4px;
     }
     .pdp-rel-title {
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       font-weight: 500;
-      color: #1C1D1F;
+      color: #191919;
     }
     .pdp-rel-title:hover { text-decoration: underline; }
     .pdp-rel-price {
       font-size: 0.82rem;
-      color: #555;
+      color: #6E6E6E;
     }
     .pdp-rel-swatches {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       margin-top: 6px;
-    }
-
-    /* =========================================================================
-       5. BOTTOM 4-TILE CATEGORY DISCOVERY STRIP (GENT · MUSE · ACCESSORIES · PROFESSIONALS)
-       ========================================================================= */
-    .pdp-category-strip {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      width: 100%;
-      border-top: 1px solid #EAEAEA;
-    }
-    .pdp-cat-tile {
-      position: relative;
-      aspect-ratio: 4 / 4.4;
-      overflow: hidden;
-      display: block;
-      background: #ECEBE8;
-    }
-    .pdp-cat-tile img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .pdp-cat-tile:hover img {
-      transform: scale(1.045);
-    }
-    .pdp-cat-tile::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(0, 0, 0, 0.46) 0%, rgba(0, 0, 0, 0.08) 32%, rgba(0, 0, 0, 0) 60%);
-      pointer-events: none;
-    }
-    .pdp-cat-label {
-      position: absolute;
-      left: 18px;
-      bottom: 16px;
-      z-index: 2;
-      color: #FFFFFF;
-      font-size: 0.8rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
     }
 
     /* =========================================================================
@@ -881,12 +890,17 @@
       }
       .pdp-info-panel {
         position: static;
-        padding: 28px 20px 40px;
+        max-height: none;
+        overflow-y: visible;
+        padding: 28px 20px 44px;
+      }
+      .pdp-info-inner {
+        max-width: 100%;
       }
       .pdp-rel-card {
-        flex: 0 0 33.333%;
-        width: 33.333%;
-        min-width: 33.333%;
+        flex: 0 0 calc((100% - 2 * 16px) / 3);
+        width: calc((100% - 2 * 16px) / 3);
+        min-width: calc((100% - 2 * 16px) / 3);
       }
     }
 
@@ -925,12 +939,12 @@
         grid-template-columns: 1fr;
       }
       .pdp-rel-card {
-        flex: 0 0 50%;
-        width: 50%;
-        min-width: 50%;
+        flex: 0 0 calc((100% - 14px) / 2);
+        width: calc((100% - 14px) / 2);
+        min-width: calc((100% - 14px) / 2);
       }
-      .pdp-category-strip {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+      .pdp-related-track {
+        gap: 14px;
       }
     }
   </style>
@@ -958,11 +972,11 @@
               </div>
               <div class="mega-visuals-col">
                 <a href="bags.html?gender=men" class="mega-card-item">
-                  <img src="extracted_assets/urbain_store/images/backpack/img_01.jpg" alt="Gent Collection" loading="lazy" decoding="async">
+                  <img src="extracted_assets/urbain_store/images/backpack/img_01.jpg" alt="Gent Collection" loading="lazy" decoding="async" width="960" height="1200" srcset="extracted_assets/urbain_store/images/backpack/img_01-640w.webp 640w, extracted_assets/urbain_store/images/backpack/img_01.webp 960w" sizes="(max-width: 768px) 100vw, 50vw">
                   <span class="mega-card-pill pill-light">GENT</span>
                 </a>
                 <a href="accessories.html" class="mega-card-item">
-                  <img src="extracted_assets/urbain_store/images/sunglass-holder/img_03.jpg" alt="Accessories" loading="lazy" decoding="async">
+                  <img src="extracted_assets/urbain_store/images/sunglass-holder/img_03.jpg" alt="Accessories" loading="lazy" decoding="async" width="960" height="1200" srcset="extracted_assets/urbain_store/images/sunglass-holder/img_03-640w.webp 640w, extracted_assets/urbain_store/images/sunglass-holder/img_03.webp 960w" sizes="(max-width: 768px) 100vw, 50vw">
                   <span class="mega-card-pill pill-light">ACCESSORIES</span>
                 </a>
               </div>
@@ -984,11 +998,11 @@
               </div>
               <div class="mega-visuals-col">
                 <a href="women.html" class="mega-card-item">
-                  <img src="extracted_assets/urbain_store/images/victoria/img_02.jpg" alt="Muse Collection" loading="lazy" decoding="async">
+                  <img src="extracted_assets/urbain_store/images/victoria/img_02.jpg" alt="Muse Collection" loading="lazy" decoding="async" width="959" height="1200" srcset="extracted_assets/urbain_store/images/victoria/img_02-640w.webp 640w, extracted_assets/urbain_store/images/victoria/img_02.webp 959w" sizes="(max-width: 768px) 100vw, 50vw">
                   <span class="mega-card-pill pill-light">MUSE</span>
                 </a>
                 <a href="accessories.html" class="mega-card-item">
-                  <img src="extracted_assets/urbain_store/images/sunglass-holder/img_03.jpg" alt="Accessories" loading="lazy" decoding="async">
+                  <img src="extracted_assets/urbain_store/images/sunglass-holder/img_03.jpg" alt="Accessories" loading="lazy" decoding="async" width="960" height="1200" srcset="extracted_assets/urbain_store/images/sunglass-holder/img_03-640w.webp 640w, extracted_assets/urbain_store/images/sunglass-holder/img_03.webp 960w" sizes="(max-width: 768px) 100vw, 50vw">
                   <span class="mega-card-pill pill-light">ACCESSORIES</span>
                 </a>
               </div>
@@ -1010,11 +1024,11 @@
               </div>
               <div class="mega-visuals-col">
                 <a href="professionals.html?gender=men" class="mega-card-item">
-                  <img src="extracted_assets/urbain_store/images/urban-exclusive/img_01.jpg" alt="Gent Professionals" loading="lazy" decoding="async">
+                  <img src="extracted_assets/urbain_store/images/urban-exclusive/img_01.jpg" alt="Gent Professionals" loading="lazy" decoding="async" width="960" height="1200" srcset="extracted_assets/urbain_store/images/urban-exclusive/img_01-640w.webp 640w, extracted_assets/urbain_store/images/urban-exclusive/img_01.webp 960w" sizes="(max-width: 768px) 100vw, 50vw">
                   <span class="mega-card-pill pill-light">FOR GENT</span>
                 </a>
                 <a href="professionals.html?gender=women" class="mega-card-item">
-                  <img src="extracted_assets/urbain_store/images/victoria/img_01.jpg" alt="Muse Professionals" loading="lazy" decoding="async">
+                  <img src="extracted_assets/urbain_store/images/victoria/img_01.jpg" alt="Muse Professionals" loading="lazy" decoding="async" width="960" height="1200" srcset="extracted_assets/urbain_store/images/victoria/img_01-640w.webp 640w, extracted_assets/urbain_store/images/victoria/img_01.webp 960w" sizes="(max-width: 768px) 100vw, 50vw">
                   <span class="mega-card-pill pill-light">FOR MUSE</span>
                 </a>
               </div>
@@ -1039,11 +1053,11 @@
               </div>
               <div class="mega-visuals-col">
                 <a href="backpacks.html?gender=men" class="mega-card-item">
-                  <img src="extracted_assets/products_hd/backpack_black.jpg" alt="Gent Bagpacks" loading="lazy" decoding="async">
+                  <img src="extracted_assets/products_hd/backpack_black.jpg" alt="Gent Bagpacks" loading="lazy" decoding="async" width="1440" height="1800" srcset="extracted_assets/products_hd/backpack_black-640w.webp 640w, extracted_assets/products_hd/backpack_black.webp 1440w" sizes="(max-width: 768px) 100vw, 50vw">
                   <span class="mega-card-pill pill-light">FOR GENT</span>
                 </a>
                 <a href="backpacks.html?gender=women" class="mega-card-item">
-                  <img src="extracted_assets/products_hd/amara_cognac.jpg" alt="Muse Bagpacks" loading="lazy" decoding="async">
+                  <img src="extracted_assets/products_hd/amara_cognac.jpg" alt="Muse Bagpacks" loading="lazy" decoding="async" width="1440" height="1800" srcset="extracted_assets/products_hd/amara_cognac-640w.webp 640w, extracted_assets/products_hd/amara_cognac.webp 1440w" sizes="(max-width: 768px) 100vw, 50vw">
                   <span class="mega-card-pill pill-light">FOR MUSE</span>
                 </a>
               </div>
@@ -1071,8 +1085,9 @@
           <a href="#search" class="util-icon-btn" title="Search" data-u-click="toggleSearchModal" data-u-arg="true" data-u-prevent="1" aria-label="Search">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
           </a>
-          <a href="#account" class="util-icon-btn" title="Account Concierge" data-u-click="toggleConciergeDrawer" data-u-arg="true" data-u-prevent="1" aria-label="Account Concierge">
+          <a href="#account" class="util-icon-btn util-signin-btn" title="Sign In / My Account" data-u-click="openAccountModal" data-u-prevent="1" aria-label="Sign In">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            <span class="util-signin-label">Sign In</span>
           </a>
           <a href="#cart" class="util-icon-btn util-cart-badge" title="Shopping Bag" data-u-click="toggleCartDrawer" data-u-arg="true" data-u-prevent="1" aria-label="Shopping Bag">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
@@ -1097,96 +1112,98 @@
         <span class="pdp-mob-counter" id="pdp-mob-counter">1 / 1</span>
       </div>
 
-      <!-- Right: Sticky Atelier Information & Add to Cart -->
+      <!-- Right: Sticky Louis Vuitton Editorial Information & Add to Cart -->
       <div class="pdp-info-panel">
-        <nav class="pdp-breadcrumb" aria-label="Breadcrumb">
-          <a href="urbain.html">URBAIN</a>
-          <span>/</span>
-          <a href="bags.html" id="pdp-bc-cat">COLLECTION</a>
-          <span>/</span>
-          <span id="pdp-bc-current">Product</span>
-        </nav>
+        <div class="pdp-info-inner">
+          <nav class="pdp-breadcrumb" aria-label="Breadcrumb">
+            <a href="urbain.html">URBAIN</a>
+            <span>/</span>
+            <a href="bags.html" id="pdp-bc-cat">COLLECTION</a>
+            <span>/</span>
+            <span id="pdp-bc-current">Product</span>
+          </nav>
 
-        <div class="pdp-eyebrow-badge" id="pdp-eyebrow-badge">URBAIN ATELIER</div>
-        <h1 class="pdp-title" id="pdp-title">Loading...</h1>
+          <span class="pdp-eyebrow-badge" id="pdp-eyebrow-badge">URBAIN ATELIER</span>
 
-        <div class="pdp-price-row">
-          <div class="pdp-price" id="pdp-price">Tk 0.00 BDT</div>
-          <span class="pdp-stock-tag"><span class="pdp-stock-dot"></span>In Stock · Banani Flagship</span>
-        </div>
+          <!-- 1. Price -->
+          <div class="pdp-price-row">
+            <div class="pdp-price" id="pdp-price">Tk 0.00 BDT</div>
+            <span class="pdp-stock-tag"><span class="pdp-stock-dot"></span>In Stock · Banani Flagship</span>
+          </div>
 
-        <div class="pdp-pills-row" id="pdp-pills-row"></div>
+          <!-- 2. Product Name -->
+          <h1 class="pdp-title" id="pdp-title">Loading...</h1>
 
-        <div class="pdp-color-block">
-          <p class="pdp-color-label">Color: <strong id="pdp-color-name">Signature</strong></p>
-          <div class="pdp-color-swatches" id="pdp-color-swatches"></div>
-        </div>
+          <!-- 3. Color -->
+          <div class="pdp-color-block">
+            <p class="pdp-color-label">Color: <strong id="pdp-color-name">Signature</strong></p>
+            <div class="pdp-color-swatches" id="pdp-color-swatches"></div>
+          </div>
 
-        <div class="pdp-cta-stack">
-          <button type="button" class="pdp-add-btn" id="pdp-add-to-cart-btn">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
-            <span>Add to cart</span>
-          </button>
-          <button type="button" class="pdp-wa-link" id="pdp-wa-direct-btn">
-            <span>Direct WhatsApp Concierge Order</span>
-          </button>
-        </div>
-
-        <!-- Restructured Maison Product Details & Accordions -->
-        <div class="pdp-accordions">
-          <!-- Accordion 1: Product Details (Open by Default) -->
-          <div class="pdp-acc-item open">
-            <button type="button" class="pdp-acc-trigger" aria-expanded="true">
-              <span>Product Details &amp; Specifications</span>
-              <span class="pdp-acc-icon">+</span>
+          <!-- 4. Add to Cart -->
+          <div class="pdp-cta-stack">
+            <button type="button" class="pdp-add-btn" id="pdp-add-to-cart-btn">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+              <span>Add to cart</span>
             </button>
-            <div class="pdp-acc-body">
+          </div>
+
+          <!-- 5. Product Specifications -->
+          <div class="pdp-section-block" id="pdp-specs-section">
+            <h2 class="pdp-block-label">Product Specifications</h2>
+            <div class="pdp-pills-row" id="pdp-pills-row"></div>
+            <table class="pdp-spec-table">
+              <thead>
+                <tr>
+                  <th>Attribute</th>
+                  <th>Detail</th>
+                </tr>
+              </thead>
+              <tbody id="pdp-spec-tbody"></tbody>
+            </table>
+          </div>
+
+          <!-- 6. About This Product -->
+          <div class="pdp-section-block" id="pdp-about-section">
+            <h2 class="pdp-block-label">About This Piece</h2>
+            <div class="pdp-about-collapsible" id="pdp-about-collapsible">
               <p class="pdp-story-p" id="pdp-story-lead"></p>
-              <p class="pdp-story-p" id="pdp-story-sublead"></p>
-
               <h3 class="pdp-spec-headline" id="pdp-spec-headline">Perfectly Proportioned &amp; Smartly Designed</h3>
-              <table class="pdp-spec-table">
-                <thead>
-                  <tr>
-                    <th>Attribute</th>
-                    <th>Detail</th>
-                  </tr>
-                </thead>
-                <tbody id="pdp-spec-tbody"></tbody>
-              </table>
-
+              <p class="pdp-story-p" id="pdp-story-sublead"></p>
               <ul class="pdp-craft-bullets" id="pdp-craft-bullets"></ul>
             </div>
+            <button type="button" class="pdp-read-more-btn" id="pdp-read-more-btn" aria-expanded="false" aria-controls="pdp-about-collapsible">Read more</button>
           </div>
 
-          <!-- Accordion 2: Complimentary Monogramming (Innovation) -->
-          <div class="pdp-acc-item">
-            <button type="button" class="pdp-acc-trigger" aria-expanded="false">
-              <span>Complimentary Blind-Emboss Monogram (Optional)</span>
-              <span class="pdp-acc-icon">+</span>
-            </button>
-            <div class="pdp-acc-body">
-              <p class="pdp-story-p">Personalize your leather piece or corporate gift with complimentary blind-embossed initials at our Banani studio before dispatch:</p>
-              <div class="pdp-monogram-box">
-                <input type="text" id="pdp-monogram-input" class="pdp-monogram-input" placeholder="Enter initials (e.g. S.I)" maxlength="5">
-                <span class="pdp-monogram-tag" id="pdp-monogram-preview">U.M</span>
+          <!-- Secondary Services Accordions -->
+          <div class="pdp-accordions">
+            <div class="pdp-acc-item">
+              <button type="button" class="pdp-acc-trigger" aria-expanded="false">
+                <span>Complimentary Blind-Emboss Monogram (Optional)</span>
+                <span class="pdp-acc-icon">+</span>
+              </button>
+              <div class="pdp-acc-body">
+                <p class="pdp-story-p">Personalize your leather piece or corporate gift with complimentary blind-embossed initials at our Banani studio before dispatch:</p>
+                <div class="pdp-monogram-box">
+                  <input type="text" id="pdp-monogram-input" class="pdp-monogram-input" placeholder="Enter initials (e.g. S.I)" maxlength="5">
+                  <span class="pdp-monogram-tag" id="pdp-monogram-preview">U.M</span>
+                </div>
               </div>
             </div>
-          </div>
 
-          <!-- Accordion 3: Delivery, Studio Pickup & Leather Care -->
-          <div class="pdp-acc-item">
-            <button type="button" class="pdp-acc-trigger" aria-expanded="false">
-              <span>Delivery, Studio Pickup &amp; Leather Care</span>
-              <span class="pdp-acc-icon">+</span>
-            </button>
-            <div class="pdp-acc-body">
-              <ul class="pdp-craft-bullets" style="margin-top:0;">
-                <li><strong>Dhaka Express Delivery:</strong> 24–48 hours doorstep delivery with Cash on Delivery or bKash/Nagad.</li>
-                <li><strong>Nationwide Courier:</strong> Insured packaging across Bangladesh within 2–4 business days.</li>
-                <li><strong>Banani Flagship Pickup:</strong> Inspect and collect in person at Stitches BD, House 142, Road 12, Banani, Dhaka.</li>
-                <li><strong>Leather Care:</strong> Wipe gently with a soft dry cloth and condition periodically with neutral leather balm; store in the included URBAIN dust bag away from direct moisture.</li>
-              </ul>
+            <div class="pdp-acc-item">
+              <button type="button" class="pdp-acc-trigger" aria-expanded="false">
+                <span>Delivery, Studio Pickup &amp; Leather Care</span>
+                <span class="pdp-acc-icon">+</span>
+              </button>
+              <div class="pdp-acc-body">
+                <ul class="pdp-craft-bullets" style="margin-top:0;">
+                  <li><strong>Dhaka Express Delivery:</strong> 24–48 hours doorstep delivery with Cash on Delivery or bKash/Nagad.</li>
+                  <li><strong>Nationwide Courier:</strong> Insured packaging across Bangladesh within 2–4 business days.</li>
+                  <li><strong>Banani Flagship Pickup:</strong> Inspect and collect in person at Stitches BD, House 142, Road 12, Banani, Dhaka.</li>
+                  <li><strong>Leather Care:</strong> Wipe gently with a soft dry cloth and condition periodically with neutral leather balm; store in the included URBAIN dust bag away from direct moisture.</li>
+                </ul>
+              </div>
             </div>
           </div>
         </div>
@@ -1212,6 +1229,7 @@
         <h2 class="pdp-related-title">Related items</h2>
         <div class="pdp-rel-controls">
           <button type="button" class="pdp-rel-tab-btn active" data-rel-mode="related">Related</button>
+          <button type="button" class="pdp-rel-tab-btn" data-rel-mode="recently_viewed">Recently Viewed</button>
           <button type="button" class="pdp-rel-tab-btn" data-rel-mode="all_bags">All Bags (Gent &amp; Muse)</button>
           <button type="button" class="pdp-rel-tab-btn" data-rel-mode="accessories">Accessories</button>
           <button type="button" class="pdp-rel-arrow" id="pdp-rel-prev" aria-label="Scroll left">‹</button>
@@ -1219,28 +1237,6 @@
         </div>
       </div>
       <div class="pdp-related-track" id="pdp-related-track"></div>
-    </section>
-
-    <!-- =====================================================================
-         SECTION 4: BOTTOM CATEGORY DISCOVERY STRIP (GENT · MUSE · ACCESSORIES · PROFESSIONALS)
-         ===================================================================== -->
-    <section class="pdp-category-strip" aria-label="Explore Collections">
-      <a href="bags.html?gender=men" class="pdp-cat-tile">
-        <img src="extracted_assets/urbain_store/images/backpack/img_01.jpg" alt="Gent Collection" loading="lazy" decoding="async">
-        <span class="pdp-cat-label">Gent</span>
-      </a>
-      <a href="women.html" class="pdp-cat-tile">
-        <img src="extracted_assets/urbain_store/images/victoria/img_02.jpg" alt="Muse Collection" loading="lazy" decoding="async">
-        <span class="pdp-cat-label">Muse</span>
-      </a>
-      <a href="accessories.html" class="pdp-cat-tile">
-        <img src="extracted_assets/urbain_store/images/sunglass-holder/img_03.jpg" alt="Accessories" loading="lazy" decoding="async">
-        <span class="pdp-cat-label">Accessories</span>
-      </a>
-      <a href="professionals.html" class="pdp-cat-tile">
-        <img src="extracted_assets/urbain_store/images/executive/img_01.jpg" alt="Professionals Collection" loading="lazy" decoding="async">
-        <span class="pdp-cat-label">Professionals</span>
-      </a>
     </section>
   </main>
 
@@ -1336,54 +1332,12 @@
   </div>
 
   <script defer src="products_data.js"></script>
-  <script>
-    function toggleMobileDrawer(open) {
-      var el = document.getElementById('mobile-drawer-overlay');
-      if (el) el.classList.toggle('open', !!open);
-    }
-    window.toggleDrawer = toggleMobileDrawer;
-
-    (function initHeaderDropdowns() {
-      var dropdowns = document.querySelectorAll('.nav-dropdown-wrap');
-      dropdowns.forEach(function (wrap) {
-        var btn = wrap.querySelector('.nav-trigger-btn');
-        var closeTimer = null;
-        wrap.addEventListener('mouseenter', function () {
-          if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
-          dropdowns.forEach(function (w) { if (w !== wrap) w.classList.remove('is-open'); });
-          wrap.classList.add('is-open');
-        });
-        wrap.addEventListener('mouseleave', function () {
-          closeTimer = setTimeout(function () { wrap.classList.remove('is-open'); }, 200);
-        });
-        if (btn) {
-          btn.addEventListener('click', function (e) {
-            var targetHref = btn.getAttribute('data-href');
-            var isHoverDevice = window.matchMedia && window.matchMedia('(hover: hover)').matches;
-            if (targetHref && (isHoverDevice || wrap.classList.contains('is-open'))) {
-              window.location.href = targetHref;
-              return;
-            }
-            e.preventDefault();
-            e.stopPropagation();
-            var wasOpen = wrap.classList.contains('is-open');
-            dropdowns.forEach(function (w) { w.classList.remove('is-open'); });
-            if (!wasOpen) wrap.classList.add('is-open');
-          });
-        }
-      });
-      document.addEventListener('click', function (e) {
-        if (!e.target.closest('.nav-dropdown-wrap')) {
-          dropdowns.forEach(function (w) { w.classList.remove('is-open'); });
-        }
-      });
-    })();
-  </script>
+  <script src="scripts/product_1.js"></script>
   <script defer src="urbain_search.js?v=5"></script>
   <script defer src="urbain_account.js?v=3"></script>
-  <script defer src="urbain_cart.js?v=4"></script>
+  <script defer src="urbain_cart.js?v=5"></script>
   <script defer src="urbain_gallery_scrub.js?v=8"></script>
-  <script defer src="urbain_product_page.js?v=2"></script>
+  <script defer src="urbain_product_page.js?v=4"></script>
   <script defer src="urbain_csp_events.js?v=1"></script>
 </body>
 </html>

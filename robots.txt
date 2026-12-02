@@ -1,11 +1,22 @@
 User-agent: *
 Allow: /
 Allow: /index.html
-Allow: /shop.html
+Allow: /urbain.html
+Allow: /bags.html
+Allow: /backpacks.html
+Allow: /accessories.html
+Allow: /professionals.html
+Allow: /women.html
+Allow: /women-accessories.html
+Allow: /wallets.html
+Allow: /jackets.html
+Allow: /bestsellers.html
 Allow: /product.html
 Disallow: /admin.html
 Disallow: /checkout.html
 Disallow: /account.html
+Disallow: /palettes.html
+Disallow: /_archive/
 Disallow: /api/
 Disallow: /data/
 Disallow: /.git/
@@ -21,3 +32,5 @@ Disallow: /api/
 
 User-agent: CCBot
 Disallow: /
+
+Sitemap: https://urbain.com.bd/sitemap.xml

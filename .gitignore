@@ -16,7 +16,12 @@ tests/__pycache__/
 .env.*
 !.env.example
 urbain_server.py
+urbain_wsgi.py
+gunicorn.conf.py
+Dockerfile
+Procfile
 admin.html
+scripts/admin_1.js
 CODEBASE_INTEGRITY_AND_SECURITY_RULES.md
 
 # Heavy Offline Source Photo/Video Dumps (Not Referenced by Live Website)
@@ -58,3 +63,6 @@ extracted_assets/products_hd/*.png
 
 # Local Legacy Archives
 _archive/
+
+# Daily encrypted/checksummed DB & source backups
+.backups/

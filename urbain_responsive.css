@@ -632,6 +632,48 @@ footer#site-footer.urbain-footer {
   }
 }
 
+/* Unified Header Sign In Control (Desktop pill + Compact icon on tiny viewports) */
+.util-signin-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border: 1px solid rgba(24, 43, 31, 0.22);
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  line-height: 1;
+}
+.util-signin-btn:hover,
+.util-signin-btn.ua-logged-in {
+  background: #F4F2EC;
+  border-color: rgba(24, 43, 31, 0.45);
+  color: #182B1F;
+}
+@media (max-width: 900px) {
+  #posh-header .util-signin-btn {
+    width: auto !important;
+    padding: 5px 10px !important;
+    min-width: 34px !important;
+  }
+}
+@media (max-width: 560px) {
+  #posh-header .util-signin-btn {
+    width: 34px !important;
+    padding: 0 !important;
+    border-color: transparent !important;
+  }
+  .util-signin-label {
+    display: none !important;
+  }
+  .co-signin-btn {
+    display: none !important;
+  }
+}
+
 /* 7-item header nav comfortable spacing */
 @media (min-width: 1081px) and (max-width: 1380px) {
   #posh-header .header-left-nav {
@@ -752,5 +794,251 @@ footer#site-footer.urbain-footer {
   .sim-cta-btn.secondary {
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
+  }
+}
+
+/* ==========================================================================
+   LOUIS VUITTON x HERMES LUXURY MAISON WHITESPACE & 4-COLUMN GALLERY SYSTEM
+   ========================================================================== */
+:root {
+  --lv-gutter-x: clamp(24px, 4.8vw, 76px);
+  --lv-section-y: clamp(4.5rem, 7vw, 7.5rem);
+  --lv-col-gap: clamp(20px, 2.2vw, 32px);
+  --lv-row-gap: clamp(44px, 4.8vw, 68px);
+  --lv-studio-bg: linear-gradient(180deg, #F6F5F3 0%, #EFEFED 100%);
+  --lv-ink: #191919;
+  --lv-muted: #6E6E6E;
+}
+
+/* Studio card frames & quiet editorial typography across homepage + collections */
+#new-arrivals,
+#bestsellers-showcase {
+  padding: var(--lv-section-y) var(--lv-gutter-x) !important;
+  background: #FFFFFF !important;
+}
+
+#new-arrivals .arrivals-header-bar,
+#bestsellers-showcase .arrivals-header-bar {
+  max-width: 1460px !important;
+  margin: 0 auto clamp(1.75rem, 2.5vw, 2.75rem) !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: flex-end !important;
+  justify-content: space-between !important;
+}
+
+#new-arrivals .arrivals-slider-arrows {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+#new-arrivals .carousel-arrow-btn {
+  width: 36px !important;
+  height: 36px !important;
+  border-radius: 50% !important;
+  background: #FFFFFF !important;
+  border: 1px solid #E3E1DC !important;
+  color: #191919 !important;
+  box-shadow: none !important;
+}
+
+#new-arrivals .carousel-arrow-btn:hover {
+  background: #191919 !important;
+  border-color: #191919 !important;
+  color: #FFFFFF !important;
+}
+
+#new-arrivals .arrivals-heading,
+#bestsellers-showcase .arrivals-heading,
+#shop-by-collection .collection-heading {
+  font-family: "Plus Jakarta Sans", -apple-system, sans-serif !important;
+  font-size: clamp(1.3rem, 1.8vw, 1.7rem) !important;
+  font-weight: 400 !important;
+  letter-spacing: -0.012em !important;
+  color: var(--lv-ink) !important;
+  margin: 0 !important;
+}
+
+#new-arrivals .arrivals-carousel-container,
+#bestsellers-showcase .arrivals-carousel-container,
+#new-arrivals .arrivals-custom-scrollbar-wrap {
+  max-width: 1460px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+#new-arrivals .arrivals-custom-scrollbar-wrap {
+  margin-top: clamp(1.75rem, 2.8vw, 2.5rem) !important;
+}
+
+#new-arrivals .arrival-card-slide,
+#bestsellers-showcase .arrival-card-slide {
+  border-right: none !important;
+  background: #FFFFFF !important;
+}
+
+#new-arrivals .arrival-slide-img-frame,
+#bestsellers-showcase .arrival-slide-img-frame,
+.products-grid .product-card-visual-wrap {
+  background: var(--lv-studio-bg) !important;
+  border-radius: 0 !important;
+  aspect-ratio: 4 / 5 !important;
+}
+
+#new-arrivals .arrival-slide-img,
+#bestsellers-showcase .arrival-slide-img,
+.products-grid .product-img,
+.products-grid .product-img-hover {
+  object-fit: cover !important;
+  object-position: center center !important;
+  transform: scale(1) !important;
+}
+
+#new-arrivals .arrival-card-slide:hover .arrival-slide-img,
+#bestsellers-showcase .arrival-card-slide:hover .arrival-slide-img,
+.products-grid .product-card:hover .product-img,
+.products-grid .product-card:hover .product-img-hover {
+  transform: scale(1.02) !important;
+}
+
+#new-arrivals .arrival-slide-info,
+#bestsellers-showcase .arrival-slide-info {
+  padding: 1.1rem 0.15rem 1.35rem !important;
+  gap: 0.35rem !important;
+  background: #FFFFFF !important;
+}
+
+#new-arrivals .arrival-slide-title,
+#bestsellers-showcase .arrival-slide-title,
+.products-grid .product-title {
+  font-family: "Plus Jakarta Sans", -apple-system, sans-serif !important;
+  font-size: 0.9rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.005em !important;
+  color: var(--lv-ink) !important;
+  line-height: 1.35 !important;
+}
+
+#new-arrivals .arrival-slide-price,
+#bestsellers-showcase .arrival-slide-price,
+.products-grid .product-price {
+  font-family: "Plus Jakarta Sans", -apple-system, sans-serif !important;
+  font-size: 0.82rem !important;
+  font-weight: 400 !important;
+  color: var(--lv-muted) !important;
+}
+
+.products-grid .product-card-info {
+  padding: 1rem 0.1rem 0.5rem !important;
+  gap: 0.35rem !important;
+}
+
+#new-arrivals .arrival-swatches-row,
+.products-grid .product-swatches-row,
+.products-grid .color-swatches-wrap {
+  margin-top: 0.45rem !important;
+  gap: 7px !important;
+}
+
+#new-arrivals .swatch-dot-btn,
+#bestsellers-showcase .swatch-dot-btn {
+  width: 15px !important;
+  height: 15px !important;
+}
+
+/* Generous editorial whitespace across collection sections & Instagram gallery */
+#shop-by-collection {
+  padding: var(--lv-section-y) var(--lv-gutter-x) !important;
+  background: #FFFFFF !important;
+}
+
+#shop-by-collection .container {
+  max-width: 1460px !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+}
+
+#shop-by-collection .collection-title-wrap {
+  margin-bottom: clamp(1.75rem, 2.5vw, 2.75rem) !important;
+}
+
+#shop-by-collection .collection-trio-grid {
+  gap: var(--lv-col-gap) !important;
+}
+
+#instagram-feed {
+  padding: var(--lv-section-y) var(--lv-gutter-x) !important;
+  background: #FFFFFF !important;
+}
+
+#instagram-feed .ig-header-block {
+  max-width: 1460px !important;
+  margin: 0 auto clamp(2rem, 3vw, 3.25rem) !important;
+}
+
+@media (min-width: 1081px) {
+  /* Homepage New Arrivals: strict 4-card viewport with generous Louis Vuitton whitespace */
+  #new-arrivals .arrivals-carousel-track {
+    display: flex !important;
+    gap: var(--lv-col-gap) !important;
+  }
+
+  #new-arrivals .arrival-card-slide {
+    flex: 0 0 calc((100% - 3 * var(--lv-col-gap)) / 4) !important;
+    width: calc((100% - 3 * var(--lv-col-gap)) / 4) !important;
+    min-width: calc((100% - 3 * var(--lv-col-gap)) / 4) !important;
+    max-width: calc((100% - 3 * var(--lv-col-gap)) / 4) !important;
+  }
+
+  /* Homepage Bestsellers: symmetrical 4-column flagship showcase */
+  #bestsellers-showcase .arrivals-carousel-track {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: var(--lv-col-gap) !important;
+    overflow: visible !important;
+  }
+
+  #bestsellers-showcase .arrival-card-slide {
+    flex: none !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+
+  /* Instagram Gallery: 4 columns x 3 spacious gallery rows */
+  #instagram-feed .ig-grid-row-6 {
+    max-width: 1460px !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: var(--lv-col-gap) !important;
+  }
+
+  /* All 9 Collection Pages: strict 4-across luxury grid + wide side gutters (preserves optional cols-7 toggle) */
+  .collection-main-section {
+    max-width: 1460px !important;
+    margin: 0 auto !important;
+    padding: clamp(2.5rem, 4vw, 4rem) var(--lv-gutter-x) clamp(5rem, 8vw, 7.5rem) !important;
+  }
+
+  .catalog-header-inner,
+  .catalog-toolbar-inner,
+  .catalog-filter-bar {
+    max-width: 1460px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding-left: var(--lv-gutter-x) !important;
+    padding-right: var(--lv-gutter-x) !important;
+  }
+
+  .products-grid:not(.cols-7):not(.cols-3),
+  .products-grid.cols-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    column-gap: var(--lv-col-gap) !important;
+    row-gap: var(--lv-row-gap) !important;
   }
 }

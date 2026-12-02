@@ -46,6 +46,12 @@
         invokeGlobal('toggleSearchModal', parseBool(arg));
       } else if (action === 'toggleConciergeDrawer') {
         invokeGlobal('toggleConciergeDrawer', parseBool(arg));
+      } else if (action === 'openAccountModal') {
+        if (window.urbainAccount && typeof window.urbainAccount.handleAccountIconClick === 'function') {
+          window.urbainAccount.handleAccountIconClick();
+        } else {
+          invokeGlobal('toggleConciergeDrawer', true);
+        }
       } else if (action === 'openProductModal') {
         invokeGlobal('openProductModal', arg);
       } else if (action === 'closeProductModal') {
@@ -56,6 +62,8 @@
         invokeGlobal('switchProductDualColor', arg, Number(arg2), stopTarget);
       } else if (action === 'setGridCols') {
         invokeGlobal('setGridCols', Number(arg));
+      } else if (action === 'slideArrivals') {
+        invokeGlobal('slideArrivals', Number(arg));
       } else if (action === 'toggleFilterPopover') {
         invokeGlobal('toggleFilterPopover', arg, stopTarget);
       } else if (action === 'toggleFilterBox') {

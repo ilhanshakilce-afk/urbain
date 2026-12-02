@@ -17,7 +17,7 @@
   var SESSION_KEY = 'urbain_active_session_v1';
   var OTP_STATE_KEY = 'urbain_pending_otp_v1';
   var SENDER_EMAIL = 'urbaindhaka@gmail.com';
-  var OTP_TTL_MS = 120 * 1000; // Strict 2-minute (120 seconds) verification window
+  var OTP_TTL_MS = 60 * 1000; // Strict 1-minute (60 seconds) verification window
   var DEFAULT_OTP_DIGITS = 6;
   var YEAR_MS = 365.25 * 24 * 60 * 60 * 1000;
 
@@ -1075,7 +1075,7 @@
       var data = res && res.data;
       if (res && res.ok && data && data.ok) {
         var digits = Number(data.digits || DEFAULT_OTP_DIGITS);
-        var ttlMs = Math.max(60000, Number(data.ttl || 120) * 1000);
+        var ttlMs = Math.min(60000, Math.max(10000, Number(data.ttl || 60) * 1000));
         var expiresAt = Date.now() + ttlMs;
         var disp = data.displayTarget || resolved.displayTarget;
         try {
@@ -1525,6 +1525,20 @@
       '  font-family: inherit; font-size: 0.75rem; font-weight: 600; cursor: pointer;',
       '}',
       '.ua-mail-autofill-btn:hover { background: rgba(202,187,159,0.28); }',
+      '.ua-oauth-divider {',
+      '  display: flex; align-items: center; gap: 12px; margin: 18px 0 14px;',
+      '  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em; color: #7B7E82; text-transform: uppercase;',
+      '}',
+      '.ua-oauth-divider::before, .ua-oauth-divider::after {',
+      '  content: ""; flex: 1; height: 1px; background: #E3E2DD;',
+      '}',
+      '.ua-google-btn {',
+      '  width: 100%; height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 10px;',
+      '  background: #FFFFFF; color: #191919; border: 1px solid #CFCBC2; border-radius: 999px;',
+      '  font-family: inherit; font-size: 0.84rem; font-weight: 600; cursor: pointer; text-decoration: none;',
+      '  transition: background 0.18s ease, border-color 0.18s ease;',
+      '}',
+      '.ua-google-btn:hover { background: #F7F7F4; border-color: #191919; }',
 
       '@media (max-width: 900px) {',
       '  .ua-login-overlay { grid-template-columns: 1fr; }',
@@ -1755,12 +1769,29 @@
       form.appendChild(btn);
       form.appendChild(errP);
 
+      var oauthDivider = document.createElement('div');
+      oauthDivider.className = 'ua-oauth-divider';
+      oauthDivider.textContent = 'OR';
+
+      var googleLink = document.createElement('a');
+      googleLink.href = '/api/auth/google';
+      googleLink.id = 'ua-google-oauth-btn';
+      googleLink.className = 'ua-google-btn';
+      googleLink.textContent = 'G  Continue with Google (OAuth 2.0)';
+
+      try {
+        var qsErr = new URLSearchParams(window.location.search).get('auth_error');
+        if (qsErr) errP.textContent = qsErr;
+      } catch (_qErr) {}
+
       card.appendChild(brand);
       card.appendChild(welcome);
       card.appendChild(tabs);
       card.appendChild(heading);
       card.appendChild(note);
       card.appendChild(form);
+      card.appendChild(oauthDivider);
+      card.appendChild(googleLink);
       syncModeUI();
     }
 
@@ -2014,15 +2045,20 @@
     injectAuthStyles();
     var user = getCurrentUser();
     var icons = document.querySelectorAll(
-      'a[href="#account"], .util-icon-btn[title*="Account"], .header-icon-btn[title*="Account"], .header-icon-btn[title*="Concierge"]'
+      'a[href="#account"], .util-signin-btn, .util-icon-btn[title*="Account"], .util-icon-btn[title*="Sign In"], .header-icon-btn[title*="Account"], .header-icon-btn[title*="Concierge"]'
     );
     for (var i = 0; i < icons.length; i++) {
+      var lbl = icons[i].querySelector('.util-signin-label');
       if (user) {
         icons[i].classList.add('ua-logged-in');
         icons[i].setAttribute('title', 'My Account — ' + getDisplayName(user));
+        icons[i].setAttribute('aria-label', 'My Account');
+        if (lbl) lbl.textContent = 'Account';
       } else {
         icons[i].classList.remove('ua-logged-in');
-        icons[i].setAttribute('title', 'Member Login / My Account');
+        icons[i].setAttribute('title', 'Sign In / My Account');
+        icons[i].setAttribute('aria-label', 'Sign In');
+        if (lbl) lbl.textContent = 'Sign In';
       }
     }
   }

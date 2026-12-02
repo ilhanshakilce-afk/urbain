@@ -56,6 +56,8 @@ def verify_totp_code(secret_b32: str, code: str, window: int = 1) -> bool:
 def re_sub_b32(val: str) -> str:
     return "".join(c for c in str(val or "").strip().upper() if c in "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567")
 
+from site_security import hash_otp_argon2, verify_otp_argon2
+
 try:
     import psycopg
     from psycopg.rows import dict_row
@@ -74,8 +76,12 @@ def hash_token(raw_token: str, session_secret: str = "") -> str:
 
 
 def hash_otp_code(pepper: str, purpose: str, email: str, code: str) -> str:
-    msg = f"{purpose}:{email.lower()}:{code}".encode("utf-8")
-    return hmac.new(pepper.encode("utf-8"), msg, hashlib.sha256).hexdigest()
+    """Hash OTPs strictly with Argon2id (salted per-challenge, never plaintext)."""
+    return hash_otp_argon2(pepper, purpose, email, code)
+
+
+def verify_otp_hash(pepper: str, purpose: str, email: str, code: str, stored_hash: str) -> bool:
+    return verify_otp_argon2(pepper, purpose, email, code, stored_hash)
 
 
 def hash_passcode_pbkdf2(passcode: str, salt: Optional[str] = None, iterations: int = 600_000) -> str:
@@ -133,14 +139,22 @@ class UrbainDB:
             if psycopg is None or ConnectionPool is None:
                 raise RuntimeError("DATABASE_URL is configured but psycopg / psycopg-pool are not installed.")
             pg_url = _normalize_pg_url(self.database_url, self.env)
-            min_sz = max(1, int(os.environ.get("URBAIN_PG_POOL_MIN", "2")))
-            max_sz = max(min_sz, int(os.environ.get("URBAIN_PG_POOL_MAX", "10")))
+            min_sz = max(1, int(os.environ.get("URBAIN_PG_POOL_MIN", "1")))
+            max_sz = max(min_sz, int(os.environ.get("URBAIN_PG_POOL_MAX", "5")))
             self._pg_pool = ConnectionPool(
                 conninfo=pg_url,
                 min_size=min_sz,
                 max_size=max_sz,
                 timeout=10.0,
-                kwargs={"row_factory": dict_row, "prepare_threshold": None},
+                kwargs={
+                    "row_factory": dict_row,
+                    "prepare_threshold": None,
+                    "connect_timeout": 5,
+                    "keepalives": 1,
+                    "keepalives_idle": 30,
+                    "keepalives_interval": 10,
+                    "keepalives_count": 5,
+                },
             )
             self.engine = "postgresql-pool"
         else:
@@ -180,6 +194,8 @@ class UrbainDB:
     @contextmanager
     def _conn(self, user_email: str = "", user_phone10: str = "", is_admin: bool = False, auth_system: bool = False):
         if self._pg_pool is not None:
+            lock_ms = f"{max(500, int(os.environ.get('URBAIN_PG_LOCK_TIMEOUT_MS', '3000')))}ms"
+            stmt_ms = f"{max(1000, int(os.environ.get('URBAIN_PG_STATEMENT_TIMEOUT_MS', '8000')))}ms"
             with self._pg_pool.connection() as conn:
                 with conn.transaction():
                     with conn.cursor() as cur:
@@ -188,12 +204,16 @@ class UrbainDB:
                             "set_config('app.current_user_email', %s, true), "
                             "set_config('app.current_user_phone10', %s, true), "
                             "set_config('app.is_admin', %s, true), "
-                            "set_config('app.auth_system', %s, true)",
+                            "set_config('app.auth_system', %s, true), "
+                            "set_config('lock_timeout', %s, true), "
+                            "set_config('statement_timeout', %s, true)",
                             (
                                 user_email.lower(),
                                 user_phone10,
                                 "true" if is_admin else "false",
                                 "true" if auth_system else "false",
+                                lock_ms,
+                                stmt_ms,
                             ),
                         )
                         yield cur
@@ -508,7 +528,14 @@ class UrbainDB:
         with self._conn(auth_system=True) as cur:
             cur.execute("DELETE FROM otp_challenges WHERE purpose = %s AND email = %s", (purpose, email))
 
-    def verify_and_consume_otp(self, purpose: str, email: str, expected_hash: str) -> dict:
+    def verify_and_consume_otp(
+        self,
+        purpose: str,
+        email: str,
+        expected_hash: str = "",
+        verify_fn=None,
+        max_attempts: int = 3,
+    ) -> dict:
         now_s = time.time()
         lock_suffix = " FOR UPDATE" if self.is_postgres else ""
         with self._conn(auth_system=True) as cur:
@@ -521,16 +548,24 @@ class UrbainDB:
                 return {"ok": False, "expired": True, "error": "Please request a verification code first."}
             if now_s > float(row["expires_at"]):
                 cur.execute("DELETE FROM otp_challenges WHERE purpose = %s AND email = %s", (purpose, email))
-                return {"ok": False, "expired": True, "error": "Verification code expired. Click Resend."}
-            if int(row["attempts"]) >= 5:
+                return {"ok": False, "expired": True, "error": "Verification code expired (1 minute limit). Click Resend."}
+            cur_attempts = int(row["attempts"])
+            if cur_attempts >= max_attempts:
                 cur.execute("DELETE FROM otp_challenges WHERE purpose = %s AND email = %s", (purpose, email))
-                return {"ok": False, "expired": True, "error": "Too many incorrect attempts. Please click Resend."}
-            if not hmac.compare_digest(str(row["code_hash"]), expected_hash):
+                return {"ok": False, "expired": True, "error": f"Too many incorrect attempts (max {max_attempts}). Please click Resend."}
+            stored = str(row["code_hash"])
+            matched = bool(verify_fn(stored)) if callable(verify_fn) else hmac.compare_digest(stored, str(expected_hash or ""))
+            if not matched:
+                new_attempts = cur_attempts + 1
+                if new_attempts >= max_attempts:
+                    cur.execute("DELETE FROM otp_challenges WHERE purpose = %s AND email = %s", (purpose, email))
+                    return {"ok": False, "expired": True, "attempts": new_attempts, "error": f"Too many incorrect attempts (max {max_attempts}). Please click Resend."}
                 cur.execute(
                     "UPDATE otp_challenges SET attempts = attempts + 1 WHERE purpose = %s AND email = %s",
                     (purpose, email),
                 )
-                return {"ok": False, "expired": False, "error": "Incorrect verification code."}
+                rem = max_attempts - new_attempts
+                return {"ok": False, "expired": False, "attempts": new_attempts, "attemptsLeft": rem, "error": f"Incorrect verification code ({rem} attempt{'s' if rem != 1 else ''} left)."}
 
             # Atomic single-use deletion inside transaction
             cur.execute("DELETE FROM otp_challenges WHERE purpose = %s AND email = %s", (purpose, email))
@@ -877,6 +912,61 @@ class UrbainDB:
                         (account_key, em, self._bool(True), self._bool(False), now_ms, now_ms),
                     )
 
+            cur.execute(
+                """
+                INSERT INTO sessions (token_hash, email, is_admin, admin_role, actor_name, ip_addr, user_agent, created_at, expires_at)
+                VALUES (%s, %s, %s, '', %s, %s, %s, %s, %s)
+                """,
+                (token_hash, account_key, self._bool(False), account_key, ip_addr[:64], user_agent[:200], now_s, now_s + ttl_sec),
+            )
+            cur.execute("SELECT * FROM users WHERE email = %s", (account_key,))
+            u = dict(cur.fetchone())
+        return self._format_user(u)
+
+    def create_or_login_google_session(
+        self,
+        email: str,
+        full_name: str,
+        token_hash: str,
+        ttl_sec: int,
+        ip_addr: str,
+        user_agent: str,
+    ) -> dict:
+        now_s = time.time()
+        now_ms = int(now_s * 1000)
+        em = email.strip().lower()
+        clean_name = str(full_name or "").strip()[:80]
+        with self._conn(user_email=em, auth_system=True) as cur:
+            cur.execute(
+                "SELECT * FROM users WHERE (email = %s OR (contact_email = %s AND email_verified = %s)) ORDER BY created_at ASC LIMIT 1",
+                (em, em, self._bool(True)),
+            )
+            existing = cur.fetchone()
+            if existing:
+                account_key = existing["email"]
+                cur.execute(
+                    """
+                    UPDATE users SET
+                        contact_email = CASE WHEN contact_email = '' THEN %s ELSE contact_email END,
+                        full_name = CASE WHEN full_name = '' THEN %s ELSE full_name END,
+                        email_verified = %s,
+                        updated_at = %s
+                    WHERE email = %s
+                    """,
+                    (em, clean_name, self._bool(True), now_ms, account_key),
+                )
+            else:
+                account_key = em
+                cur.execute(
+                    """
+                    INSERT INTO users (email, contact_email, full_name, phone10, email_verified, phone_verified, created_at, updated_at)
+                    VALUES (%s, %s, %s, '', %s, %s, %s, %s)
+                    ON CONFLICT (email) DO UPDATE SET
+                        email_verified = EXCLUDED.email_verified,
+                        updated_at = EXCLUDED.updated_at
+                    """,
+                    (account_key, em, clean_name, self._bool(True), self._bool(False), now_ms, now_ms),
+                )
             cur.execute(
                 """
                 INSERT INTO sessions (token_hash, email, is_admin, admin_role, actor_name, ip_addr, user_agent, created_at, expires_at)
@@ -1334,9 +1424,10 @@ class UrbainDB:
                         403,
                     )
 
-            # 1. Atomic stock check & decrement (prevents race overselling)
-            for vit in order_data["items"]:
-                cur.execute("SELECT stock_qty, is_active FROM product_inventory WHERE handle = %s", (vit["handle"],))
+            # 1. Atomic stock check & decrement (sorted row locks eliminate AB-BA flash-sale deadlocks)
+            lock_suffix = " FOR UPDATE" if self.is_postgres else ""
+            for vit in sorted(order_data["items"], key=lambda it: str(it.get("handle") or "")):
+                cur.execute(f"SELECT stock_qty, is_active FROM product_inventory WHERE handle = %s{lock_suffix}", (vit["handle"],))
                 inv_row = cur.fetchone()
                 if inv_row is not None:
                     if not bool(inv_row["is_active"]):
