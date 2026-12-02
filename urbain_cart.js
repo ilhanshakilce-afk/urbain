@@ -378,7 +378,32 @@
       '  transition: opacity 0.25s ease, transform 0.25s ease;',
       '  font-family: "Plus Jakarta Sans", sans-serif; max-width: 90vw; text-align: center;',
       '}',
-      '.ub-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }'
+      '.ub-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }',
+      '.ub-policy-modal {',
+      '  position: fixed; inset: 0; z-index: 100030; background: rgba(12, 16, 14, 0.54);',
+      '  display: flex; align-items: center; justify-content: center; padding: 18px;',
+      '  opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.22s ease, visibility 0.22s;',
+      '}',
+      '.ub-policy-modal.open { opacity: 1; visibility: visible; pointer-events: auto; }',
+      '.ub-policy-card {',
+      '  width: 100%; max-width: 560px; max-height: 84dvh; overflow-y: auto; overscroll-behavior: contain;',
+      '  background: #FFFFFF; color: #111111; border-radius: 10px; padding: 24px 24px 26px;',
+      '  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.22); font-family: "Plus Jakarta Sans", -apple-system, sans-serif;',
+      '}',
+      '.ub-policy-head {',
+      '  display: flex; align-items: center; justify-content: space-between; gap: 12px;',
+      '  padding-bottom: 12px; border-bottom: 1px solid #EAEAEA; margin-bottom: 14px;',
+      '}',
+      '.ub-policy-title { margin: 0; font-size: 1rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #111111; }',
+      '.ub-policy-list { margin: 10px 0 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 0.88rem; line-height: 1.55; color: #333333; }',
+      '.ub-policy-para { margin: 0 0 10px 0; font-size: 0.88rem; line-height: 1.62; color: #333333; }',
+      '.ub-policy-actions { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px; }',
+      '.ub-policy-link-btn {',
+      '  display: inline-flex; align-items: center; justify-content: center; height: 38px; padding: 0 14px;',
+      '  border-radius: 6px; font-size: 0.78rem; font-weight: 600; text-decoration: none; cursor: pointer;',
+      '  background: #111111; color: #FFFFFF; border: 1px solid #111111;',
+      '}',
+      '.ub-policy-link-btn.secondary { background: #F4F2EC; color: #182B1F; border-color: #DCD8CE; }'
     ].join('\n');
     document.head.appendChild(style);
   }
@@ -387,6 +412,9 @@
   var bagBody = null;
   var bagFooter = null;
   var conciergeBackdrop = null;
+  var policyBackdrop = null;
+  var policyTitleEl = null;
+  var policyBodyEl = null;
   var toastEl = null;
   var toastTimer = null;
   var checkoutStep = false;
@@ -1108,18 +1136,27 @@
       if (e && e.persisted) syncAllBadges();
     });
 
-    // Escape key closes either drawer
+    // Escape key closes drawer or policy modal
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') {
         closeBagDrawer();
         closeConciergeDrawer();
+        closePolicyModal();
       }
     });
 
-    // Delegated capture click handler for Shopping Bag & Account/Concierge icons across ALL 11 pages
+    // Delegated capture click handler for Shopping Bag, Account/Concierge & Footer Policies across ALL URBAIN pages
     document.addEventListener('click', function (e) {
       var target = e.target;
       if (!target || !target.closest) return;
+
+      var polBtn = target.closest('a[data-u-policy], button[data-u-policy]');
+      if (polBtn) {
+        e.preventDefault();
+        e.stopPropagation();
+        openPolicyModal(polBtn.getAttribute('data-u-policy'));
+        return;
+      }
 
       var bagBtn = target.closest(
         'a[href="#bag"], .util-icon-btn[title="Shopping Bag"], .header-icon-btn[title="Shopping Bag"], [aria-label="Shopping Bag"]'
@@ -1184,10 +1221,181 @@
     };
   }
 
+  var FOOTER_POLICY_DOCS = {
+    'shipping': {
+      title: 'Shipping Policy',
+      paragraphs: ['URBAIN dispatches handcrafted orders daily from our Banani Flagship Atelier in Dhaka with protective dust bags and tamper-evident packaging.'],
+      bullets: [
+        'Inside Dhaka Metro: ৳100 · Express doorstep delivery within 24–48 hours.',
+        'Outside Dhaka (Nationwide Bangladesh): ৳130 · Insured courier delivery within 2–4 business days.',
+        'Banani Studio Pickup (Complimentary): Collect in person at Stitches BD, House 142, Road 12, Banani, Dhaka.',
+        'Same-day priority coordination available through our concierge (+8801774-041984).'
+      ]
+    },
+    'returns': {
+      title: 'Exchanges and Returns',
+      paragraphs: ['Your confidence in our leathercraft matters above all else.'],
+      bullets: [
+        '7-Day Exchange Guarantee: Unused pieces in original condition with tags and dust bag may be exchanged within 7 days of delivery.',
+        'Inspection Support: If an item arrives with transit damage or a hardware issue, contact our concierge immediately for complimentary repair or replacement.',
+        'Custom blind-embossed monogram pieces are tailored specifically to your initials and cannot be exchanged unless faulty.'
+      ]
+    },
+    'terms': {
+      title: 'Terms of Service',
+      paragraphs: ['By placing an order on URBAIN (a division of RAW Corporation), you agree to our transparent verification and fulfillment standards.'],
+      bullets: [
+        'All prices are listed in Bangladeshi Taka (BDT) and verified authoritatively on the server at checkout.',
+        'Phone (+880) or Email OTP sign-in verification protects every order against impersonation or accidental placement.',
+        'We reserve the right to contact customers for address confirmation before dispatching high-value Cash on Delivery parcels.'
+      ]
+    },
+    'privacy': {
+      title: 'Privacy Policy',
+      paragraphs: ['URBAIN collects only the details needed to authenticate your account securely and deliver your leather goods.'],
+      bullets: [
+        'Account sign-in uses short-lived single-use hashed OTPs or verified Google OAuth with HttpOnly Secure session cookies.',
+        'Delivery addresses, order invoices, and concierge messages remain strictly isolated to your authenticated session.',
+        'You can export orders, manage saved addresses, revoke active devices, or delete your account anytime in /account.html.'
+      ]
+    },
+    'size-guide': {
+      title: 'Size Guide & Dimensions',
+      paragraphs: ['All dimensions below follow our architectural full-grain leather cuts and laptop-sleeve capacities:'],
+      bullets: [
+        'Bagpack & Nubuck Bagpack: 11″ W × 17″ H × 5.5″ D · Dedicated padded sleeve fits up to 15.6″ Laptop.',
+        'Professionals Briefcases (Urban Exclusive, Executive, Metro, The CEO): 16″–17″ W × 11″–11.6″ H × 2.6″–3.5″ D · Fits up to 16″ MacBook Pro.',
+        'Muse Silhouettes: Belle (15″ × 10.5″ · 13″–14″ Laptop), Velora (10″ × 14″ · 13″ Laptop), Amara (10″ × 12″), Victoria (10″ × 8″).',
+        'Small Leather Goods: Horizon Clutch (12″ × 8″ · 11″ iPad), Crest Pouch (10″ × 6.5″), Fanny Pack (9.5″ × 5.2″), Satchel & Dopp Kit (8″ × 4.5″), Sunglass Holder (6.8″ × 3″).'
+      ]
+    },
+    'care-guide': {
+      title: 'Leather Care Guide',
+      paragraphs: ['Full-grain cowhide and buffed top-grain Nubuck leather naturally develop a richer patina with everyday carry when cared for thoughtfully:'],
+      bullets: [
+        'Weekly Care: Gently brush dust away with a soft dry cotton cloth; for Nubuck, use a soft suede brush in one direction.',
+        'Conditioning: Apply a pea-sized drop of neutral, wax-free leather balm every 4–6 months on smooth or tumbled cowhide (never apply wet polish to velvet Nubuck).',
+        'Moisture & Storage: Avoid prolonged heavy rain or direct sunlight; let wet leather air-dry naturally at room temperature and store stuffed upright in the URBAIN cotton dust bag.'
+      ]
+    },
+    'contact': {
+      title: 'Contact & Flagship Atelier',
+      paragraphs: ['Visit our Banani Flagship Atelier in person to inspect leathers, arrange corporate gifting, or collect an order:'],
+      bullets: [
+        'Address: Stitches BD, House 142, Road 12, Banani, Dhaka',
+        'Phone & WhatsApp Concierge: +880 1774-041984',
+        'Email: urbaindhaka@gmail.com',
+        'Atelier Division: A Haute Couture Diffusion Trademark of RAW Corporation'
+      ],
+      actions: [
+        { label: 'WhatsApp Concierge', href: 'https://wa.me/8801774041984', external: true },
+        { label: 'Visit RAW Atelier', href: 'https://ilhanshakilce-afk.github.io/raw-corporation/', external: true, secondary: true }
+      ]
+    },
+    'about': {
+      title: 'About URBAIN',
+      paragraphs: [
+        'URBAIN blends architectural restraint with artisanal Dhaka leathercraft. Founded under RAW Corporation, our atelier sculpts structured briefcases, everyday commuter backpacks, Muse silhouettes, and small leather goods exclusively from full-grain drum-dyed and top-grain Nubuck hides.',
+        'Every seam, turned edge, solid brass zipper, and complimentary blind-embossed monogram is finished to endure decades of boardroom commutes and international travel.'
+      ],
+      bullets: [
+        '19 Signature Silhouettes across Gent, Muse, Professionals, Bagpack, and Accessories.',
+        'Small-batch quality control at Stitches BD, Banani, Dhaka.'
+      ]
+    }
+  };
+
+  function closePolicyModal() {
+    if (!policyBackdrop) return;
+    policyBackdrop.classList.remove('open');
+    policyBackdrop.setAttribute('aria-hidden', 'true');
+  }
+
+  function openPolicyModal(key) {
+    injectStyles();
+    var doc = FOOTER_POLICY_DOCS[key] || FOOTER_POLICY_DOCS['contact'];
+    if (!policyBackdrop) {
+      policyBackdrop = document.createElement('div');
+      policyBackdrop.id = 'urbain-policy-modal';
+      policyBackdrop.className = 'ub-policy-modal';
+      policyBackdrop.setAttribute('role', 'dialog');
+      policyBackdrop.setAttribute('aria-modal', 'true');
+      policyBackdrop.setAttribute('aria-hidden', 'true');
+      policyBackdrop.addEventListener('click', function (e) {
+        if (e.target === policyBackdrop) closePolicyModal();
+      });
+
+      var card = document.createElement('div');
+      card.className = 'ub-policy-card';
+
+      var head = document.createElement('div');
+      head.className = 'ub-policy-head';
+      policyTitleEl = document.createElement('h3');
+      policyTitleEl.className = 'ub-policy-title';
+      var closeBtn = document.createElement('button');
+      closeBtn.type = 'button';
+      closeBtn.className = 'ub-close-btn';
+      closeBtn.setAttribute('aria-label', 'Close dialog');
+      closeBtn.appendChild(makeCloseIcon());
+      closeBtn.addEventListener('click', closePolicyModal);
+
+      head.appendChild(policyTitleEl);
+      head.appendChild(closeBtn);
+      policyBodyEl = document.createElement('div');
+
+      card.appendChild(head);
+      card.appendChild(policyBodyEl);
+      policyBackdrop.appendChild(card);
+      document.body.appendChild(policyBackdrop);
+    }
+
+    policyTitleEl.textContent = doc.title;
+    policyBodyEl.textContent = '';
+
+    (doc.paragraphs || []).forEach(function (txt) {
+      var p = document.createElement('p');
+      p.className = 'ub-policy-para';
+      p.textContent = txt;
+      policyBodyEl.appendChild(p);
+    });
+
+    if (doc.bullets && doc.bullets.length) {
+      var ul = document.createElement('ul');
+      ul.className = 'ub-policy-list';
+      doc.bullets.forEach(function (line) {
+        var li = document.createElement('li');
+        li.textContent = line;
+        ul.appendChild(li);
+      });
+      policyBodyEl.appendChild(ul);
+    }
+
+    if (doc.actions && doc.actions.length) {
+      var actWrap = document.createElement('div');
+      actWrap.className = 'ub-policy-actions';
+      doc.actions.forEach(function (a) {
+        var link = document.createElement('a');
+        link.className = a.secondary ? 'ub-policy-link-btn secondary' : 'ub-policy-link-btn';
+        link.href = a.href;
+        if (a.external) {
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+        }
+        link.textContent = a.label;
+        actWrap.appendChild(link);
+      });
+      policyBodyEl.appendChild(actWrap);
+    }
+
+    policyBackdrop.classList.add('open');
+    policyBackdrop.setAttribute('aria-hidden', 'false');
+  }
+
   window.urbainCart = {
     open: openBagDrawer,
     close: closeBagDrawer,
     openConcierge: openConciergeDrawer,
+    openPolicy: openPolicyModal,
     isSafeUrl: isSafeUrbainChatUrl,
     add: addItemToBag,
     getItems: loadBag,
