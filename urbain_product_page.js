@@ -889,7 +889,7 @@
       };
     }
 
-    // Color variant pills (matching reference rectangular pill selector + color dot)
+    // Pure Circular Luxury Color Swatches (clean leather swatch circles, zero overlapping boxes)
     var swWrap = document.getElementById('pdp-color-swatches');
     if (swWrap) {
       swWrap.textContent = '';
@@ -897,18 +897,10 @@
         var b = document.createElement('button');
         b.type = 'button';
         b.className = 'pdp-swatch-btn';
+        b.style.backgroundColor = v.hex;
         b.title = v.label;
         b.setAttribute('aria-label', 'Select color ' + v.label);
         b.setAttribute('data-color-key', v.key);
-
-        var dot = document.createElement('span');
-        dot.className = 'pdp-swatch-dot';
-        dot.style.backgroundColor = v.hex;
-        var lbl = document.createElement('span');
-        lbl.textContent = v.label;
-
-        b.appendChild(dot);
-        b.appendChild(lbl);
         b.addEventListener('click', function () {
           selectVariant(v, true);
         });

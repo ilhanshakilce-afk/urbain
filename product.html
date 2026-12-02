@@ -221,21 +221,25 @@
        1. DESKTOP 3-COLUMN SPLIT PDP (Sticky Left Thumbs | Scrolling 1+2 Grid | Sticky Info)
        ========================================================================= */
     .pdp-split-section {
-      max-width: 1520px;
-      margin: 0 auto;
-      padding: 20px clamp(16px, 3vw, 44px) 56px;
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      padding: 18px clamp(16px, 2.5vw, 32px) 56px 14px;
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(350px, 430px);
-      gap: clamp(24px, 3.2vw, 48px);
+      grid-template-columns: minmax(0, 1.15fr) minmax(380px, 1fr);
+      gap: 20px;
       align-items: start;
       background: #FFFFFF;
     }
 
-    /* Left Media Shell = Sticky Vertical Thumb Rail (78px) + Hero + 2-Col Photo Stack */
+    /* Left Media Shell = Sticky Vertical Thumb Rail (66px) Flush Left + Hero & 2-Col Stack */
     .pdp-left-media {
+      justify-self: start;
+      width: 100%;
+      max-width: 860px;
       display: grid;
-      grid-template-columns: 78px minmax(0, 1fr);
-      gap: 14px;
+      grid-template-columns: 66px minmax(0, 1fr);
+      gap: 12px;
       align-items: start;
       min-width: 0;
     }
@@ -254,8 +258,8 @@
     .pdp-thumb-rail::-webkit-scrollbar { display: none; }
 
     .pdp-thumb-btn {
-      width: 74px;
-      height: 74px;
+      width: 62px;
+      height: 62px;
       padding: 0;
       border-radius: 6px;
       border: 1.5px solid transparent;
@@ -327,21 +331,26 @@
     .pdp-mob-counter { display: none; }
 
     /* =========================================================================
-       2. RIGHT STICKY INFO PANEL
+       2. RIGHT STICKY INFO PANEL (Centered Horizontally With Luxury White Space)
        ========================================================================= */
     .pdp-info-panel {
       position: sticky;
       top: 84px;
       align-self: start;
+      width: 100%;
       max-height: calc(100dvh - 100px);
       overflow-y: auto;
       scrollbar-width: none;
       background: #FFFFFF;
-      padding: 4px 0 36px;
+      display: flex;
+      justify-content: center;
+      padding: 16px clamp(20px, 3.8vw, 64px) 40px;
     }
     .pdp-info-panel::-webkit-scrollbar { display: none; }
     .pdp-info-inner {
       width: 100%;
+      max-width: 390px;
+      margin: 0 auto;
     }
 
     .pdp-title-row {
@@ -428,42 +437,28 @@
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 12px;
       min-height: 36px;
+      padding-left: 3px;
     }
     .pdp-swatch-btn {
-      min-height: 34px;
-      padding: 0 14px;
-      border-radius: 6px;
-      border: 1px solid #DCDCDC;
-      background: #FFFFFF;
-      color: #111111;
-      font-family: inherit;
-      font-size: 0.8rem;
-      font-weight: 500;
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.22);
+      background: transparent;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      transition: all 0.16s ease;
+      display: inline-block;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
     }
     .pdp-swatch-btn:hover {
-      border-color: #111111;
+      transform: scale(1.08);
     }
     .pdp-swatch-btn.active {
-      background: #000000;
-      border-color: #000000;
-      color: #FFFFFF;
-    }
-    .pdp-swatch-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      border: 1px solid rgba(128, 128, 128, 0.35);
-      flex-shrink: 0;
-    }
-    .pdp-swatch-btn.active .pdp-swatch-dot {
-      border-color: rgba(255, 255, 255, 0.55);
+      border-color: #FFFFFF;
+      box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 3.5px #111111;
+      transform: scale(1.04);
     }
 
     .pdp-custom-link {
@@ -1041,14 +1036,15 @@
        ========================================================================= */
     @media (max-width: 1200px) and (min-width: 1000px) {
       .pdp-split-section {
-        grid-template-columns: minmax(0, 1fr) 360px;
-        gap: 24px;
+        grid-template-columns: minmax(0, 1.1fr) minmax(350px, 1fr);
+        gap: 16px;
       }
       .pdp-left-media {
-        grid-template-columns: 64px minmax(0, 1fr);
+        grid-template-columns: 58px minmax(0, 1fr);
         gap: 10px;
       }
-      .pdp-thumb-btn { width: 62px; height: 62px; }
+      .pdp-thumb-btn { width: 56px; height: 56px; }
+      .pdp-info-panel { padding: 12px 24px 36px; }
     }
 
     @media (max-width: 999px) {
