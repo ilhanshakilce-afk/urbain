@@ -54,67 +54,7 @@
     a { color: inherit; text-decoration: none; }
 
     /* =========================================================================
-       1. TOP CHECKOUT HEADER (Clean White Banner with 1px #DEDEDE Bottom Line)
-       ========================================================================= */
-    .co-header {
-      width: 100%;
-      background: #FFFFFF;
-      border-bottom: 1px solid var(--co-border);
-      position: relative;
-      z-index: 20;
-    }
-    .co-header-inner {
-      max-width: 1060px;
-      width: 100%;
-      min-height: 120px;
-      margin: 0 auto;
-      padding: 20px 40px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-    .co-header-bag-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      color: var(--co-blue);
-      min-width: 24px;
-      min-height: 44px;
-      font-size: 14px;
-      font-weight: 500;
-    }
-    .co-header-bag-link svg {
-      width: 24px;
-      height: 24px;
-      display: block;
-      flex-shrink: 0;
-    }
-    .co-header-brand {
-      display: inline-flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 12px;
-      color: #000000;
-    }
-    .co-header-wordmark {
-      font-size: clamp(22px, 2.6vw, 30px);
-      font-weight: 700;
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
-      color: #111111;
-      line-height: 1;
-    }
-    .co-header-crest {
-      width: 58px;
-      height: 78px;
-      object-fit: contain;
-      display: block;
-      flex-shrink: 0;
-    }
-
-    /* =========================================================================
-       2. MOBILE TOP COLLAPSIBLE ORDER SUMMARY BAR (<= 999px Only)
+       1. MOBILE TOP COLLAPSIBLE ORDER SUMMARY BAR (<= 999px Only)
        ========================================================================= */
     .co-mob-top-wrap {
       display: none;
@@ -1106,14 +1046,6 @@
        6. RESPONSIVE MOBILE BREAKPOINTS (<= 999px & Narrow Galaxy Fold)
        ========================================================================= */
     @media (max-width: 999px) {
-      .co-header-inner {
-        min-height: 92px;
-        padding: 14px 16px;
-      }
-      .co-header-crest {
-        width: 44px;
-        height: 58px;
-      }
       .co-mob-top-wrap {
         display: block;
       }
@@ -1166,31 +1098,12 @@
       }
     }
     @media (max-width: 340px) {
-      .co-header-inner { padding: 12px 12px; }
       .co-form-inner { padding: 20px 12px 36px; }
       .co-otp-box { width: 34px !important; height: 44px !important; }
     }
   </style>
 </head>
 <body>
-
-  <!-- Top Header Banner (Cart Icon Left + URBAIN Crest Right) -->
-  <header class="co-header">
-    <div class="co-header-inner">
-      <a href="urbain.html" class="co-header-bag-link" id="co-back-link" title="Return to URBAIN Store" aria-label="Return to URBAIN Store">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
-          <line x1="3" y1="6" x2="21" y2="6"></line>
-          <path d="M16 10a4 4 0 0 1-8 0"></path>
-        </svg>
-      </a>
-
-      <a href="urbain.html" class="co-header-brand" aria-label="URBAIN Home">
-        <span class="co-header-wordmark">URBAIN</span>
-        <img src="urbain_crest_forest.svg?v=2" alt="URBAIN Crest" class="co-header-crest" width="58" height="78">
-      </a>
-    </div>
-  </header>
 
   <!-- Mobile Top Collapsible Order Summary Bar (Matches Reference Mobile Top) -->
   <div class="co-mob-top-wrap" id="co-mob-top-wrap">
