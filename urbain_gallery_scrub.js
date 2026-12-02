@@ -9,44 +9,44 @@
   var PRODUCT_COLOR_MAP = {
     'backpack': {
       variants: [
-        { key: 'black', label: 'Obsidian Black', hex: '#1C1D1F', firstIdx: 0 },
-        { key: 'brown', label: 'Chestnut Brown', hex: '#6B442A', firstIdx: 1 }
+        { key: 'brown', label: 'Chestnut Brown', hex: '#6B442A', firstIdx: 0 },
+        { key: 'black', label: 'Obsidian Black', hex: '#1C1D1F', firstIdx: 1 }
       ],
-      photoColors: ['black', 'brown', 'black', 'black', 'black', 'black', 'brown', 'brown', 'brown']
+      photoColors: ['brown', 'black', 'black', 'black', 'black', 'black', 'brown', 'brown', 'brown']
     },
     'nubuck-urban-exclusive': {
       variants: [
-        { key: 'brown', label: 'Nubuck Brown', hex: '#6B442A', firstIdx: 0 }
+        { key: 'brown', label: 'Nubuck Espresso Brown', hex: '#6B442A', firstIdx: 0 }
       ],
       photoColors: ['brown', 'brown', 'brown', 'brown', 'brown']
     },
     'nubuck-backpack': {
       variants: [
-        { key: 'brown', label: 'Nubuck Brown', hex: '#6B442A', firstIdx: 0 },
-        { key: 'black', label: 'Nubuck Black', hex: '#1C1D1F', firstIdx: 1 }
+        { key: 'brown', label: 'Nubuck Saddle Brown', hex: '#6B442A', firstIdx: 0 },
+        { key: 'black', label: 'Nubuck Velvet Black', hex: '#1C1D1F', firstIdx: 2 }
       ],
-      photoColors: ['brown', 'black', 'brown', 'brown', 'black', 'black', 'black', 'black', 'brown']
+      photoColors: ['brown', 'brown', 'black', 'brown', 'brown', 'black', 'black', 'black', 'black', 'brown']
     },
     'metro': {
       variants: [
         { key: 'brown', label: 'Saddle Brown', hex: '#7B4B2A', firstIdx: 0 },
-        { key: 'black', label: 'Midnight Black', hex: '#1C1D1F', firstIdx: 1 }
+        { key: 'black', label: 'Midnight Black', hex: '#1C1D1F', firstIdx: 2 }
       ],
-      photoColors: ['brown', 'black', 'brown', 'black', 'black', 'brown', 'brown', 'black', 'brown', 'black', 'black']
+      photoColors: ['brown', 'brown', 'black', 'brown', 'black', 'black', 'brown', 'black', 'brown', 'black', 'black']
     },
     'crest-pouch': {
       variants: [
-        { key: 'brown', label: 'Nubuck Brown', hex: '#6B442A', firstIdx: 0 },
+        { key: 'brown', label: 'Nubuck Chestnut', hex: '#6B442A', firstIdx: 0 },
         { key: 'black', label: 'Nubuck Black', hex: '#1C1D1F', firstIdx: 3 }
       ],
       photoColors: ['brown', 'brown', 'brown', 'black', 'black', 'brown', 'black', 'brown']
     },
     'horizon-clutch': {
       variants: [
-        { key: 'black', label: 'Nubuck Black', hex: '#1C1D1F', firstIdx: 0 },
-        { key: 'brown', label: 'Nubuck Brown', hex: '#6B442A', firstIdx: 1 }
+        { key: 'brown', label: 'Nubuck Chestnut', hex: '#6B442A', firstIdx: 0 },
+        { key: 'black', label: 'Nubuck Black', hex: '#1C1D1F', firstIdx: 1 }
       ],
-      photoColors: ['black', 'brown', 'brown', 'brown', 'black', 'black', 'brown']
+      photoColors: ['brown', 'black', 'brown', 'brown', 'brown', 'black', 'black', 'brown']
     },
     'executive': {
       variants: [
@@ -56,20 +56,20 @@
     },
     'urban-exclusive': {
       variants: [
-        { key: 'black', label: 'Matte Black', hex: '#1C1D1F', firstIdx: 0 }
+        { key: 'black', label: 'Matte Black / Signature Accent', hex: '#1C1D1F', firstIdx: 0 }
       ],
       photoColors: ['black', 'black', 'black', 'black', 'black', 'black']
     },
     'ceo': {
       variants: [
-        { key: 'brown', label: 'Espresso Brown', hex: '#7B4B2A', firstIdx: 0 },
-        { key: 'black', label: 'Jet Black', hex: '#1C1D1F', firstIdx: 1 }
+        { key: 'brown', label: 'Cognac Brown', hex: '#7B4B2A', firstIdx: 0 },
+        { key: 'black', label: 'Jet Black', hex: '#1C1D1F', firstIdx: 2 }
       ],
-      photoColors: ['brown', 'black', 'black', 'brown', 'brown', 'black', 'black', 'brown', 'black', 'brown', 'brown', 'black']
+      photoColors: ['brown', 'brown', 'black', 'black', 'brown', 'brown', 'black', 'black', 'brown', 'black', 'brown', 'black']
     },
     'satchel': {
       variants: [
-        { key: 'black', label: 'Obsidian Black', hex: '#1C1D1F', firstIdx: 0 }
+        { key: 'black', label: 'Black / Sunset Contrast', hex: '#1C1D1F', firstIdx: 0 }
       ],
       photoColors: ['black', 'black', 'black', 'black']
     },
@@ -81,41 +81,41 @@
     },
     'dopp-kit': {
       variants: [
-        { key: 'black', label: 'Jet Black', hex: '#1C1D1F', firstIdx: 0 }
+        { key: 'black', label: 'Pebbled Black', hex: '#1C1D1F', firstIdx: 0 }
       ],
       photoColors: ['black', 'black', 'black', 'black', 'black']
     },
     'sunglass-holder': {
       variants: [
-        { key: 'black', label: 'Dark Espresso', hex: '#2A1E1A', firstIdx: 0 }
+        { key: 'black', label: 'Dark Espresso Saddle', hex: '#2A1E1A', firstIdx: 0 }
       ],
       photoColors: ['black', 'black', 'black', 'black', 'black', 'black', 'black']
     },
     'fanny-pack': {
       variants: [
         { key: 'black', label: 'Obsidian Black', hex: '#1C1D1F', firstIdx: 0 },
-        { key: 'brown', label: 'Saddle Brown', hex: '#6B442A', firstIdx: 1 }
+        { key: 'brown', label: 'Rich Mahogany Brown', hex: '#6B442A', firstIdx: 1 }
       ],
       photoColors: ['black', 'brown', 'black', 'black', 'brown', 'brown']
     },
     'stash': {
       variants: [
-        { key: 'dark', label: 'Forest Obsidian', hex: '#1D3329', firstIdx: 0 },
-        { key: 'brown', label: 'Saddle Brown', hex: '#6B442A', firstIdx: 1 }
+        { key: 'dark', label: 'Forest Obsidian & Brass', hex: '#1D3329', firstIdx: 0 },
+        { key: 'brown', label: 'Saddle Brown & Brass', hex: '#6B442A', firstIdx: 1 }
       ],
       photoColors: ['dark', 'brown', 'dark', 'brown', 'brown', 'dark', 'dark', 'dark', 'brown']
     },
     'victoria': {
       variants: [
-        { key: 'black', label: 'Onyx Black', hex: '#1C1D1F', firstIdx: 0 }
+        { key: 'black', label: 'Structured Onyx Black', hex: '#1C1D1F', firstIdx: 0 }
       ],
       photoColors: ['black', 'black', 'black', 'black', 'black', 'black']
     },
     'belle': {
       variants: [
-        { key: 'black', label: 'Onyx Black', hex: '#1C1D1F', firstIdx: 0 }
+        { key: 'black', label: 'Saffiano Onyx Black', hex: '#1C1D1F', firstIdx: 0 }
       ],
-      photoColors: ['black', 'black', 'black', 'black']
+      photoColors: ['black', 'black', 'black', 'black', 'black']
     },
     'amara': {
       variants: [

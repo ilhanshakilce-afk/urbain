@@ -6,7 +6,7 @@
         {
           id: 'ceo',
           label: 'CEO Briefcase',
-          thumb: 'extracted_assets/urbain_store/images/ceo/img_01-640w.webp',
+          thumb: 'extracted_assets/urbain_store/images/ceo/lv_hero-640w.webp',
           quote: '\u201CThe craftsmanship rivals European leather maisons\u2014supple full-grain hide, solid hardware, and a silhouette that looks just as composed in a Dhaka boardroom as it does at Heathrow.\u201D',
           author: 'Sabbir Chowdhury',
           role: 'Verified CEO & Bagpack Owner'
@@ -14,7 +14,7 @@
         {
           id: 'backpack',
           label: 'Bagpack',
-          thumb: 'extracted_assets/urbain_store/images/backpack/img_01-640w.webp',
+          thumb: 'extracted_assets/urbain_store/images/backpack/lv_hero-640w.webp',
           quote: '\u201CZero sagging after four months of daily Dhaka commutes\u2014rich pebbled leather, effortless zipper glide, and a padded laptop sleeve that keeps crisp edges.\u201D',
           author: 'Tanvir Ahmed',
           role: 'Verified Bagpack Owner · Gulshan'
@@ -22,7 +22,7 @@
         {
           id: 'amara',
           label: 'Amara',
-          thumb: 'extracted_assets/urbain_store/images/amara/img_01-640w.webp',
+          thumb: 'extracted_assets/urbain_store/images/amara/lv_hero-640w.webp',
           quote: '\u201CThe brushed gold turn-lock and tactile leather grain stand out everywhere I carry it. Roomy inside yet remarkably structured\u2014feels truly bespoke.\u201D',
           author: 'Nadia Kabir',
           role: 'Verified Amara Owner · Banani'
@@ -30,7 +30,7 @@
         {
           id: 'belle',
           label: 'Belle',
-          thumb: 'extracted_assets/urbain_store/images/belle/img_01-640w.webp',
+          thumb: 'extracted_assets/urbain_store/images/belle/lv_hero-640w.webp',
           quote: '\u201CFeatherlight on the shoulder yet stands upright beside every conference table. Velvet dust-bag packaging and clean blind embossing arrived spotless.\u201D',
           author: 'Samira Tariq',
           role: 'Verified Belle Owner · Dhanmondi'
