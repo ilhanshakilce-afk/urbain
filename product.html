@@ -224,23 +224,22 @@
       width: 100%;
       max-width: none;
       margin: 0;
-      padding: 18px clamp(16px, 2.5vw, 32px) 56px 14px;
+      padding: 18px clamp(20px, 3vw, 48px) 56px clamp(28px, 3.4vw, 52px);
       display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(380px, 1fr);
-      gap: 20px;
+      grid-template-columns: minmax(0, 50%) minmax(0, 50%);
+      gap: 0;
       align-items: start;
       background: #FFFFFF;
     }
 
-    /* Left Media Shell = Sticky Vertical Thumb Rail (66px) Flush Left + Hero & 2-Col Stack */
+    /* Left Media Shell = Left Gap + Sticky Thumbs (60px) + Subtle Gap + Midpoint Gallery */
     .pdp-left-media {
-      justify-self: start;
       width: 100%;
-      max-width: 860px;
       display: grid;
-      grid-template-columns: 66px minmax(0, 1fr);
-      gap: 12px;
+      grid-template-columns: 60px minmax(0, 1fr);
+      gap: clamp(16px, 2vw, 28px);
       align-items: start;
+      justify-items: start;
       min-width: 0;
     }
 
@@ -258,12 +257,12 @@
     .pdp-thumb-rail::-webkit-scrollbar { display: none; }
 
     .pdp-thumb-btn {
-      width: 62px;
-      height: 62px;
+      width: 58px;
+      height: 58px;
       padding: 0;
       border-radius: 6px;
       border: 1.5px solid transparent;
-      background: #F3F3F3;
+      background: #F5F5F5;
       overflow: hidden;
       cursor: pointer;
       flex-shrink: 0;
@@ -286,10 +285,11 @@
     .pdp-gallery-wrap {
       position: relative;
       width: 100%;
+      max-width: clamp(440px, 37.5vw, 560px);
       min-width: 0;
     }
 
-    /* First Image Full Width Hero, Remaining Images in 2-Column Square Grid */
+    /* First Image Uncropped Natural Aspect Ending Near Page Midpoint, Remaining Images 2-Col */
     .pdp-photo-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -299,26 +299,36 @@
     .pdp-photo-cell {
       position: relative;
       width: 100%;
-      aspect-ratio: 1 / 1;
-      background: #F3F3F3;
+      aspect-ratio: 4 / 5;
+      background: #F5F5F5;
       border-radius: 6px;
       overflow: hidden;
       cursor: zoom-in;
     }
+    .pdp-photo-grid--square .pdp-photo-cell:not(.pdp-photo-cell--hero) {
+      aspect-ratio: 1 / 1;
+    }
+    .pdp-photo-grid--landscape .pdp-photo-cell:not(.pdp-photo-cell--hero) {
+      aspect-ratio: 5 / 4;
+    }
     .pdp-photo-cell--hero {
       grid-column: 1 / -1;
-      aspect-ratio: 1 / 1;
+      aspect-ratio: auto;
     }
     .pdp-photo-img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 45%;
+      object-position: center;
       display: block;
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.18s ease;
+    }
+    .pdp-photo-cell--hero .pdp-photo-img {
+      height: auto;
+      object-fit: contain;
     }
     .pdp-photo-cell:hover .pdp-photo-img {
-      transform: scale(1.018);
+      opacity: 0.96;
     }
     @keyframes pdpFlashRing {
       0% { box-shadow: inset 0 0 0 0 rgba(17, 17, 17, 0.7); }
@@ -1036,14 +1046,14 @@
        ========================================================================= */
     @media (max-width: 1200px) and (min-width: 1000px) {
       .pdp-split-section {
-        grid-template-columns: minmax(0, 1.1fr) minmax(350px, 1fr);
-        gap: 16px;
+        padding: 18px 20px 56px 24px;
+        grid-template-columns: minmax(0, 50%) minmax(0, 50%);
       }
       .pdp-left-media {
-        grid-template-columns: 58px minmax(0, 1fr);
-        gap: 10px;
+        grid-template-columns: 54px minmax(0, 1fr);
+        gap: 14px;
       }
-      .pdp-thumb-btn { width: 56px; height: 56px; }
+      .pdp-thumb-btn { width: 52px; height: 52px; }
       .pdp-info-panel { padding: 12px 24px 36px; }
     }
 
@@ -1063,6 +1073,7 @@
       .pdp-gallery-wrap {
         order: 1;
         width: 100%;
+        max-width: none;
       }
       .pdp-photo-grid {
         display: flex;
@@ -1072,13 +1083,22 @@
         gap: 0;
       }
       .pdp-photo-grid::-webkit-scrollbar { display: none; }
-      .pdp-photo-cell {
+      .pdp-photo-cell,
+      .pdp-photo-cell--hero {
         flex: 0 0 100%;
         width: 100%;
         min-width: 100%;
-        aspect-ratio: 1 / 1;
+        aspect-ratio: 4 / 5;
         border-radius: 0;
         scroll-snap-align: start;
+      }
+      .pdp-photo-cell--hero .pdp-photo-img {
+        height: 100%;
+        object-fit: cover;
+      }
+      .pdp-photo-grid--landscape .pdp-photo-cell .pdp-photo-img {
+        object-fit: contain;
+        background: #F5F5F5;
       }
       .pdp-mob-counter {
         display: inline-block;
