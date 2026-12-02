@@ -531,13 +531,19 @@ footer#site-footer.urbain-footer {
     height: 60px !important;
   }
 
-  /* Tablet catalog grid: clean 3 columns */
+  /* Tablet catalog grid: clean 3 columns with slim edge-to-edge gutters */
+  .collection-main-section {
+    max-width: none !important;
+    width: 100% !important;
+    padding: 12px 0 44px !important;
+  }
   .products-grid,
+  .products-grid.cols-3,
   .products-grid.cols-4,
   .products-grid.cols-7 {
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 24px 16px !important;
-    padding: 20px 20px 56px !important;
+    gap: 20px 10px !important;
+    padding: 12px 12px 48px !important;
   }
 }
 
@@ -582,13 +588,19 @@ footer#site-footer.urbain-footer {
     white-space: nowrap !important;
   }
 
-  /* Clean 2-column luxury storefront grid on phones */
+  /* Clean 2-column large edge-to-edge luxury storefront grid on phones */
+  .collection-main-section {
+    max-width: none !important;
+    width: 100% !important;
+    padding: 8px 0 36px !important;
+  }
   .products-grid,
+  .products-grid.cols-3,
   .products-grid.cols-4,
   .products-grid.cols-7 {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 20px 12px !important;
-    padding: 16px 14px 48px !important;
+    gap: 16px 8px !important;
+    padding: 10px 10px 44px !important;
   }
   .product-card-info {
     padding: 8px 2px 4px !important;
@@ -607,10 +619,10 @@ footer#site-footer.urbain-footer {
     width: min(82vw, 320px) !important;
   }
   .arrival-card-slide {
-    flex: 0 0 78% !important;
-    width: 78% !important;
-    min-width: 78% !important;
-    max-width: 78% !important;
+    flex: 0 0 82% !important;
+    width: 82% !important;
+    min-width: 82% !important;
+    max-width: 82% !important;
   }
 
   /* Footer mobile spacing */
@@ -754,11 +766,12 @@ footer#site-footer.urbain-footer {
 /* Narrow Android / Galaxy Fold inner display (<= 340px) */
 @media (max-width: 340px) {
   .products-grid,
+  .products-grid.cols-3,
   .products-grid.cols-4,
   .products-grid.cols-7 {
     grid-template-columns: minmax(0, 1fr) !important;
-    gap: 18px !important;
-    padding: 12px 12px 44px !important;
+    gap: 16px !important;
+    padding: 10px 10px 40px !important;
   }
   .co-topbar-inner {
     padding-left: 10px !important;
@@ -811,10 +824,10 @@ footer#site-footer.urbain-footer {
    LOUIS VUITTON x HERMES LUXURY MAISON WHITESPACE & 4-COLUMN GALLERY SYSTEM
    ========================================================================== */
 :root {
-  --lv-gutter-x: clamp(24px, 4.8vw, 76px);
-  --lv-section-y: clamp(4.5rem, 7vw, 7.5rem);
-  --lv-col-gap: clamp(20px, 2.2vw, 32px);
-  --lv-row-gap: clamp(44px, 4.8vw, 68px);
+  --lv-gutter-x: clamp(10px, 1.1vw, 18px);
+  --lv-section-y: clamp(3rem, 5vw, 5.25rem);
+  --lv-col-gap: clamp(8px, 0.7vw, 12px);
+  --lv-row-gap: clamp(26px, 2.8vw, 40px);
   --lv-studio-bg: linear-gradient(180deg, #F6F5F3 0%, #EFEFED 100%);
   --lv-ink: #191919;
   --lv-muted: #6E6E6E;
@@ -829,8 +842,9 @@ footer#site-footer.urbain-footer {
 
 #new-arrivals .arrivals-header-bar,
 #bestsellers-showcase .arrivals-header-bar {
-  max-width: 1460px !important;
-  margin: 0 auto clamp(1.75rem, 2.5vw, 2.75rem) !important;
+  max-width: none !important;
+  width: 100% !important;
+  margin: 0 0 clamp(1.25rem, 2vw, 1.85rem) !important;
   padding: 0 !important;
   display: flex !important;
   align-items: flex-end !important;
@@ -873,9 +887,10 @@ footer#site-footer.urbain-footer {
 #new-arrivals .arrivals-carousel-container,
 #bestsellers-showcase .arrivals-carousel-container,
 #new-arrivals .arrivals-custom-scrollbar-wrap {
-  max-width: 1460px !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
+  max-width: none !important;
+  width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
   padding-left: 0 !important;
   padding-right: 0 !important;
 }
@@ -894,7 +909,7 @@ footer#site-footer.urbain-footer {
 #bestsellers-showcase .arrival-slide-img-frame,
 .products-grid .product-card-visual-wrap {
   background: var(--lv-studio-bg) !important;
-  border-radius: 0 !important;
+  border-radius: 6px !important;
   aspect-ratio: 4 / 5 !important;
 }
 
@@ -959,24 +974,31 @@ footer#site-footer.urbain-footer {
   height: 15px !important;
 }
 
-/* Generous editorial whitespace across collection sections & Instagram gallery */
+/* Full-bleed edge-to-edge luxury grid across collection sections, homepage carousels & Instagram gallery */
 #shop-by-collection {
   padding: var(--lv-section-y) var(--lv-gutter-x) !important;
   background: #FFFFFF !important;
 }
 
 #shop-by-collection .container {
-  max-width: 1460px !important;
-  margin: 0 auto !important;
+  max-width: none !important;
+  width: 100% !important;
+  margin: 0 !important;
   padding: 0 !important;
 }
 
 #shop-by-collection .collection-title-wrap {
-  margin-bottom: clamp(1.75rem, 2.5vw, 2.75rem) !important;
+  margin-bottom: clamp(1.25rem, 2vw, 1.85rem) !important;
 }
 
 #shop-by-collection .collection-trio-grid {
   gap: var(--lv-col-gap) !important;
+}
+
+#shop-by-collection .collection-card-item,
+#shop-by-collection .collection-img-wrap,
+#instagram-feed .ig-card-item {
+  border-radius: 6px !important;
 }
 
 #instagram-feed {
@@ -985,12 +1007,14 @@ footer#site-footer.urbain-footer {
 }
 
 #instagram-feed .ig-header-block {
-  max-width: 1460px !important;
-  margin: 0 auto clamp(2rem, 3vw, 3.25rem) !important;
+  max-width: none !important;
+  width: 100% !important;
+  margin: 0 0 clamp(1.25rem, 2vw, 2rem) !important;
+  padding: 0 !important;
 }
 
 @media (min-width: 1081px) {
-  /* Homepage New Arrivals: strict 4-card viewport with generous Louis Vuitton whitespace */
+  /* Homepage New Arrivals: strict 4-card edge-to-edge viewport matching oversized reference cards */
   #new-arrivals .arrivals-carousel-track {
     display: flex !important;
     gap: var(--lv-col-gap) !important;
@@ -1003,7 +1027,7 @@ footer#site-footer.urbain-footer {
     max-width: calc((100% - 3 * var(--lv-col-gap)) / 4) !important;
   }
 
-  /* Homepage Bestsellers: symmetrical 4-column flagship showcase */
+  /* Homepage Bestsellers: symmetrical 4-column edge-to-edge showcase */
   #bestsellers-showcase .arrivals-carousel-track {
     display: grid !important;
     grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
@@ -1018,31 +1042,42 @@ footer#site-footer.urbain-footer {
     max-width: 100% !important;
   }
 
-  /* Instagram Gallery: 4 columns x 3 spacious gallery rows */
+  /* Instagram Gallery: edge-to-edge 4-column rows */
   #instagram-feed .ig-grid-row-6 {
-    max-width: 1460px !important;
-    margin: 0 auto !important;
+    max-width: none !important;
+    width: 100% !important;
+    margin: 0 !important;
     padding: 0 !important;
     display: grid !important;
     grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
     gap: var(--lv-col-gap) !important;
   }
 
-  /* All 9 Collection Pages: strict 4-across luxury grid + wide side gutters (preserves optional cols-7 toggle) */
+  /* All 9 Collection Pages: edge-to-edge 4-across oversized showcase grid (preserves optional cols-7 toggle) */
   .collection-main-section {
-    max-width: 1460px !important;
-    margin: 0 auto !important;
-    padding: clamp(2.5rem, 4vw, 4rem) var(--lv-gutter-x) clamp(5rem, 8vw, 7.5rem) !important;
+    max-width: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+    padding: clamp(1.25rem, 2.2vw, 2rem) var(--lv-gutter-x) clamp(4rem, 6vw, 6rem) !important;
   }
 
   .catalog-header-inner,
   .catalog-toolbar-inner,
   .catalog-filter-bar {
-    max-width: 1460px !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
+    max-width: none !important;
+    width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    box-sizing: border-box !important;
     padding-left: var(--lv-gutter-x) !important;
     padding-right: var(--lv-gutter-x) !important;
+  }
+
+  .products-grid {
+    padding: 0 !important;
+    column-gap: var(--lv-col-gap) !important;
+    row-gap: var(--lv-row-gap) !important;
   }
 
   .products-grid:not(.cols-7):not(.cols-3),
