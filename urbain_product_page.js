@@ -753,21 +753,8 @@
 
     activeOrderedImages = images.slice();
     activeThumbIdx = 0;
-    grid.classList.remove('pdp-photo-grid--landscape', 'pdp-photo-grid--square');
     grid.textContent = '';
     if (rail) rail.textContent = '';
-
-    function detectRatioClass(imgEl) {
-      var nw = imgEl.naturalWidth || 0;
-      var nh = imgEl.naturalHeight || 0;
-      if (!nw || !nh) return;
-      var ratio = nw / nh;
-      if (ratio > 1.08) {
-        grid.classList.add('pdp-photo-grid--landscape');
-      } else if (Math.abs(ratio - 1) < 0.08) {
-        grid.classList.add('pdp-photo-grid--square');
-      }
-    }
 
     for (var i = 0; i < images.length; i++) {
       (function (src, idx) {
@@ -776,17 +763,13 @@
         cell.id = 'pdp-photo-cell-' + idx;
 
         var img = document.createElement('img');
-        applyResponsiveWebp(img, src, '(max-width: 999px) 100vw, (max-width: 1440px) 42vw, 560px');
+        applyResponsiveWebp(img, src, '(max-width: 999px) 100vw, (max-width: 1440px) 55vw, 760px');
         img.alt = title + ' — Photo ' + (idx + 1);
         img.loading = idx < 3 ? 'eager' : 'lazy';
         img.decoding = 'async';
         if (idx === 0) img.setAttribute('fetchpriority', 'high');
         img.className = 'pdp-photo-img';
         img.setAttribute('draggable', 'false');
-        if (idx === 0) {
-          img.addEventListener('load', function () { detectRatioClass(img); });
-          if (img.complete) detectRatioClass(img);
-        }
 
         cell.addEventListener('click', function () {
           openLightbox(idx);
