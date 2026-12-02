@@ -148,8 +148,10 @@
       });
     }
     saveBag(items);
-    showToast('Added "' + title + '" to your Shopping Bag');
-    openBagDrawer();
+    if (!payload || !payload.skipDrawer) {
+      showToast('Added "' + title + '" to your Shopping Bag');
+      openBagDrawer();
+    }
   }
 
   function updateItemQty(key, delta) {
